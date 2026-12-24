@@ -1,0 +1,27 @@
+name: repeating
+module: pi
+status: implemented
+row: REPEATING-SET-BY-PREFERENCE
+functions: [repeating_by_preference, is_repeating_set]
+signatures: |
+  pub fn repeating_by_preference(vars: &[Dimension], order: &[usize], out: &mut [usize]) -> Result<usize, Error>
+  pub fn is_repeating_set(vars: &[Dimension], repeating: &[usize]) -> Result<bool, Error>
+summary: "choose repeating variables by preference and validate a repeating set"
+fixture: ../data/repeating.tsv repeating_by_preference
+formula: "pivot columns after permutation; a valid repeating set has rank and cardinality equal to the full rank"
+range_note: "1 to 16 variables, exponents of magnitude at most 16; order is a permutation; repeating indices are distinct and in range; output holds rank indices"
+citations:
+  - source: "exact linear algebra; written from the mathematics without reading source text"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "greedy Fraction rank; exact values and InvalidInput names; repeating_replays_and_properties"
+    test: tests/repeating.rs
+  - route: X
+    what: "greedy numpy matrix_rank, exact full result comparison; repeating_replays_and_properties"
+    test: tests/repeating.rs
+  - route: P
+    what: "identity matches default; pi_groups accepts each result; first nonzero preferred variable kept; dependent pair rejected"
+    test: tests/repeating.rs
+types: [exact]

@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: catalog
+module: catalog
+status: implemented
+row: NUMBER-CATALOG
+functions: [catalog, find]
+signatures: |
+  pub fn catalog() -> &'static [Number]
+  pub fn find(symbol: &str) -> Result<&'static Number, Error>
+summary: "the catalog of the 23 named dimensionless numbers of the crate (symbol, name, function, definition, factors with dimensions and exponents), and the lookup by symbol"
+fixture: exact.tsv catalog
+formula: "a static array; the number is prod factor^(exponent / denominator)"
+range_note: "23 entries in a fixed order; find: exact symbol, case-sensitive; fixtures: every entry as text, unknown symbols (InvalidInput symbol)"
+citations:
+  - source: "The definitions of the named dimensionless numbers (textbooks of fluid mechanics, heat transfer and mass transfer, for example Incropera and DeWitt, Fundamentals of Heat and Mass Transfer; Bird, Stewart and Lightfoot, Transport Phenomena); written from the defining products; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (Gauss-Jordan over Python Fraction; route S, Bareiss determinants and Cramer's rule, agrees exactly); every value row compared as exact text; the error rows (InvalidInput with its name, NoValue)"
+    test: tests/catalog.rs
+  - route: X
+    what: "the x column of exact.tsv: no independent package holds this catalog: every row has x = -, and the test asserts 0 route X rows; the generator checks each entry against the functions of formulas.py (route S)"
+    test: tests/catalog.rs
+  - route: P
+    what: "every entry is dimensionless (product_dimension of its factors); the function of each entry exists in the crate; the symbols are unique"
+    test: tests/catalog.rs
+types: [exact]

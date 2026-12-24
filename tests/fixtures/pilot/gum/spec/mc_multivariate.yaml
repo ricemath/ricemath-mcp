@@ -1,0 +1,27 @@
+name: mc_multivariate
+module: summary
+status: implemented
+row: GUM-MC-MULTIVARIATE-SUMMARY-AND-REGION
+functions: [mc_multivariate_summary, mc_coverage_region_factor]
+signatures: |
+  pub fn mc_multivariate_summary<T: Float>(values: &[T], m: usize, estimate: &mut [T], covariance: &mut [T]) -> Result<(), Error>
+  pub fn mc_coverage_region_factor<T: Float>(values: &[T], m: usize, estimate: &[T], covariance: &[T], p: T, work: &mut [T]) -> Result<T, Error>
+summary: "Multivariate Monte Carlo estimates, sample covariance and empirical hyperellipsoidal coverage factor"
+fixture: ../data/mc_multivariate.tsv mc_multivariate_summary
+formula: "e_i = sum y_ri / M; C_ij = sum (y_ri-e_i)(y_rj-e_j)/(M-1); LL^t=C; d_r^2=|L^-1(y_r-e)|^2; k_p=sqrt(d^2 at rank floor(pM+1/2))"
+range_note: "Finite row-major values; m positive dividing storage, 2 <= M <= u32::MAX; lengths m, m*m, m*m+M; finite estimate/covariance; 0<p<1. Nonpositive pivot gives NoValue; zero coverage rank gives InvalidInput:values. M<=m fixture metrics use identity."
+citations:
+  - source: "JCGM 102:2011; source text not read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "Exact fractions and 60-digit mpmath; generated argument-order and singular errors"
+    test: tests/mc_multivariate.rs
+  - route: X
+    what: "NumPy mean/cov(ddof=1); SciPy Cholesky and triangular solve on target-rounded inputs"
+    test: tests/mc_multivariate.rs
+  - route: P
+    what: "Scalar reduction to mc_summary, factors nondecreasing in p, at least q enclosed trials"
+    test: tests/mc_multivariate.rs
+types: [f32, f64]

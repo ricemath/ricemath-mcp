@@ -1,0 +1,32 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: coverage
+module: coverage
+status: implemented
+row: COVERAGE-FACTOR
+functions: [coverage_factor, expanded_uncertainty, coverage_probability]
+signatures: |
+  pub fn coverage_factor<T: Float>(p: T, nu: T) -> Result<T, Error>
+  pub fn expanded_uncertainty<T: Float>(u_c: T, p: T, nu: T) -> Result<T, Error>
+  pub fn coverage_probability<T: Float>(k: T, nu: T) -> Result<T, Error>
+summary: "the coverage factor from the t distribution (normal for infinite nu), the expanded uncertainty, and the coverage probability of a factor"
+fixture: values.tsv coverage_factor
+formula: "k_p = t_nu quantile at (1 + p) / 2, computed as -quantile((1 - p) / 2); U = k_p u_c; p(k) = 1 - 2 F(-k)"
+range_note: "p finite in (0, 1) (InvalidInput p); nu > 0 or +inf (InvalidInput nu); u_c finite >= 0 (InvalidInput u_c); k >= 0, not NaN (InvalidInput k), +inf gives 1"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "scipy (BSD-3-Clause), scipy.stats.t and scipy.stats.norm, scipy 1.16.3"
+    locator: "route X values only; source not read"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits from the t and normal oracles; the error rows"
+    test: tests/coverage.rs
+  - route: X
+    what: "scipy.stats ppf and cdf, the x column"
+    test: tests/coverage.rs
+  - route: P
+    what: "coverage_probability(coverage_factor(p, nu), nu) = p; k falls as nu rises; nu = 1e6 is near the normal value; U scales with u_c"
+    test: tests/coverage.rs
+types: [f32, f64]

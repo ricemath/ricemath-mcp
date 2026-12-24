@@ -1,0 +1,30 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: mass
+module: mass
+status: implemented
+row: FLUID-FORCES-AND-MASS-TRANSFER
+functions: [schmidt, sherwood, lewis, mass_peclet]
+signatures: |
+  pub fn schmidt<T: Float>(nu: T, d: T) -> Result<T, Error>
+  pub fn sherwood<T: Float>(hm: T, l: T, d: T) -> Result<T, Error>
+  pub fn lewis<T: Float>(alpha: T, d: T) -> Result<T, Error>
+  pub fn mass_peclet<T: Float>(v: T, l: T, d: T) -> Result<T, Error>
+summary: "the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number"
+fixture: values.tsv schmidt
+formula: "the scaled product of powers (design point G5): schmidt = ratio([nu], [d]); sherwood = ratio([hm, l], [d]); lewis = ratio([alpha], [d]); mass_peclet = ratio([v, l], [d])"
+range_note: "rules P finite > 0, N finite >= 0, F finite: schmidt: nu P, d P; sherwood: hm N, l P, d P; lewis: alpha P, d P; mass_peclet: v N, l P, d P; fixtures: test numbers of water and air, a sweep of the first factor, a zero factor, factors whose plain product overflows or underflows, an overflow of the value (NoValue), invalid arguments"
+citations:
+  - source: "The definitions of the named dimensionless numbers (textbooks of fluid mechanics, heat transfer and mass transfer, for example Incropera and DeWitt, Fundamentals of Heat and Mass Transfer; Bird, Stewart and Lightfoot, Transport Phenomena); written from the defining products; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the fixture header (mpmath at 60 digits of the defining product; route S, the exponential of the sum of the logarithms at 100 digits, agrees), values.tsv and its _f32 twin; the bound k (eps scale + tiny); the error rows (InvalidInput with its name, NoValue)"
+    test: tests/mass.rs
+  - route: X
+    what: "the x column: the Python package fluids (fluids.core) in float64, an independent package called for values; kept where it agrees with the oracle within 1e-9 of the scale"
+    test: tests/mass.rs
+  - route: P
+    what: "the value rises with its first numerator factor (the column mono); Sc = Le times nu / alpha within a bound; Pe_m = Re Sc for nu = mu / rho within a bound"
+    test: tests/mass.rs
+types: [f32, f64]

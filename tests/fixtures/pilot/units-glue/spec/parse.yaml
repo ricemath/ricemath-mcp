@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: parse
+module: parse
+status: implemented
+row: UNIT-PARSER
+functions: [parse_unit, convert_text]
+signatures: |
+  pub fn parse_unit(text: &str) -> Result<Unit, Error>
+  pub fn convert_text<T: Float>(value: T, from: &str, to: &str) -> Result<T, Error>
+summary: "the unit of a unit text (kg*m/s^2, W/(m^2*K), lbf/in^2, BTU_IT/(h*ft^2*delta_degF)) with typed errors at byte positions, and the conversion of a value between two unit texts"
+fixture: exact.tsv parse_unit
+formula: "the grammar of design point G7 (PLAN.md) and the module doc: * and / left to right, ^ with an int of at most 99, parentheses (at most 8 open), 1, symbols by find_unit; an affine unit only as the whole text; convert_text = parse both, then convert"
+range_note: "fixtures: 112 texts with spaces, signs, leading zeros, deep parentheses, every Syntax position rule, unknown symbols at a position, prefixes that are not allowed, affine units in compounds, overflow of pi (deg^5) and of the factor (Qm*Qm); 28 convert_text rows"
+citations:
+  - source: "The conventions of unit text in engineering software (operators * / ^, parentheses); written from the stated grammar; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (the recursive descent parser of tools/oracle/formulas.py, the same grammar); exact text compare; error codes with positions; convert_text: values.tsv and values_f32.tsv, the bound of the convert rows"
+    test: tests/parse.rs
+  - route: X
+    what: "the x column: the text evaluated by the Python expression evaluator with the scipy.constants factors (an independent evaluator and independent numbers); within 8 eps; convert_text: scipy factors or scipy.constants.convert_temperature"
+    test: tests/parse.rs
+  - route: P
+    what: "parse_unit(format_base(d)) is the coherent unit of d (factor 1); spaces around tokens do not change the unit; a/b*c equals (a/b)*c; every table symbol parses to its table unit"
+    test: tests/parse.rs
+types: [exact, f32, f64]

@@ -1,0 +1,32 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: heat
+module: heat
+status: implemented
+row: HEAT-TRANSFER-AND-CONVECTION
+functions: [prandtl, nusselt, biot, peclet, stanton, fourier]
+signatures: |
+  pub fn prandtl<T: Float>(cp: T, mu: T, k: T) -> Result<T, Error>
+  pub fn nusselt<T: Float>(h: T, l: T, k: T) -> Result<T, Error>
+  pub fn biot<T: Float>(h: T, l: T, k: T) -> Result<T, Error>
+  pub fn peclet<T: Float>(v: T, l: T, alpha: T) -> Result<T, Error>
+  pub fn stanton<T: Float>(h: T, rho: T, v: T, cp: T) -> Result<T, Error>
+  pub fn fourier<T: Float>(alpha: T, t: T, l: T) -> Result<T, Error>
+summary: "the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers"
+fixture: values.tsv prandtl
+formula: "the scaled product of powers (design point G5): prandtl = ratio([cp, mu], [k]); nusselt = ratio([h, l], [k]); biot = ratio([h, l], [k]); peclet = ratio([v, l], [alpha]); stanton = ratio([h], [rho, v, cp]); fourier = ratio([alpha, t], [l, l])"
+range_note: "rules P finite > 0, N finite >= 0, F finite: prandtl: cp P, mu P, k P; nusselt: h N, l P, k P; biot: h N, l P, k P; peclet: v N, l P, alpha P; stanton: h N, rho P, v P, cp P; fourier: alpha P, t N, l P; fixtures: test numbers of water and air, a sweep of the first factor, a zero factor, factors whose plain product overflows or underflows, an overflow of the value (NoValue), invalid arguments"
+citations:
+  - source: "The definitions of the named dimensionless numbers (textbooks of fluid mechanics, heat transfer and mass transfer, for example Incropera and DeWitt, Fundamentals of Heat and Mass Transfer; Bird, Stewart and Lightfoot, Transport Phenomena); written from the defining products; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the fixture header (mpmath at 60 digits of the defining product; route S, the exponential of the sum of the logarithms at 100 digits, agrees), values.tsv and its _f32 twin; the bound k (eps scale + tiny); the error rows (InvalidInput with its name, NoValue)"
+    test: tests/heat.rs
+  - route: X
+    what: "the x column: the Python package fluids (fluids.core) in float64, an independent package called for values; kept where it agrees with the oracle within 1e-9 of the scale"
+    test: tests/heat.rs
+  - route: P
+    what: "the value rises with its first numerator factor (the column mono); Nusselt and Biot give the same value for the same arguments; St = Nu / (Re Pr) within a bound; Pe = Re Pr within a bound"
+    test: tests/heat.rs
+types: [f32, f64]

@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: format
+module: format
+status: implemented
+row: BASE-FORMAT
+functions: [format_base, symbol_of]
+signatures: |
+  pub fn format_base(d: Dimension, buf: &mut [u8]) -> Result<&str, Error>
+  pub fn symbol_of(u: &Unit) -> Result<&'static str, Error>
+summary: "the SI base form of a dimension (kg*m^-1*s^-2) into a caller buffer, and the symbol of the first table row equal to a unit"
+fixture: exact.tsv format_base
+formula: "the symbols kg m s A K mol cd in this order, exponent 1 without ^, joined by *, 1 for dimensionless; symbol_of: first row of UNITS with an equal unit"
+range_note: "every i32 exponent; buf of the exact length, longer, one byte short and empty; symbol_of of every table row (aliases give the first row: l gives L, Btu gives BTU_IT, delta_degC gives K, Sv gives Gy) and of compound units"
+citations:
+  - source: "SI Brochure (BIPM), the symbols of the SI base units; as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (tools/oracle/formulas.py); exact text compare; the error rows"
+    test: tests/format.rs
+  - route: X
+    what: "the x column of exact.tsv: no independent package gives this text form or the table order: every row has x = -, and the test asserts 0 route X rows"
+    test: tests/format.rs
+  - route: P
+    what: "a buffer one byte too short fails; the text has only the bytes of the symbols, digits, ^, - and *; symbol_of of each table unit gives a row with an equal unit"
+    test: tests/format.rs
+types: [exact]

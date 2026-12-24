@@ -1,0 +1,31 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: normal
+module: normal
+status: implemented
+row: NORMAL-DISTRIBUTION
+functions: [normal_cdf, normal_quantile]
+signatures: |
+  pub fn normal_cdf<T: Float>(z: T) -> Result<T, Error>
+  pub fn normal_quantile<T: Float>(p: T) -> Result<T, Error>
+summary: "the standard normal distribution function and its quantile"
+fixture: values.tsv normal_cdf
+formula: "Phi(z) = erfc(-z / sqrt(2)) / 2; quantile: Phi(x) = p, solved in the smaller tail"
+range_note: "z not NaN (InvalidInput z), -inf gives 0, +inf gives 1; p finite in (0, 1) (InvalidInput p)"
+citations:
+  - source: "The normal distribution, as the statistics textbooks give it; no source text was read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "scipy (BSD-3-Clause), scipy.stats.norm, scipy 1.16.3"
+    locator: "route X values only; source not read"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits (route S: quadrature of the density, and the inverse error function at a higher precision); the error rows"
+    test: tests/normal.rs
+  - route: X
+    what: "scipy.stats.norm.cdf and ppf, the x column"
+    test: tests/normal.rs
+  - route: P
+    what: "Phi(-z) + Phi(z) = 1 within the bound; quantile(Phi(z)) round trip; monotonic; Phi(0) = 1/2 and quantile(1/2) = 0 exactly; symmetry quantile(1 - p) = -quantile(p) for p = 2^-k"
+    test: tests/normal.rs
+types: [f32, f64]

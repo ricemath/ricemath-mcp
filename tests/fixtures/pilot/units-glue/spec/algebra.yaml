@@ -1,0 +1,35 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: algebra
+module: algebra
+status: implemented
+row: seed
+functions: [product, quotient, power, root, factor_value, conversion]
+signatures: |
+  pub fn product(a: &Unit, b: &Unit) -> Result<Unit, Error>
+  pub fn quotient(a: &Unit, b: &Unit) -> Result<Unit, Error>
+  pub fn power(u: &Unit, k: i32) -> Result<Unit, Error>
+  pub fn root(u: &Unit, n: i32) -> Result<Unit, Error>
+  pub fn factor_value<T: Float>(u: &Unit) -> Result<T, Error>
+  pub fn conversion(from: &Unit, to: &Unit) -> Result<Conversion, Error>
+summary: "products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension"
+fixture: exact.tsv product
+formula: "exponents add (product), subtract (quotient), multiply (power), divide exactly (root); factors in i128 Rational; pi powers add; conversion: ratio = f_from / f_to, pi = pi_from - pi_to, zero = offset_to f_to / f_from - offset_from; factor_value: Rational::to_float (one rounding), times pi^pi rounded to nearest when pi != 0"
+range_note: "affine units refused (InvalidInput a, b or u); |pi| <= 4 for a unit; factor in i128; exponents in i32; root: n >= 1 and exact; factor_value NoValue below the smallest normal value of the type; fixtures: overflow of the factor, of an exponent and of pi; roots that are not exact; the degree and its powers; the factor 1e-38 (not normal in f32)"
+citations:
+  - source: "SI Brochure (BIPM), the SI base units and the coherent derived units; the definitions as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+  - source: "NIST Special Publication 811, Guide for the Use of the International System of Units (the exact factors of the non-SI units); the numbers as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (Python Fraction algebra over the stated definitions; route S, a second chain of units for every table unit, agrees exactly); exact text compare; the error rows; factor_value: values.tsv and values_f32.tsv with k = 0.5 (one rounding) and k = 2 (pi != 0)"
+    test: tests/algebra.rs
+  - route: X
+    what: "the x column: the factor from scipy.constants (BSD-3-Clause), an independent package called for values; within 8 eps of the factor of the result (exact rows), the bound plus |x - o| (float rows)"
+    test: tests/algebra.rs
+  - route: P
+    what: "the dimension of a product is the sum of the exponents; the product commutes; a quotient is the product with the power -1; root(power(u, n), n) = u; a conversion composed with its reverse is the identity; the stored f64 of every table unit is factor_value"
+    test: tests/algebra.rs
+types: [exact, f32, f64]

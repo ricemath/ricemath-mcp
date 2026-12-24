@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: coverage_region
+module: coverage
+status: implemented
+row: GUM-COVERAGE-REGION-FACTOR-MULTIVARIATE
+functions: [coverage_region_factor, coverage_region_probability]
+signatures: |
+  pub fn coverage_region_probability<T: Float>(k: T, m: u32) -> Result<T, Error>
+  pub fn coverage_region_factor<T: Float>(p: T, m: u32) -> Result<T, Error>
+summary: "the coverage factor of a hyperellipsoidal region for m outputs (chi-square, m degrees of freedom) and its inverse"
+fixture: ../data/coverage_region.tsv coverage_region_factor
+formula: "p = P(chi2_m <= k^2) = 1 - Q(k^2); k solves Q(k^2) = 1 - p"
+range_note: "k >= 0, not NaN (InvalidInput k), +inf gives 1; p finite in (0, 1) (InvalidInput p); m in 1..=100 (InvalidInput m)"
+citations:
+  - source: "JCGM 102:2011, Supplement 2 to the GUM (extension to any number of output quantities); free from the BIPM; not read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits, regularized incomplete gamma and findroot"
+    test: tests/coverage_region.rs
+  - route: X
+    what: "scipy.stats.chi2 cdf and ppf, the x column"
+    test: tests/coverage_region.rs
+  - route: P
+    what: "m = 1 equals coverage_factor(p, inf); m = 2 equals sqrt(-2 ln(1 - p)); inverse pair; k rises with m and p"
+    test: tests/coverage_region.rs
+types: [f32, f64]

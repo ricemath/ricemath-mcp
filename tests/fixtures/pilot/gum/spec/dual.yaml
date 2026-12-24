@@ -1,0 +1,33 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: dual
+module: dual
+status: implemented
+row: DUAL-SENSITIVITY
+functions: [sensitivity_coefficients]
+signatures: |
+  pub fn sensitivity_coefficients<T: Float, M: Model<T>>(model: &M, x: &[T], work: &mut [Dual<T>], c: &mut [T]) -> Result<T, Error>
+summary: "the value of a measurement model and its sensitivity coefficients by dual numbers (exact first derivatives)"
+fixture: values.tsv sensitivity_coefficients
+formula: "c_i = df/dx_i at x, by forward-mode dual numbers (a + a' e, e^2 = 0)"
+range_note: "x non-empty, finite (InvalidInput x); work and c of length n (InvalidInput work, c); NoValue when the value or a coefficient is not finite"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "Dual numbers and forward-mode automatic differentiation, as the numerical-analysis textbooks give them; no source text was read"
+    locator: "missing"
+    read: none
+  - source: "numpy (BSD-3-Clause), numpy 2.3.5"
+    locator: "route X: the complex-step derivative in complex128; source not read"
+    read: none
+validation:
+  - route: O
+    what: "sympy 1.14.0 exact derivatives evaluated by mpmath at 60 digits (route S: mpmath.diff); the error rows"
+    test: tests/dual.rs
+  - route: X
+    what: "the complex-step derivative Im f(x + i h e_i) / h, h = 1e-200, in numpy complex128, the x column"
+    test: tests/dual.rs
+  - route: P
+    what: "the value equals the model in T bit for bit; a linear model gives its coefficients exactly; sum and product rules on random points"
+    test: tests/dual.rs
+types: [f32, f64]

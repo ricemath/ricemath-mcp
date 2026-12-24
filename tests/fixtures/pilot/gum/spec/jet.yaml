@@ -1,0 +1,27 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: jet
+module: jet
+status: implemented
+row: JET-DERIVATIVES
+functions: [mixed_derivatives]
+signatures: |
+  pub fn mixed_derivatives<T: Float, M: Model<T>>(model: &M, x: &[T], i: usize, j: usize, work: &mut [Jet<T>]) -> Result<Derivatives<T>, Error>
+summary: "the partial derivatives of a measurement model up to the third order in two inputs, by jets (truncated Taylor polynomials)"
+fixture: values.tsv mixed_derivatives
+formula: "the Taylor coefficients of f(x + s e_i + t e_j) up to total order 3, times a! b!"
+range_note: "x non-empty, finite (InvalidInput x); i < n (InvalidInput i); j < n (InvalidInput j); work of length n (InvalidInput work); NoValue when a field is not finite"
+citations:
+  - source: "Truncated Taylor series arithmetic (automatic differentiation of higher order), as the numerical-analysis textbooks give it; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "sympy 1.14.0 exact derivatives evaluated by mpmath at 60 digits (route S: mpmath.diff for orders up to 2); the error rows"
+    test: tests/jet.rs
+  - route: X
+    what: "none in the fixtures: the test compares d_i with the dual-number coefficient of the same model where the DUAL-SENSITIVITY row exists, else with a central difference in f64 (coarse)"
+    test: tests/jet.rs
+  - route: P
+    what: "the value agrees with the model in T within a few eps; symmetry d_ij(i, j) = d_ij(j, i); a polynomial of degree 2 has zero third derivatives; i == j gives the derivatives along one input"
+    test: tests/jet.rs
+types: [f32, f64]

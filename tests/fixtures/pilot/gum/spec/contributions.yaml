@@ -1,0 +1,28 @@
+name: contributions
+module: budget
+status: implemented
+row: GUM-UNCERTAINTY-CONTRIBUTIONS-AND-POWER-LAW
+functions: [uncertainty_contributions, contribution_shares, relative_uncertainty_power_model]
+signatures: |
+  pub fn uncertainty_contributions<T: Float>(c: &[T], u: &[T], out: &mut [T]) -> Result<T, Error>
+  pub fn contribution_shares<T: Float>(c: &[T], u: &[T], out: &mut [T]) -> Result<T, Error>
+  pub fn relative_uncertainty_power_model<T: Float>(p: &[T], x: &[T], u: &[T]) -> Result<T, Error>
+summary: "independent uncertainty contributions, variance shares, and relative power-law uncertainty"
+fixture: ../data/contributions.tsv contribution_shares
+formula: "a_i = |c_i| u_i; shares = (a_i/m)^2 / sum (a_j/m)^2; relative = sqrt(sum (p_i u_i/x_i)^2), scaled by the largest term"
+range_note: "nonempty finite c/p; finite nonzero x; finite nonnegative u; matching lengths; zero combined uncertainty has no shares; nonfinite terms/results give NoValue"
+citations:
+  - source: "JCGM 100:2008, GUM; free from the BIPM; source text not read"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits; named errors; f32 and f64"
+    test: tests/contributions.rs
+  - route: X
+    what: "independent numpy float64 hypot norm and normalized variance shares"
+    test: tests/contributions.rs
+  - route: P
+    what: "shares sum to one; contributions norm equals combined uncertainty; product/quotient derivatives agree with relative form"
+    test: tests/contributions.rs
+types: [f32, f64]

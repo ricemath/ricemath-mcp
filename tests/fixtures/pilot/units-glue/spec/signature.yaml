@@ -1,0 +1,29 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: signature
+module: signature
+status: implemented
+row: SIGNATURE-CHECK
+functions: [arguments, find_argument, check_argument]
+signatures: |
+  pub fn arguments(krate: &str, function: &str, variant: &str) -> Result<&'static [Argument], Error>
+  pub fn find_argument(krate: &str, function: &str, variant: &str, name: &str) -> Result<&'static Argument, Error>
+  pub fn check_argument(argument: &Argument, unit: &Unit) -> Result<Conversion, Error>
+summary: "the stated units of the arguments of the functions of other ricemath crates (generated from their spec files), and the exact map from a caller unit to a stated unit"
+fixture: exact.tsv arguments
+formula: "ARGUMENTS is sorted by crate, function, variant, role and spec order; arguments = the run of one (crate, function, variant); check_argument = algebra::conversion(unit, &argument.unit)"
+range_note: "314 rows from ricemath-psychro (si and ip variants); ricemath-fluid-friction and ricemath-ht-hx state no units in their specs (0 rows; PLAN.md records the gap); errors krate, function, variant, name; DimensionMismatch"
+citations:
+  - source: "the spec files of ricemath-psychro, ricemath-fluid-friction and ricemath-ht-hx at the commits named in src/generated/signatures.rs; read by tools/glue/gen_signatures.py (the stated names and units only)"
+    locator: "spec/**/*.yaml of each crate"
+    read: direct
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (tools/glue/signatures.tsv and the oracle parser); exact text compare; the error rows"
+    test: tests/signature.rs
+  - route: X
+    what: "the x column of exact.tsv: no independent package holds this table: every row has x = -, and the test asserts 0 route X rows"
+    test: tests/signature.rs
+  - route: P
+    what: "every row of ARGUMENTS is found by find_argument; the runs of arguments cover the table once; check_argument of the stated unit itself is the identity map"
+    test: tests/signature.rs
+types: [exact]

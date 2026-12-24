@@ -1,0 +1,33 @@
+name: type_b
+module: welch
+status: implemented
+row: GUM-TYPE-B-UNCERTAINTY-FROM-BOUNDS
+functions: [type_b_rectangular, type_b_triangular, type_b_arcsine, type_b_trapezoidal, type_b_curvilinear_trapezoidal]
+signatures: |
+  pub fn type_b_rectangular<T: Float>(half_width: T) -> Result<T, Error>
+  pub fn type_b_triangular<T: Float>(half_width: T) -> Result<T, Error>
+  pub fn type_b_arcsine<T: Float>(half_width: T) -> Result<T, Error>
+  pub fn type_b_trapezoidal<T: Float>(half_width: T, beta: T) -> Result<T, Error>
+  pub fn type_b_curvilinear_trapezoidal<T: Float>(half_width: T, d: T) -> Result<T, Error>
+summary: "Type B standard uncertainties from symmetric bounds with half-width a"
+fixture: ../data/type_b.tsv type_b_rectangular
+formula: "rectangular a/sqrt(3); triangular a/sqrt(6); arcsine a/sqrt(2); trapezoidal a*sqrt((1+beta^2)/6); curvilinear a*sqrt(1/3+(d/a)^2/9) from E[A^2]/3 with A uniform on [a-d,a+d]"
+range_note: "Check a finite >=0 first (half_width), then beta finite in [0,1] or d finite in [0,a]; a=0 returns zero after all checks"
+citations:
+  - source: "JCGM 100:2008 (GUM); source text not read"
+    locator: "missing"
+    read: none
+  - source: "JCGM 101:2008; source text not read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "60-digit mpmath closed forms on target-rounded inputs; ordered named errors; both float types"
+    test: tests/type_b.rs
+  - route: X
+    what: "SciPy uniform, triang, arcsine and trapezoid std; curvilinear dblquad; unit-width coordinates avoid overflow and underflow"
+    test: tests/type_b.rs
+  - route: P
+    what: "trapezoidal endpoints equal triangular/rectangular; curvilinear d=0 equals rectangular; monotonicity in beta and d, including zero and extreme widths"
+    test: tests/type_b.rs
+types: [f32, f64]

@@ -1,0 +1,29 @@
+name: heat2
+module: heat
+status: implemented
+row: JAKOB-STEFAN-GRAETZ-BOILING-NUMBERS
+functions: [jakob, stefan, graetz, boiling]
+signatures: |
+  pub fn jakob<T: Float>(cp: T, dt: T, h_fg: T) -> Result<T, Error>
+  pub fn stefan<T: Float>(cp: T, dt: T, l_f: T) -> Result<T, Error>
+  pub fn graetz<T: Float>(v: T, d: T, x: T, alpha: T) -> Result<T, Error>
+  pub fn boiling<T: Float>(q: T, mass_flux: T, h_fg: T) -> Result<T, Error>
+summary: "Jakob, Stefan, Graetz and boiling numbers"
+fixture: ../data/heat2.tsv jakob
+formula: "jakob = ratio([cp, dt], [h_fg]); stefan = ratio([cp, dt], [l_f]); graetz = ratio([v, d, d], [x, alpha]); boiling = ratio([q], [mass_flux, h_fg])"
+range_note: "P finite > 0, N finite >= 0, F finite; jakob: cp P, dt F, h_fg P; stefan: cp P, dt F, l_f P; graetz: v N, d P, x P, alpha P; boiling: q N, mass_flux P, h_fg P; test numbers only"
+citations:
+  - source: "Definitions of the named numbers, recalled; no source text read"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "mpmath 60 digits; heat2.tsv and heat2_f32.tsv; bound k (eps scale + tiny); error variant and argument name"
+    test: tests/heat2.rs
+  - route: X
+    what: "fluids.core Jakob (also the Stefan defining form), Graetz_heat and Boiling; retained where finite and within 1e-9 relative of O"
+    test: tests/heat2.rs
+  - route: P
+    what: "monotonic first factor, zero, dt sign, identical Jakob/Stefan bits, exact Graetz diameter scaling; signature-order input checks"
+    test: tests/heat2.rs
+types: [f32, f64]

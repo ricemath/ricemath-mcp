@@ -1,0 +1,27 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: budget
+module: budget
+status: implemented
+row: UNCERTAINTY-BUDGET
+functions: [uncertainty_budget]
+signatures: |
+  pub fn uncertainty_budget<T: Float, M: Model<T>>(model: &M, x: &[T], u: &[T], nu: &[T], r: Option<&[T]>, p: T, work: &mut [Dual<T>], c: &mut [T]) -> Result<Budget<T>, Error>
+summary: "the complete GUM budget of a model: estimate, sensitivity coefficients, combined standard uncertainty, effective degrees of freedom, coverage factor, expanded uncertainty"
+fixture: values.tsv uncertainty_budget
+formula: "y = f(x); c by dual numbers; u_c by the law of propagation (with r when given); nu_eff by Welch-Satterthwaite; k = t quantile at (1 + p) / 2; U = k u_c"
+range_note: "as the called functions; with r and a finite nu: InvalidInput nu (Welch-Satterthwaite needs independent inputs)"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "the chain of the oracles at 60 digits with sympy derivatives; the error rows"
+    test: tests/budget.rs
+  - route: X
+    what: "none in the fixtures: the test compares k with the coverage_factor of the same nu_eff (the COVERAGE-FACTOR row)"
+    test: tests/budget.rs
+  - route: P
+    what: "U = k u_c; linear model gives |coefficients|; all nu infinite gives the normal k; the c slice holds the coefficients"
+    test: tests/budget.rs
+types: [f32, f64]

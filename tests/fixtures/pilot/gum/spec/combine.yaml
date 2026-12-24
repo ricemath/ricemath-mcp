@@ -1,0 +1,32 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: combine
+module: combine
+status: implemented
+row: seed
+functions: [combined_standard_uncertainty, combined_standard_uncertainty_correlated, combined_standard_uncertainty_covariance]
+signatures: |
+  pub fn combined_standard_uncertainty<T: Float>(c: &[T], u: &[T]) -> Result<T, Error>
+  pub fn combined_standard_uncertainty_correlated<T: Float>(c: &[T], u: &[T], r: &[T]) -> Result<T, Error>
+  pub fn combined_standard_uncertainty_covariance<T: Float>(c: &[T], v: &[T]) -> Result<T, Error>
+summary: "the combined standard uncertainty of first order: uncorrelated inputs, a correlation matrix, or a covariance matrix"
+fixture: values.tsv combined_standard_uncertainty
+formula: "u_c^2 = sum_i sum_j c_i c_j u(x_i, x_j); u(x_i, x_j) = u_i u_j r_ij; computed as m^2 sum (w_i w_j e_ij) with each term divided by the largest term m first"
+range_note: "c finite, non-empty (InvalidInput c); u finite >= 0, length n (u); r n x n, symmetric, diagonal 1, entries in [-1, 1] (r); v n x n, symmetric, diagonal >= 0 (v); NoValue for a negative variance or an overflow"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "numpy (BSD-3-Clause), numpy 2.3.5"
+    locator: "route X values only (numpy float64 of the textbook sums); source not read"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits, route S in exact rational arithmetic (fractions), values.tsv and its _f32 twin; the bound and scale of the fixture header; the error rows"
+    test: tests/combine.rs
+  - route: X
+    what: "numpy float64 of the textbook sums, the x column (dropped where they overflow)"
+    test: tests/combine.rs
+  - route: P
+    what: "order of the inputs, scale by s gives |s|, identity correlation equals uncorrelated, covariance equals correlation form, full correlation adds linearly, no overflow, f32 agrees with f64"
+    test: tests/combine.rs
+types: [f32, f64]

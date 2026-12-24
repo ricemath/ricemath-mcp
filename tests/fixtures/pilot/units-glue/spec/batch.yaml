@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: batch
+module: batch
+status: implemented
+row: BATCH-CONVERT
+functions: [converter, convert_slice]
+signatures: |
+  pub fn converter<T: Float>(from: &Unit, to: &Unit) -> Result<Converter<T>, Error>
+  pub fn convert_slice<T: Float>(values: &mut [T], from: &Unit, to: &Unit) -> Result<(), Error>
+summary: "a conversion object with the rounded ratio and zero point for many values, and the conversion of a slice in place (all or nothing)"
+fixture: values.tsv converter
+formula: "the method of convert (design point G6) in two steps: converter rounds ratio (times pi^pi) and zero once; apply gives (value - zero) * ratio; convert_slice checks all values, then all results, then writes"
+range_note: "the rows of convert (the converter rows without the two rows that have a bad value and a bad conversion); convert_slice error name values; no value changes on an error"
+citations:
+  - source: "NIST Special Publication 811 (the temperature scales and the conversion factors); as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "values.tsv and values_f32.tsv, rows converter and convert_slice: the bound of the convert rows"
+    test: tests/batch.rs
+  - route: X
+    what: "the x column of those rows: scipy.constants factors or convert_temperature"
+    test: tests/batch.rs
+  - route: P
+    what: "apply of the converter gives the same bits for one value and for a slice; a slice with one NaN or one overflow is not changed; an empty slice is Ok"
+    test: tests/batch.rs
+types: [f32, f64]

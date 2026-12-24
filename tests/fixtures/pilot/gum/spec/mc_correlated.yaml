@@ -1,0 +1,27 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: mc_correlated
+module: monte_carlo
+status: implemented
+row: GUM-MONTE-CARLO-CORRELATED-NORMAL
+functions: [monte_carlo_fixed_correlated]
+signatures: |
+  pub fn monte_carlo_fixed_correlated<T: Float, M: Model<T>, R: RandomSource>(model: &M, mean: &[T], v: &[T], rng: &mut R, p: T, work: &mut [T], values: &mut [T]) -> Result<McSummary<T>, Error>
+summary: "the propagation of correlated normal inputs (multivariate normal by a lower Cholesky factor of the covariance matrix) with a fixed number of trials"
+fixture: ../data/mc_correlated.tsv monte_carlo_fixed_correlated
+formula: "L the lower Cholesky factor of v; each trial z_i standard normal, x = mean + L z, y = f(x); summary of the M = values.len() values; a pivot within n eps max v_ii of zero gives a zero column (semidefinite v)"
+range_note: "mean non-empty and finite (InvalidInput mean); v of length n^2, finite, symmetric bit for bit, diagonal at least 0 (InvalidInput v); p finite in (0, 1) (InvalidInput p); work of length at least n^2 + 2n (InvalidInput work); NoValue for a pivot below -n eps max v_ii or a model value that is not finite"
+citations:
+  - source: "JCGM 101:2008, Supplement 1 to the GUM - Propagation of distributions using a Monte Carlo method; free from the BIPM; not read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "analytic normal output of the linear model y = a . x, u^2 = a^T V a (exact fractions); statistical bound (unit abs): 6 standard errors; n = 2 with r 0.5 and -0.9, n = 3 with r = 1 (singular); six error rows"
+    test: tests/mc_correlated.rs
+  - route: X
+    what: "a numpy run of the method (eigen decomposition factor, numpy normal draws) meets the bound of every row in the generator"
+    test: tests/mc_correlated.rs
+  - route: P
+    what: "a diagonal v gives the bits of monte_carlo_fixed with Normal inputs for the same seed; the same seed gives the same bits"
+    test: tests/mc_correlated.rs
+types: [f32, f64]

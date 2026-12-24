@@ -1,0 +1,27 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: second_order
+module: second_order
+status: implemented
+row: SECOND-ORDER
+functions: [second_order_standard_uncertainty]
+signatures: |
+  pub fn second_order_standard_uncertainty<T: Float, M: Model<T>>(model: &M, x: &[T], u: &[T], work: &mut [Jet<T>]) -> Result<T, Error>
+summary: "the combined standard uncertainty with the second-order terms of the GUM for uncorrelated normal inputs"
+fixture: values.tsv second_order_standard_uncertainty
+formula: "u_c^2 = sum_i c_i^2 u_i^2 + sum_i sum_j (f_ij^2 / 2 + c_i f_ijj) u_i^2 u_j^2"
+range_note: "x non-empty, finite (InvalidInput x); u length n, finite >= 0 (InvalidInput u); work length n (InvalidInput work); NoValue for a negative total"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "sympy derivatives at 60 digits (route S: mpmath.diff derivatives); the error rows"
+    test: tests/second_order.rs
+  - route: X
+    what: "the exact standard deviation of product2, square, linear and first with normal inputs, the x column"
+    test: tests/second_order.rs
+  - route: P
+    what: "a linear model gives the first-order result; x0 x1 at (0, 0) gives u0 u1; the result is at least the first-order result when every f_i f_ijj >= 0"
+    test: tests/second_order.rs
+types: [f32, f64]

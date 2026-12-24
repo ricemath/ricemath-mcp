@@ -1,0 +1,31 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: sampling
+module: sampling
+status: implemented
+row: SAMPLING
+functions: [uniform_open, sample]
+signatures: |
+  pub fn uniform_open<T: Float>(bits: u64) -> T
+  pub fn sample<T: Float, R: RandomSource>(distribution: &Distribution<T>, rng: &mut R) -> Result<T, Error>
+summary: "a uniform value in (0, 1) from 64 random bits, and samples of the normal, rectangular, triangular, arcsine and t distributions from a caller's random source"
+fixture: values.tsv sample
+formula: "uniform: ((bits >> (65 - mantissa)) + 1/2) / 2^(mantissa - 1), exact; Box-Muller normal; inverse distribution functions; t = Z / sqrt(chi2 / nu) with the Marsaglia-Tsang gamma sampler"
+range_note: "parameters finite, standard_deviation >= 0, upper > lower, lower <= mode <= upper, scale >= 0, degrees_of_freedom > 0 (InvalidInput with the field name); NoConvergence after 1000 gamma rounds"
+citations:
+  - source: "JCGM 101:2008, Supplement 1 to the GUM - Propagation of distributions using a Monte Carlo method; free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "Box and Muller (1958); Marsaglia and Tsang (2000)"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "the same method in mpmath at 60 digits on the same uniform values, with each accept or reject decision exact (a row whose float decisions differ is not written); uniform_open exact"
+    test: tests/sampling.rs
+  - route: X
+    what: "the same method in numpy float64, the x column"
+    test: tests/sampling.rs
+  - route: P
+    what: "each sample is in the support; the mean and variance of 10^4 samples are near the distribution values (statistical bound); the same seed gives the same bits"
+    test: tests/sampling.rs
+types: [f32, f64]

@@ -1,0 +1,31 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: flow
+module: flow
+status: implemented
+row: seed
+functions: [reynolds, reynolds_kinematic, mach, froude, euler]
+signatures: |
+  pub fn reynolds<T: Float>(rho: T, v: T, l: T, mu: T) -> Result<T, Error>
+  pub fn reynolds_kinematic<T: Float>(v: T, l: T, nu: T) -> Result<T, Error>
+  pub fn mach<T: Float>(v: T, c: T) -> Result<T, Error>
+  pub fn froude<T: Float>(v: T, g: T, l: T) -> Result<T, Error>
+  pub fn euler<T: Float>(dp: T, rho: T, v: T) -> Result<T, Error>
+summary: "the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers"
+fixture: values.tsv reynolds
+formula: "the scaled product of powers (design point G5): reynolds = ratio([rho, v, l], [mu]); reynolds_kinematic = ratio([v, l], [nu]); mach = ratio([v], [c]); froude = sqrt_ratio([v, v], [g, l]); euler = ratio([dp], [rho, v, v])"
+range_note: "rules P finite > 0, N finite >= 0, F finite: reynolds: rho P, v N, l P, mu P; reynolds_kinematic: v N, l P, nu P; mach: v N, c P; froude: v N, g P, l P; euler: dp F, rho P, v P; fixtures: test numbers of water and air, a sweep of the first factor, a zero factor, factors whose plain product overflows or underflows, an overflow of the value (NoValue), invalid arguments"
+citations:
+  - source: "The definitions of the named dimensionless numbers (textbooks of fluid mechanics, heat transfer and mass transfer, for example Incropera and DeWitt, Fundamentals of Heat and Mass Transfer; Bird, Stewart and Lightfoot, Transport Phenomena); written from the defining products; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the fixture header (mpmath at 60 digits of the defining product; route S, the exponential of the sum of the logarithms at 100 digits, agrees), values.tsv and its _f32 twin; the bound k (eps scale + tiny); the error rows (InvalidInput with its name, NoValue)"
+    test: tests/flow.rs
+  - route: X
+    what: "the x column: the Python package fluids (fluids.core) in float64, an independent package called for values; kept where it agrees with the oracle within 1e-9 of the scale"
+    test: tests/flow.rs
+  - route: P
+    what: "the value rises with its first numerator factor (the column mono); a zero speed gives exact 0; the plain product fails the rows with large or small factors in f32 (tests/replay_guard.rs); Re from rho, mu equals Re from nu = mu / rho within a bound; Fr^2 = v^2 / (g l)"
+    test: tests/flow.rs
+types: [f32, f64]

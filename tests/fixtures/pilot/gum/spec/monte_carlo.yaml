@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: monte_carlo
+module: monte_carlo
+status: implemented
+row: MONTE-CARLO
+functions: [monte_carlo_fixed, monte_carlo_adaptive]
+signatures: |
+  pub fn monte_carlo_fixed<T: Float, M: Model<T>, R: RandomSource>(model: &M, inputs: &[Distribution<T>], rng: &mut R, p: T, x: &mut [T], values: &mut [T]) -> Result<McSummary<T>, Error>
+  pub fn monte_carlo_adaptive<T: Float, M: Model<T>, R: RandomSource>(model: &M, inputs: &[Distribution<T>], rng: &mut R, p: T, significant_digits: u32, x: &mut [T], values: &mut [T]) -> Result<McResult<T>, Error>
+summary: "the propagation of distributions by the Monte Carlo method with a fixed number of trials or the adaptive stopping rule"
+fixture: values.tsv monte_carlo_fixed
+formula: "trials y = f(x), x sampled from the input distributions; summary of the values; adaptive: batches of m = max(10^4, 100 / (1 - p)) trials until twice the standard deviation of the batch means of mean, u and the interval ends is at most delta = 10^l / 2"
+range_note: "inputs non-empty (InvalidInput inputs); x of the same length (InvalidInput x); p finite in (0, 1) (InvalidInput p); significant_digits 1 to 15 (InvalidInput significant_digits); NoConvergence when values is full; NoValue when a model value is not finite"
+citations:
+  - source: "JCGM 101:2008, Supplement 1 to the GUM - Propagation of distributions using a Monte Carlo method; free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "analytic output distributions in mpmath (the input distribution itself for the model first, a normal distribution for linear with normal inputs); statistical bounds (unit abs): 6 standard errors (fixed), 4 delta (adaptive); a float64 run of the stated method passed every row in the seed session (largest 0.41 of the bound)"
+    test: tests/monte_carlo.rs
+  - route: X
+    what: "none (no independent Monte Carlo package was run)"
+    test: tests/monte_carlo.rs
+  - route: P
+    what: "the same seed gives the same bits; trials is a multiple of the batch size; a constant model gives u = 0 and stops after 2 batches; a too small buffer gives NoConvergence"
+    test: tests/monte_carlo.rs
+types: [f32, f64]

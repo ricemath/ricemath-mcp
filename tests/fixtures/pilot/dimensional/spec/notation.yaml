@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: notation
+module: notation
+status: implemented
+row: DIMENSION-NOTATION
+functions: [format_dimension, parse_dimension]
+signatures: |
+  pub fn format_dimension(d: Dimension, buf: &mut [u8]) -> Result<&str, Error>
+  pub fn parse_dimension(text: &str) -> Result<Dimension, Error>
+summary: "the text form of a dimension (M L^-1 T^-2) into a caller buffer, and the parser of that text form"
+fixture: exact.tsv format_dimension
+formula: "the grammar of design point G7 (PLAN.md): symbols M L T I Θ N J (alias Theta), exponents after ^, separators space * and middle dot, 1 for dimensionless"
+range_note: "every i32 exponent; buf of the exact length and longer; fixtures: the extremes of i32, separators, aliases, sums, overflow of a sum (NoValue), invalid texts"
+citations:
+  - source: "The SI dimension symbols M, L, T, I, Θ, N, J (SI Brochure, BIPM); the symbols as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (Gauss-Jordan over Python Fraction; route S, Bareiss determinants and Cramer's rule, agrees exactly); every value row compared as exact text; the error rows (InvalidInput with its name, NoValue)"
+    test: tests/notation.rs
+  - route: X
+    what: "the x column of exact.tsv: no independent package gives this text form: every row has x = -, and the test asserts 0 route X rows"
+    test: tests/notation.rs
+  - route: P
+    what: "parse_dimension(format_dimension(d)) = d; a buffer one byte too short fails; separators and their runs give the same dimension"
+    test: tests/notation.rs
+types: [exact]

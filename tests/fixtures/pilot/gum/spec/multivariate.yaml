@@ -1,0 +1,24 @@
+name: multivariate
+module: combine
+status: implemented
+row: GUM-MULTIVARIATE-PROPAGATION
+functions: [output_covariance, output_correlation]
+signatures: |
+  pub fn output_covariance<T: Float>(c: &[T], m: usize, v: &[T], out: &mut [T]) -> Result<(), Error>
+  pub fn output_correlation<T: Float>(u_y: &[T], m: usize, out: &mut [T]) -> Result<(), Error>
+summary: "First-order multivariate covariance and correlation"
+fixture: ../data/multivariate.tsv output_covariance
+formula: "U_y = C U_x C^T; r_ij = u_ij / (sqrt(u_ii) sqrt(u_jj))"
+range_note: "m positive; c finite rectangular nonempty; v finite symmetric nonnegative diagonal; u_y finite symmetric positive diagonal (NoValue otherwise); out m*m; NoValue for negative propagated variance or overflow"
+citations:
+  - source: "JCGM 102:2011; no source text read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    test: tests/multivariate.rs
+  - route: X
+    test: tests/multivariate.rs
+  - route: P
+    test: tests/multivariate.rs
+types: [f32, f64]

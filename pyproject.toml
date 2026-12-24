@@ -1,0 +1,8 @@
+# Test and lint settings of the repository. The package has its own file in python/.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["tests/fixtures"]

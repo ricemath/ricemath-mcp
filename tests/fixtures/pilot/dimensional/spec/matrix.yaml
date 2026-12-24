@@ -1,0 +1,31 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: matrix
+module: matrix
+status: implemented
+row: seed
+functions: [rank, product_dimension]
+signatures: |
+  pub fn rank(vars: &[Dimension]) -> Result<usize, Error>
+  pub fn product_dimension(vars: &[Dimension], exponents: &[i64]) -> Result<Dimension, Error>
+summary: "the rank of the dimension matrix of 1 to 16 variables (the number of independent dimensions), and the dimension of a product of powers of the variables"
+fixture: exact.tsv rank
+formula: "rank: the number of pivots of the exact Gauss-Jordan elimination (Echelon); product: exponent i = sum_j exponents[j] vars[j].exponents[i], summed in i128"
+range_note: "1 to 16 variables, |exponent| <= 16; fixtures: textbook problems, rank 0 to 7, random matrices of rank 2 to 7 with 16 variables, exponents of 16, a product beyond i32 (NoValue), invalid variables"
+citations:
+  - source: "Buckingham pi theorem and dimensional analysis (textbook form, named after E. Buckingham; textbooks of fluid mechanics); written from the mathematics; no source text was read"
+    locator: "missing"
+    read: none
+  - source: "Gauss-Jordan elimination over the rational numbers and Hadamard's determinant bound (textbook linear algebra); written from the mathematics; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (Gauss-Jordan over Python Fraction; route S, Bareiss determinants and Cramer's rule, agrees exactly); every value row compared as exact text; the error rows (InvalidInput with its name, NoValue)"
+    test: tests/matrix.rs
+  - route: X
+    what: "the x column of exact.tsv: numpy.linalg.matrix_rank, the column count of scipy.linalg.null_space or a numpy int64 product, independent packages; the value equals x or starts with x and a comma (rows without an independent package have x = -)"
+    test: tests/matrix.rs
+  - route: P
+    what: "rank <= min(7, n); a permutation of the variables keeps the rank; product_dimension of a nullspace vector is dimensionless; the Reynolds number is dimensionless"
+    test: tests/matrix.rs
+types: [exact]

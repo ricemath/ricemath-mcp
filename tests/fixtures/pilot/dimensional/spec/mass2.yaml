@@ -1,0 +1,25 @@
+name: mass2
+module: mass
+status: implemented
+row: DAMKOHLER-THIELE-MASS-STANTON-BIOT
+functions: [damkohler, thiele_modulus, mass_stanton, mass_biot]
+signatures: "pub fn damkohler<T: Float>(k: T, l: T, v: T) -> Result<T, Error>; pub fn thiele_modulus<T: Float>(l: T, k: T, d: T) -> Result<T, Error>; pub fn mass_stanton<T: Float>(hm: T, v: T) -> Result<T, Error>; pub fn mass_biot<T: Float>(hm: T, l: T, d: T) -> Result<T, Error>"
+summary: "First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers"
+fixture: ../data/mass2.tsv damkohler
+formula: "Da = k l / v; phi = l sqrt(k / d); St_m = hm / v; Bi_m = hm l / d. Scaled factors in signature order, phi = sqrt_ratio([l, l, k], [d])."
+range_note: "Finite inputs checked in signature order. N >= 0, P > 0. Da: k N, l P, v P; phi: l N, k N, d P (effective diffusivity); St_m: hm N, v P; Bi_m: hm N, l P, d P (solid diffusivity)."
+citations:
+  - source: "Definitions of named dimensionless numbers recalled from mass transfer and first-order reaction models"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "Given generated f64 and f32 rows, when generated_f64_routes and generated_f32_routes run, then all values meet k (eps scale + tiny) and errors match variant and first invalid name."
+    test: tests/mass2.rs
+  - route: X
+    what: "Given fluids.core Stanton/Biot and separate float64 Da/phi values, when both replay tests run, then column x agrees within the row bound plus external rounding."
+    test: tests/mass2.rs
+  - route: P
+    what: "Given monotone rows and test numbers, when both replay tests run, then zero factors give zero, doubling l or quadrupling k doubles phi exactly, quadrupling l quadruples Da exactly, and Bi_m has Sherwood bits."
+    test: tests/mass2.rs
+types: [f32, f64]

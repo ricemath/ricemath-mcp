@@ -1,0 +1,34 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: welch
+module: welch
+status: implemented
+row: WELCH-SATTERTHWAITE
+functions: [effective_degrees_of_freedom, type_b_degrees_of_freedom]
+signatures: |
+  pub fn effective_degrees_of_freedom<T: Float>(c: &[T], u: &[T], nu: &[T]) -> Result<T, Error>
+  pub fn type_b_degrees_of_freedom<T: Float>(relative_uncertainty: T) -> Result<T, Error>
+summary: "the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation"
+fixture: values.tsv effective_degrees_of_freedom
+formula: "nu_eff = u_c^4 / sum_i (c_i u_i)^4 / nu_i (terms with nu_i = inf are 0; all of them: inf), scaled by the largest term; nu_B = 1 / (2 r^2)"
+range_note: "c, u as in combine; nu > 0 or +inf (InvalidInput nu); NoValue when every term is 0; relative_uncertainty finite >= 0, 0 gives inf, NoValue on overflow"
+citations:
+  - source: "JCGM 100:2008, Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM); free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+  - source: "Welch (1947); Satterthwaite (1946)"
+    locator: "missing"
+    read: none
+  - source: "numpy (BSD-3-Clause), numpy 2.3.5"
+    locator: "route X values only; source not read"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits, route S in exact rational arithmetic, values.tsv and its _f32 twin; the error rows"
+    test: tests/welch.rs
+  - route: X
+    what: "numpy float64 of the textbook form, the x column (dropped where it overflows)"
+    test: tests/welch.rs
+  - route: P
+    what: "nu_eff between min nu_i and sum nu_i for positive terms; one term gives its own nu; scale invariance in c; all infinite gives inf; type B: r = 0.5 gives 2"
+    test: tests/welch.rs
+types: [f32, f64]

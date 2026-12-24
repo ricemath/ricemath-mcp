@@ -1,0 +1,22 @@
+name: gum_validation
+module: summary
+status: implemented
+row: GUM-VALIDATION-BY-MONTE-CARLO
+functions: [gum_validation]
+signatures: "pub fn gum_validation<T: Float>(y: T, u_expanded: T, low: T, high: T, u_mc: T, significant_digits: u32) -> Result<GumValidation<T>, Error>"
+summary: "Validate GUM coverage against Monte Carlo with a numerical tolerance"
+fixture: ../data/gum_validation.tsv gum_validation
+formula: "delta = 10^l / 2, u_mc to significant_digits digits = c 10^l; d_low = |y - U - low|; d_high = |y + U - high|; passed: d_low <= delta and d_high <= delta"
+range_note: "y, low finite; u_expanded finite >= 0; high finite >= low; u_mc finite > 0; significant_digits 1..=6 (InvalidInput with the argument name); a difference that overflows is NoValue"
+citations:
+  - source: "JCGM 101:2008, as recalled; text not read"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    test: tests/gum_validation.rs
+  - route: X
+    test: tests/gum_validation.rs
+  - route: P
+    test: tests/gum_validation.rs
+types: [f32, f64]

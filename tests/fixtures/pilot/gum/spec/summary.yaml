@@ -1,0 +1,27 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: summary
+module: summary
+status: implemented
+row: MC-SUMMARY
+functions: [mc_summary]
+signatures: |
+  pub fn mc_summary<T: Float>(values: &mut [T], p: T) -> Result<McSummary<T>, Error>
+summary: "the estimate, standard uncertainty, probabilistically symmetric and shortest coverage intervals of Monte Carlo model values"
+fixture: values.tsv mc_summary
+formula: "q = floor(p M + 1/2); r = (M - q) / 2 or (M - q + 1) / 2; [y_(r), y_(r+q)]; shortest: smallest width y_(s+q) - y_(s), smallest s; mean and u by compensated sums"
+range_note: "values finite and enough for p (InvalidInput values); p finite in (0, 1) (InvalidInput p)"
+citations:
+  - source: "JCGM 101:2008, Supplement 1 to the GUM - Propagation of distributions using a Monte Carlo method; free from the BIPM; not read in the seed session"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "exact rational mean and variance (fractions) and exact order statistics; the error rows"
+    test: tests/summary.rs
+  - route: X
+    what: "none in the fixtures: the test compares the mean with a plain f64 sum (coarse)"
+    test: tests/summary.rs
+  - route: P
+    what: "the values are sorted after the call; the shortest interval is not wider than the symmetric one; the mean is between the smallest and the largest value"
+    test: tests/summary.rs
+types: [f32, f64]

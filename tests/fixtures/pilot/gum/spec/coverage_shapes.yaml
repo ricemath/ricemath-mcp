@@ -1,0 +1,28 @@
+name: coverage_shapes
+module: coverage
+status: implemented
+row: GUM-TRAPEZOID-ARCSINE-COVERAGE-FACTORS
+functions: [coverage_factor_trapezoidal, coverage_probability_trapezoidal, coverage_factor_arcsine]
+signatures: |
+  pub fn coverage_factor_trapezoidal<T: Float>(p: T, beta: T) -> Result<T, Error>
+  pub fn coverage_probability_trapezoidal<T: Float>(k: T, beta: T) -> Result<T, Error>
+  pub fn coverage_factor_arcsine<T: Float>(p: T) -> Result<T, Error>
+summary: "central coverage factors and probabilities of symmetric trapezoidal and arcsine outputs"
+fixture: ../data/coverage_shapes.tsv coverage_factor_trapezoidal
+formula: "u = sqrt((1 + beta^2)/6); x = p(1+beta)/2 if x <= beta, else 1-sqrt((1-p)(1-beta^2)); k=x/u; arcsine k=sqrt(2)sin(pi p/2)"
+range_note: "p finite in (0,1); k nonnegative, not NaN, +inf gives 1; beta finite in [0,1]; InvalidInput names p, k, beta in argument order"
+citations:
+  - source: "JCGM 100:2008, GUM; free from the BIPM; not read"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits, inverse integrals of the densities; generated_rows_and_route_p_both_types"
+    test: tests/coverage_shapes.rs
+  - route: X
+    what: "scipy.stats.trapezoid ppf/cdf and scipy.stats.arcsine ppf; generated_rows_and_route_p_both_types"
+    test: tests/coverage_shapes.rs
+  - route: P
+    what: "generated_rows_and_route_p_both_types: rectangular limit, inverse pair, monotonicity, support bounds"
+    test: tests/coverage_shapes.rs
+types: [f32, f64]

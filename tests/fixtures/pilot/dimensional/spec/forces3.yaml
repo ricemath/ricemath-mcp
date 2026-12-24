@@ -1,0 +1,25 @@
+name: forces3
+module: forces
+status: implemented
+row: ROSSBY-EKMAN-CAUCHY-STOKES-HARTMANN
+functions: [rossby, ekman, cauchy, stokes_number, hartmann]
+signatures: "pub fn rossby<T: Float>(v: T, f: T, l: T) -> Result<T, Error>; pub fn ekman<T: Float>(nu: T, f: T, l: T) -> Result<T, Error>; pub fn cauchy<T: Float>(rho: T, v: T, k_bulk: T) -> Result<T, Error>; pub fn stokes_number<T: Float>(tau: T, v: T, l: T) -> Result<T, Error>; pub fn hartmann<T: Float>(b: T, l: T, sigma_e: T, mu: T) -> Result<T, Error>"
+summary: "Rossby, Ekman, Cauchy, Stokes and Hartmann numbers"
+fixture: ../data/forces3.tsv rossby
+formula: "Ro = v / (f l), f the Coriolis parameter (not 2 Omega); Ek = nu / (f l^2); Ca = rho v^2 / K; Stk = tau v / l; Ha = b l sqrt(sigma_e / mu)"
+range_note: "Finite inputs checked in signature order. P > 0, N >= 0. Ro: v N, f P, l P; Ek: nu N, f P, l P; Ca: rho P, v N, k_bulk P; Stk: tau N, v N, l P; Ha: b N, l P, sigma_e N, mu P. Uses ordered ratio or sqrt_ratio as specified."
+citations:
+  - source: "Definitions of named dimensionless numbers recalled from fluid mechanics"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "Given generated f64 and f32 rows, when generated_f64_routes and generated_f32_routes run, then values meet k (eps scale + tiny) and errors match variant and argument name."
+    test: tests/forces3.rs
+  - route: X
+    what: "Given plain float64 values in column x, when both replay tests run, then results agree within the fixture bound and external rounding difference."
+    test: tests/forces3.rs
+  - route: P
+    what: "Given monotone rows and test numbers, when both replay tests run, then monotonicity, zero factors, exact Ekman and Hartmann scaling, and Rossby equal to Ekman for nu = v l hold."
+    test: tests/forces3.rs
+types: [f32, f64]

@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: lookup
+module: lookup
+status: implemented
+row: UNIT-LOOKUP
+functions: [find_unit, find_prefix]
+signatures: |
+  pub fn find_unit(symbol: &str) -> Result<Unit, Error>
+  pub fn find_prefix(symbol: &str) -> Result<&'static Prefix, Error>
+summary: "the unit of one symbol: an exact symbol of the unit table, or an SI prefix and a symbol that takes a prefix; the prefix of a symbol"
+fixture: exact.tsv find_unit
+formula: "design point G5 (PLAN.md) and the module doc: exact symbol first; then the prefix da, then one-character prefixes (µ is one character); a symbol that takes no prefix gives PrefixNotAllowed; else UnknownUnit; factor times 10^exponent (exact)"
+range_note: "every table symbol (58), the 25 prefix symbols with prefixable units, the hard symbols (min, cd, Pa, mmHg, kg, dam, µm and um, kat, Gy), PrefixNotAllowed (kft, mkg, kdegC, kh, mdeg), UnknownUnit (empty, xyz, Km, mmm, µ alone, da alone), NoValue never (every prefixed factor fits in i128)"
+citations:
+  - source: "SI Brochure (BIPM), the SI prefixes (ronna, quetta, ronto, quecto included) and the rule that a prefix is not used with the kilogram; as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "route O of the exact.tsv header (the lookup rule of tools/oracle/formulas.py over the exact table); exact text compare; the error rows with their position (0)"
+    test: tests/lookup.rs
+  - route: X
+    what: "the x column: the factor of the symbol from scipy.constants (the units and the prefixes), within 8 eps; no x for mmHg"
+    test: tests/lookup.rs
+  - route: P
+    what: "a prefixed unit is the product of the prefix factor and the table unit (algebra::product); every table symbol finds its own row; find_prefix of every row of PREFIXES returns that row"
+    test: tests/lookup.rs
+types: [exact]

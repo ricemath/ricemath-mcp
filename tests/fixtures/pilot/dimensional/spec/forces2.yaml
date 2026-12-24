@@ -1,0 +1,25 @@
+name: forces2
+module: forces
+status: implemented
+row: ARCHIMEDES-GALILEI-MORTON-OHNESORGE-DEAN
+functions: [archimedes, galilei, morton, ohnesorge, dean]
+signatures: "pub fn archimedes<T: Float>(rho: T, drho: T, g: T, l: T, mu: T) -> Result<T, Error>; pub fn galilei<T: Float>(g: T, l: T, nu: T) -> Result<T, Error>; pub fn morton<T: Float>(g: T, mu: T, drho: T, rho: T, sigma: T) -> Result<T, Error>; pub fn ohnesorge<T: Float>(mu: T, rho: T, sigma: T, l: T) -> Result<T, Error>; pub fn dean<T: Float>(rho: T, v: T, d: T, mu: T, dc: T) -> Result<T, Error>"
+summary: "Archimedes, Galilei, Morton, Ohnesorge and Dean numbers"
+fixture: ../data/forces2.tsv archimedes
+formula: "Ar = rho drho g l^3 / mu^2; Ga = g l^3 / nu^2; Mo = g mu^4 drho / (rho^2 sigma^3); Oh = mu / sqrt(rho sigma l); De = (rho v d / mu) sqrt(d / dc)"
+range_note: "Finite inputs checked in signature order. P > 0, N >= 0, F any sign. Ar: rho P, drho F, g P, l P, mu P; Ga: g P, l P, nu P; Mo: g P, mu N, drho F, rho P, sigma P; Oh: mu N, rho P, sigma P, l P; De: rho P, v N, d P, mu P, dc P (coil diameter). Uses ordered ratio or sqrt_ratio as specified."
+citations:
+  - source: "Definitions of named dimensionless numbers recalled from fluid mechanics"
+    locator: missing
+    read: none
+validation:
+  - route: O
+    what: "Given generated f64 and f32 rows, when generated_f64_routes and generated_f32_routes run, then values meet k (eps scale + tiny) and errors match variant and argument name."
+    test: tests/forces2.rs
+  - route: X
+    what: "Given fluids.core values in column x, when both replay tests run, then results agree within the fixture bound and external rounding difference."
+    test: tests/forces2.rs
+  - route: P
+    what: "Given monotone rows and test numbers, when both replay tests run, then monotonicity, zero factors, signed drho and exact 64-fold Galilei length scaling hold."
+    test: tests/forces2.rs
+types: [f32, f64]

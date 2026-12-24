@@ -1,0 +1,28 @@
+name: type_a
+module: summary
+status: implemented
+row: GUM-TYPE-A-EVALUATION-OF-OBSERVATIONS
+functions: [type_a_evaluation, type_a_covariance_of_means, type_a_correlation]
+signatures: |
+  pub fn type_a_evaluation<T: Float>(values: &[T]) -> Result<TypeA<T>, Error>
+  pub fn type_a_covariance_of_means<T: Float>(x: &[T], y: &[T]) -> Result<T, Error>
+  pub fn type_a_correlation<T: Float>(x: &[T], y: &[T]) -> Result<T, Error>
+summary: "Type A mean, sample standard deviation, uncertainty and degrees of freedom; covariance and correlation of paired means"
+fixture: ../data/type_a.tsv type_a_evaluation
+formula: "mean = compensated sum / n; s = sqrt(compensated sum (q - mean)^2 / (n - 1)); u = s / sqrt(n); nu = n - 1; cov = compensated sum (x - mean_x)(y - mean_y) / (n(n - 1)); r = cov / (u_x u_y)"
+range_note: "at least two finite observations, n <= u32::MAX; matching paired lengths; zero uncertainty gives NoValue for correlation"
+citations:
+  - source: "JCGM 100:2008 (GUM); free from the BIPM; source text not read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "exact fractions and 60-digit square roots; named input and zero-uncertainty errors"
+    test: tests/type_a.rs
+  - route: X
+    what: "NumPy mean, std(ddof=1), cov and corrcoef on target-rounded observations"
+    test: tests/type_a.rs
+  - route: P
+    what: "constants have exactly zero s and u; correlation with self and negation is +/-1 within bounds and |r| <= 1; preserve observation order"
+    test: tests/type_a.rs
+types: [f32, f64]

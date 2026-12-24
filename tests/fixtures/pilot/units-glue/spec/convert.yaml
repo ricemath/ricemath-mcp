@@ -1,0 +1,28 @@
+# Spec of public functions; checked by tools/check_specs.py.
+name: convert
+module: convert
+status: implemented
+row: SCALAR-CONVERT
+functions: [convert, convert_exact]
+signatures: |
+  pub fn convert<T: Float>(value: T, from: &Unit, to: &Unit) -> Result<T, Error>
+  pub fn convert_exact(value: Rational, from: &Unit, to: &Unit) -> Result<Rational, Error>
+summary: "the value of a quantity in another unit of the same dimension, for f32 and f64 (stable form (value - zero) * ratio) and exactly for a rational value"
+fixture: values.tsv convert
+formula: "design point G6 (PLAN.md): c = conversion(from, to); r = c.ratio() rounded to nearest (times pi^pi rounded when pi != 0); z = c.zero() rounded to nearest; y = (value - z) * r"
+range_note: "fixtures: 32 linear pairs and 11 temperature pairs (absolute scales K, degC, degF, degR and the differences); values 0, 1, -2.5, 0.1, 1234.5678, tiny, huge, overflow (NoValue), NaN and inf (InvalidInput value); the zero points (32 degF, 273.15 K) give exact 0; a ratio below the normal range of f32 (NoValue); DimensionMismatch; convert_exact 16 rows"
+citations:
+  - source: "NIST Special Publication 811 (the temperature scales and the conversion factors); as commonly known; no source text was read"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "values.tsv and values_f32.tsv: o exact (Fraction and mpmath at 60 digits); |y - o| <= k (eps scale + tiny), scale = |ratio pi^pi| (|value| + |zero|), k = 4 (8 when pi != 0); the float mirror of the method stays within k/2; convert_exact: exact text compare"
+    test: tests/convert.rs
+  - route: X
+    what: "the x column: value times the scipy.constants factors in float64, or scipy.constants.convert_temperature for the absolute scales"
+    test: tests/convert.rs
+  - route: P
+    what: "convert(convert(x, a, b), b, a) within 2 eps |x| for linear units; exact 0 at the zero point; convert of a unit to itself is the identity; convert agrees with convert_exact rounded"
+    test: tests/convert.rs
+types: [exact, f32, f64]

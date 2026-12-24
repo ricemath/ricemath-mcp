@@ -1,0 +1,25 @@
+name: similarity
+module: pi
+status: implemented
+row: SIMILARITY-SCALING-PI-VALUE
+functions: [pi_value, prototype_value]
+signatures: "pub fn pi_value<T: Float>(group: &[Rational], values: &[T]) -> Result<T, Error>; pub fn prototype_value<T: Float>(group: &[Rational], model: &[T], prototype: &[T], unknown: usize) -> Result<T, Error>"
+summary: "evaluate a pi group and preserve it in model-to-prototype scaling"
+fixture: ../data/similarity.tsv pi_value
+formula: "pi = product(values_j ^ a_j); x = model_u * product((model_j / prototype_j) ^ (a_j / a_u), j != u)"
+range_note: "1 to 16 integer or half-integer exponents of magnitude at most 16; positive finite values; unknown exponent 1 or -1; checks in argument order"
+citations:
+  - source: "dimensional analysis; written from the mathematics without reading source text"
+    locator: "missing"
+    read: none
+validation:
+  - route: O
+    what: "mpmath at 60 digits, typed rows, errors and bounds; generated_routes_and_properties"
+    test: tests/similarity.rs
+  - route: X
+    what: "plain float64 exponent powers; generated_routes_and_properties"
+    test: tests/similarity.rs
+  - route: P
+    what: "zero group, Reynolds, conserved pi value, negative unknown exponent, model identity; validation_order_and_rational_limits"
+    test: tests/similarity.rs
+types: [f64, f32]
