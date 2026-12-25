@@ -146,7 +146,9 @@ def pi_groups(variables: list[dict[str, Any]], repeating: list[str]) -> dict[str
     try:
         rows = dim.pi_groups(tuple(dims), [names.index(r) for r in repeating], len(names))
     except Exception as exc:
-        raise ToolError(type(exc).__name__, "the repeating set is not valid for these variables", field="repeating") from exc
+        raise ToolError(
+            type(exc).__name__, "the repeating set is not valid for these variables", field="repeating"
+        ) from exc
     groups = [
         {"name": f"pi_{i + 1}", "exponents": {n: _fraction_text(Fraction(e)) for n, e in zip(names, row, strict=True)}}
         for i, row in enumerate(rows)
@@ -203,9 +205,7 @@ def propagate_uncertainty(nominal: float, std_dev: float, function: str) -> dict
             limit={"name": "std_dev", "min": 0, "got": sd},
         )
     if function not in FUNCTIONS:
-        raise ToolError(
-            "InputError", f"function must be one of: {', '.join(FUNCTIONS)}", field="function"
-        )
+        raise ToolError("InputError", f"function must be one of: {', '.join(FUNCTIONS)}", field="function")
     lib = load_library("uncertain")
     try:
         x = lib.Uncertain(value, sd)
