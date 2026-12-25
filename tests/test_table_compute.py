@@ -16,7 +16,7 @@ from make_sample_db import PIPE_ROWS, READINGS, make_sample_db
 from ricemath_core import calls  # pyright: ignore[reportMissingImports]
 from ricemath_core import sqlite_source as ss  # pyright: ignore[reportMissingImports]
 from ricemath_core import table_compute as tc  # pyright: ignore[reportMissingImports]
-from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
+from test_sqlite_source import error_of
 
 REYNOLDS = {
     "rho": {"column": "density"},
@@ -35,13 +35,6 @@ def db(tmp_path):
     ss.configure({})
 
 
-def error_of(fn, *args, **kwargs) -> ToolError:
-    """Run fn and return the ToolError it raises."""
-    with pytest.raises(ToolError) as info:
-        fn(*args, **kwargs)
-    return info.value
-
-
 def test_reynolds_equals_direct_calls(db):
     answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
     assert answer["table"] == "pipe" and answer["rows_used"] == 3 and answer["truncated"] is False
@@ -54,7 +47,7 @@ def test_reynolds_equals_direct_calls(db):
 
 
 def test_constant_value_input(db):
-    inputs = {**REYNOLDS, "rho": {"value": 1000.0}}
+    inputs = REYNOLDS | {"rho": {"value": 1000.0}}
     answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", inputs, limit=1, order_by=[{"column": "id"}])
     assert answer["rows_used"] == 1 and answer["truncated"] is True
     want = calls.call_function("dimensional", "reynolds", {"rho": 1000.0, "v": 2.0, "l": 0.05, "mu": 0.001})
@@ -83,13 +76,13 @@ def test_text_in_number_column(db):
 
 
 def test_unknown_unit_is_one_error(db):
-    inputs = {**REYNOLDS, "l": {"column": "diameter_mm", "unit": "mm", "to_unit": "florp"}}
+    inputs = REYNOLDS | {"l": {"column": "diameter_mm", "unit": "mm", "to_unit": "florp"}}
     err = error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", inputs)
     assert err.field == "l"
 
 
 def test_dimension_mismatch_is_one_error(db):
-    inputs = {**REYNOLDS, "l": {"column": "diameter_mm", "unit": "mm", "to_unit": "s"}}
+    inputs = REYNOLDS | {"l": {"column": "diameter_mm", "unit": "mm", "to_unit": "s"}}
     assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", inputs).field == "l"
 
 
@@ -108,7 +101,7 @@ def test_bad_inputs(db, inputs):
 
 
 def test_unknown_column_and_function(db):
-    bad = {**REYNOLDS, "mu": {"column": "nope"}}
+    bad = REYNOLDS | {"mu": {"column": "nope"}}
     assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", bad).field == "columns"
     assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "nope", REYNOLDS).field == "function"
 

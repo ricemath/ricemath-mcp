@@ -8,7 +8,6 @@ from typing import Any
 from . import batch, calls, catalog, measure, sqlite_source
 from .errors import ToolError
 
-ROWS_MAX = 1000
 STAT_ROWS_MAX = 100000
 MIN_VALUES = 2
 PROBABILITY = 0.95
@@ -34,7 +33,7 @@ def _number(value: Any, column: str, field: str) -> float:
 def _convert(number: float, spec: dict[str, Any], field: str) -> float:
     """Convert a number with units-glue when the spec has unit and to_unit."""
     unit, target = spec.get("unit"), spec.get("to_unit")
-    if unit is None and target is None:
+    if unit is target is None:
         return number
     if unit is None or target is None:
         raise _bad("unit and to_unit go together", field)
@@ -119,8 +118,7 @@ def compute_from_table(
                 results[n] = {"row": n, **result}
     else:
         catalog.find_function(library, function)
-    return {
-        **_answer(table, len(rows), read["truncated"]),
+    return _answer(table, len(rows), read["truncated"]) | {
         "library": library,
         "function": function,
         "results": results,
@@ -154,8 +152,7 @@ def table_uncertainty(
     mean, s, u, dof = type_a
     expanded = calls.call_function("gum", "expanded_uncertainty", {"u_c": u, "p": PROBABILITY, "nu": dof})
     big_u = expanded["outputs"]["result"]["value"]
-    return {
-        **_answer(table, len(read["rows"]), False),
+    return _answer(table, len(read["rows"]), False) | {
         "column": column,
         "unit": unit,
         "count": len(numbers),
@@ -189,8 +186,7 @@ def convert_table_column(
             values.append({"row": n, "value": _convert(number, spec, "column"), "unit": to_unit})
         except ToolError as exc:
             values.append({"row": n, **exc.to_dict()})
-    return {
-        **_answer(table, len(read["rows"]), read["truncated"]),
+    return _answer(table, len(read["rows"]), read["truncated"]) | {
         "column": column,
         "from_unit": from_unit,
         "to_unit": to_unit,
