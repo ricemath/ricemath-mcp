@@ -270,7 +270,7 @@ def test_dimensionless_without_inputs_describes():
 
 def test_dimensionless_errors_name_the_input():
     """A wrong dimension, a missing or an unknown input names the field."""
-    bad = dict(REYNOLDS, v={"value": 1, "unit": "kg"})
+    bad = REYNOLDS | {"v": {"value": 1, "unit": "kg"}}
     with pytest.raises(ToolError) as info:
         measure.dimensionless_number("Re", bad)
     assert info.value.field == "inputs.v"
@@ -279,7 +279,7 @@ def test_dimensionless_errors_name_the_input():
         measure.dimensionless_number("Re", {"rho": 1.0})
     assert info.value.field.startswith("inputs.")
     with pytest.raises(ToolError) as info:
-        measure.dimensionless_number("Re", dict(REYNOLDS, q=1.0))
+        measure.dimensionless_number("Re", REYNOLDS | {"q": 1.0})
     assert info.value.field == "inputs.q"
     with pytest.raises(ToolError) as info:
         measure.dimensionless_number("NoSuchNumber")

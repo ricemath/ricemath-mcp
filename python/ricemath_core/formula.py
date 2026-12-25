@@ -86,10 +86,7 @@ def _check(node: ast.AST, known: set[str], depth: int, count: list[int]) -> None
         return
     if isinstance(node, ast.BinOp) and isinstance(node.op, _BINARY):
         if isinstance(node.op, ast.Pow):
-            exponent = node.right
-            ok = _number(exponent) is not None or (isinstance(exponent, ast.Name) and exponent.id in known)
-            if not ok:
-                raise _refuse(exponent, "an exponent must be a number or an input")
+            _check_exponent(node.right, known)
         _check(node.left, known, depth + 1, count)
         _check(node.right, known, depth + 1, count)
         return
@@ -97,6 +94,12 @@ def _check(node: ast.AST, known: set[str], depth: int, count: list[int]) -> None
         _check_call(node, known, depth, count)
         return
     raise _refuse(node, f"{type(node).__name__} is not allowed")
+
+
+def _check_exponent(exponent: ast.AST, known: set[str]) -> None:
+    """An exponent must be a number or an input."""
+    if _number(exponent) is None and not (isinstance(exponent, ast.Name) and exponent.id in known):
+        raise _refuse(exponent, "an exponent must be a number or an input")
 
 
 def _check_call(node: ast.Call, known: set[str], depth: int, count: list[int]) -> None:
