@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PILOT = ROOT / "tests" / "fixtures" / "pilot"
 CATALOG = ROOT / "catalog" / "pilot.json"
 PACKAGE_CATALOG = ROOT / "python" / "ricemath_core" / "pilot.json"
+SOURCES = ROOT / "catalog" / "sources"
+LIBRARY_DIR = ROOT / "python" / "ricemath_core" / "catalog"
+INDEX_NAME = "index.json"
+VARIANT_ENDINGS = ("_f32", "_u", "_propagate")
 LIBRARIES = ["dimensional", "gum", "uncertain", "units-glue"]
 CATALOG_VERSION = 2
 DRIFT_MESSAGE = "regenerate catalog"
@@ -221,10 +225,119 @@ def check(pilot: Path = PILOT, catalog: Path = CATALOG, package: Path = PACKAGE_
     return None
 
 
+def source_stubs(folder: Path) -> list[Path]:
+    """Return the stub files of one library folder: `__init__.pyi` first, then `_native_pyo3.pyi`."""
+    found = sorted(folder.glob("stubs/*/*.pyi"), key=lambda p: (p.name != "__init__.pyi", p.name))
+    return [p for p in found if p.name in ("__init__.pyi", "_native_pyo3.pyi")]
+
+
+def name_in_words(name: str) -> str:
+    """Return a function name as plain words."""
+    return name.replace("_", " ").strip()
+
+
+def main_name(name: str, names: set[str]) -> str | None:
+    """Return the main function of a `_f32`, `_u` or `_propagate` form, or None."""
+    for ending in VARIANT_ENDINGS:
+        if name.endswith(ending) and name[: -len(ending)] in names:
+            return name[: -len(ending)]
+    return None
+
+
+def source_entries(library: str, folder: Path) -> list[dict]:
+    """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
+    functions: dict[str, ast.FunctionDef] = {}
+    aliases: dict[str, ast.expr] = {}
+    for stub in source_stubs(folder):
+        tree = ast.parse(stub.read_text(encoding="utf-8"))
+        aliases = alias_map(tree) | aliases
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
+                functions.setdefault(node.name, node)
+    summaries: dict[str, dict] = {}
+    path = folder / "summaries.json"
+    if path.is_file():
+        summaries = {row["function"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+    names = set(functions)
+    variants: dict[str, list[str]] = {}
+    for name in sorted(names):
+        base = main_name(name, names)
+        if base:
+            variants.setdefault(base, []).append(name[len(base) + 1 :])
+    entries = []
+    for name in sorted(names):
+        if main_name(name, names):
+            continue
+        node = functions[name]
+        row = summaries.get(name, {})
+        entry = {
+            "catalog_version": CATALOG_VERSION,
+            "library": library,
+            "kind": "stub",
+            "name": name,
+            "module": None,
+            "status": None,
+            "functions": [name],
+            "summary": row.get("summary") or name_in_words(name),
+            "group": row.get("group"),
+            "page": row.get("page"),
+            "signatures": [f"def {name}({ast.unparse(node.args)}) -> {ast.unparse(node.returns) if node.returns else 'None'}"],
+            "types": [],
+            "unit": None,
+            "errors": [],
+            "python": {name: python_function(node, aliases)},
+            "spec_path": None,
+            "variants": variants.get(name, []),
+        }
+        if not row.get("summary"):
+            entry["summary_from_name"] = True
+        entries.append(entry)
+    return entries
+
+
+def library_outputs(sources: Path = SOURCES, pilot_catalog: Path = CATALOG) -> dict[str, str]:
+    """Return {file name: text} for the index and for each library file."""
+    pilot = json.loads(pilot_catalog.read_text(encoding="utf-8"))
+    index_rows = json.loads((sources / "INDEX.json").read_text(encoding="utf-8"))
+    out: dict[str, str] = {}
+    index = []
+    for library in sorted(index_rows):
+        if library in LIBRARIES:
+            entries = [e for e in pilot if e["library"] == library]
+        else:
+            entries = source_entries(library, sources / library)
+        row = index_rows[library]
+        count = sum(len(e["functions"]) for e in entries)
+        index.append(
+            {
+                "library": library,
+                "title": row["title"],
+                "package": row["package"],
+                "version": row["version"],
+                "functions": count,
+            }
+        )
+        out[f"{library}.json"] = "[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n"
+    out[INDEX_NAME] = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in index) + "\n]\n"
+    return out
+
+
+def check_libraries(sources: Path = SOURCES, out_dir: Path = LIBRARY_DIR, pilot_catalog: Path = CATALOG) -> str | None:
+    """Return None when the library files match the sources, or the failure message."""
+    want = library_outputs(sources, pilot_catalog)
+    have = {p.name for p in out_dir.glob("*.json")} if out_dir.is_dir() else set()
+    if have != set(want):
+        return DRIFT_MESSAGE
+    for name, text in want.items():
+        if (out_dir / name).read_text(encoding="utf-8") != text:
+            return DRIFT_MESSAGE
+    return None
+
+
 def main(argv: list[str]) -> int:
     """Write the catalog, or check it with --check."""
     if "--check" in argv:
-        message = check()
+        message = check() or check_libraries()
         if message:
             print(message)
             return 1
@@ -233,6 +346,9 @@ def main(argv: list[str]) -> int:
     for path in (CATALOG, PACKAGE_CATALOG):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+    LIBRARY_DIR.mkdir(parents=True, exist_ok=True)
+    for name, body in library_outputs().items():
+        (LIBRARY_DIR / name).write_text(body, encoding="utf-8")
     return 0
 
 
