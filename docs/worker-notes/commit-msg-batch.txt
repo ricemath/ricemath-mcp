@@ -1,8 +1,0 @@
-RMCP-BATCH-CALL-WITH-A-ROW-LIMIT: add batch_call and the ricemath batch command
-
-Call one function for 1 to 1000 rows, in row order. One bad row gives one
-error and the other rows still run. Shared inputs go in `shared`. A limit
-of 100000 numbers covers all rows together. The CLI reads a named CSV file
-and writes CSV with an error column; exit code 1 when a row has an error.
-
-Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
