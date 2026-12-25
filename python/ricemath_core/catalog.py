@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .errors import ToolError
+from .typeform import analyse, user_name
 
 QUERY_MAX = 200
 NAME_MAX = 100
@@ -42,6 +43,7 @@ def _flat() -> list[dict[str, Any]]:
                     "summary": entry["summary"],
                     "entry": entry,
                     "signature": sigs.get(name),
+                    "python": entry.get("python", {}).get(name),
                 }
             )
     return rows
@@ -115,7 +117,23 @@ def find_function(library: str, function: str) -> dict[str, Any]:
 
 
 def describe_function(library: str, function: str) -> dict[str, Any]:
-    """Return the catalog entry of a function, with its signature and input names."""
+    """Return the entry of a function: the Python inputs, the Rust signature, and whether it can be called."""
     row = find_function(library, function)
-    names = parameter_names(row["signature"]) if row["signature"] else []
-    return {**row["entry"], "function": function, "signature": row["signature"], "inputs": names}
+    python = row["python"]
+    can_call, reason = analyse(python)
+    inputs = []
+    if python:
+        for param in python["params"]:
+            inputs.append(
+                {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
+            )
+    entry = {k: v for k, v in row["entry"].items() if k != "python"}
+    return {
+        **entry,
+        "function": function,
+        "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
+        "returns": python["returns"] if python else None,
+        "inputs": inputs,
+        "callable": can_call,
+        "reason": reason,
+    }
