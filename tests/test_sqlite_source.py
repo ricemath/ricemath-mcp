@@ -18,7 +18,14 @@ from ricemath_core import server  # pyright: ignore[reportMissingImports]
 from ricemath_core import sqlite_source as ss  # pyright: ignore[reportMissingImports]
 from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
-TOOLS = {"list_tables", "describe_table", "read_rows"}
+TOOLS = {
+    "list_tables",
+    "describe_table",
+    "read_rows",
+    "compute_from_table",
+    "table_uncertainty",
+    "convert_table_column",
+}
 
 
 @pytest.fixture

@@ -20,6 +20,12 @@ A NAME has letters, digits, `_` or `-`. Without the option, the server does not 
 - `describe_table(source, table)` gives the columns, the types, the row count and 3 sample rows. At most 1000000 rows are counted.
 - `read_rows(source, table, columns, where, order_by, limit)` gives rows. `limit` is from 1 to 1000. The default is 100.
 
+- `compute_from_table(source, table, library, function, inputs, where, order_by, limit)` calls a library function for each row. `limit` is from 1 to 1000. Each input is `{"column": NAME}`, `{"value": NUMBER}` or `{"column": NAME, "unit": U, "to_unit": V}`. The last form converts the column first. A row with NULL or a text in a needed column has an error, and the other rows still have results.
+- `table_uncertainty(source, table, column, where, unit)` gives the mean, the standard uncertainty of the mean, the degrees of freedom and the 95 % expanded uncertainty of repeated readings. It needs 2 values that are not NULL. It says how many NULL values it left out. It reads at most 100000 rows. With more rows it gives a `LimitError`, because a statistic of a part of the rows is wrong. `unit` is only named in the answer.
+- `convert_table_column(source, table, column, from_unit, to_unit, where, limit)` converts a column with `units-glue`.
+
+Each of these answers names the `table`, the number of rows used (`rows_used`) and `truncated`.
+
 A tool takes the NAME of a source. A path is refused. No tool takes SQL text. Table and column names must be in the file. Values are always parameters.
 
 ## Limits
@@ -30,6 +36,34 @@ A tool takes the NAME of a source. A path is refused. No tool takes SQL text. Ta
 - An answer has `rows`, `columns` and `truncated`. `truncated` is true when the limit cut the rows.
 
 To compute from the rows, send the numbers to the other tools. Do not do the arithmetic by hand.
+
+## Example
+
+The table `pipe` has the columns `id`, `diameter_mm`, `velocity`, `density` and `viscosity`. It has 3 rows. The script `tests/make_sample_db.py` makes this file. Start the server with `--sqlite lab=sample.db`.
+
+Call `compute_from_table` with `library` `dimensional`, `function` `reynolds` and these `inputs`:
+
+    {"rho": {"column": "density"}, "v": {"column": "velocity"},
+     "l": {"column": "diameter_mm", "unit": "mm", "to_unit": "m"}, "mu": {"column": "viscosity"}}
+
+The answer, in order of `id`, is:
+
+```json
+{"table": "pipe", "rows_used": 3, "truncated": false, "library": "dimensional", "function": "reynolds",
+ "results": [{"row": 0, "value": 99800.0, "unit": null},
+             {"row": 1, "value": 149700.0, "unit": null},
+             {"row": 2, "value": 62500.0, "unit": null}]}
+```
+
+The table `thermometer` has 7 readings. Two are NULL. Call `table_uncertainty` with `column` `reading` and `unit` `degC`. The answer is:
+
+```json
+{"table": "thermometer", "rows_used": 7, "truncated": false, "column": "reading", "unit": "degC",
+ "count": 5, "null_left_out": 2, "mean": 20.1, "std_dev": 0.158114, "std_uncertainty_of_mean": 0.0707107,
+ "degrees_of_freedom": 4.0, "coverage_probability": 0.95, "expanded_uncertainty": 0.196324}
+```
+
+A test runs both calls and compares the answers with these blocks.
 
 ## Cloud assistants
 
