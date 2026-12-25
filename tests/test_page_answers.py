@@ -18,7 +18,7 @@ PAGE = (ROOT / "docs" / "ai-assistants.md").read_text(encoding="utf-8")
 
 def answer(n: int) -> dict:
     """Return the JSON block `answer-n` of the page."""
-    match = re.search(rf"```json answer-{n}\n(.*?)\n```", PAGE, re.S)
+    match = re.search(rf"```json answer-{n}\n(.*?)\n```", PAGE, re.DOTALL)
     assert match, f"answer-{n} is missing"
     return json.loads(match.group(1))
 
