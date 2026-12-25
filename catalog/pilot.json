@@ -1,0 +1,1320 @@
+[
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "catalog",
+    "module": "catalog",
+    "status": "implemented",
+    "functions": [
+      "catalog",
+      "find"
+    ],
+    "summary": "the catalog of the 23 named dimensionless numbers of the crate (symbol, name, function, definition, factors with dimensions and exponents), and the lookup by symbol",
+    "signatures": [
+      "pub fn catalog() -> &'static [Number]",
+      "pub fn find(symbol: &str) -> Result<&'static Number, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/catalog.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "convection",
+    "module": "convection",
+    "status": "implemented",
+    "functions": [
+      "grashof",
+      "rayleigh",
+      "richardson",
+      "eckert"
+    ],
+    "summary": "the Grashof, Rayleigh, Richardson and Eckert numbers",
+    "signatures": [
+      "pub fn grashof<T: Float>(g: T, beta: T, dt: T, l: T, nu: T) -> Result<T, Error>",
+      "pub fn rayleigh<T: Float>(g: T, beta: T, dt: T, l: T, nu: T, alpha: T) -> Result<T, Error>",
+      "pub fn richardson<T: Float>(g: T, beta: T, dt: T, l: T, v: T) -> Result<T, Error>",
+      "pub fn eckert<T: Float>(v: T, cp: T, dt: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/convection.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "flow",
+    "module": "flow",
+    "status": "implemented",
+    "functions": [
+      "reynolds",
+      "reynolds_kinematic",
+      "mach",
+      "froude",
+      "euler"
+    ],
+    "summary": "the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers",
+    "signatures": [
+      "pub fn reynolds<T: Float>(rho: T, v: T, l: T, mu: T) -> Result<T, Error>",
+      "pub fn reynolds_kinematic<T: Float>(v: T, l: T, nu: T) -> Result<T, Error>",
+      "pub fn mach<T: Float>(v: T, c: T) -> Result<T, Error>",
+      "pub fn froude<T: Float>(v: T, g: T, l: T) -> Result<T, Error>",
+      "pub fn euler<T: Float>(dp: T, rho: T, v: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/flow.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "forces",
+    "module": "forces",
+    "status": "implemented",
+    "functions": [
+      "strouhal",
+      "knudsen",
+      "weber",
+      "capillary",
+      "bond"
+    ],
+    "summary": "the Strouhal, Knudsen, Weber, capillary and Bond numbers",
+    "signatures": [
+      "pub fn strouhal<T: Float>(f: T, l: T, v: T) -> Result<T, Error>",
+      "pub fn knudsen<T: Float>(lambda: T, l: T) -> Result<T, Error>",
+      "pub fn weber<T: Float>(rho: T, v: T, l: T, sigma: T) -> Result<T, Error>",
+      "pub fn capillary<T: Float>(mu: T, v: T, sigma: T) -> Result<T, Error>",
+      "pub fn bond<T: Float>(drho: T, g: T, l: T, sigma: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/forces.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "forces2",
+    "module": "forces",
+    "status": "implemented",
+    "functions": [
+      "archimedes",
+      "galilei",
+      "morton",
+      "ohnesorge",
+      "dean"
+    ],
+    "summary": "Archimedes, Galilei, Morton, Ohnesorge and Dean numbers",
+    "signatures": "pub fn archimedes<T: Float>(rho: T, drho: T, g: T, l: T, mu: T) -> Result<T, Error>; pub fn galilei<T: Float>(g: T, l: T, nu: T) -> Result<T, Error>; pub fn morton<T: Float>(g: T, mu: T, drho: T, rho: T, sigma: T) -> Result<T, Error>; pub fn ohnesorge<T: Float>(mu: T, rho: T, sigma: T, l: T) -> Result<T, Error>; pub fn dean<T: Float>(rho: T, v: T, d: T, mu: T, dc: T) -> Result<T, Error>",
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/forces2.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "forces3",
+    "module": "forces",
+    "status": "implemented",
+    "functions": [
+      "rossby",
+      "ekman",
+      "cauchy",
+      "stokes_number",
+      "hartmann"
+    ],
+    "summary": "Rossby, Ekman, Cauchy, Stokes and Hartmann numbers",
+    "signatures": "pub fn rossby<T: Float>(v: T, f: T, l: T) -> Result<T, Error>; pub fn ekman<T: Float>(nu: T, f: T, l: T) -> Result<T, Error>; pub fn cauchy<T: Float>(rho: T, v: T, k_bulk: T) -> Result<T, Error>; pub fn stokes_number<T: Float>(tau: T, v: T, l: T) -> Result<T, Error>; pub fn hartmann<T: Float>(b: T, l: T, sigma_e: T, mu: T) -> Result<T, Error>",
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/forces3.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "heat",
+    "module": "heat",
+    "status": "implemented",
+    "functions": [
+      "prandtl",
+      "nusselt",
+      "biot",
+      "peclet",
+      "stanton",
+      "fourier"
+    ],
+    "summary": "the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers",
+    "signatures": [
+      "pub fn prandtl<T: Float>(cp: T, mu: T, k: T) -> Result<T, Error>",
+      "pub fn nusselt<T: Float>(h: T, l: T, k: T) -> Result<T, Error>",
+      "pub fn biot<T: Float>(h: T, l: T, k: T) -> Result<T, Error>",
+      "pub fn peclet<T: Float>(v: T, l: T, alpha: T) -> Result<T, Error>",
+      "pub fn stanton<T: Float>(h: T, rho: T, v: T, cp: T) -> Result<T, Error>",
+      "pub fn fourier<T: Float>(alpha: T, t: T, l: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/heat.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "heat2",
+    "module": "heat",
+    "status": "implemented",
+    "functions": [
+      "jakob",
+      "stefan",
+      "graetz",
+      "boiling"
+    ],
+    "summary": "Jakob, Stefan, Graetz and boiling numbers",
+    "signatures": [
+      "pub fn jakob<T: Float>(cp: T, dt: T, h_fg: T) -> Result<T, Error>",
+      "pub fn stefan<T: Float>(cp: T, dt: T, l_f: T) -> Result<T, Error>",
+      "pub fn graetz<T: Float>(v: T, d: T, x: T, alpha: T) -> Result<T, Error>",
+      "pub fn boiling<T: Float>(q: T, mass_flux: T, h_fg: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/heat2.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "mass",
+    "module": "mass",
+    "status": "implemented",
+    "functions": [
+      "schmidt",
+      "sherwood",
+      "lewis",
+      "mass_peclet"
+    ],
+    "summary": "the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number",
+    "signatures": [
+      "pub fn schmidt<T: Float>(nu: T, d: T) -> Result<T, Error>",
+      "pub fn sherwood<T: Float>(hm: T, l: T, d: T) -> Result<T, Error>",
+      "pub fn lewis<T: Float>(alpha: T, d: T) -> Result<T, Error>",
+      "pub fn mass_peclet<T: Float>(v: T, l: T, d: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/mass.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "mass2",
+    "module": "mass",
+    "status": "implemented",
+    "functions": [
+      "damkohler",
+      "thiele_modulus",
+      "mass_stanton",
+      "mass_biot"
+    ],
+    "summary": "First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers",
+    "signatures": "pub fn damkohler<T: Float>(k: T, l: T, v: T) -> Result<T, Error>; pub fn thiele_modulus<T: Float>(l: T, k: T, d: T) -> Result<T, Error>; pub fn mass_stanton<T: Float>(hm: T, v: T) -> Result<T, Error>; pub fn mass_biot<T: Float>(hm: T, l: T, d: T) -> Result<T, Error>",
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/mass2.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "matrix",
+    "module": "matrix",
+    "status": "implemented",
+    "functions": [
+      "rank",
+      "product_dimension"
+    ],
+    "summary": "the rank of the dimension matrix of 1 to 16 variables (the number of independent dimensions), and the dimension of a product of powers of the variables",
+    "signatures": [
+      "pub fn rank(vars: &[Dimension]) -> Result<usize, Error>",
+      "pub fn product_dimension(vars: &[Dimension], exponents: &[i64]) -> Result<Dimension, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/matrix.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "notation",
+    "module": "notation",
+    "status": "implemented",
+    "functions": [
+      "format_dimension",
+      "parse_dimension"
+    ],
+    "summary": "the text form of a dimension (M L^-1 T^-2) into a caller buffer, and the parser of that text form",
+    "signatures": [
+      "pub fn format_dimension(d: Dimension, buf: &mut [u8]) -> Result<&str, Error>",
+      "pub fn parse_dimension(text: &str) -> Result<Dimension, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/notation.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "nullspace",
+    "module": "nullspace",
+    "status": "implemented",
+    "functions": [
+      "nullspace_basis"
+    ],
+    "summary": "a basis of the dimensionless groups: one primitive integer exponent vector for each free column of the reduced row echelon form",
+    "signatures": [
+      "pub fn nullspace_basis(vars: &[Dimension], out: &mut [[i64; MAX_VARIABLES]]) -> Result<usize, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/nullspace.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "pi",
+    "module": "pi",
+    "status": "implemented",
+    "functions": [
+      "default_repeating",
+      "pi_groups"
+    ],
+    "summary": "the default repeating variables (the pivot columns), and the Buckingham pi groups of a chosen set of repeating variables with exact rational exponents",
+    "signatures": [
+      "pub fn default_repeating(vars: &[Dimension], out: &mut [usize]) -> Result<usize, Error>",
+      "pub fn pi_groups(vars: &[Dimension], repeating: &[usize], out: &mut [[Rational; MAX_VARIABLES]]) -> Result<usize, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/pi.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "repeating",
+    "module": "pi",
+    "status": "implemented",
+    "functions": [
+      "repeating_by_preference",
+      "is_repeating_set"
+    ],
+    "summary": "choose repeating variables by preference and validate a repeating set",
+    "signatures": [
+      "pub fn repeating_by_preference(vars: &[Dimension], order: &[usize], out: &mut [usize]) -> Result<usize, Error>",
+      "pub fn is_repeating_set(vars: &[Dimension], repeating: &[usize]) -> Result<bool, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/repeating.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "dimensional",
+    "kind": "spec",
+    "name": "similarity",
+    "module": "pi",
+    "status": "implemented",
+    "functions": [
+      "pi_value",
+      "prototype_value"
+    ],
+    "summary": "evaluate a pi group and preserve it in model-to-prototype scaling",
+    "signatures": "pub fn pi_value<T: Float>(group: &[Rational], values: &[T]) -> Result<T, Error>; pub fn prototype_value<T: Float>(group: &[Rational], model: &[T], prototype: &[T], unknown: usize) -> Result<T, Error>",
+    "types": [
+      "f64",
+      "f32"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/dimensional/similarity.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "budget",
+    "module": "budget",
+    "status": "implemented",
+    "functions": [
+      "uncertainty_budget"
+    ],
+    "summary": "the complete GUM budget of a model: estimate, sensitivity coefficients, combined standard uncertainty, effective degrees of freedom, coverage factor, expanded uncertainty",
+    "signatures": [
+      "pub fn uncertainty_budget<T: Float, M: Model<T>>(model: &M, x: &[T], u: &[T], nu: &[T], r: Option<&[T]>, p: T, work: &mut [Dual<T>], c: &mut [T]) -> Result<Budget<T>, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/budget.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "combine",
+    "module": "combine",
+    "status": "implemented",
+    "functions": [
+      "combined_standard_uncertainty",
+      "combined_standard_uncertainty_correlated",
+      "combined_standard_uncertainty_covariance"
+    ],
+    "summary": "the combined standard uncertainty of first order: uncorrelated inputs, a correlation matrix, or a covariance matrix",
+    "signatures": [
+      "pub fn combined_standard_uncertainty<T: Float>(c: &[T], u: &[T]) -> Result<T, Error>",
+      "pub fn combined_standard_uncertainty_correlated<T: Float>(c: &[T], u: &[T], r: &[T]) -> Result<T, Error>",
+      "pub fn combined_standard_uncertainty_covariance<T: Float>(c: &[T], v: &[T]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/combine.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "contributions",
+    "module": "budget",
+    "status": "implemented",
+    "functions": [
+      "uncertainty_contributions",
+      "contribution_shares",
+      "relative_uncertainty_power_model"
+    ],
+    "summary": "independent uncertainty contributions, variance shares, and relative power-law uncertainty",
+    "signatures": [
+      "pub fn uncertainty_contributions<T: Float>(c: &[T], u: &[T], out: &mut [T]) -> Result<T, Error>",
+      "pub fn contribution_shares<T: Float>(c: &[T], u: &[T], out: &mut [T]) -> Result<T, Error>",
+      "pub fn relative_uncertainty_power_model<T: Float>(p: &[T], x: &[T], u: &[T]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/contributions.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "coverage",
+    "module": "coverage",
+    "status": "implemented",
+    "functions": [
+      "coverage_factor",
+      "expanded_uncertainty",
+      "coverage_probability"
+    ],
+    "summary": "the coverage factor from the t distribution (normal for infinite nu), the expanded uncertainty, and the coverage probability of a factor",
+    "signatures": [
+      "pub fn coverage_factor<T: Float>(p: T, nu: T) -> Result<T, Error>",
+      "pub fn expanded_uncertainty<T: Float>(u_c: T, p: T, nu: T) -> Result<T, Error>",
+      "pub fn coverage_probability<T: Float>(k: T, nu: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/coverage.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "coverage_region",
+    "module": "coverage",
+    "status": "implemented",
+    "functions": [
+      "coverage_region_factor",
+      "coverage_region_probability"
+    ],
+    "summary": "the coverage factor of a hyperellipsoidal region for m outputs (chi-square, m degrees of freedom) and its inverse",
+    "signatures": [
+      "pub fn coverage_region_probability<T: Float>(k: T, m: u32) -> Result<T, Error>",
+      "pub fn coverage_region_factor<T: Float>(p: T, m: u32) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/coverage_region.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "coverage_shapes",
+    "module": "coverage",
+    "status": "implemented",
+    "functions": [
+      "coverage_factor_trapezoidal",
+      "coverage_probability_trapezoidal",
+      "coverage_factor_arcsine"
+    ],
+    "summary": "central coverage factors and probabilities of symmetric trapezoidal and arcsine outputs",
+    "signatures": [
+      "pub fn coverage_factor_trapezoidal<T: Float>(p: T, beta: T) -> Result<T, Error>",
+      "pub fn coverage_probability_trapezoidal<T: Float>(k: T, beta: T) -> Result<T, Error>",
+      "pub fn coverage_factor_arcsine<T: Float>(p: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/coverage_shapes.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "dual",
+    "module": "dual",
+    "status": "implemented",
+    "functions": [
+      "sensitivity_coefficients"
+    ],
+    "summary": "the value of a measurement model and its sensitivity coefficients by dual numbers (exact first derivatives)",
+    "signatures": [
+      "pub fn sensitivity_coefficients<T: Float, M: Model<T>>(model: &M, x: &[T], work: &mut [Dual<T>], c: &mut [T]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/dual.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "gum_validation",
+    "module": "summary",
+    "status": "implemented",
+    "functions": [
+      "gum_validation"
+    ],
+    "summary": "Validate GUM coverage against Monte Carlo with a numerical tolerance",
+    "signatures": "pub fn gum_validation<T: Float>(y: T, u_expanded: T, low: T, high: T, u_mc: T, significant_digits: u32) -> Result<GumValidation<T>, Error>",
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/gum_validation.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "jet",
+    "module": "jet",
+    "status": "implemented",
+    "functions": [
+      "mixed_derivatives"
+    ],
+    "summary": "the partial derivatives of a measurement model up to the third order in two inputs, by jets (truncated Taylor polynomials)",
+    "signatures": [
+      "pub fn mixed_derivatives<T: Float, M: Model<T>>(model: &M, x: &[T], i: usize, j: usize, work: &mut [Jet<T>]) -> Result<Derivatives<T>, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/jet.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "mc_correlated",
+    "module": "monte_carlo",
+    "status": "implemented",
+    "functions": [
+      "monte_carlo_fixed_correlated"
+    ],
+    "summary": "the propagation of correlated normal inputs (multivariate normal by a lower Cholesky factor of the covariance matrix) with a fixed number of trials",
+    "signatures": [
+      "pub fn monte_carlo_fixed_correlated<T: Float, M: Model<T>, R: RandomSource>(model: &M, mean: &[T], v: &[T], rng: &mut R, p: T, work: &mut [T], values: &mut [T]) -> Result<McSummary<T>, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/mc_correlated.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "mc_multivariate",
+    "module": "summary",
+    "status": "implemented",
+    "functions": [
+      "mc_multivariate_summary",
+      "mc_coverage_region_factor"
+    ],
+    "summary": "Multivariate Monte Carlo estimates, sample covariance and empirical hyperellipsoidal coverage factor",
+    "signatures": [
+      "pub fn mc_multivariate_summary<T: Float>(values: &[T], m: usize, estimate: &mut [T], covariance: &mut [T]) -> Result<(), Error>",
+      "pub fn mc_coverage_region_factor<T: Float>(values: &[T], m: usize, estimate: &[T], covariance: &[T], p: T, work: &mut [T]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/mc_multivariate.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "monte_carlo",
+    "module": "monte_carlo",
+    "status": "implemented",
+    "functions": [
+      "monte_carlo_fixed",
+      "monte_carlo_adaptive"
+    ],
+    "summary": "the propagation of distributions by the Monte Carlo method with a fixed number of trials or the adaptive stopping rule",
+    "signatures": [
+      "pub fn monte_carlo_fixed<T: Float, M: Model<T>, R: RandomSource>(model: &M, inputs: &[Distribution<T>], rng: &mut R, p: T, x: &mut [T], values: &mut [T]) -> Result<McSummary<T>, Error>",
+      "pub fn monte_carlo_adaptive<T: Float, M: Model<T>, R: RandomSource>(model: &M, inputs: &[Distribution<T>], rng: &mut R, p: T, significant_digits: u32, x: &mut [T], values: &mut [T]) -> Result<McResult<T>, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/monte_carlo.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "multivariate",
+    "module": "combine",
+    "status": "implemented",
+    "functions": [
+      "output_covariance",
+      "output_correlation"
+    ],
+    "summary": "First-order multivariate covariance and correlation",
+    "signatures": [
+      "pub fn output_covariance<T: Float>(c: &[T], m: usize, v: &[T], out: &mut [T]) -> Result<(), Error>",
+      "pub fn output_correlation<T: Float>(u_y: &[T], m: usize, out: &mut [T]) -> Result<(), Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/multivariate.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "normal",
+    "module": "normal",
+    "status": "implemented",
+    "functions": [
+      "normal_cdf",
+      "normal_quantile"
+    ],
+    "summary": "the standard normal distribution function and its quantile",
+    "signatures": [
+      "pub fn normal_cdf<T: Float>(z: T) -> Result<T, Error>",
+      "pub fn normal_quantile<T: Float>(p: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/normal.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "sampling",
+    "module": "sampling",
+    "status": "implemented",
+    "functions": [
+      "uniform_open",
+      "sample"
+    ],
+    "summary": "a uniform value in (0, 1) from 64 random bits, and samples of the normal, rectangular, triangular, arcsine and t distributions from a caller's random source",
+    "signatures": [
+      "pub fn uniform_open<T: Float>(bits: u64) -> T",
+      "pub fn sample<T: Float, R: RandomSource>(distribution: &Distribution<T>, rng: &mut R) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/sampling.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "second_order",
+    "module": "second_order",
+    "status": "implemented",
+    "functions": [
+      "second_order_standard_uncertainty"
+    ],
+    "summary": "the combined standard uncertainty with the second-order terms of the GUM for uncorrelated normal inputs",
+    "signatures": [
+      "pub fn second_order_standard_uncertainty<T: Float, M: Model<T>>(model: &M, x: &[T], u: &[T], work: &mut [Jet<T>]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/second_order.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "student_t",
+    "module": "student_t",
+    "status": "implemented",
+    "functions": [
+      "student_t_cdf",
+      "student_t_quantile"
+    ],
+    "summary": "the distribution function and the quantile of the t distribution for a real number of degrees of freedom",
+    "signatures": [
+      "pub fn student_t_cdf<T: Float>(t: T, nu: T) -> Result<T, Error>",
+      "pub fn student_t_quantile<T: Float>(p: T, nu: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/student_t.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "summary",
+    "module": "summary",
+    "status": "implemented",
+    "functions": [
+      "mc_summary"
+    ],
+    "summary": "the estimate, standard uncertainty, probabilistically symmetric and shortest coverage intervals of Monte Carlo model values",
+    "signatures": [
+      "pub fn mc_summary<T: Float>(values: &mut [T], p: T) -> Result<McSummary<T>, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/summary.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "type_a",
+    "module": "summary",
+    "status": "implemented",
+    "functions": [
+      "type_a_evaluation",
+      "type_a_covariance_of_means",
+      "type_a_correlation"
+    ],
+    "summary": "Type A mean, sample standard deviation, uncertainty and degrees of freedom; covariance and correlation of paired means",
+    "signatures": [
+      "pub fn type_a_evaluation<T: Float>(values: &[T]) -> Result<TypeA<T>, Error>",
+      "pub fn type_a_covariance_of_means<T: Float>(x: &[T], y: &[T]) -> Result<T, Error>",
+      "pub fn type_a_correlation<T: Float>(x: &[T], y: &[T]) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/type_a.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "type_b",
+    "module": "welch",
+    "status": "implemented",
+    "functions": [
+      "type_b_rectangular",
+      "type_b_triangular",
+      "type_b_arcsine",
+      "type_b_trapezoidal",
+      "type_b_curvilinear_trapezoidal"
+    ],
+    "summary": "Type B standard uncertainties from symmetric bounds with half-width a",
+    "signatures": [
+      "pub fn type_b_rectangular<T: Float>(half_width: T) -> Result<T, Error>",
+      "pub fn type_b_triangular<T: Float>(half_width: T) -> Result<T, Error>",
+      "pub fn type_b_arcsine<T: Float>(half_width: T) -> Result<T, Error>",
+      "pub fn type_b_trapezoidal<T: Float>(half_width: T, beta: T) -> Result<T, Error>",
+      "pub fn type_b_curvilinear_trapezoidal<T: Float>(half_width: T, d: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/type_b.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "gum",
+    "kind": "spec",
+    "name": "welch",
+    "module": "welch",
+    "status": "implemented",
+    "functions": [
+      "effective_degrees_of_freedom",
+      "type_b_degrees_of_freedom"
+    ],
+    "summary": "the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation",
+    "signatures": [
+      "pub fn effective_degrees_of_freedom<T: Float>(c: &[T], u: &[T], nu: &[T]) -> Result<T, Error>",
+      "pub fn type_b_degrees_of_freedom<T: Float>(relative_uncertainty: T) -> Result<T, Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/gum/welch.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "correlated_values",
+    "module": null,
+    "status": null,
+    "functions": [
+      "correlated_values"
+    ],
+    "summary": null,
+    "signatures": [
+      "def correlated_values(nominals: Sequence[float], cov: Sequence[Sequence[float]]) -> list[Uncertain]"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "correlation",
+    "module": null,
+    "status": null,
+    "functions": [
+      "correlation"
+    ],
+    "summary": null,
+    "signatures": [
+      "def correlation(a: Uncertain, b: Uncertain) -> float"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "covariance",
+    "module": null,
+    "status": null,
+    "functions": [
+      "covariance"
+    ],
+    "summary": null,
+    "signatures": [
+      "def covariance(a: Uncertain, b: Uncertain) -> float"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "covariance_matrix",
+    "module": null,
+    "status": null,
+    "functions": [
+      "covariance_matrix"
+    ],
+    "summary": null,
+    "signatures": [
+      "def covariance_matrix(values: Sequence[Uncertain]) -> list[list[float]]"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "erf",
+    "module": null,
+    "status": null,
+    "functions": [
+      "erf"
+    ],
+    "summary": null,
+    "signatures": [
+      "def erf(x: Uncertain) -> Uncertain"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "erfc",
+    "module": null,
+    "status": null,
+    "functions": [
+      "erfc"
+    ],
+    "summary": null,
+    "signatures": [
+      "def erfc(x: Uncertain) -> Uncertain"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "gamma",
+    "module": null,
+    "status": null,
+    "functions": [
+      "gamma"
+    ],
+    "summary": null,
+    "signatures": [
+      "def gamma(x: Uncertain) -> Uncertain"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "uncertain",
+    "kind": "stub",
+    "name": "monte_carlo",
+    "module": null,
+    "status": null,
+    "functions": [
+      "monte_carlo"
+    ],
+    "summary": null,
+    "signatures": [
+      "def monte_carlo(inputs: Sequence[Uncertain], f: Callable[[tuple[float, ...]], float], samples: int, seed: int) -> McResult"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "DimensionMismatchError",
+      "InvalidStdDevError",
+      "LibraryNotFoundError",
+      "NonFiniteCovarianceError",
+      "NotAnInputError",
+      "NotPositiveSemidefiniteError",
+      "NotSymmetricError",
+      "UncertainError",
+      "VarIdExhaustedError"
+    ],
+    "spec_path": null
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "algebra",
+    "module": "algebra",
+    "status": "implemented",
+    "functions": [
+      "product",
+      "quotient",
+      "power",
+      "root",
+      "factor_value",
+      "conversion"
+    ],
+    "summary": "products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension",
+    "signatures": [
+      "pub fn product(a: &Unit, b: &Unit) -> Result<Unit, Error>",
+      "pub fn quotient(a: &Unit, b: &Unit) -> Result<Unit, Error>",
+      "pub fn power(u: &Unit, k: i32) -> Result<Unit, Error>",
+      "pub fn root(u: &Unit, n: i32) -> Result<Unit, Error>",
+      "pub fn factor_value<T: Float>(u: &Unit) -> Result<T, Error>",
+      "pub fn conversion(from: &Unit, to: &Unit) -> Result<Conversion, Error>"
+    ],
+    "types": [
+      "exact",
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/algebra.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "batch",
+    "module": "batch",
+    "status": "implemented",
+    "functions": [
+      "converter",
+      "convert_slice"
+    ],
+    "summary": "a conversion object with the rounded ratio and zero point for many values, and the conversion of a slice in place (all or nothing)",
+    "signatures": [
+      "pub fn converter<T: Float>(from: &Unit, to: &Unit) -> Result<Converter<T>, Error>",
+      "pub fn convert_slice<T: Float>(values: &mut [T], from: &Unit, to: &Unit) -> Result<(), Error>"
+    ],
+    "types": [
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/batch.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "convert",
+    "module": "convert",
+    "status": "implemented",
+    "functions": [
+      "convert",
+      "convert_exact"
+    ],
+    "summary": "the value of a quantity in another unit of the same dimension, for f32 and f64 (stable form (value - zero) * ratio) and exactly for a rational value",
+    "signatures": [
+      "pub fn convert<T: Float>(value: T, from: &Unit, to: &Unit) -> Result<T, Error>",
+      "pub fn convert_exact(value: Rational, from: &Unit, to: &Unit) -> Result<Rational, Error>"
+    ],
+    "types": [
+      "exact",
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/convert.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "format",
+    "module": "format",
+    "status": "implemented",
+    "functions": [
+      "format_base",
+      "symbol_of"
+    ],
+    "summary": "the SI base form of a dimension (kg*m^-1*s^-2) into a caller buffer, and the symbol of the first table row equal to a unit",
+    "signatures": [
+      "pub fn format_base(d: Dimension, buf: &mut [u8]) -> Result<&str, Error>",
+      "pub fn symbol_of(u: &Unit) -> Result<&'static str, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/format.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "lookup",
+    "module": "lookup",
+    "status": "implemented",
+    "functions": [
+      "find_unit",
+      "find_prefix"
+    ],
+    "summary": "the unit of one symbol: an exact symbol of the unit table, or an SI prefix and a symbol that takes a prefix; the prefix of a symbol",
+    "signatures": [
+      "pub fn find_unit(symbol: &str) -> Result<Unit, Error>",
+      "pub fn find_prefix(symbol: &str) -> Result<&'static Prefix, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/lookup.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "parse",
+    "module": "parse",
+    "status": "implemented",
+    "functions": [
+      "parse_unit",
+      "convert_text"
+    ],
+    "summary": "the unit of a unit text (kg*m/s^2, W/(m^2*K), lbf/in^2, BTU_IT/(h*ft^2*delta_degF)) with typed errors at byte positions, and the conversion of a value between two unit texts",
+    "signatures": [
+      "pub fn parse_unit(text: &str) -> Result<Unit, Error>",
+      "pub fn convert_text<T: Float>(value: T, from: &str, to: &str) -> Result<T, Error>"
+    ],
+    "types": [
+      "exact",
+      "f32",
+      "f64"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/parse.yaml"
+  },
+  {
+    "catalog_version": 1,
+    "library": "units-glue",
+    "kind": "spec",
+    "name": "signature",
+    "module": "signature",
+    "status": "implemented",
+    "functions": [
+      "arguments",
+      "find_argument",
+      "check_argument"
+    ],
+    "summary": "the stated units of the arguments of the functions of other ricemath crates (generated from their spec files), and the exact map from a caller unit to a stated unit",
+    "signatures": [
+      "pub fn arguments(krate: &str, function: &str, variant: &str) -> Result<&'static [Argument], Error>",
+      "pub fn find_argument(krate: &str, function: &str, variant: &str, name: &str) -> Result<&'static Argument, Error>",
+      "pub fn check_argument(argument: &Argument, unit: &Unit) -> Result<Conversion, Error>"
+    ],
+    "types": [
+      "exact"
+    ],
+    "unit": null,
+    "errors": [],
+    "spec_path": "spec/units-glue/signature.yaml"
+  }
+]
