@@ -3,7 +3,7 @@
 ## Unreleased
 
 - New option `ricemath-mcp --http` (with `--port`, `--host`, `--token-file`). It answers over Streamable HTTP on this computer, with a bearer token, a Host and Origin check and a 1 MiB body limit. It is not a public service. No option still gives stdio.
-
+- New read-only SQLite tools `list_tables`, `describe_table` and `read_rows`. They are off until you start the server with `--sqlite NAME=PATH` or set `RICEMATH_SQLITE`. See `/data-sources.md`.
 - Setup pages for Claude Code, Claude Desktop, OpenAI Codex, VS Code, Gemini CLI, LM Studio and Cursor in `docs/clients/`. A test parses each config block and starts the server. No person tried them in the clients yet.
 - New tool `tools/fetch_sources.py`. It collects the stubs and summaries of the ricemath libraries into `catalog/sources/`. See `docs/catalog-sources.md`.
 - New tool `uncertainty_propagate`. It takes a formula, inputs with std_dev and correlations, and answers the nominal value, the std_dev and the contribution of each input. The formula is read with a safe tree walk, never with `eval`. The rule is first order.
