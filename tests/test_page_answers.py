@@ -48,6 +48,20 @@ def test_page_answers():
     assert answer(5) == unknown_unit()
 
 
+def test_page_answers_formula_and_number():
+    """The two examples of the formula tool and the dimensionless tool are the tool output."""
+    inputs = [{"name": "x", "value": 2, "std_dev": 0.1}, {"name": "y", "value": 3, "std_dev": 0.2}]
+    corr = [{"a": "x", "b": "y", "r": 0.5}]
+    assert answer(6) == measure.uncertainty_propagate("x*y", inputs, corr, "m^2")
+    reynolds = {
+        "rho": {"value": 1, "unit": "g/cm^3"},
+        "v": {"value": 1, "unit": "m/s"},
+        "l": {"value": 10, "unit": "cm"},
+        "mu": {"value": 1, "unit": "mPa*s"},
+    }
+    assert answer(7) == measure.dimensionless_number("Re", reynolds)
+
+
 def test_page_has_sections():
     """The page has the sections of plan section 10 and says nothing of a release."""
     for title in ("How to get it", "Five example questions", "The command `ricemath`", "Errors", "Limits", "Licence"):

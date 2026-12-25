@@ -166,6 +166,8 @@ EXPECTED_TOOLS = {
     "pi_groups",
     "uncertainty_budget",
     "propagate_uncertainty",
+    "uncertainty_propagate",
+    "dimensionless_number",
 }
 
 
