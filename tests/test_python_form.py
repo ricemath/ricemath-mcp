@@ -113,7 +113,7 @@ def test_ten_thousand_and_one_numbers():
 
 def test_f32_variant():
     assert calls.call_function("dimensional", "mach", {"v": 1, "c": 2}, "f32")["variant"] == "f32"
-    err = error_of("gum", "coverage_factor", {"p": 0.9, "nu": 5}, "f32")
+    err = error_of("dimensional", "rank", {"vars": [[1, 0]]}, "f32")
     assert err["error"] == "InputError" and err["field"] == "variant"
 
 
