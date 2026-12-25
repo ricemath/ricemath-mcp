@@ -104,6 +104,24 @@ inputs, the result and an `error` column. Use `batch_call` in an assistant for t
 
 Exit codes: 0 success. 1 a library error, or a batch row with an error. 2 bad usage. 3 a value out of range. 4 a library is not installed.
 
+## HTTP on your own computer
+
+Use this only when an assistant cannot start a program and reaches a server only over Streamable HTTP. Else use stdio.
+
+    export RICEMATH_MCP_TOKEN=<a secret of at least 32 characters>
+    ricemath-mcp --http --port 8765
+
+With no token set, the server makes one and prints it one time to standard error. You can also use `--token-file FILE`.
+There is no option for the token itself. The server needs `uvicorn` and `starlette`. Without them it ends with exit code 4.
+
+A config example:
+
+    {"url": "http://127.0.0.1:8765/mcp", "headers": {"Authorization": "Bearer <token>"}}
+
+A wrong or missing token gives 401. A foreign `Host` or `Origin` gives 403. A body over 1 MiB gives 413.
+The server refuses a host that is not a loopback address, unless you give `--i-have-a-tls-proxy`.
+This is not a public service. It is for the own computer of the user.
+
 ## Tool marks
 
 Every tool is read-only: it has `readOnlyHint` true and `destructiveHint` false, so an assistant need not ask before each call. The server sends short instructions at start. Each input has a description in the tool schema.
