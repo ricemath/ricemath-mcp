@@ -5,6 +5,8 @@
 - New tool `uncertainty_propagate`. It takes a formula, inputs with std_dev and correlations, and answers the nominal value, the std_dev and the contribution of each input. The formula is read with a safe tree walk, never with `eval`. The rule is first order.
 - New tool `dimensionless_number`. It computes a named number such as `Re` from inputs in SI or with a unit, and checks each dimension.
 - `propagate_uncertainty` is unchanged; its text says to use `uncertainty_propagate` for your own formula.
+- New tool `batch_call`. It calls one function for each of 1 to 1000 rows, in order. One bad row gives one error and the other rows still run. Inputs that are the same for all rows go in `shared`. Rows together have at most 100000 numbers.
+- New command `ricemath batch LIB.FUNCTION --csv FILE`. It reads the named CSV file and writes CSV with the inputs, the result and an `error` column. The exit code is 1 when a row has an error.
 
 - Each tool has a title and the read-only marks (`readOnlyHint` true, `destructiveHint` false). Each input has a description in the schema. The server sends its version, its website and short instructions.
 - `uncertainty_budget` converts the unit of each component to the result unit. It lists the contribution and the variance share of each component. An unknown component key is an InputError.
