@@ -138,9 +138,9 @@ def pi_groups(variables: list[dict[str, Any]], repeating: list[str]) -> dict[str
             raise ToolError("InputError", "each variable needs a name and a dimension", field="variables")
         names.append(item["name"])
         dims.append(_dimension_vector(item["name"], item["dimension"]))
-    if not isinstance(repeating, list) or len(repeating) != 3 or any(r not in names for r in repeating):
-        raise ToolError("InputError", "repeating must name three of the variables", field="repeating")
-    if len(set(repeating)) != 3 or len(set(names)) != len(names):
+    if not isinstance(repeating, list) or len(repeating) > len(names) or any(r not in names for r in repeating):
+        raise ToolError("InputError", "repeating must name some of the variables", field="repeating")
+    if len(set(repeating)) != len(repeating) or len(set(names)) != len(names):
         raise ToolError("InputError", "names must be distinct", field="repeating")
     dim = load_library("dimensional")
     try:
