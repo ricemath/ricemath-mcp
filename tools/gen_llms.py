@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "pilot.json"
 LLMS = ROOT / "docs" / "llms.txt"
+LLMS_FULL = ROOT / "docs" / "llms-full.txt"
 DRIFT_MESSAGE = "regenerate llms.txt"
 
 
@@ -23,6 +24,19 @@ def render(catalog: Path = CATALOG) -> str:
     for library in sorted(libraries):
         names = sorted(libraries[library])
         lines.append(f"- [{library}](https://ricemath.com/{library}/): {len(names)} functions: {', '.join(names)}")
+    return "\n".join(lines) + "\n"
+
+
+def render_full() -> str:
+    """Return the text of llms-full.txt: one line for each function."""
+    from ricemath_core import catalog
+
+    lines = ["# ricemath-mcp: all functions", ""]
+    for row in catalog.index():
+        lines.append(f"## {row['library']} ({row['package']} {row['version']})")
+        for entry in catalog.library_entries(row["library"]):
+            for name in entry["functions"]:
+                lines.append(f"- {name}: {entry['summary']}")
     return "\n".join(lines) + "\n"
 
 
