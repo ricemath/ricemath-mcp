@@ -12,10 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from test_gen_catalog import PILOT, gen  # noqa: E402
-from test_mcp_stdio import PROTOCOL, TIMEOUT, Client  # noqa: E402
-
-import ricemath_core  # noqa: E402
+import ricemath_core
+from test_gen_catalog import PILOT, gen
+from test_mcp_stdio import PROTOCOL, TIMEOUT, Client
 
 PKG = ROOT / "python" / "ricemath_core"
 CATALOG = ROOT / "catalog" / "pilot.json"
@@ -74,12 +73,10 @@ def test_server_from_copy_answers_search_with_a_list(tmp_path):
         )
         assert "error" not in init
         client.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
-        call = client.request(
-            "tools/call", {"name": "search_functions", "arguments": {"query": "convert"}}
-        )
+        call = client.request("tools/call", {"name": "search_functions", "arguments": {"query": "convert"}})
         assert "error" not in call and not call["result"].get("isError")
-        content = call["result"].get("structuredContent") or json.loads(call["result"]["content"][0]["text"])
-        assert isinstance(content.get("result", content), list)
+        rows = [json.loads(item["text"]) for item in call["result"]["content"]]
+        assert rows and all(isinstance(row, dict) and "function" in row for row in rows)
     finally:
         if proc.stdin:
             proc.stdin.close()
