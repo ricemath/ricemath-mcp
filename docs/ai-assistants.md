@@ -73,6 +73,10 @@ Tool: `parse_unit` with `furlongs_per_fortnightly`. The error names the field.
 
 Exit codes: 0 success. 1 a library error. 2 bad usage. 3 a value out of range. 4 a library is not installed.
 
+## Tool marks
+
+Every tool is read-only: it has `readOnlyHint` true and `destructiveHint` false, so an assistant need not ask before each call. The server sends short instructions at start. Each input has a description in the tool schema.
+
 ## Errors
 
 Each error has five keys: `error`, `message`, `limit`, `field` and `unit`.
