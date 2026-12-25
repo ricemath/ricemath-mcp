@@ -1,0 +1,659 @@
+{
+  "acoustics": {
+    "functions": 127,
+    "package": "pyrmathacoustics",
+    "sha256": "5e1936f0f120572493e3b6596e0377c957d14c0fc7f88b1faf5c27c7628071b3",
+    "summaries": 73,
+    "title": "Sound and room acoustics maths for Python: decibels, noise levels, frequency bands and reverberation time",
+    "version": "0.1.2",
+    "wheel": "pyrmathacoustics-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "activity": {
+    "functions": 58,
+    "package": "pyrmathactivity",
+    "sha256": "417ec04d2e71e6b76b14716bed7677e5a38de0abf05ed6a4e096cee224d4bdbb",
+    "summaries": 41,
+    "title": "Calculate how liquid mixtures deviate from ideal behaviour: activity coefficients, and bubble and dew pressures",
+    "version": "0.1.2",
+    "wheel": "pyrmathactivity-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "aero-basic": {
+    "functions": 36,
+    "package": "pyrmathaerobasic",
+    "sha256": "fd673b84d9d9a63a2199341dc5b4b973d846a8b8fdb901477b1f28fbf4fa34ac",
+    "summaries": 14,
+    "title": "Calculate lift and drag of airfoils and wings: NACA sections, panels, lifting line and vortex lattice",
+    "version": "0.1.2",
+    "wheel": "pyrmathaerobasic-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "algebras": {
+    "functions": 113,
+    "package": "pyrmathalgebras",
+    "sha256": "5ce50f429e134a40c2994f34facff14406d4c341a26b31d55a5e1e4c322357cb",
+    "summaries": 65,
+    "title": "Calculate with complex numbers, quaternions and numbers that carry a value and a slope in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathalgebras-0.1.2-cp311-abi3-macosx_10_13_x86_64.whl"
+  },
+  "arch-geom": {
+    "functions": 74,
+    "package": "pyrmatharchgeom",
+    "sha256": "852c379712541db3cebd00c064d9843f631e466fa4569aa680df00ed1423b8d6",
+    "summaries": 19,
+    "title": "Python functions for the geometry of buildings: roofs, stairs, ramps, arcs, areas, volumes and sun shade",
+    "version": "0.1.2",
+    "wheel": "pyrmatharchgeom-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "astro-obs": {
+    "functions": 107,
+    "package": "pyrmathastroobs",
+    "sha256": "8193c2be06d679bdc4b6acec6961a0590f46123b50138a83333e062dac883a4a",
+    "summaries": 61,
+    "title": "Python functions for the sums of night-sky observing: airmass, star brightness, camera noise and telescope scale",
+    "version": "0.1.2",
+    "wheel": "pyrmathastroobs-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "beams": {
+    "functions": 28,
+    "package": "pyrmathbeams",
+    "sha256": "76ed448925e55ae526ce82bda0977aae16b363e5c98a4eb673a2644dc35f7091",
+    "summaries": 47,
+    "title": "Calculate beam bending, influence lines, moving loads and continuous beams in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathbeams-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "cgt": {
+    "functions": 36,
+    "package": "pyrmathcgt",
+    "sha256": "048f544139906344641210c74f7728192391edf1dcdb76c1c293424d4180d571",
+    "summaries": 37,
+    "title": "Exact answers for two-player games with no luck: nim, Grundy values, Wythoff, Hackenbush and surreal numbers",
+    "version": "0.1.2",
+    "wheel": "pyrmathcgt-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "cheb": {
+    "functions": 116,
+    "package": "pyrmathcheb",
+    "sha256": "469805a7569e55d2ae179f3d8310519e75d8e8b96091450ba851b230b5397809",
+    "summaries": 43,
+    "title": "Store a smooth curve as a short list of numbers, then read it, find its slope and area, and find its roots",
+    "version": "0.1.2",
+    "wheel": "pyrmathcheb-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "chem-props": {
+    "functions": 246,
+    "package": "pyrmathchemprops",
+    "sha256": "3e50bb8010c9cf15904f17bd1b4cc73b581df9218825c5d9e4b27e55deac185a",
+    "summaries": 99,
+    "title": "Calculate chemical properties, such as vapor pressure and heat capacity, from your own coefficients",
+    "version": "0.1.2",
+    "wheel": "pyrmathchemprops-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "combustion": {
+    "functions": 100,
+    "package": "pyrmathcombustion",
+    "sha256": "a9305cdce8994a29c288d3c025a31647ba718c21f7a1d7a249edc98a6a4bc871",
+    "summaries": 23,
+    "title": "Calculate how hot a flame gets, which gases form, and how fast gas leaves a rocket nozzle",
+    "version": "0.1.2",
+    "wheel": "pyrmathcombustion-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "conjunction": {
+    "functions": 122,
+    "package": "pyrmathconjunction",
+    "sha256": "eb7047743f2c310c80ea7d8db6aa7a82d8f01b32825f94aa22f12009aa1c419b",
+    "summaries": 67,
+    "title": "Find how close two spacecraft pass and how likely they are to collide",
+    "version": "0.1.2",
+    "wheel": "pyrmathconjunction-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "conv": {
+    "functions": 128,
+    "package": "pyrmathconv",
+    "sha256": "7fb2e7dd6d65dade5ff89a0ee23621349b6f507ea5d178482a222802ab31d609",
+    "summaries": 70,
+    "title": "Smooth signals, find patterns and undo blur: convolution, correlation, FFT and Wiener deconvolution",
+    "version": "0.1.2",
+    "wheel": "pyrmathconv-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "cosmo": {
+    "functions": 199,
+    "package": "pyrmathcosmo",
+    "sha256": "6d7d9815bc894186e8df9e75eb3c62b597f132e223eacf4048c270470c13afff",
+    "summaries": 71,
+    "title": "Calculate distances, times, volumes and densities of the expanding universe from a redshift",
+    "version": "0.1.2",
+    "wheel": "pyrmathcosmo-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "cubic-eos": {
+    "functions": 106,
+    "package": "pyrmathcubiceos",
+    "sha256": "8e850abd031b5793537705528df014ff2d9e0151fb1094a041ac50d8a8ad5c52",
+    "summaries": 59,
+    "title": "Calculate the pressure, volume and liquid-vapor split of gases and liquids with cubic equations of state",
+    "version": "0.1.2",
+    "wheel": "pyrmathcubiceos-0.1.2-py3-none-macosx_10_13_x86_64.whl"
+  },
+  "descriptive-stats": {
+    "functions": 72,
+    "package": "pyrmathstats",
+    "sha256": "e0fa664816c279277fbda0a984b349c4a6bc05322f8769faff653ea452aacc27",
+    "summaries": 63,
+    "title": "Find typical values, spread, percentiles, rank tests and correlations of your numbers in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathstats-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "diamond": {
+    "functions": 75,
+    "package": "pyrmathdiamond",
+    "sha256": "50da26a86d27fdcdf31c581d28b7772e428248bce680b4dac928356e4d558cd0",
+    "summaries": 37,
+    "title": "Measure how different two quantum gates or noise models are, and how well a test can tell them apart",
+    "version": "0.1.2",
+    "wheel": "pyrmathdiamond-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "dimensional": {
+    "functions": 99,
+    "package": "pyrmathdimensional",
+    "sha256": "0ea35a65fd472978f6c607982553368ac1fc6e8c59f7f3a0445a3a23ae5e1e9e",
+    "summaries": 55,
+    "title": "Calculate dimensionless numbers, such as the Reynolds number, and compare tests of different sizes",
+    "version": "0.1.2",
+    "wheel": "pyrmathdimensional-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "dynamics": {
+    "functions": 38,
+    "package": "pyrmathdynamics",
+    "sha256": "bff3a6104cf49739da86381d140f133af39888f0632dc15e607405a329a578cd",
+    "summaries": 21,
+    "title": "Calculate how buildings, bridges and machines shake: vibration, earthquake spectra and modes",
+    "version": "0.1.2",
+    "wheel": "pyrmathdynamics-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "elliptic-modular": {
+    "functions": 215,
+    "package": "pyrmathellipticmodular",
+    "sha256": "9deef24db8ede781946a93266a144f1f7be22bf250697d31b01400a2f9485673",
+    "summaries": 57,
+    "title": "Special math functions for Python: elliptic integrals, Jacobi functions, theta functions and modular forms",
+    "version": "0.1.2",
+    "wheel": "pyrmathellipticmodular-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "energy-basic": {
+    "functions": 149,
+    "package": "pyrmathenergybasic",
+    "sha256": "928ce05613a49cff131d7a38485f513ebdb76ca0eb1715c7cc076649fa9c3c88",
+    "summaries": 60,
+    "title": "Building energy sums for Python: degree days, heat models and air leakage",
+    "version": "0.1.2",
+    "wheel": "pyrmathenergybasic-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "expmath": {
+    "functions": 54,
+    "package": "pyrmathexpmath",
+    "sha256": "51b6fa2e7c71dbdef925127f921a456bd2601c288c8deb8d7f7c7d5baeb0aa32",
+    "summaries": 32,
+    "title": "Find simple fractions, number patterns and whole-number solutions to equations in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathexpmath-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "extreme": {
+    "functions": 206,
+    "package": "pyrmathextreme",
+    "sha256": "bf9cf6758cb3ccddaf6de70278c67fc82b630fa89a7654a6cd9cdb4c5b1520e9",
+    "summaries": 51,
+    "title": "Estimate rare events, such as a 100-year flood, from your data. Fits GEV and GPD curves",
+    "version": "0.1.2",
+    "wheel": "pyrmathextreme-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "finite-fields-codes": {
+    "functions": 57,
+    "package": "pyrmathfinitefieldscodes",
+    "sha256": "415e5b6fd8b10e4185d3b53a0da424089d9a4a183988df5910f3d5ee92f24f26",
+    "summaries": 70,
+    "title": "Exact arithmetic in finite fields, polynomial factoring and error-correcting codes for Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathfinitefieldscodes-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "finite-math": {
+    "functions": 84,
+    "package": "pyrmathfinitemath",
+    "sha256": "800970e713dc529c580033be590d45186a24720ffb8c3a979e9c82a5dedbf3d7",
+    "summaries": 42,
+    "title": "Python functions for loans, savings, interest, depreciation, cash flows, matrices and Markov chains",
+    "version": "0.1.2",
+    "wheel": "pyrmathfinitemath-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "fluid-channel": {
+    "functions": 30,
+    "package": "pyrmathfluidchannel",
+    "sha256": "c9e6eb27b8d2df82e52e811a53eac37a508cac5178a93579020d019e2f189e1c",
+    "summaries": 54,
+    "title": "Calculate how water flows in channels, over weirs and through culverts: depth, discharge and jumps",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidchannel-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "fluid-compressible": {
+    "functions": 102,
+    "package": "pyrmathfluidcompressible",
+    "sha256": "5eb971c66df15436b027ada13ab579aadf1b314160be34085a33478a804152ee",
+    "summaries": 53,
+    "title": "Calculate high-speed gas flow in Python: nozzles, shock waves, friction and heating",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidcompressible-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "fluid-fittings": {
+    "functions": 155,
+    "package": "pyrmathfluidfittings",
+    "sha256": "89b85a4194789feda8b8a3fcbb087086b2008a20fb80cf54a21f6bb0baefc6f7",
+    "summaries": 38,
+    "title": "Calculate the pressure loss of pipe fittings and valves, and read orifice and nozzle flow meters",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidfittings-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "fluid-friction": {
+    "functions": 160,
+    "package": "pyrmathfluidfriction",
+    "sha256": "8bb018dc2642a9dcf8d69636f2be2e3c6de4e57326eff7663bb9c935bd08736b",
+    "summaries": 70,
+    "title": "Find how much a fluid is slowed by the wall of a round pipe, and how much pressure it loses",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidfriction-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "fluid-network": {
+    "functions": 45,
+    "package": "pyrmathfluidnetwork",
+    "sha256": "79b8acdb6f8530c94906138063c590b1e2835c1196065ff203a515b841970932",
+    "summaries": 31,
+    "title": "Calculate how water flows in pipe networks: head loss, pumps, tanks and the pressure at each node",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidnetwork-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "fluid-particles": {
+    "functions": 74,
+    "package": "pyrmathfluidparticles",
+    "sha256": "e1c1b91472f59c5580650fecaf6049c64645c5d4b23b2035f69dc12961e4bb72",
+    "summaries": 92,
+    "title": "Calculate how particles settle in a fluid and how a fluid flows through a bed of particles",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidparticles-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "fluid-twophase": {
+    "functions": 99,
+    "package": "pyrmathfluidtwophase",
+    "sha256": "02efdcaee5b87f8bc5f91192c7b06a59e63c06819a9edce44d833b3ef1ef37c7",
+    "summaries": 53,
+    "title": "Calculate gas and liquid flow in a pipe: void fraction, slip and pressure loss",
+    "version": "0.1.2",
+    "wheel": "pyrmathfluidtwophase-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "frame": {
+    "functions": 81,
+    "package": "pyrmathframe",
+    "sha256": "65d2fda1da5e6f06d492cb0777b676332c51e8f3783f8574db1e34e4812f3d40",
+    "summaries": 38,
+    "title": "Calculate how plane frames and trusses bend, and the forces in their beams and supports",
+    "version": "0.1.2",
+    "wheel": "pyrmathframe-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "graph-invariants": {
+    "functions": 42,
+    "package": "pyrmathgraphinvariants",
+    "sha256": "bac3f1646a9ed3016609cf368b4dbe67564f270b17104610f3c165ca15bda3f5",
+    "summaries": 61,
+    "title": "Count and measure things in a network, such as spanning trees, distances and colourings, with exact results",
+    "version": "0.1.2",
+    "wheel": "pyrmathgraphinvariants-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "gum": {
+    "functions": 87,
+    "package": "pyrmathgum",
+    "sha256": "5c36e72ea675ab4f03ebb08964401b07a775e60e2132a56f491c90bd8c0093c6",
+    "summaries": 43,
+    "title": "Calculate measurement uncertainty in Python: GUM budgets, coverage factors and Monte Carlo",
+    "version": "0.1.2",
+    "wheel": "pyrmathgum-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "ht-conv": {
+    "functions": 62,
+    "package": "pyrmathhtconv",
+    "sha256": "1398c772cf5df3049cc7efb5a84672675e4519166798a6cb50049aa6140b8522",
+    "summaries": 63,
+    "title": "Estimate how well heat moves between a surface and a gas or liquid in pipes, over surfaces and in enclosures",
+    "version": "0.1.2",
+    "wheel": "pyrmathhtconv-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "ht-hx": {
+    "functions": 74,
+    "package": "pyrmathhthx",
+    "sha256": "50dd768edf9fe9e783a5e6ee7d4dd8ffa62710591965cc22f173fa889e00e86d",
+    "summaries": 51,
+    "title": "Calculate heat moved between flowing liquids or gases, device size and outlet temperatures in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathhthx-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "interp": {
+    "functions": 34,
+    "package": "pyrmathinterp",
+    "sha256": "3471daf0786cd6be48dc5a0d91f953b8ba16eb79bd0f977f95b85794ed2d8115",
+    "summaries": 49,
+    "title": "Find values between known points, with slopes and integrals. Same results on every platform",
+    "version": "0.1.2",
+    "wheel": "pyrmathinterp-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "knots": {
+    "functions": 35,
+    "package": "pyrmathknots",
+    "sha256": "9096e591329cf508f2bd80532cc92d8f8419b2b6cea1938d2eed36168f4c7082",
+    "summaries": 31,
+    "title": "Exact knot and braid invariants for Python, such as Jones, Alexander and HOMFLY-PT polynomials",
+    "version": "0.1.2",
+    "wheel": "pyrmathknots-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "lindblad": {
+    "functions": 82,
+    "package": "pyrmathlindblad",
+    "sha256": "cb7e59378db18be01fd2d7a2fe2e65505ac3948b3933318fe405d45dc3ff13b8",
+    "summaries": 41,
+    "title": "Calculate how small quantum systems change over time and lose energy to their surroundings",
+    "version": "0.1.2",
+    "wheel": "pyrmathlindblad-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "materials-optical": {
+    "functions": 92,
+    "package": "pyrmathmaterialsoptical",
+    "sha256": "39d682cf681527fc5d90e792fa2a3950e7b7f9de4455477cdc0a14ac67c382d7",
+    "summaries": 86,
+    "title": "Calculate how glass, crystal, gas and metal bend and absorb light, for each wavelength",
+    "version": "0.1.2",
+    "wheel": "pyrmathmaterialsoptical-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "mie": {
+    "functions": 94,
+    "package": "pyrmathmie",
+    "sha256": "c4c884cee0ff963f50769f992f89eadd396c731a6f824c36c2f896e867040734",
+    "summaries": 46,
+    "title": "Calculate how light is scattered and absorbed by a round particle (Mie scattering), from Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathmie-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "nbody": {
+    "functions": 175,
+    "package": "pyrmathnbody",
+    "sha256": "4d1da8a70b481ad164b85a288dd6f5788ac3c1c073e9f791e2e1c52bbd4ad90a",
+    "summaries": 34,
+    "title": "Work out how bodies move under gravity: forces, energy and orbit steps for planets and stars",
+    "version": "0.1.2",
+    "wheel": "pyrmathnbody-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "ode": {
+    "functions": 16,
+    "package": "pyrmathode",
+    "sha256": "a644560ea612135886fb39ce1bd41f793b15d741462512d0e75f00d4fbdb1278",
+    "summaries": 28,
+    "title": "Find how values change with time and solve systems of linear equations in Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathode-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "optim-small": {
+    "functions": 60,
+    "package": "pyrmathoptimsmall",
+    "sha256": "5ce652284f580940a408b2f5e409704e7b7dacecc88b5d5ea472540ea33d87d8",
+    "summaries": 18,
+    "title": "Find the lowest point of a function and fit models to measured data. Small, with no other package needed",
+    "version": "0.1.2",
+    "wheel": "pyrmathoptimsmall-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "orbit": {
+    "functions": 153,
+    "package": "pyrmathorbit",
+    "sha256": "bfd87665210e61f654c323fc3c186b68310966b4d05a4a1389b16f6c436f9c0f",
+    "summaries": 55,
+    "title": "Calculate satellite paths, predict positions and plan changes between orbits",
+    "version": "0.1.2",
+    "wheel": "pyrmathorbit-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "orthopoly": {
+    "functions": 201,
+    "package": "pyrmathorthopoly",
+    "sha256": "5eaf208ef04b26445ee93cc08d9c6f24e075612d1747686425e4440f356dede5",
+    "summaries": 56,
+    "title": "Calculate orthogonal polynomials and the Gauss rules that find the area under a curve",
+    "version": "0.1.2",
+    "wheel": "pyrmathorthopoly-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "outdoor-sound": {
+    "functions": 50,
+    "package": "pyrmathoutdoorsound",
+    "sha256": "9a743e3b720117db34b0754316298cf68c7ff2642be823e2889ee98254fde6bb",
+    "summaries": 25,
+    "title": "Calculate how sound travels outdoors: air absorption, spreading, ground, barriers and bent sound paths",
+    "version": "0.1.2",
+    "wheel": "pyrmathoutdoorsound-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "padic": {
+    "functions": 97,
+    "package": "pyrmathpadic",
+    "sha256": "5dc12a5db0d392649f4014a8c03d4d516eb3d359afe69707848f87b54c89991f",
+    "summaries": 46,
+    "title": "Exact p-adic numbers for Python: digits, roots, logarithms and more, with a stated precision",
+    "version": "0.1.2",
+    "wheel": "pyrmathpadic-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "paraxial": {
+    "functions": 42,
+    "package": "pyrmathparaxial",
+    "sha256": "afda3ca87863f0161d92c4f729a28f27d7d4d653ea1264f056c61c8a27ec4124",
+    "summaries": 49,
+    "title": "Calculate paraxial optics: ray matrices, Gaussian beams, laser cavities, lenses and Seidel aberrations",
+    "version": "0.1.2",
+    "wheel": "pyrmathparaxial-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "pauli": {
+    "functions": 70,
+    "package": "pyrmathpauli",
+    "sha256": "f384a27bfe928312d7066df15b26fdb2af05989da453dd345f99b5e3120c451c",
+    "summaries": 56,
+    "title": "Exact Pauli string products, commutation and Clifford tableaux for quantum information work",
+    "version": "0.1.2",
+    "wheel": "pyrmathpauli-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "phys-stats": {
+    "functions": 122,
+    "package": "pyrmathphysstats",
+    "sha256": "15684f6cbdae90a12ec4a392475d1f4b0bbbab1cf317cc3608573c5237962dc8",
+    "summaries": 32,
+    "title": "Statistics for experiments that count rare events: p-values, significance and limits",
+    "version": "0.1.2",
+    "wheel": "pyrmathphysstats-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "plates-shells": {
+    "functions": 70,
+    "package": "pyrmathplatesshells",
+    "sha256": "b4f708368965ddc931d2fa11f24a51e3f888101afc29b69782ffeefe46cad925",
+    "summaries": 14,
+    "title": "Calculate how flat plates and curved shells bend and what forces act in them",
+    "version": "0.1.2",
+    "wheel": "pyrmathplatesshells-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "psychro": {
+    "functions": 18,
+    "package": "pyrmathpsychro",
+    "sha256": "2582f1827809e2982a5d74d948b88ff1c9d02dcdec109d3d6375136822d57376",
+    "summaries": 45,
+    "title": "Psychrometrics (moist air) for Python: dew point, wet bulb, humidity, enthalpy, density in SI and IP units",
+    "version": "0.1.2",
+    "wheel": "pyrmathpsychro-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "qinfo": {
+    "functions": 62,
+    "package": "pyrmathqinfo",
+    "sha256": "a406fc89fb3f132796be596f1a1820b32edbbddc4cc832f57fe8780c92902589",
+    "summaries": 54,
+    "title": "Calculate entropy, fidelity, entanglement and noise for small quantum systems, with no dependency",
+    "version": "0.1.2",
+    "wheel": "pyrmathqinfo-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "qmc": {
+    "functions": 76,
+    "package": "pyrmathqmc",
+    "sha256": "79d7d4d2a916c8a4e10bbfff97f6589dfb0ef7b09d2bdbdc91266fc7b2ff25b9",
+    "summaries": 50,
+    "title": "Quasi-random points for simulations: Halton, Sobol and lattice points, scrambling and evenness checks",
+    "version": "0.1.2",
+    "wheel": "pyrmathqmc-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "quad": {
+    "functions": 77,
+    "package": "pyrmathquad",
+    "sha256": "6cc9e76e27d115fd6d7e638769423d32a7dd54f356a563772bb9e651df750b1e",
+    "summaries": 28,
+    "title": "Calculate the area under a curve from a Python function or measured values",
+    "version": "0.1.2",
+    "wheel": "pyrmathquad-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "roots": {
+    "functions": 49,
+    "package": "pyrmathroots",
+    "sha256": "4d3ab006270a62b0eed17f0ccd349e2a9bf89a7eeb6abbef5a7555bad32b7af2",
+    "summaries": 10,
+    "title": "Find the input that makes a function give zero, with bracketing, Newton and Halley methods",
+    "version": "0.1.2",
+    "wheel": "pyrmathroots-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "sampling": {
+    "functions": 110,
+    "package": "pyrmathsampling",
+    "sha256": "a8559122dace3bb6ba9e1e326cff03ec41f9be7090433a2d85550021119246b9",
+    "summaries": 48,
+    "title": "Reproducible random sampling for Python: normal, gamma, beta, reservoir and more, from your own random words",
+    "version": "0.1.2",
+    "wheel": "pyrmathsampling-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "sections": {
+    "functions": 138,
+    "package": "pyrmathsections",
+    "sha256": "9bc83f1a33f54ab828a551a1d2569a2f3c81142d0a7cd309195caad249e062ba",
+    "summaries": 30,
+    "title": "Measure the area, balance point, bending and twisting properties of beam and shaft cross sections",
+    "version": "0.1.2",
+    "wheel": "pyrmathsections-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "sequences": {
+    "functions": 38,
+    "package": "pyrmathsequences",
+    "sha256": "02bb5ceb9810e0f4e002f4b8e36126074232186eed4cd0fadc881dad8ad610f5",
+    "summaries": 38,
+    "title": "Exact answers for Fibonacci numbers, primes, counting numbers and other whole-number sequences",
+    "version": "0.1.2",
+    "wheel": "pyrmathsequences-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "sky": {
+    "functions": 54,
+    "package": "pyrmathsky",
+    "sha256": "fa7fa0cc56f72f72f9c980f522ddc4d8d8e76c86bed408e251182b60e967b43c",
+    "summaries": 53,
+    "title": "Find where the Sun and Moon are, when they rise and set, and the Moon phase",
+    "version": "0.1.2",
+    "wheel": "pyrmathsky-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "solar": {
+    "functions": 102,
+    "package": "pyrmathsolar",
+    "sha256": "359db46eec50ca4def7f093243982292eb8507da3ad0812bb2fd96d3f22c3931",
+    "summaries": 55,
+    "title": "Solar position, clear-sky irradiance, transposition and PV cell temperature for Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathsolar-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "special": {
+    "functions": 42,
+    "package": "pyrmathspecial",
+    "sha256": "df97ac5c42a8dad6c190cfec17f2518f165cb3d816992b9dc0889927ebb47d97",
+    "summaries": 145,
+    "title": "Special math functions for Python: gamma, beta and error functions, with f64 and f32 forms",
+    "version": "0.1.2",
+    "wheel": "pyrmathspecial-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "stability": {
+    "functions": 81,
+    "package": "pyrmathstability",
+    "sha256": "5e7098910077439504fdb03e32cdaac804b9fa1737bf018423e56b5b11a9e62b",
+    "summaries": 26,
+    "title": "Python functions that calculate when columns, beams and plates buckle: loads, stresses and moments",
+    "version": "0.1.2",
+    "wheel": "pyrmathstability-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "steam": {
+    "functions": 60,
+    "package": "pyrmathsteam",
+    "sha256": "7e123655dd444a4204f5d92938726f006aa9900c68b4d9d52d3bd808803c7f96",
+    "summaries": 33,
+    "title": "Calculate the properties of water and steam, such as density and enthalpy, with the IAPWS-IF97 standard",
+    "version": "0.1.2",
+    "wheel": "pyrmathsteam-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "teos10": {
+    "functions": 77,
+    "package": "pyrmathteos10",
+    "sha256": "3f6ec28999fe818bc43c5c0cb9a8ecd293ac557630772d27fa08403529bf20fa",
+    "summaries": 91,
+    "title": "Calculate the density, sound speed and freezing point of seawater with the TEOS-10 standard",
+    "version": "0.1.2",
+    "wheel": "pyrmathteos10-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "thinfilm": {
+    "functions": 93,
+    "package": "pyrmaththinfilm",
+    "sha256": "b125c647abde1570cc55bf4daa37c8d2ce8262dc417da55e31cc8058022da4d6",
+    "summaries": 71,
+    "title": "Thin-film optics for Python: Fresnel, multilayer, ellipsometry and CIELAB calculations",
+    "version": "0.1.2",
+    "wheel": "pyrmaththinfilm-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "uncertain": {
+    "functions": 123,
+    "package": "pyrmathuncertain",
+    "sha256": "f28ce60eb6b15a83fbbfef8b96485e6614b538efbbfc5b4efa09f98f3a8b67fb",
+    "summaries": 60,
+    "title": "Calculate how measurement errors affect the results of your formulas",
+    "version": "0.1.2",
+    "wheel": "pyrmathuncertain-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "unitary": {
+    "functions": 104,
+    "package": "pyrmathunitary",
+    "sha256": "edfb4863c24a976ae02cc5e9ce66a54a953348fc214d496b9250692c03538d62",
+    "summaries": 56,
+    "title": "Build, compare and take apart one-qubit and two-qubit quantum gates in Python, with a fast Rust core",
+    "version": "0.1.2",
+    "wheel": "pyrmathunitary-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "units-glue": {
+    "functions": 40,
+    "package": "pyrmathunitsglue",
+    "sha256": "14f14d794479191f3e57bdaefb3138404c282e8276452f0870cbe84022a2214c",
+    "summaries": 19,
+    "title": "Convert values between SI and US customary units, read unit text and catch unit mistakes",
+    "version": "0.1.2",
+    "wheel": "pyrmathunitsglue-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "verify": {
+    "functions": 52,
+    "package": "pyrmathverify",
+    "sha256": "2ded9e5400c968c93e2c3654b239f136b6aabefa0e65cd06fc1d1ee7c6b181ee",
+    "summaries": 36,
+    "title": "Check how close a computed number is to the right answer, with the error in plain Python",
+    "version": "0.1.2",
+    "wheel": "pyrmathverify-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "viewfactor": {
+    "functions": 181,
+    "package": "pyrmathviewfactor",
+    "sha256": "8384292cb3c92b9747621c085a2bf4cb5adf11fa7d6f3f434b1c723d5e7c8a41",
+    "summaries": 45,
+    "title": "Find how much heat radiation travels between plates, pipes, balls and other shapes",
+    "version": "0.1.2",
+    "wheel": "pyrmathviewfactor-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  }
+}

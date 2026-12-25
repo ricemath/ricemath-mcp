@@ -1,0 +1,387 @@
+[
+  {
+    "function": "archimedes",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/archimedes.html",
+    "summary": "Compares the force from a density difference with resistance to flow."
+  },
+  {
+    "function": "biot",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/biot.html",
+    "summary": "Compares heat transfer at a surface with conduction inside a solid."
+  },
+  {
+    "function": "boiling",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/boiling.html",
+    "summary": "Compares heat supplied at a surface with heat needed to vaporize the flowing mass."
+  },
+  {
+    "function": "bond",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/bond.html",
+    "summary": "Compares the effect of gravity with the force that holds a liquid surface together."
+  },
+  {
+    "function": "capillary",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/capillary.html",
+    "summary": "Compares resistance to flow with the force that holds a liquid surface together."
+  },
+  {
+    "function": "catalog",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/catalog.html",
+    "summary": "Lists the named comparison numbers that have stored definitions."
+  },
+  {
+    "function": "cauchy",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/cauchy.html",
+    "summary": "Compares flow motion with resistance to compression."
+  },
+  {
+    "function": "damkohler",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/damkohler.html",
+    "summary": "Compares the rate of a first-order reaction with transport by moving fluid."
+  },
+  {
+    "function": "dean",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/dean.html",
+    "summary": "Measures the effect of a bend on flow in a curved pipe."
+  },
+  {
+    "function": "default_repeating",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/default_repeating.html",
+    "summary": "Chooses measurements that can cancel the units of the others."
+  },
+  {
+    "function": "eckert",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/eckert.html",
+    "summary": "Compares energy of flow motion with heat from a temperature difference."
+  },
+  {
+    "function": "ekman",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/ekman.html",
+    "summary": "Compares resistance to flow with the turning effect of rotation."
+  },
+  {
+    "function": "euler",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/euler.html",
+    "summary": "Compares a pressure difference with the effect of flow motion."
+  },
+  {
+    "function": "find",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/find.html",
+    "summary": "Looks up the meaning of a named comparison number."
+  },
+  {
+    "function": "format_dimension",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/format_dimension.html",
+    "summary": "Writes the kind of measurement as short text."
+  },
+  {
+    "function": "fourier",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/fourier.html",
+    "summary": "Compares elapsed time with the time for heat to spread across a length."
+  },
+  {
+    "function": "froude",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/froude.html",
+    "summary": "Compares flow motion with the effect of gravity."
+  },
+  {
+    "function": "galilei",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/galilei.html",
+    "summary": "Compares the effect of gravity with resistance to flow."
+  },
+  {
+    "function": "graetz",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/graetz.html",
+    "summary": "Compares heat carried along a passage with heat spreading across it."
+  },
+  {
+    "function": "grashof",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/grashof.html",
+    "summary": "Compares motion caused by a temperature-related density change with resistance to flow."
+  },
+  {
+    "function": "hartmann",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/hartmann.html",
+    "summary": "Compares magnetic effects with resistance to flow."
+  },
+  {
+    "function": "is_repeating_set",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/is_repeating_set.html",
+    "summary": "Checks whether your chosen measurements can cancel all the other units."
+  },
+  {
+    "function": "jakob",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/jakob.html",
+    "summary": "Compares heat from a temperature change with heat needed for vaporization."
+  },
+  {
+    "function": "knudsen",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/knudsen.html",
+    "summary": "Compares the distance a molecule travels between collisions with the size of a passage."
+  },
+  {
+    "function": "lewis",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/lewis.html",
+    "summary": "Compares how fast heat spreads with how fast a substance spreads."
+  },
+  {
+    "function": "mach",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/mach.html",
+    "summary": "Compares the speed of a flow with the speed of sound."
+  },
+  {
+    "function": "mass_biot",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/mass_biot.html",
+    "summary": "Compares substance transfer at a boundary with spreading inside a solid."
+  },
+  {
+    "function": "mass_peclet",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/mass_peclet.html",
+    "summary": "Compares transport by moving fluid with spreading of a substance by diffusion."
+  },
+  {
+    "function": "mass_stanton",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/mass_stanton.html",
+    "summary": "Compares substance transfer at a boundary with transport by moving fluid."
+  },
+  {
+    "function": "morton",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/morton.html",
+    "summary": "Combines the effects of gravity, resistance to flow and liquid surface forces."
+  },
+  {
+    "function": "nullspace_basis",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/nullspace_basis.html",
+    "summary": "a basis of the dimensionless groups: one primitive integer exponent vector for each free column of the reduced row echelon form"
+  },
+  {
+    "function": "nusselt",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/nusselt.html",
+    "summary": "Compares heat transfer at a surface with conduction through the fluid."
+  },
+  {
+    "function": "ohnesorge",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/ohnesorge.html",
+    "summary": "Compares resistance to flow with motion and liquid surface forces."
+  },
+  {
+    "function": "parse_dimension",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/parse_dimension.html",
+    "summary": "Reads a kind of measurement from short text."
+  },
+  {
+    "function": "peclet",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/peclet.html",
+    "summary": "Compares heat carried by moving fluid with heat spreading by diffusion."
+  },
+  {
+    "function": "pi_groups",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/pi_groups.html",
+    "summary": "Builds combinations of measurements whose units cancel."
+  },
+  {
+    "function": "pi_value",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/pi_value.html",
+    "summary": "Calculates the value of a combination whose units cancel."
+  },
+  {
+    "function": "prandtl",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/prandtl.html",
+    "summary": "Compares how fast motion spreads with how fast heat spreads."
+  },
+  {
+    "function": "product_dimension",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/product_dimension.html",
+    "summary": "Finds which units remain in a product of powered quantities."
+  },
+  {
+    "function": "prototype_value",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/prototype_value.html",
+    "summary": "Finds a measurement for a full-size system that keeps the same comparison number as a model."
+  },
+  {
+    "function": "rank",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/rank.html",
+    "summary": "Counts the independent measurement kinds in a list."
+  },
+  {
+    "function": "rayleigh",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/rayleigh.html",
+    "summary": "Compares motion caused by heating with the spreading of both heat and motion."
+  },
+  {
+    "function": "repeating_by_preference",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/repeating_by_preference.html",
+    "summary": "Chooses measurements that can cancel the units of the others in your preferred order."
+  },
+  {
+    "function": "reynolds",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/reynolds.html",
+    "summary": "Compares the tendency of a flow to keep moving with its resistance to flow."
+  },
+  {
+    "function": "reynolds_kinematic",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/reynolds_kinematic.html",
+    "summary": "Compares the tendency of a flow to keep moving with its resistance to flow."
+  },
+  {
+    "function": "richardson",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/richardson.html",
+    "summary": "Compares motion caused by heating with motion supplied by a flow."
+  },
+  {
+    "function": "rossby",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/rossby.html",
+    "summary": "Compares flow motion with the turning effect of rotation."
+  },
+  {
+    "function": "schmidt",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/schmidt.html",
+    "summary": "Compares how fast motion spreads with how fast a substance spreads."
+  },
+  {
+    "function": "sherwood",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/sherwood.html",
+    "summary": "Compares substance transfer at a boundary with spreading by diffusion."
+  },
+  {
+    "function": "stanton",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/stanton.html",
+    "summary": "Compares heat transfer at a surface with the heat carried by a flow."
+  },
+  {
+    "function": "stefan",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/stefan.html",
+    "summary": "Compares heat from a temperature change with heat needed for melting."
+  },
+  {
+    "function": "stokes_number",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/stokes_number.html",
+    "summary": "Compares the time a particle needs to adjust its speed with the time for flow to pass an object."
+  },
+  {
+    "function": "strouhal",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/strouhal.html",
+    "summary": "Compares the rate of a repeated motion with the time for flow to pass a length."
+  },
+  {
+    "function": "thiele_modulus",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/thiele_modulus.html",
+    "summary": "Compares a first-order reaction with spreading inside a material."
+  },
+  {
+    "function": "weber",
+    "group": "Misc",
+    "library": "dimensional",
+    "page": "dimensional/fn/weber.html",
+    "summary": "Compares flow motion with the force that holds a liquid surface together."
+  }
+]

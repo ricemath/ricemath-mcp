@@ -1,0 +1,359 @@
+[
+  {
+    "function": "correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/correction_factor.html",
+    "summary": "the LMTD correction factor F of any arrangement from P and R (crossflow, parallel flow, counterflow, shell-and-tube)"
+  },
+  {
+    "function": "counterflow_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/counterflow_effectiveness.html",
+    "summary": "Tells you what share of the possible heat a device moves when the streams travel in opposite directions."
+  },
+  {
+    "function": "counterflow_lmtd",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/counterflow_lmtd.html",
+    "summary": "Finds the mean temperature difference from the four temperatures at the ends."
+  },
+  {
+    "function": "counterflow_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/counterflow_ntu.html",
+    "summary": "Finds the size needed for a requested heat share when streams travel in opposite directions."
+  },
+  {
+    "function": "counterflow_temperatures_at",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/counterflow_temperatures_at.html",
+    "summary": "Finds how warm both streams are at a chosen position inside the device."
+  },
+  {
+    "function": "crossflow_both_mixed_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_both_mixed_correction_factor.html",
+    "summary": "LMTD correction factor F of crossflow with both fluids mixed, from P and R"
+  },
+  {
+    "function": "crossflow_both_mixed_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_both_mixed_effectiveness.html",
+    "summary": "Tells you what share of the possible heat moves when both crossing streams can mix across their widths."
+  },
+  {
+    "function": "crossflow_both_mixed_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_both_mixed_ntu.html",
+    "summary": "Finds the smaller size that gives a requested heat share when both crossing streams can mix."
+  },
+  {
+    "function": "crossflow_both_mixed_peak",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_both_mixed_peak.html",
+    "summary": "Finds the size that moves the largest heat share when both crossing streams can mix."
+  },
+  {
+    "function": "crossflow_cmax_mixed_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_cmax_mixed_effectiveness.html",
+    "summary": "Tells you what share of the possible heat moves when the crossing stream with the larger heat capacity rate can mix across its width."
+  },
+  {
+    "function": "crossflow_cmax_mixed_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_cmax_mixed_ntu.html",
+    "summary": "Finds the size needed when the crossing stream with the larger heat capacity rate can mix."
+  },
+  {
+    "function": "crossflow_cmin_mixed_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_cmin_mixed_effectiveness.html",
+    "summary": "Tells you what share of the possible heat moves when the crossing stream with the smaller heat capacity rate can mix across its width."
+  },
+  {
+    "function": "crossflow_cmin_mixed_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_cmin_mixed_ntu.html",
+    "summary": "Finds the size needed when the crossing stream with the smaller heat capacity rate can mix."
+  },
+  {
+    "function": "crossflow_unmixed_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_unmixed_effectiveness.html",
+    "summary": "the effectiveness of a crossflow exchanger with both fluids unmixed, by its exact series"
+  },
+  {
+    "function": "crossflow_unmixed_effectiveness_approx",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_unmixed_effectiveness_approx.html",
+    "summary": "closed-form approximation of both-unmixed crossflow effectiveness"
+  },
+  {
+    "function": "crossflow_unmixed_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/crossflow_unmixed_ntu.html",
+    "summary": "the NTU of a crossflow exchanger with both fluids unmixed from the effectiveness"
+  },
+  {
+    "function": "effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/effectiveness.html",
+    "summary": "Finds what share of the possible heat a device moves for the flow arrangement you select."
+  },
+  {
+    "function": "log_mean_temperature_difference",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/log_mean_temperature_difference.html",
+    "summary": "Finds one mean temperature difference from the differences at the two ends."
+  },
+  {
+    "function": "mean_temperature_difference",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/mean_temperature_difference.html",
+    "summary": "Finds the mean temperature difference that drives heat through the selected device."
+  },
+  {
+    "function": "ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/ntu.html",
+    "summary": "Finds the size needed for a requested heat share with the flow arrangement you select."
+  },
+  {
+    "function": "p_and_r",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/p_and_r.html",
+    "summary": "Turns four stream temperatures into the two ratios used to correct the mean temperature difference."
+  },
+  {
+    "function": "p_and_r_batch",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/p_and_r_batch.html",
+    "summary": "pandr for many temperature sets in one call. Each lane has the bits or the error of the scalar function."
+  },
+  {
+    "function": "parallel_flow_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/parallel_flow_effectiveness.html",
+    "summary": "Tells you what share of the possible heat a device moves when both streams travel in the same direction."
+  },
+  {
+    "function": "parallel_flow_lmtd",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/parallel_flow_lmtd.html",
+    "summary": "Finds the mean temperature difference from the four temperatures at the ends."
+  },
+  {
+    "function": "parallel_flow_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/parallel_flow_ntu.html",
+    "summary": "Finds the size needed for a requested heat share when both streams travel in the same direction."
+  },
+  {
+    "function": "parallel_flow_temperatures_at",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/parallel_flow_temperatures_at.html",
+    "summary": "Finds how warm both streams are at a chosen position inside the device."
+  },
+  {
+    "function": "phase_change_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/phase_change_effectiveness.html",
+    "summary": "Tells you what share of the possible heat moves when one stream stays at a fixed temperature as it boils or condenses."
+  },
+  {
+    "function": "phase_change_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/phase_change_ntu.html",
+    "summary": "Finds the size needed when one stream boils or condenses at a fixed temperature."
+  },
+  {
+    "function": "rate",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/rate.html",
+    "summary": "Finds how much heat a device moves and how warm both streams will be when they leave."
+  },
+  {
+    "function": "series_counterflow_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/series_counterflow_effectiveness.html",
+    "summary": "Finds the heat share of a group from the heat share of one equal unit."
+  },
+  {
+    "function": "series_counterflow_unit_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/series_counterflow_unit_effectiveness.html",
+    "summary": "Finds the heat share each equal unit must provide to reach the requested share for the whole group."
+  },
+  {
+    "function": "series_parallel_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/series_parallel_effectiveness.html",
+    "summary": "Finds the heat share of a group from the heat share of one equal unit."
+  },
+  {
+    "function": "series_parallel_unit_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/series_parallel_unit_effectiveness.html",
+    "summary": "Finds the heat share each equal unit must provide to reach the requested share for the whole group."
+  },
+  {
+    "function": "shell_f_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_f_correction_factor.html",
+    "summary": "Gives the correction factor of a TEMA F shell with two tube passes."
+  },
+  {
+    "function": "shell_f_ntu1",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_f_ntu1.html",
+    "summary": "Finds the size ntu1 = UA / Cs of a TEMA F shell for a requested P."
+  },
+  {
+    "function": "shell_f_p",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_f_p.html",
+    "summary": "Finds the share of the largest temperature drop of the shell fluid in a TEMA F shell with two tube passes."
+  },
+  {
+    "function": "shell_j2_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j2_correction_factor.html",
+    "summary": "Gives the correction factor of a TEMA J shell, two tube passes."
+  },
+  {
+    "function": "shell_j2_ntu1",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j2_ntu1.html",
+    "summary": "Finds ntu1 = UA / Cs of a TEMA J shell, two tube passes, for a requested P, on the rising branch."
+  },
+  {
+    "function": "shell_j2_p",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j2_p.html",
+    "summary": "Finds P of a TEMA J shell, divided flow, two tube passes, shell inlet at the middle nozzle."
+  },
+  {
+    "function": "shell_j_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j_correction_factor.html",
+    "summary": "Gives the correction factor of a TEMA J shell, one tube pass."
+  },
+  {
+    "function": "shell_j_ntu1",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j_ntu1.html",
+    "summary": "Finds ntu1 = UA / Cs of a TEMA J shell, one tube pass, for a requested P."
+  },
+  {
+    "function": "shell_j_p",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_j_p.html",
+    "summary": "Finds P of a TEMA J shell, divided flow, one tube pass, shell inlet at the middle nozzle."
+  },
+  {
+    "function": "shell_tube_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_tube_correction_factor.html",
+    "summary": "Finds how much to adjust the counterflow mean temperature difference for shell-and-tube casings."
+  },
+  {
+    "function": "shell_tube_effectiveness",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_tube_effectiveness.html",
+    "summary": "Tells you what share of the possible heat moves through equal shell-and-tube casings connected in turn."
+  },
+  {
+    "function": "shell_tube_max_p",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_tube_max_p.html",
+    "summary": "Finds the upper limit of the chosen stream temperature ratio for a shell-and-tube device."
+  },
+  {
+    "function": "shell_tube_ntu",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_tube_ntu.html",
+    "summary": "Finds the total size needed across equal shell-and-tube casings."
+  },
+  {
+    "function": "shell_x_correction_factor",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_x_correction_factor.html",
+    "summary": "Gives the correction factor of a TEMA X shell."
+  },
+  {
+    "function": "shell_x_ntu1",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_x_ntu1.html",
+    "summary": "Finds ntu1 = UA / Cs of a TEMA X shell for a requested P."
+  },
+  {
+    "function": "shell_x_p",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/shell_x_p.html",
+    "summary": "Finds P of a TEMA X shell, pure crossflow with both fluids unmixed."
+  },
+  {
+    "function": "size_ua",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/size_ua.html",
+    "summary": "Finds the conductance needed to move a requested heat duty."
+  },
+  {
+    "function": "ua_from_temperatures",
+    "group": "Engineering",
+    "library": "ht-hx",
+    "page": "hx/fn/ua_from_temperatures.html",
+    "summary": "Finds the conductance needed to move a known heat duty between known end temperatures."
+  }
+]

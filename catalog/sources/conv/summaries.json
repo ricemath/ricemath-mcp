@@ -1,0 +1,492 @@
+[
+  {
+    "function": "baseline_asls",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_asls.html",
+    "summary": "Finds a smooth baseline that stays under the peaks, and subtracts it."
+  },
+  {
+    "function": "baseline_asls_work_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_asls_work_len.html",
+    "summary": "Tells you how many f64 work values baselineasls needs."
+  },
+  {
+    "function": "baseline_blank",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_blank.html",
+    "summary": "Subtracts a curve measured without the sample, times a scale factor."
+  },
+  {
+    "function": "baseline_blank_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_blank_u.html",
+    "summary": "Does the same as baselineblank and also gives the uncertainty of each corrected value."
+  },
+  {
+    "function": "baseline_polynomial",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_polynomial.html",
+    "summary": "Fits a low-degree polynomial under the curve, ignoring points that stick up into peaks, and subtracts it."
+  },
+  {
+    "function": "baseline_two_ranges",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/baseline_two_ranges.html",
+    "summary": "Draws the best straight line through two stretches of the curve that hold no peak, and subtracts it."
+  },
+  {
+    "function": "choose_method",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/choose_method.html",
+    "summary": "Suggests a filter method from the record and filter sizes."
+  },
+  {
+    "function": "circular_convolve",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/circular_convolve.html",
+    "summary": "Filters a repeating record."
+  },
+  {
+    "function": "circular_convolve_2d",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/circular_convolve_2d.html",
+    "summary": "Filters a grid whose opposite edges join."
+  },
+  {
+    "function": "circular_correlate",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/circular_correlate.html",
+    "summary": "Finds pattern matches in a repeating record."
+  },
+  {
+    "function": "circular_correlate_2d",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/circular_correlate_2d.html",
+    "summary": "Finds where a small pattern matches a repeating grid."
+  },
+  {
+    "function": "convolve",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/convolve.html",
+    "summary": "Combines nearby measurements with your chosen weights."
+  },
+  {
+    "function": "convolve_auto",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/convolve_auto.html",
+    "summary": "Applies your filter and chooses how to do the work."
+  },
+  {
+    "function": "convolve_axis",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/convolve_axis.html",
+    "summary": "Filters each row or column of a grid separately."
+  },
+  {
+    "function": "convolve_batch",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/convolve_batch.html",
+    "summary": "Filters several separate records with one set of weights."
+  },
+  {
+    "function": "correlate",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/correlate.html",
+    "summary": "Shows where a known pattern matches your measurements."
+  },
+  {
+    "function": "correlate_auto",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/correlate_auto.html",
+    "summary": "Finds pattern matches and chooses how to do the work."
+  },
+  {
+    "function": "correlate_axis",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/correlate_axis.html",
+    "summary": "Finds pattern matches in each row or column of a grid separately."
+  },
+  {
+    "function": "correlate_batch",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/correlate_batch.html",
+    "summary": "Finds pattern matches in several separate records with one set of weights."
+  },
+  {
+    "function": "direct_fir",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/direct_fir.html",
+    "summary": "Zero-latency streaming direct FIR and its full one-shot form over caller buffers."
+  },
+  {
+    "function": "fft_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/fft_len.html",
+    "summary": "Tells you how long a transform must be to filter the whole record."
+  },
+  {
+    "function": "fft_scratch_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/fft_scratch_len.html",
+    "summary": "Tells you how much work space a whole-record transform needs."
+  },
+  {
+    "function": "fftconvolve",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/fftconvolve.html",
+    "summary": "Applies your filter to a whole signal with a fast transform."
+  },
+  {
+    "function": "fftcorrelate",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/fftcorrelate.html",
+    "summary": "Compares a pattern with a whole signal with a fast transform."
+  },
+  {
+    "function": "find_peaks",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/find_peaks.html",
+    "summary": "Finds the peaks of a curve and measures position, height, prominence, bases and width."
+  },
+  {
+    "function": "find_peaks_work_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/find_peaks_work_len.html",
+    "summary": "Tells you how many usize work values findpeaks needs."
+  },
+  {
+    "function": "gaussian_filter_1d",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_filter_1d.html",
+    "summary": "Blurs a signal with a Gaussian, or takes its smoothed derivative."
+  },
+  {
+    "function": "gaussian_filter_1d_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_filter_1d_u.html",
+    "summary": "Does the same as gaussianfilter1d and also gives the uncertainty of each output."
+  },
+  {
+    "function": "gaussian_filter_2d",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_filter_2d.html",
+    "summary": "Blurs an image with a Gaussian, or takes a smoothed derivative along one axis."
+  },
+  {
+    "function": "gaussian_filter_3d",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_filter_3d.html",
+    "summary": "Blurs a volume with a Gaussian, or takes a smoothed derivative along one axis."
+  },
+  {
+    "function": "gaussian_kernel",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_kernel.html",
+    "summary": "Gives the sampled Gaussian kernel or its first or second derivative."
+  },
+  {
+    "function": "gaussian_kernel_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/gaussian_kernel_len.html",
+    "summary": "Tells you how many taps a Gaussian kernel has."
+  },
+  {
+    "function": "kaiser_filter_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/kaiser_filter_len.html",
+    "summary": "Tells you how many taps the designed low-pass filter has."
+  },
+  {
+    "function": "kaiser_lowpass",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/kaiser_lowpass.html",
+    "summary": "Designs the low-pass filter that resamplepolykaiser uses."
+  },
+  {
+    "function": "method_cost",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/method_cost.html",
+    "summary": "Estimates how much arithmetic a filter method will need."
+  },
+  {
+    "function": "noise_std",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/noise_std.html",
+    "summary": "Measures the noise of a stretch of the curve that holds no peak."
+  },
+  {
+    "function": "oa_block_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/oa_block_len.html",
+    "summary": "Tells you the transform size for filtering in smaller pieces."
+  },
+  {
+    "function": "oa_scratch_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/oa_scratch_len.html",
+    "summary": "Tells you how much work space piece-by-piece filtering needs."
+  },
+  {
+    "function": "oaconvolve",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/oaconvolve.html",
+    "summary": "Filters a long record in smaller pieces."
+  },
+  {
+    "function": "oacorrelate",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/oacorrelate.html",
+    "summary": "Searches a long record for a short pattern in smaller pieces."
+  },
+  {
+    "function": "output_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/output_len.html",
+    "summary": "Tells you how much output space your chosen part of the result needs."
+  },
+  {
+    "function": "overlap_save",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/overlap_save.html",
+    "summary": "a streaming overlap-save object over caller buffers (blocks of at most block samples, FFT length N = next power of two >= block + nk - 1) and its one-shot fo..."
+  },
+  {
+    "function": "peak_area",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_area.html",
+    "summary": "Gives the area under the curve between two axis values."
+  },
+  {
+    "function": "peak_area_baseline",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_area_baseline.html",
+    "summary": "Gives the area of a peak above the straight line between its two limits."
+  },
+  {
+    "function": "peak_area_baseline_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_area_baseline_u.html",
+    "summary": "Does the same as peakareabaseline and also gives the uncertainty of the area."
+  },
+  {
+    "function": "peak_area_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_area_u.html",
+    "summary": "Does the same as peakarea and also gives the uncertainty of the area."
+  },
+  {
+    "function": "peak_resolution",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_resolution.html",
+    "summary": "Tells how well two neighbour peaks are separated."
+  },
+  {
+    "function": "peak_resolution_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_resolution_u.html",
+    "summary": "Does the same as peakresolution and also gives the uncertainty of R."
+  },
+  {
+    "function": "peak_snr",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_snr.html",
+    "summary": "Gives the signal-to-noise ratio of a peak."
+  },
+  {
+    "function": "peak_snr_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/peak_snr_u.html",
+    "summary": "Does the same as peaksnr and also gives the uncertainty of the ratio."
+  },
+  {
+    "function": "resample_fourier",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_fourier.html",
+    "summary": "Resamples a periodic signal to a new length."
+  },
+  {
+    "function": "resample_fourier_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_fourier_u.html",
+    "summary": "Does the same as resamplefourier and also gives the uncertainty of each output."
+  },
+  {
+    "function": "resample_poly",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_poly.html",
+    "summary": "Changes the sample rate by up / down with a filter of your own and keeps sample 0 at time 0."
+  },
+  {
+    "function": "resample_poly_kaiser",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_poly_kaiser.html",
+    "summary": "Changes the sample rate by up / down with a Kaiser low-pass filter that the library designs."
+  },
+  {
+    "function": "resample_poly_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_poly_len.html",
+    "summary": "Tells you how many samples the polyphase resampler writes."
+  },
+  {
+    "function": "resample_poly_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/resample_poly_u.html",
+    "summary": "Does the same as resamplepoly and also gives the uncertainty of each output."
+  },
+  {
+    "function": "richardson_lucy",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/richardson_lucy.html",
+    "summary": "Richardson-Lucy deconvolution of a circular model by direct sums, real samples"
+  },
+  {
+    "function": "savgol_coeffs",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/savgol_coeffs.html",
+    "summary": "Gives the weights of a Savitzky-Golay window, for smoothing or for a derivative."
+  },
+  {
+    "function": "savgol_coeffs_work_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/savgol_coeffs_work_len.html",
+    "summary": "Tells you how many f64 work values savgolcoeffs needs."
+  },
+  {
+    "function": "savgol_filter",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/savgol_filter.html",
+    "summary": "Smooths a signal, or takes its derivative, and keeps the height and width of peaks."
+  },
+  {
+    "function": "savgol_filter_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/savgol_filter_u.html",
+    "summary": "Does the same as savgolfilter and also gives the uncertainty of each output."
+  },
+  {
+    "function": "savgol_filter_work_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/savgol_filter_work_len.html",
+    "summary": "Tells you how many f64 work values savgolfilter and savgolfilteru need."
+  },
+  {
+    "function": "stream_scratch_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/stream_scratch_len.html",
+    "summary": "Tells you how much work space a stream filter needs."
+  },
+  {
+    "function": "tikhonov_gcv",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/tikhonov_gcv.html",
+    "summary": "Scores a smoothing setting for a blurred record."
+  },
+  {
+    "function": "upfirdn",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/upfirdn.html",
+    "summary": "Inserts zeros, filters, and keeps one sample in each group."
+  },
+  {
+    "function": "upfirdn_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/upfirdn_len.html",
+    "summary": "Tells you how many samples upfirdn writes."
+  },
+  {
+    "function": "upfirdn_u",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/upfirdn_u.html",
+    "summary": "Does the same as upfirdn and also gives the uncertainty of each output."
+  },
+  {
+    "function": "wiener_deconvolve",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/wiener_deconvolve.html",
+    "summary": "Wiener deconvolution with a given constant signal-to-noise ratio: X = Y conj(K) / (|K|^2 + 1/snr) with DFTs of length n = y.len() (a power of two)"
+  },
+  {
+    "function": "wiener_deconvolve_nsr",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/wiener_deconvolve_nsr.html",
+    "summary": "Estimates a record before filtering with a different noise level for each frequency."
+  },
+  {
+    "function": "wiener_scratch_len",
+    "group": "Math",
+    "library": "conv",
+    "page": "conv/fn/wiener_scratch_len.html",
+    "summary": "Tells you how much work space transform-based signal recovery needs."
+  }
+]

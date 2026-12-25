@@ -1,0 +1,261 @@
+[
+  {
+    "function": "average_gate_fidelity",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/average_gate_fidelity.html",
+    "summary": "Tells you how close a channel is to doing nothing, on average over all input states."
+  },
+  {
+    "function": "choi_from_kraus",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/choi_from_kraus.html",
+    "summary": "Turns a channel, given as a list of small matrices (Kraus operators), into its Choi matrix."
+  },
+  {
+    "function": "choi_of_unitary",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/choi_of_unitary.html",
+    "summary": "Gives the Choi matrix of one perfect gate."
+  },
+  {
+    "function": "choi_output_trace",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/choi_output_trace.html",
+    "summary": "Sums out the output part of a Choi matrix."
+  },
+  {
+    "function": "copies_for_perfect_discrimination",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/copies_for_perfect_discrimination.html",
+    "summary": "Tells you how many parallel uses of a gate you need before two perfect gates are fully distinguishable."
+  },
+  {
+    "function": "dephasing_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/dephasing_diamond.html",
+    "summary": "Tells you how far apart two dephasing channels are."
+  },
+  {
+    "function": "depolarizing_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/depolarizing_diamond.html",
+    "summary": "Tells you how far apart two depolarizing channels are."
+  },
+  {
+    "function": "depolarizing_discrimination",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/depolarizing_discrimination.html",
+    "summary": "Gives the best chance to tell two depolarizing channels apart, with your first guess as the prior."
+  },
+  {
+    "function": "diamond_bounds",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/diamond_bounds.html",
+    "summary": "Gives a lower and an upper limit for the diamond norm of one map."
+  },
+  {
+    "function": "diamond_distance_bounds",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/diamond_distance_bounds.html",
+    "summary": "Gives a lower and an upper limit for how far apart two channels are."
+  },
+  {
+    "function": "diamond_lower_at",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/diamond_lower_at.html",
+    "summary": "Gives a lower limit for the diamond norm of a difference of channels, for one chosen input state."
+  },
+  {
+    "function": "diamond_lower_product",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/diamond_lower_product.html",
+    "summary": "Gives a lower limit for the diamond norm of a difference of channels, for one chosen pure input state."
+  },
+  {
+    "function": "helstrom_success",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/helstrom_success.html",
+    "summary": "Tells you the best chance to name the right state when you hold one of two known states."
+  },
+  {
+    "function": "hermitian_eigen",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/hermitian_eigen.html",
+    "summary": "Finds the eigenvalues of a matrix and also the direction that goes with each one."
+  },
+  {
+    "function": "hermitian_eigenvalues",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/hermitian_eigenvalues.html",
+    "summary": "Finds the special numbers (eigenvalues) of a matrix, from the smallest to the largest."
+  },
+  {
+    "function": "operator_norm",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/operator_norm.html",
+    "summary": "Gives the largest size that a matrix can stretch anything by."
+  },
+  {
+    "function": "pauli_channel_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/pauli_channel_diamond.html",
+    "summary": "Tells you how far apart two Pauli channels are."
+  },
+  {
+    "function": "pauli_channel_discrimination",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/pauli_channel_discrimination.html",
+    "summary": "Gives the best chance to tell two Pauli channels apart, with your first guess as the prior."
+  },
+  {
+    "function": "pauli_diagonal_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/pauli_diagonal_diamond.html",
+    "summary": "Gives the exact diamond norm of a channel built from Pauli operations with weights."
+  },
+  {
+    "function": "pauli_transfer_matrix",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/pauli_transfer_matrix.html",
+    "summary": "Gives the full Pauli transfer matrix of a one- or two-qubit channel: how the channel changes each Pauli operation."
+  },
+  {
+    "function": "pauli_twirl",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/pauli_twirl.html",
+    "summary": "Turns a channel into the Pauli channel that has the same average error."
+  },
+  {
+    "function": "process_fidelity",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/process_fidelity.html",
+    "summary": "Tells you how close a channel is to doing nothing, in the process (entanglement) form."
+  },
+  {
+    "function": "psd_sqrt",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/psd_sqrt.html",
+    "summary": "Finds the square root of a matrix that has no negative eigenvalue."
+  },
+  {
+    "function": "qubit_ptm_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/qubit_ptm_diamond.html",
+    "summary": "Tells you how far apart two one-qubit Pauli channels are, when you give them as three diagonal numbers each."
+  },
+  {
+    "function": "qubit_ptm_discrimination",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/qubit_ptm_discrimination.html",
+    "summary": "Gives the best chance to tell two one-qubit Pauli channels apart when you hold them as transfer diagonals, with your first guess as the prior."
+  },
+  {
+    "function": "schatten_norm",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/schatten_norm.html",
+    "summary": "Gives a family of sizes of a Hermitian matrix, set by a number p of 1 or more."
+  },
+  {
+    "function": "state_fidelity",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/state_fidelity.html",
+    "summary": "Tells you how close two quantum states are, as a number from 0 to 1 (squared form)."
+  },
+  {
+    "function": "trace_norm",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/trace_norm.html",
+    "summary": "Gives the total size of a matrix: it adds the absolute values of all eigenvalues."
+  },
+  {
+    "function": "unitarity",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitarity.html",
+    "summary": "Tells you how unitary a one- or two-qubit channel is, as a number up to 1."
+  },
+  {
+    "function": "unitary_diamond_copies_from_phases",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_diamond_copies_from_phases.html",
+    "summary": "Gives the distance of two perfect gates when you may use the gate several times in parallel (copies)."
+  },
+  {
+    "function": "unitary_diamond_from_phases",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_diamond_from_phases.html",
+    "summary": "Tells you how far apart two perfect gates are, when you know the angles of the gate \"ratio\"."
+  },
+  {
+    "function": "unitary_diamond_qubit",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_diamond_qubit.html",
+    "summary": "Tells you how far apart two one-qubit gates are, from their matrices."
+  },
+  {
+    "function": "unitary_discrimination_copies_from_phases",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_discrimination_copies_from_phases.html",
+    "summary": "Gives the best chance to guess which of two perfect gates you hold when you may use the gate several times in parallel (copies)."
+  },
+  {
+    "function": "unitary_discrimination_from_phases",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_discrimination_from_phases.html",
+    "summary": "Tells you the best chance to guess which of two perfect gates you hold, when you know the angles of the gate \"ratio\"."
+  },
+  {
+    "function": "unitary_discrimination_qubit",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/unitary_discrimination_qubit.html",
+    "summary": "Tells you the best chance to guess which of two one-qubit gates you hold."
+  },
+  {
+    "function": "weyl_channel_choi",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/weyl_channel_choi.html",
+    "summary": "Gives the Choi matrix of a Weyl channel for dimension 1 to 4."
+  },
+  {
+    "function": "weyl_channel_diamond",
+    "group": "Science",
+    "library": "diamond",
+    "page": "diamond/fn/weyl_channel_diamond.html",
+    "summary": "Tells you how far apart two Weyl channels are, for any dimension d."
+  }
+]

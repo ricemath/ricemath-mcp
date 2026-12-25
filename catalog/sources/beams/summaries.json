@@ -1,0 +1,331 @@
+[
+  {
+    "function": "cantilever_end_couple",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/cantilever_end_couple.html",
+    "summary": "A cantilever (fixed at x = 0, free at x = length) with a couple at the free end."
+  },
+  {
+    "function": "cantilever_partial_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/cantilever_partial_uniform.html",
+    "summary": "A cantilever (fixed at x = 0, free at x = length) with a partial uniform load, and with a triangular load."
+  },
+  {
+    "function": "cantilever_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/cantilever_point.html",
+    "summary": "A cantilever (fixed at x = 0, free at x = length) with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "cantilever_triangular",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/cantilever_triangular.html",
+    "summary": "A cantilever (fixed at x = 0, free at x = length) with a partial uniform load, and with a triangular load."
+  },
+  {
+    "function": "cantilever_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/cantilever_uniform.html",
+    "summary": "A cantilever (fixed at x = 0, free at x = length) with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "continuous_at",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/continuous_at.html",
+    "summary": "A continuous beam of N spans on simple supports by the three-moment equation, with a uniform load and one point force in each span."
+  },
+  {
+    "function": "continuous_extremes",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/continuous_extremes.html",
+    "summary": "The largest moment and the largest deflection of each span of a continuous beam, by the bounded search of design point B8 on the sum of the simple-span respo..."
+  },
+  {
+    "function": "continuous_span_ends",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/continuous_span_ends.html",
+    "summary": "A continuous beam of N spans on simple supports by the three-moment equation, with a uniform load and one point force in each span."
+  },
+  {
+    "function": "fixed_partial_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/fixed_partial_uniform.html",
+    "summary": "Uniform load on part of a span fixed at both ends."
+  },
+  {
+    "function": "fixed_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/fixed_point.html",
+    "summary": "A span that is fixed at each end, with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "fixed_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/fixed_uniform.html",
+    "summary": "A span that is fixed at each end, with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "influence_deflection",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_deflection.html",
+    "summary": "Influence value of upward deflection (S6) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "influence_deflection_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_deflection_propagate.html",
+    "summary": "Influence value of upward deflection (S6) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "influence_deflection_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_deflection_u.html",
+    "summary": "Influence value of upward deflection (S6) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "influence_moment",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_moment.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_moment_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_moment_propagate.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_moment_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_moment_u.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_a",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_a.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_a_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_a_propagate.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_a_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_a_u.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_b",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_b.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_b_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_b_propagate.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_reaction_b_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_reaction_b_u.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_shear",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_shear.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_shear_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_shear_propagate.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_shear_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_shear_u.html",
+    "summary": "Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force."
+  },
+  {
+    "function": "influence_slope",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_slope.html",
+    "summary": "Influence value of counterclockwise slope (S7) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "influence_slope_propagate",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_slope_propagate.html",
+    "summary": "Influence value of counterclockwise slope (S7) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "influence_slope_u",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/influence_slope_u.html",
+    "summary": "Influence value of counterclockwise slope (S7) at a simple-span section for a unit downward force."
+  },
+  {
+    "function": "loaded_beam",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/loaded_beam.html",
+    "summary": "The superposition engine: a caller slice of loads on one span with a named support pair, evaluated with singularity functions."
+  },
+  {
+    "function": "loaded_beam_supports",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/loaded_beam_supports.html",
+    "summary": "The superposition engine: a caller slice of loads on one span with a named support pair, evaluated with singularity functions."
+  },
+  {
+    "function": "moving_max_moment",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/moving_max_moment.html",
+    "summary": "Moving loads on a simply supported span: the largest moment at a given section and the absolute largest moment of the span, for a train of axle loads."
+  },
+  {
+    "function": "moving_max_moment_at",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/moving_max_moment_at.html",
+    "summary": "Moving loads on a simply supported span: the largest moment at a given section and the absolute largest moment of the span, for a train of axle loads."
+  },
+  {
+    "function": "overhang_both_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/overhang_both_point.html",
+    "summary": "Point force on a span with a free overhang at each end."
+  },
+  {
+    "function": "overhang_both_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/overhang_both_uniform.html",
+    "summary": "Uniform load on a span with a free overhang at each end."
+  },
+  {
+    "function": "overhang_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/overhang_point.html",
+    "summary": "A span with one overhang (supports at x = 0 and x = span, free end at x = span + overhang) with a point force at the free end, and with a uniform load on the..."
+  },
+  {
+    "function": "overhang_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/overhang_uniform.html",
+    "summary": "A span with one overhang (supports at x = 0 and x = span, free end at x = span + overhang) with a point force at the free end, and with a uniform load on the..."
+  },
+  {
+    "function": "propped_partial_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/propped_partial_uniform.html",
+    "summary": "Partial uniform load on a propped cantilever."
+  },
+  {
+    "function": "propped_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/propped_point.html",
+    "summary": "A propped cantilever (fixed at x = 0, simple support at x = span) with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "propped_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/propped_uniform.html",
+    "summary": "A propped cantilever (fixed at x = 0, simple support at x = span) with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "search_extremes",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/search_extremes.html",
+    "summary": "The bounded search for the largest moment and the largest deflection of any beam type."
+  },
+  {
+    "function": "simple_couple",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_couple.html",
+    "summary": "A simply supported span with an applied couple at any position, and with end moments."
+  },
+  {
+    "function": "simple_end_moments",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_end_moments.html",
+    "summary": "A simply supported span with an applied couple at any position, and with end moments."
+  },
+  {
+    "function": "simple_partial_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_partial_uniform.html",
+    "summary": "A simply supported span with a partial uniform load, and with a triangular load."
+  },
+  {
+    "function": "simple_point",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_point.html",
+    "summary": "A simply supported span with a point force at any position, and with a full uniform load."
+  },
+  {
+    "function": "simple_triangular",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_triangular.html",
+    "summary": "A simply supported span with a partial uniform load, and with a triangular load."
+  },
+  {
+    "function": "simple_uniform",
+    "group": "Engineering",
+    "library": "beams",
+    "page": "beams/fn/simple_uniform.html",
+    "summary": "A simply supported span with a point force at any position, and with a full uniform load."
+  }
+]

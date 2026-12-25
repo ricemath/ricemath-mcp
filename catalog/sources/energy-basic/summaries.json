@@ -1,0 +1,422 @@
+[
+  {
+    "function": "ach_from_constant_injection",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/ach_from_constant_injection.html",
+    "summary": "Returns the air change rate from a constant tracer injection at steady state, per unit of the time in rate (per hour when rate is a volume per hour)."
+  },
+  {
+    "function": "ach_from_decay",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/ach_from_decay.html",
+    "summary": "Returns the air change rate from two readings of a decaying tracer gas, per unit of dt."
+  },
+  {
+    "function": "ach_from_decay_series",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/ach_from_decay_series.html",
+    "summary": "Returns the air change rate from a decay series, per unit of the time of times."
+  },
+  {
+    "function": "air_changes_per_hour",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/air_changes_per_hour.html",
+    "summary": "Tells you how many times the air of a building is replaced in one hour, when you know the air flow and the volume."
+  },
+  {
+    "function": "balance_point",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/balance_point.html",
+    "summary": "Tells you the outside temperature below which a building needs heat."
+  },
+  {
+    "function": "bin_energy",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/bin_energy.html",
+    "summary": "Heating energy from temperature bins, sum(hours ua max(balance - t, 0) / efficiency)."
+  },
+  {
+    "function": "cdd_double_sine",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_double_sine.html",
+    "summary": "Tells you how many cooling degree days one day gives, when you also know the lowest temperature of the next day."
+  },
+  {
+    "function": "cdd_double_sine_horizontal",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_double_sine_horizontal.html",
+    "summary": "Mean of horizontal cutoffs for (tmin, tmax) and (tminnext, tmax)."
+  },
+  {
+    "function": "cdd_double_sine_vertical",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_double_sine_vertical.html",
+    "summary": "Mean of vertical cutoffs for (tmin, tmax) and (tminnext, tmax)."
+  },
+  {
+    "function": "cdd_double_triangle",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_double_triangle.html",
+    "summary": "Cooling degree days for the two half days of [hdddoubletriangle]."
+  },
+  {
+    "function": "cdd_hourly",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_hourly.html",
+    "summary": "Tells you how many cooling degree days a list of hourly temperatures gives."
+  },
+  {
+    "function": "cdd_mean",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_mean.html",
+    "summary": "Tells you how many cooling degree days one day gives, when you know the lowest and the highest temperature of the day."
+  },
+  {
+    "function": "cdd_met_office",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_met_office.html",
+    "summary": "Tells you how many cooling degree days one day gives, also when the temperature crosses the base during the day."
+  },
+  {
+    "function": "cdd_monthly_erbs",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_monthly_erbs.html",
+    "summary": "Tells you how many cooling degree days a month gives, when you know only the mean temperature of the month and how much the daily means vary."
+  },
+  {
+    "function": "cdd_monthly_hitchin",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_monthly_hitchin.html",
+    "summary": "Monthly cooling degree days of Hitchin, using x = tmean - base."
+  },
+  {
+    "function": "cdd_single_sine",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_single_sine.html",
+    "summary": "Tells you how many cooling degree days one day gives, when you assume that the temperature moves up and down like a smooth wave."
+  },
+  {
+    "function": "cdd_single_sine_horizontal",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_single_sine_horizontal.html",
+    "summary": "Cooling degree days with the temperature capped at upper (horizontal cutoff)."
+  },
+  {
+    "function": "cdd_single_sine_vertical",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_single_sine_vertical.html",
+    "summary": "Cooling degree days with no contribution while temperature exceeds upper."
+  },
+  {
+    "function": "cdd_single_triangle",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/cdd_single_triangle.html",
+    "summary": "Cooling degree days for the linear profile of [hddsingletriangle]."
+  },
+  {
+    "function": "degree_day_energy",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/degree_day_energy.html",
+    "summary": "Tells you how much energy a building needs over a period, when you know its heat loss coefficient and the degree days of the period."
+  },
+  {
+    "function": "degree_day_regression",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/degree_day_regression.html",
+    "summary": "The least-squares line of energy against the degree days at a given base temperature."
+  },
+  {
+    "function": "degree_day_sum",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/degree_day_sum.html",
+    "summary": "Tells you the total degree days of many days, when you know the lowest and the highest temperature of each day."
+  },
+  {
+    "function": "degree_days_from_bins",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/degree_days_from_bins.html",
+    "summary": "Degree days from representative bin temperatures and hours."
+  },
+  {
+    "function": "degree_days_hitchin_months",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/degree_days_hitchin_months.html",
+    "summary": "Sum Hitchin degree days left to right over [tmean, days] pairs."
+  },
+  {
+    "function": "enhanced_flow",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/enhanced_flow.html",
+    "summary": "Tells you the air flow that leaks into a building, when you know its flow coefficient and exponent."
+  },
+  {
+    "function": "hdd_double_sine",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_double_sine.html",
+    "summary": "Tells you how many heating degree days one day gives, when you also know the lowest temperature of the next day."
+  },
+  {
+    "function": "hdd_double_triangle",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_double_triangle.html",
+    "summary": "Heating degree days averaged over two linear half days with a shared maximum."
+  },
+  {
+    "function": "hdd_hourly",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_hourly.html",
+    "summary": "Tells you how many heating degree days a list of hourly temperatures gives."
+  },
+  {
+    "function": "hdd_mean",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_mean.html",
+    "summary": "Tells you how many heating degree days one day gives, when you know the lowest and the highest temperature of the day."
+  },
+  {
+    "function": "hdd_met_office",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_met_office.html",
+    "summary": "Tells you how many heating degree days one day gives, also when the temperature crosses the base during the day."
+  },
+  {
+    "function": "hdd_monthly_erbs",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_monthly_erbs.html",
+    "summary": "Tells you how many heating degree days a month gives, when you know only the mean temperature of the month and how much the daily means vary."
+  },
+  {
+    "function": "hdd_monthly_hitchin",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_monthly_hitchin.html",
+    "summary": "Monthly heating degree days of Hitchin: days x / (1 - exp(-kx)), where x = base - tmean; at zero the limit is days/k."
+  },
+  {
+    "function": "hdd_single_sine",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_single_sine.html",
+    "summary": "Tells you how many heating degree days one day gives, when you assume that the temperature moves up and down like a smooth wave."
+  },
+  {
+    "function": "hdd_single_triangle",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/hdd_single_triangle.html",
+    "summary": "Heating degree days for a linear rise from tmin to tmax and linear fall."
+  },
+  {
+    "function": "leakage_area",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/leakage_area.html",
+    "summary": "Tells you the size of one hole that leaks as much air as all the gaps of a building, when you know the coefficient and exponent of the building."
+  },
+  {
+    "function": "neutral_level",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/neutral_level.html",
+    "summary": "Neutral pressure height for a single zone with openings [z, c, n]."
+  },
+  {
+    "function": "power_law_fit",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/power_law_fit.html",
+    "summary": "the fit of the power law q = c dp^n to the points of a blower-door test by least squares in the logarithms"
+  },
+  {
+    "function": "power_law_flow",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/power_law_flow.html",
+    "summary": "Tells you how much air flows through the leaks of a building at a given pressure difference."
+  },
+  {
+    "function": "rc1_heat_for_setpoint",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_heat_for_setpoint.html",
+    "summary": "Tells you how much heat you must add during one step to bring a room to a wanted temperature at the end of the step."
+  },
+  {
+    "function": "rc1_heat_for_setpoints",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_heat_for_setpoints.html",
+    "summary": "Calculate heat series that reach each requested end temperature."
+  },
+  {
+    "function": "rc1_simulate",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_simulate.html",
+    "summary": "Simulate 1R1C over equal-length outside-temperature and heat-input slices."
+  },
+  {
+    "function": "rc1_steady",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_steady.html",
+    "summary": "Tells you the temperature that a room reaches in the end, when the outside temperature and the heat input stay the same."
+  },
+  {
+    "function": "rc1_step",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_step.html",
+    "summary": "Tells you the temperature of a room after some time, when the outside temperature and the heat input stay the same."
+  },
+  {
+    "function": "rc1_time_constant",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/rc1_time_constant.html",
+    "summary": "Tells you how fast a room or a wall reacts to a change in outside temperature."
+  },
+  {
+    "function": "sherman_grimsrud_flow",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/sherman_grimsrud_flow.html",
+    "summary": "Tells you the air flow that leaks into a building, when you know its effective leakage area, the indoor-outdoor temperature difference and the wind speed."
+  },
+  {
+    "function": "stack_flows",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/stack_flows.html",
+    "summary": "Per-opening stack flows, outward positive, and total inflow (positive magnitude)."
+  },
+  {
+    "function": "stack_pressure",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/stack_pressure.html",
+    "summary": "Tells you the pressure that warm air makes when it rises in a building."
+  },
+  {
+    "function": "superpose_flows",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/superpose_flows.html",
+    "summary": "Tells you the total air flow when the stack effect and the wind work together."
+  },
+  {
+    "function": "temperature_bins",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/temperature_bins.html",
+    "summary": "Adds hourly sample counts to temperature bins."
+  },
+  {
+    "function": "two_node_simulate",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/two_node_simulate.html",
+    "summary": "exact two-node simulation over input slices with caller-provided output"
+  },
+  {
+    "function": "two_node_steady",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/two_node_steady.html",
+    "summary": "Tells you the final temperatures of the air and of the mass in a room, when the outside temperature and the heat inputs stay the same."
+  },
+  {
+    "function": "two_node_step",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/two_node_step.html",
+    "summary": "Tells you the temperatures of the air and of the mass after some time, when the outside temperature and the heat inputs stay the same."
+  },
+  {
+    "function": "two_node_time_constants",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/two_node_time_constants.html",
+    "summary": "Tells you how fast a two-node model reacts."
+  },
+  {
+    "function": "ua_from_energy",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/ua_from_energy.html",
+    "summary": "Tells you the heat loss coefficient of a building, when you know the energy that it used and the degree days of the same period."
+  },
+  {
+    "function": "variable_base_fit",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/variable_base_fit.html",
+    "summary": "The base temperature with the best fit of energy against degree days (variable base)."
+  },
+  {
+    "function": "wind_pressure",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/wind_pressure.html",
+    "summary": "Tells you the pressure that wind puts on a wall."
+  },
+  {
+    "function": "wind_pressure_at_height",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/wind_pressure_at_height.html",
+    "summary": "Wind pressure at height z using the power-law speed profile."
+  },
+  {
+    "function": "wind_speed_log_law",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/wind_speed_log_law.html",
+    "summary": "Wind speed at height z using the logarithmic profile."
+  },
+  {
+    "function": "wind_speed_power_law",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/wind_speed_power_law.html",
+    "summary": "Wind speed at height z using the power law speedref (z / zref)^alpha."
+  },
+  {
+    "function": "wind_speed_site",
+    "group": "Engineering",
+    "library": "energy-basic",
+    "page": "energybasic/fn/wind_speed_site.html",
+    "summary": "Transfer a met-station wind speed to a site using two power-law profiles."
+  }
+]

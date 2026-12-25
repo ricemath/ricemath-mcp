@@ -1,0 +1,639 @@
+[
+  {
+    "function": "adiabatic_lapse_rate_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/adiabatic_lapse_rate_ice.html",
+    "summary": "Adiabatic lapse rate of ice Ih, -gtp/gtt, in K/Pa."
+  },
+  {
+    "function": "alpha",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/alpha.html",
+    "summary": "Tells you how much the water expands when its Conservative Temperature rises."
+  },
+  {
+    "function": "alpha_on_beta",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/alpha_on_beta.html",
+    "summary": "The ratio [alpha] / [beta] from (sa, ct, p), in (g/kg)/K."
+  },
+  {
+    "function": "alpha_wrt_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/alpha_wrt_t.html",
+    "summary": "Tells you how much the water expands when it gets warmer."
+  },
+  {
+    "function": "alpha_wrt_t_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/alpha_wrt_t_ice.html",
+    "summary": "The thermal expansion coefficient of ice Ih with respect to in-situ temperature, gtp / gp."
+  },
+  {
+    "function": "beta",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/beta.html",
+    "summary": "Tells you how much the water shrinks when you add salt and keep Conservative Temperature constant."
+  },
+  {
+    "function": "beta_const_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/beta_const_t.html",
+    "summary": "Tells you how much the water shrinks when you add salt."
+  },
+  {
+    "function": "chem_potential_relative_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/chem_potential_relative_t.html",
+    "summary": "Tells you the chemical potential of the salt relative to the water."
+  },
+  {
+    "function": "chem_potential_water_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/chem_potential_water_ice.html",
+    "summary": "Chemical potential of water in ice Ih, g, in J/kg."
+  },
+  {
+    "function": "chem_potential_water_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/chem_potential_water_t.html",
+    "summary": "Tells you the chemical potential of the water itself in seawater."
+  },
+  {
+    "function": "cp_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/cp_ice.html",
+    "summary": "The isobaric heat capacity of ice Ih, -(T0 + t) gtt."
+  },
+  {
+    "function": "cp_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/cp_t.html",
+    "summary": "Tells you how much heat 1 kg of water takes in to warm up by 1 degree at a constant pressure."
+  },
+  {
+    "function": "ct_first_derivatives",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_first_derivatives.html",
+    "summary": "First CT derivatives [CTSA, CTpt] at zero sea pressure."
+  },
+  {
+    "function": "ct_first_derivatives_wrt_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_first_derivatives_wrt_t.html",
+    "summary": "First CT derivatives [CTSA, CTt, CTp] from in-situ temperature."
+  },
+  {
+    "function": "ct_freezing",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_freezing.html",
+    "summary": "Tells you the freezing point of seawater as a Conservative Temperature."
+  },
+  {
+    "function": "ct_freezing_air",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_freezing_air.html",
+    "summary": "The same freezing point as a Conservative Temperature."
+  },
+  {
+    "function": "ct_freezing_first_derivatives",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_freezing_first_derivatives.html",
+    "summary": "CT freezing sensitivities [dCT/dSA, dCT/dp], per (g/kg) and per Pa."
+  },
+  {
+    "function": "ct_from_enthalpy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_from_enthalpy.html",
+    "summary": "Conservative Temperature from specific enthalpy, using the exact Gibbs route."
+  },
+  {
+    "function": "ct_from_entropy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_from_entropy.html",
+    "summary": "Conservative Temperature ctfrompt(sa, ptfromentropy(sa, entropy)), degrees C."
+  },
+  {
+    "function": "ct_from_pt",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_from_pt.html",
+    "summary": "Changes potential temperature into Conservative Temperature."
+  },
+  {
+    "function": "ct_from_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_from_t.html",
+    "summary": "Changes the temperature that you measure into Conservative Temperature."
+  },
+  {
+    "function": "ct_maxdensity",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/ct_maxdensity.html",
+    "summary": "Conservative Temperature of maximum density in the interval [-5, 10], in degrees C."
+  },
+  {
+    "function": "dilution_coefficient_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/dilution_coefficient_t.html",
+    "summary": "Tells you how the chemical potential of the water changes when you add salt."
+  },
+  {
+    "function": "dynamic_enthalpy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/dynamic_enthalpy.html",
+    "summary": "Dynamic enthalpy, enthalpy - CP0 CT, in J/kg."
+  },
+  {
+    "function": "enthalpy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/enthalpy.html",
+    "summary": "Specific enthalpy from (sa, ct, p), in J/kg."
+  },
+  {
+    "function": "enthalpy_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/enthalpy_ice.html",
+    "summary": "The specific enthalpy of ice Ih, g - (T0 + t) gt."
+  },
+  {
+    "function": "enthalpy_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/enthalpy_t.html",
+    "summary": "Tells you the heat content of the water at its pressure."
+  },
+  {
+    "function": "entropy_from_ct",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/entropy_from_ct.html",
+    "summary": "Specific entropy entropyfrompt(sa, ptfromct(sa, ct)), J/(kg K)."
+  },
+  {
+    "function": "entropy_from_pt",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/entropy_from_pt.html",
+    "summary": "Specific entropy -gt(sa, pt, 0), J/(kg K), from potential temperature."
+  },
+  {
+    "function": "entropy_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/entropy_ice.html",
+    "summary": "The specific entropy of ice Ih, -gt."
+  },
+  {
+    "function": "entropy_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/entropy_t.html",
+    "summary": "Tells you the entropy of the water."
+  },
+  {
+    "function": "gibbs",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/gibbs.html",
+    "summary": "the specific Gibbs energy of seawater of TEOS-10 and its derivatives up to the second order (per g/kg, K, Pa)"
+  },
+  {
+    "function": "gibbs_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/gibbs_ice.html",
+    "summary": "Gives the Gibbs energy of ice, or one of its rates of change."
+  },
+  {
+    "function": "grav",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/grav.html",
+    "summary": "Gravity from latitude and height, in m/s^2."
+  },
+  {
+    "function": "helmholtz_energy_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/helmholtz_energy_ice.html",
+    "summary": "Specific Helmholtz energy of ice Ih, g - (P0 + DBARTOPA p) gp, in J/kg."
+  },
+  {
+    "function": "internal_energy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/internal_energy.html",
+    "summary": "Specific internal energy from (sa, ct, p), in J/kg."
+  },
+  {
+    "function": "internal_energy_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/internal_energy_ice.html",
+    "summary": "The specific internal energy of ice Ih, h - (P0 + 10^4 p) gp."
+  },
+  {
+    "function": "internal_energy_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/internal_energy_t.html",
+    "summary": "Tells you the energy that is stored inside the water, without the work of the pressure."
+  },
+  {
+    "function": "kappa",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/kappa.html",
+    "summary": "Isentropic compressibility from (sa, ct, p), in 1/Pa."
+  },
+  {
+    "function": "kappa_const_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/kappa_const_t.html",
+    "summary": "Tells you how much the water shrinks when you squeeze it at a constant temperature."
+  },
+  {
+    "function": "kappa_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/kappa_ice.html",
+    "summary": "Isentropic compressibility of ice Ih, (gtp² - gtt gpp)/(gp gtt), in 1/Pa."
+  },
+  {
+    "function": "kappa_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/kappa_t.html",
+    "summary": "Tells you how much the water shrinks when you squeeze it fast, so that no heat flows in or out."
+  },
+  {
+    "function": "kappa_t_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/kappa_t_ice.html",
+    "summary": "The isothermal compressibility of ice Ih, -gpp / gp."
+  },
+  {
+    "function": "latentheat_melting",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/latentheat_melting.html",
+    "summary": "Latent heat of melting of ice into seawater at the freezing state, J/kg."
+  },
+  {
+    "function": "melting_ice_equilibrium_sa_ct_ratio",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/melting_ice_equilibrium_sa_ct_ratio.html",
+    "summary": "The ratio dSA/dCT of melting ice at the freezing state of (sa, p), g/kg per degree C."
+  },
+  {
+    "function": "melting_ice_into_seawater",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/melting_ice_into_seawater.html",
+    "summary": "Final (SA, CT) after ice of mass fraction wih melts into seawater (sa, ct) at p."
+  },
+  {
+    "function": "melting_ice_sa_ct_ratio",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/melting_ice_sa_ct_ratio.html",
+    "summary": "Ratio dSA/dCT of seawater that takes in melting ice, in g/kg per degree C."
+  },
+  {
+    "function": "n_squared",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/n_squared.html",
+    "summary": "Tells you how stable the layering of the water is between two measurements."
+  },
+  {
+    "function": "n_squared_profile",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/n_squared_profile.html",
+    "summary": "Gives the stability for a whole column of measurements in one call."
+  },
+  {
+    "function": "pot_enthalpy_from_pt",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pot_enthalpy_from_pt.html",
+    "summary": "Tells you the heat content of water at the sea surface, from its potential temperature."
+  },
+  {
+    "function": "pot_enthalpy_ice_freezing",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pot_enthalpy_ice_freezing.html",
+    "summary": "Potential enthalpy of ice at air-free seawater freezing, J/kg."
+  },
+  {
+    "function": "pressure_coefficient_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pressure_coefficient_ice.html",
+    "summary": "Pressure coefficient of ice Ih, -gtp/gpp, in Pa/K."
+  },
+  {
+    "function": "pressure_freezing_ct",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pressure_freezing_ct.html",
+    "summary": "Sea pressure at air-free CT freezing, dbar."
+  },
+  {
+    "function": "pt0_from_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt0_from_t.html",
+    "summary": "Tells you what temperature a water parcel would have at the sea surface."
+  },
+  {
+    "function": "pt0_from_t_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt0_from_t_ice.html",
+    "summary": "The potential temperature of ice Ih at the sea pressure 0: the root x of gt(x, 0) = gt(t, p), by Newton steps from t."
+  },
+  {
+    "function": "pt_first_derivatives",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt_first_derivatives.html",
+    "summary": "First potential-temperature derivatives [ptSA, ptCT] at fixed CT or SA."
+  },
+  {
+    "function": "pt_from_ct",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt_from_ct.html",
+    "summary": "Changes Conservative Temperature into potential temperature."
+  },
+  {
+    "function": "pt_from_entropy",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt_from_entropy.html",
+    "summary": "Potential temperature at sea pressure zero from specific entropy, degrees C."
+  },
+  {
+    "function": "pt_from_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt_from_t.html",
+    "summary": "Tells you what temperature a water parcel would have if you moved it, without heat exchange, to another pressure."
+  },
+  {
+    "function": "pt_from_t_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/pt_from_t_ice.html",
+    "summary": "Potential temperature of ice Ih at pref, in degrees C."
+  },
+  {
+    "function": "rho",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/rho.html",
+    "summary": "Tells you the density of seawater: how many kilograms one cubic metre weighs."
+  },
+  {
+    "function": "rho_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/rho_ice.html",
+    "summary": "Tells you the density of ice."
+  },
+  {
+    "function": "rho_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/rho_t.html",
+    "summary": "Tells you the density of seawater: how many kilograms one cubic metre weighs."
+  },
+  {
+    "function": "sa_freezing_from_ct",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sa_freezing_from_ct.html",
+    "summary": "Absolute Salinity at air-free CT freezing, g/kg."
+  },
+  {
+    "function": "sa_freezing_from_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sa_freezing_from_t.html",
+    "summary": "Absolute Salinity of seawater at its freezing point t and sea pressure p, g/kg."
+  },
+  {
+    "function": "sa_from_rho",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sa_from_rho.html",
+    "summary": "Absolute Salinity from density, Conservative Temperature and pressure, in g/kg."
+  },
+  {
+    "function": "sa_from_sp",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sa_from_sp.html",
+    "summary": "Changes the salinity that an instrument reports into Absolute Salinity, when you know the local anomaly."
+  },
+  {
+    "function": "sigma0",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sigma0.html",
+    "summary": "Tells you the density that the water would have at the surface, minus 1000 kg/m^3."
+  },
+  {
+    "function": "sigma1",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sigma1.html",
+    "summary": "Potential density anomaly rho(sa, ct, 1000) - 1000, in kg/m^3."
+  },
+  {
+    "function": "sigma2",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sigma2.html",
+    "summary": "Potential density anomaly rho(sa, ct, 2000) - 1000, in kg/m^3."
+  },
+  {
+    "function": "sigma3",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sigma3.html",
+    "summary": "Potential density anomaly rho(sa, ct, 3000) - 1000, in kg/m^3."
+  },
+  {
+    "function": "sigma4",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sigma4.html",
+    "summary": "Potential density anomaly rho(sa, ct, 4000) - 1000, in kg/m^3."
+  },
+  {
+    "function": "sound_speed",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sound_speed.html",
+    "summary": "Tells you how fast sound travels in the water."
+  },
+  {
+    "function": "sound_speed_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sound_speed_ice.html",
+    "summary": "Sound speed of ice Ih, gp sqrt(gtt/(gtp² - gtt gpp)), in m/s."
+  },
+  {
+    "function": "sound_speed_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sound_speed_t.html",
+    "summary": "Tells you how fast sound travels in the water."
+  },
+  {
+    "function": "sp_from_sa",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sp_from_sa.html",
+    "summary": "Changes Absolute Salinity into the salinity that an instrument reports, when you know the local anomaly."
+  },
+  {
+    "function": "sp_from_sr",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sp_from_sr.html",
+    "summary": "Changes Reference Salinity back into the salinity that an instrument reports."
+  },
+  {
+    "function": "specvol",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/specvol.html",
+    "summary": "Tells you how many cubic metres one kilogram of seawater fills."
+  },
+  {
+    "function": "specvol_anom_standard",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/specvol_anom_standard.html",
+    "summary": "Specific volume relative to Standard Ocean salinity at CT = 0, in m^3/kg."
+  },
+  {
+    "function": "specvol_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/specvol_ice.html",
+    "summary": "The specific volume of ice Ih, gp."
+  },
+  {
+    "function": "specvol_t",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/specvol_t.html",
+    "summary": "Tells you how many cubic metres one kilogram of seawater fills."
+  },
+  {
+    "function": "sr_from_sp",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/sr_from_sp.html",
+    "summary": "Changes the salinity that an instrument reports into Reference Salinity, a value in g/kg."
+  },
+  {
+    "function": "stability_ratio",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/stability_ratio.html",
+    "summary": "Stability ratio Rrho of two bottles (no unit)."
+  },
+  {
+    "function": "t_freezing",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_freezing.html",
+    "summary": "Tells you the temperature at which seawater starts to freeze."
+  },
+  {
+    "function": "t_freezing_air",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_freezing_air.html",
+    "summary": "Tells you the freezing point of seawater that holds dissolved air."
+  },
+  {
+    "function": "t_freezing_dp",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_freezing_dp.html",
+    "summary": "Derivative of the freezing temperature with respect to sea pressure, K per Pa."
+  },
+  {
+    "function": "t_freezing_dsa",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_freezing_dsa.html",
+    "summary": "Derivative of the freezing temperature with respect to Absolute Salinity, K per (g/kg)."
+  },
+  {
+    "function": "t_from_ct",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_from_ct.html",
+    "summary": "Changes Conservative Temperature back into the temperature that a thermometer reads at a given depth."
+  },
+  {
+    "function": "t_from_pt0_ice",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/t_from_pt0_ice.html",
+    "summary": "In-situ ice temperature from potential temperature pt0 at zero sea pressure."
+  },
+  {
+    "function": "turner_angle",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/turner_angle.html",
+    "summary": "Turner angle of two bottles, in degrees."
+  },
+  {
+    "function": "turner_profile",
+    "group": "Science",
+    "library": "teos10",
+    "page": "teos10/fn/turner_profile.html",
+    "summary": "Turner angle (degrees) and stability ratio for each neighbour pair of a profile."
+  }
+]

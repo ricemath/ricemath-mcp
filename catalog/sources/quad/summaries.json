@@ -1,0 +1,198 @@
+[
+  {
+    "function": "adaptive_simpson",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/adaptive_simpson.html",
+    "summary": "Adaptive Simpson integration with a fixed stack of at most 50 levels."
+  },
+  {
+    "function": "cubature",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/cubature.html",
+    "summary": "Adaptive integration over a box of 2 to 8 dimensions with the pair of degree 7 and 5; the caller gives the memory for the boxes; infinite limits use a docume..."
+  },
+  {
+    "function": "epsilon_table",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/epsilon_table.html",
+    "summary": "The epsilon algorithm of Wynn in the form of QUADPACK dqelg: a table that extrapolates a sequence, with an error estimate."
+  },
+  {
+    "function": "exp_sinh",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/exp_sinh.html",
+    "summary": "Exp-sinh (double exponential) integration over a half-infinite range."
+  },
+  {
+    "function": "filon_cos",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/filon_cos.html",
+    "summary": "Adaptive Filon-type rule for the integral of f(x) cos(omega x) on a finite range."
+  },
+  {
+    "function": "filon_sin",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/filon_sin.html",
+    "summary": "Adaptive Filon-type rule for the integral of f(x) sin(omega x) on a finite range."
+  },
+  {
+    "function": "gauss_kronrod",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/gauss_kronrod.html",
+    "summary": "One QUADPACK Gauss-Kronrod pair (dqk15 to dqk61) on [a, b], with result, abserr, resabs and resasc."
+  },
+  {
+    "function": "gauss_legendre",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/gauss_legendre.html",
+    "summary": "The n-point Gauss-Legendre rule on [a, b] for the orders 1 to 20, 24, 32, 40, 48, 64, 96, 128."
+  },
+  {
+    "function": "genz_malik_box",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/genz_malik_box.html",
+    "summary": "One application of the pair of degree 7 and 5 on a finite box."
+  },
+  {
+    "function": "genz_malik_rule",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/genz_malik_rule.html",
+    "summary": "Weights and squared radii of the pair of degree 7 and 5 for dimension 2 to 8."
+  },
+  {
+    "function": "nested2",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/nested2.html",
+    "summary": "Nested integration in 2 dimensions with limits that are functions of the outer variable."
+  },
+  {
+    "function": "nested3",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/nested3.html",
+    "summary": "Nested integration in 3 dimensions with limits that are functions of the outer variables."
+  },
+  {
+    "function": "ooura_cos",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/ooura_cos.html",
+    "summary": "Double exponential rule of Ooura for the integral of f(x) cos(omega x) from 0 to infinity."
+  },
+  {
+    "function": "ooura_sin",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/ooura_sin.html",
+    "summary": "Double exponential rule of Ooura for the integral of f(x) sin(omega x) from 0 to infinity."
+  },
+  {
+    "function": "qag",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/qag.html",
+    "summary": "Global adaptive integration over a finite interval with a Gauss-Kronrod pair (QUADPACK dqag/dqage)."
+  },
+  {
+    "function": "qagi",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/qagi.html",
+    "summary": "Integration over an infinite or half-infinite range (QUADPACK dqagi/dqagie with dqk15i)."
+  },
+  {
+    "function": "qagp",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/qagp.html",
+    "summary": "Adaptive finite integration with supplied interior break points."
+  },
+  {
+    "function": "qags",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/qags.html",
+    "summary": "Global adaptive integration over a finite interval with the epsilon algorithm (QUADPACK dqags/dqagse, the routine of scipy.integrate.quad)."
+  },
+  {
+    "function": "romberg",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/romberg.html",
+    "summary": "Romberg integration: the trapezoid rule with 2^k intervals and Richardson extrapolation."
+  },
+  {
+    "function": "simpson",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/simpson.html",
+    "summary": "Simpson's rule for samples with even spacing dx (the rule of scipy.integrate.simpson)."
+  },
+  {
+    "function": "sinh_sinh",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/sinh_sinh.html",
+    "summary": "Sinh-sinh (double exponential) integration over the whole real line."
+  },
+  {
+    "function": "tanh_sinh",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/tanh_sinh.html",
+    "summary": "Tanh-sinh (double exponential) integration over a finite interval; end-point singularities are permitted."
+  },
+  {
+    "function": "tetrahedron_gauss",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/tetrahedron_gauss.html",
+    "summary": "Gauss-Legendre rule on a tetrahedron by the collapsed cube."
+  },
+  {
+    "function": "tetrahedron_sym2",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/tetrahedron_sym2.html",
+    "summary": "Symmetric rule of degree 2 on a tetrahedron."
+  },
+  {
+    "function": "trapezoid",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/trapezoid.html",
+    "summary": "The trapezoid rule for samples with even spacing dx."
+  },
+  {
+    "function": "trapezoid_x",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/trapezoid_x.html",
+    "summary": "The trapezoid rule for samples at the points x (uneven spacing)."
+  },
+  {
+    "function": "triangle_gauss",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/triangle_gauss.html",
+    "summary": "Gauss-Legendre rule on a triangle by the collapsed square."
+  },
+  {
+    "function": "triangle_sym2",
+    "group": "Math",
+    "library": "quad",
+    "page": "quad/fn/triangle_sym2.html",
+    "summary": "Symmetric rule of degree 2 on a triangle (edge midpoints)."
+  }
+]

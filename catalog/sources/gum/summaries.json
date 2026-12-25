@@ -1,0 +1,303 @@
+[
+  {
+    "function": "combined_standard_uncertainty",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/combined_standard_uncertainty.html",
+    "summary": "Tells you how uncertain a result is when you know how uncertain each input is and how much each input changes the result."
+  },
+  {
+    "function": "combined_standard_uncertainty_correlated",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/combined_standard_uncertainty_correlated.html",
+    "summary": "Tells you how uncertain a result is when some inputs are linked to each other."
+  },
+  {
+    "function": "combined_standard_uncertainty_covariance",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/combined_standard_uncertainty_covariance.html",
+    "summary": "Tells you how uncertain a result is when you know the covariance table of the inputs."
+  },
+  {
+    "function": "contribution_shares",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/contribution_shares.html",
+    "summary": "Writes the independent variance shares (a[i]/m)^2 / sum (a[j]/m)^2."
+  },
+  {
+    "function": "coverage_factor",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_factor.html",
+    "summary": "Tells you by which number to multiply the combined uncertainty to get a range that holds the true value with the chance you want."
+  },
+  {
+    "function": "coverage_factor_arcsine",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_factor_arcsine.html",
+    "summary": "Coverage factor sqrt(2) sin(pi p / 2) of a symmetric arcsine output."
+  },
+  {
+    "function": "coverage_factor_trapezoidal",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_factor_trapezoidal.html",
+    "summary": "Coverage factor of a symmetric trapezoid with unit base half-width."
+  },
+  {
+    "function": "coverage_probability",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_probability.html",
+    "summary": "Tells you how likely it is that the true value is inside a range of a given width."
+  },
+  {
+    "function": "coverage_probability_trapezoidal",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_probability_trapezoidal.html",
+    "summary": "Central coverage probability of a symmetric trapezoidal output."
+  },
+  {
+    "function": "coverage_region_factor",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_region_factor.html",
+    "summary": "The coverage factor k >= 0 of a hyperellipsoidal region with probability p for m outputs, so that P(chi2m <= k^2) = p."
+  },
+  {
+    "function": "coverage_region_probability",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/coverage_region_probability.html",
+    "summary": "The probability P(chi2m <= k^2) that a normal m-output vector lies in the hyperellipsoid of coverage factor k."
+  },
+  {
+    "function": "effective_degrees_of_freedom",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/effective_degrees_of_freedom.html",
+    "summary": "Tells you how much data supports the final uncertainty."
+  },
+  {
+    "function": "expanded_uncertainty",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/expanded_uncertainty.html",
+    "summary": "Tells you the wide range around your result that holds the true value with the chance you want."
+  },
+  {
+    "function": "gum_validation",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/gum_validation.html",
+    "summary": "Validate GUM coverage against Monte Carlo with a numerical tolerance"
+  },
+  {
+    "function": "mc_coverage_region_factor",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/mc_coverage_region_factor.html",
+    "summary": "Empirical hyperellipsoidal coverage factor, dimensionless."
+  },
+  {
+    "function": "mc_multivariate_summary",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/mc_multivariate_summary.html",
+    "summary": "Estimates and unbiased covariance of row-major Monte Carlo output trials."
+  },
+  {
+    "function": "mc_summary",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/mc_summary.html",
+    "summary": "the estimate, standard uncertainty, probabilistically symmetric and shortest coverage intervals of Monte Carlo model values"
+  },
+  {
+    "function": "mixed_derivatives",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/mixed_derivatives.html",
+    "summary": "the partial derivatives of a measurement model up to the third order in two inputs, by jets (truncated Taylor polynomials)"
+  },
+  {
+    "function": "monte_carlo_adaptive",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/monte_carlo_adaptive.html",
+    "summary": "Finds the uncertainty by trying batches of random inputs until the answer is stable."
+  },
+  {
+    "function": "monte_carlo_fixed",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/monte_carlo_fixed.html",
+    "summary": "Finds the uncertainty of a result by trying a fixed number of random inputs."
+  },
+  {
+    "function": "monte_carlo_fixed_correlated",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/monte_carlo_fixed_correlated.html",
+    "summary": "the propagation of correlated normal inputs (multivariate normal by a lower Cholesky factor of the covariance matrix) with a fixed number of trials"
+  },
+  {
+    "function": "normal_cdf",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/normal_cdf.html",
+    "summary": "Tells you how likely it is that a normal value is at or below a given number."
+  },
+  {
+    "function": "normal_quantile",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/normal_quantile.html",
+    "summary": "Tells you which value has a given share of the normal values below it."
+  },
+  {
+    "function": "output_correlation",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/output_correlation.html",
+    "summary": "Convert row-major m x m covariance to bitwise symmetric correlation."
+  },
+  {
+    "function": "output_covariance",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/output_covariance.html",
+    "summary": "Compute out = c v c^T in row-major order (c is m x n)."
+  },
+  {
+    "function": "relative_uncertainty_power_model",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/relative_uncertainty_power_model.html",
+    "summary": "Relative combined uncertainty sqrt(sum (p[i] u[i] / x[i])^2) of a power model."
+  },
+  {
+    "function": "sample",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/sample.html",
+    "summary": "Draws one random value from a distribution that you describe."
+  },
+  {
+    "function": "second_order_standard_uncertainty",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/second_order_standard_uncertainty.html",
+    "summary": "the combined standard uncertainty with the second-order terms of the GUM for uncorrelated normal inputs"
+  },
+  {
+    "function": "sensitivity_coefficients",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/sensitivity_coefficients.html",
+    "summary": "the value of a measurement model and its sensitivity coefficients by dual numbers (exact first derivatives)"
+  },
+  {
+    "function": "student_t_cdf",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/student_t_cdf.html",
+    "summary": "Tells you how likely it is that a Student t value is at or below a given number."
+  },
+  {
+    "function": "student_t_quantile",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/student_t_quantile.html",
+    "summary": "Tells you which Student t value has a given share of the values below it."
+  },
+  {
+    "function": "type_a_correlation",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_a_correlation.html",
+    "summary": "Dimensionless correlation of the means of paired observations."
+  },
+  {
+    "function": "type_a_covariance_of_means",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_a_covariance_of_means.html",
+    "summary": "Covariance of the means of paired observations, in the product of their units."
+  },
+  {
+    "function": "type_a_evaluation",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_a_evaluation.html",
+    "summary": "Evaluate repeated observations with compensated mean and squared-deviation sums."
+  },
+  {
+    "function": "type_b_arcsine",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_arcsine.html",
+    "summary": "Standard uncertainty of symmetric arcsine bounds: a / sqrt(2)."
+  },
+  {
+    "function": "type_b_curvilinear_trapezoidal",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_curvilinear_trapezoidal.html",
+    "summary": "Standard uncertainty for a rectangular density whose half-width is uniform in [a - d, a + d]: sqrt(a^2/3 + d^2/9)."
+  },
+  {
+    "function": "type_b_degrees_of_freedom",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_degrees_of_freedom.html",
+    "summary": "Tells you how many degrees of freedom to use for an uncertainty that does not come from repeated measurements."
+  },
+  {
+    "function": "type_b_rectangular",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_rectangular.html",
+    "summary": "Standard uncertainty of rectangular bounds: a / sqrt(3)."
+  },
+  {
+    "function": "type_b_trapezoidal",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_trapezoidal.html",
+    "summary": "Standard uncertainty of symmetric trapezoidal bounds: a sqrt((1 + beta^2)/6)."
+  },
+  {
+    "function": "type_b_triangular",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/type_b_triangular.html",
+    "summary": "Standard uncertainty of symmetric triangular bounds: a / sqrt(6)."
+  },
+  {
+    "function": "uncertainty_budget",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/uncertainty_budget.html",
+    "summary": "the complete GUM budget of a model: estimate, sensitivity coefficients, combined standard uncertainty, effective degrees of freedom, coverage factor, expande..."
+  },
+  {
+    "function": "uncertainty_contributions",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/uncertainty_contributions.html",
+    "summary": "Writes out[i] = |c[i]| u[i] and returns the combined standard uncertainty."
+  },
+  {
+    "function": "uniform_open",
+    "group": "Misc",
+    "library": "gum",
+    "page": "gum/fn/uniform_open.html",
+    "summary": "Turns random bits into a random number between 0 and 1."
+  }
+]

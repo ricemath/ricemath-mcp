@@ -1,0 +1,212 @@
+[
+  {
+    "function": "Angle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Angle.html",
+    "summary": "An angle with the corner at the origin."
+  },
+  {
+    "function": "Channel",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Channel.html",
+    "summary": "A channel: a web on the left and two flanges to the right."
+  },
+  {
+    "function": "Circle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Circle.html",
+    "summary": "A solid circle."
+  },
+  {
+    "function": "CircularSector",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/CircularSector.html",
+    "summary": "A solid or annular circular sector, symmetric about the vertical line through its centre, open upward."
+  },
+  {
+    "function": "CircularSegment",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/CircularSegment.html",
+    "summary": "A circular segment (between a horizontal chord and the arc above it)."
+  },
+  {
+    "function": "Composite",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Composite.html",
+    "summary": "The weighted sum of parts: a part is turned by angle about the origin of its own frame, then moved by (dx, dy); weight -1 is a hole, a modular ratio n is the..."
+  },
+  {
+    "function": "Ellipse",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Ellipse.html",
+    "summary": "A solid ellipse given by its full axes."
+  },
+  {
+    "function": "HollowCircle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/HollowCircle.html",
+    "summary": "A hollow circle (pipe): outer diameter and wall thickness."
+  },
+  {
+    "function": "HollowEllipse",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/HollowEllipse.html",
+    "summary": "An ellipse minus a concentric inner ellipse."
+  },
+  {
+    "function": "HollowRectangle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/HollowRectangle.html",
+    "summary": "A hollow rectangle with one wall thickness and sharp or rounded corners."
+  },
+  {
+    "function": "IShape",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/IShape.html",
+    "summary": "An I shape: two flanges and a web, all centred on one vertical line. Symmetric shapes may have four circular root fillets."
+  },
+  {
+    "function": "Rectangle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Rectangle.html",
+    "summary": "A solid rectangle."
+  },
+  {
+    "function": "RegularPolygon",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/RegularPolygon.html",
+    "summary": "A regular polygon with a horizontal bottom edge."
+  },
+  {
+    "function": "Semicircle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Semicircle.html",
+    "summary": "A semicircle with its flat side down."
+  },
+  {
+    "function": "Tee",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Tee.html",
+    "summary": "A tee: a flange on top and a stem down the middle."
+  },
+  {
+    "function": "Trapezoid",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Trapezoid.html",
+    "summary": "An isosceles trapezoid with horizontal parallel sides."
+  },
+  {
+    "function": "Triangle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/Triangle.html",
+    "summary": "A triangle with a horizontal base and an apex at a given offset."
+  },
+  {
+    "function": "ZShape",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/ZShape.html",
+    "summary": "A Z shape: bottom flange to the left, top flange to the right."
+  },
+  {
+    "function": "polygon",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/polygon.html",
+    "summary": "Area, centroid and second moments of a simple polygon by Green's theorem."
+  },
+  {
+    "function": "polygon_plastic",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/polygon_plastic.html",
+    "summary": "The equal-area lines and the plastic moduli of a simple polygon."
+  },
+  {
+    "function": "principal",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/principal.html",
+    "summary": "The principal moments and the angle of the first principal axis."
+  },
+  {
+    "function": "rotate",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/rotate.html",
+    "summary": "The moments about axes turned by an angle."
+  },
+  {
+    "function": "shift",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/shift.html",
+    "summary": "The parallel-axis rule. Rounding occurs at the shifted moment magnitude; subtracting a large parallel-axis term cannot recover centroidal bits lost during ad..."
+  },
+  {
+    "function": "torsion_circle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_circle.html",
+    "summary": "Torsion constant of a solid circle."
+  },
+  {
+    "function": "torsion_ellipse",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_ellipse.html",
+    "summary": "Torsion constant of a solid ellipse (full axes)."
+  },
+  {
+    "function": "torsion_equilateral_triangle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_equilateral_triangle.html",
+    "summary": "Torsion constant of an equilateral triangle."
+  },
+  {
+    "function": "torsion_hollow_circle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_hollow_circle.html",
+    "summary": "Torsion constant of a hollow circle."
+  },
+  {
+    "function": "torsion_rectangle",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_rectangle.html",
+    "summary": "Torsion constant of a solid rectangle by its exact series."
+  },
+  {
+    "function": "torsion_thin_wall_closed",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_thin_wall_closed.html",
+    "summary": "Torsion constant of a thin-walled closed tube by the Bredt formula (a thin-wall formula); segments are [length, thickness] of the mid-line."
+  },
+  {
+    "function": "torsion_thin_wall_open_approx",
+    "group": "Engineering",
+    "library": "sections",
+    "page": "sections/fn/torsion_thin_wall_open_approx.html",
+    "summary": "Torsion constant of a thin-walled open section, the approximation sum(b t^3)/3; segments are [length, thickness]."
+  }
+]

@@ -1,0 +1,345 @@
+[
+  {
+    "function": "BsplineEnd",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/BsplineEnd.html",
+    "summary": "The end condition of an interpolating B-spline."
+  },
+  {
+    "function": "EndCondition",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/EndCondition.html",
+    "summary": "The end condition of a cubic spline: not-a-knot, natural, clamped, second derivative given."
+  },
+  {
+    "function": "Extrapolate",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/Extrapolate.html",
+    "summary": "The rule for a point outside the grid: an error, or the end piece continues."
+  },
+  {
+    "function": "Kernel",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/Kernel.html",
+    "summary": "The radial kernel of a radial basis function model."
+  },
+  {
+    "function": "Linear",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/Linear.html",
+    "summary": "Linear interpolation (the broken line): value, derivative, integral."
+  },
+  {
+    "function": "Outside",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/Outside.html",
+    "summary": "The rule for a point outside the grid: error, edge value or extension."
+  },
+  {
+    "function": "PiecewiseCubic",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/PiecewiseCubic.html",
+    "summary": "The piecewise cubic in Hermite form (knots, values, slopes): value, derivatives, integral."
+  },
+  {
+    "function": "SmoothingFit",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/SmoothingFit.html",
+    "summary": "The result of a smoothing spline fit: lambda, effective degrees of freedom and weighted squared error."
+  },
+  {
+    "function": "akima_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/akima_slopes.html",
+    "summary": "The Akima (1970) slopes."
+  },
+  {
+    "function": "bicubic",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bicubic.html",
+    "summary": "Bicubic interpolation on a rectilinear grid (not-a-knot tensor spline): value, dz/dx, dz/dy."
+  },
+  {
+    "function": "bicubic_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bicubic_slopes.html",
+    "summary": "The node slopes zx, zy, zxy of the not-a-knot tensor cubic spline."
+  },
+  {
+    "function": "bilinear",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bilinear.html",
+    "summary": "Bilinear interpolation on a rectilinear grid: value, dz/dx, dz/dy."
+  },
+  {
+    "function": "bspline_basis",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_basis.html",
+    "summary": "The k+1 B-spline basis values of degree k that are not 0 at x (Cox-de Boor)."
+  },
+  {
+    "function": "bspline_basis_derivs",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_basis_derivs.html",
+    "summary": "Derivatives of order 0 to order of the k+1 basis functions not 0 at x."
+  },
+  {
+    "function": "bspline_derivative",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_derivative.html",
+    "summary": "The derivative of a B-spline of any order, with the extrapolation rule."
+  },
+  {
+    "function": "bspline_insert_knot",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_insert_knot.html",
+    "summary": "Insert one knot without changing the curve (Boehm)."
+  },
+  {
+    "function": "bspline_integral",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_integral.html",
+    "summary": "The definite integral of a B-spline."
+  },
+  {
+    "function": "bspline_interpolate",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_interpolate.html",
+    "summary": "Interpolating spline of degree 0 to 7 with not-a-knot ends."
+  },
+  {
+    "function": "bspline_interpolate_end",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_interpolate_end.html",
+    "summary": "Interpolating spline with not-a-knot, natural or clamped ends (odd degree for the last two)."
+  },
+  {
+    "function": "bspline_interpolate_knots",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_interpolate_knots.html",
+    "summary": "Interpolating spline coefficients for given knots (banded solve)."
+  },
+  {
+    "function": "bspline_least_squares",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_least_squares.html",
+    "summary": "Least-squares spline coefficients for given knots (banded normal equations)."
+  },
+  {
+    "function": "bspline_value",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_value.html",
+    "summary": "The value of a B-spline from knots and coefficients."
+  },
+  {
+    "function": "bspline_work_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/bspline_work_len.html",
+    "summary": "Length of the work slice of the banded solver."
+  },
+  {
+    "function": "check_grid",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/check_grid.html",
+    "summary": "Checks a grid of knots: at least minpoints, finite, strictly increasing."
+  },
+  {
+    "function": "check_values",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/check_values.html",
+    "summary": "Checks a slice of values: the length of the grid, every value finite."
+  },
+  {
+    "function": "cubic_spline_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/cubic_spline_slopes.html",
+    "summary": "The slopes of the C2 cubic spline with the end conditions not-a-knot, natural, clamped, second derivative given."
+  },
+  {
+    "function": "cubic_values_sorted",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/cubic_values_sorted.html",
+    "summary": "The values of a piecewise cubic at sorted points, one forward walk."
+  },
+  {
+    "function": "find_interval",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/find_interval.html",
+    "summary": "The piece of a point by binary search, with the stated rule at a knot."
+  },
+  {
+    "function": "idw_value",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/idw_value.html",
+    "summary": "Inverse-distance weighting (Shepard) at a point."
+  },
+  {
+    "function": "linear3",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/linear3.html",
+    "summary": "Linear interpolation on a 3-D grid: value and the three partial derivatives."
+  },
+  {
+    "function": "linear_nd",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/linear_nd.html",
+    "summary": "Linear interpolation on an N-dimensional grid (N from 1 to 8): value."
+  },
+  {
+    "function": "linear_nd_grad",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/linear_nd_grad.html",
+    "summary": "Linear interpolation on an N-dimensional grid with the gradient."
+  },
+  {
+    "function": "linear_values_sorted",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/linear_values_sorted.html",
+    "summary": "The values of a broken line at sorted points, one forward walk."
+  },
+  {
+    "function": "makima_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/makima_slopes.html",
+    "summary": "The modified Akima slopes (makima): no overshoot on flat parts."
+  },
+  {
+    "function": "nearest_nd",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/nearest_nd.html",
+    "summary": "The value of the nearest knot of an N-dimensional grid."
+  },
+  {
+    "function": "pchip_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/pchip_slopes.html",
+    "summary": "The PCHIP slopes: a monotone C1 piecewise cubic."
+  },
+  {
+    "function": "periodic_spline_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/periodic_spline_slopes.html",
+    "summary": "The slopes of the periodic C2 cubic spline (period x(n-1) - x0)."
+  },
+  {
+    "function": "rbf_coef_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/rbf_coef_len.html",
+    "summary": "The length of the coefficient slice for n points."
+  },
+  {
+    "function": "rbf_fit",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/rbf_fit.html",
+    "summary": "Fits a radial basis function model to scattered points in 1, 2 or 3 dimensions and returns a condition estimate."
+  },
+  {
+    "function": "rbf_tail_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/rbf_tail_len.html",
+    "summary": "The number of polynomial tail terms of a kernel."
+  },
+  {
+    "function": "rbf_value",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/rbf_value.html",
+    "summary": "The value of a fitted radial basis function model at a point."
+  },
+  {
+    "function": "rbf_work_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/rbf_work_len.html",
+    "summary": "The length of the work slice that rbffit needs."
+  },
+  {
+    "function": "smoothing_spline_gcv",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/smoothing_spline_gcv.html",
+    "summary": "The cubic smoothing spline with lambda chosen by generalised cross-validation."
+  },
+  {
+    "function": "smoothing_spline_lambda",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/smoothing_spline_lambda.html",
+    "summary": "The cubic smoothing spline for a given lambda: fitted values, slopes, effective degrees of freedom and squared error."
+  },
+  {
+    "function": "smoothing_spline_sse",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/smoothing_spline_sse.html",
+    "summary": "The cubic smoothing spline whose weighted squared error is a given target."
+  },
+  {
+    "function": "smoothing_spline_work_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/smoothing_spline_work_len.html",
+    "summary": "The length of the work slice of the smoothing splines for n points."
+  },
+  {
+    "function": "tricubic",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/tricubic.html",
+    "summary": "Tricubic interpolation on a 3-D grid: value and the three partial derivatives."
+  },
+  {
+    "function": "tricubic_slopes",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/tricubic_slopes.html",
+    "summary": "The slopes that tricubic needs: not-a-knot spline slopes in the tensor order."
+  },
+  {
+    "function": "tricubic_slopes_len",
+    "group": "Math",
+    "library": "interp",
+    "page": "interp/fn/tricubic_slopes_len.html",
+    "summary": "The length of the slopes slice of tricubicslopes."
+  }
+]

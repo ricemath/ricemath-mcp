@@ -1,0 +1,422 @@
+[
+  {
+    "function": "abs",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/abs.html",
+    "summary": ""
+  },
+  {
+    "function": "acos",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/acos.html",
+    "summary": ""
+  },
+  {
+    "function": "acosh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/acosh.html",
+    "summary": ""
+  },
+  {
+    "function": "agrees_with",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/agrees_with.html",
+    "summary": ""
+  },
+  {
+    "function": "asin",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/asin.html",
+    "summary": ""
+  },
+  {
+    "function": "asinh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/asinh.html",
+    "summary": ""
+  },
+  {
+    "function": "atan",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/atan.html",
+    "summary": ""
+  },
+  {
+    "function": "atan2",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/atan2.html",
+    "summary": ""
+  },
+  {
+    "function": "atanh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/atanh.html",
+    "summary": ""
+  },
+  {
+    "function": "batch_kernel",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/batch_kernel.html",
+    "summary": ""
+  },
+  {
+    "function": "cbrt",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/cbrt.html",
+    "summary": ""
+  },
+  {
+    "function": "correlated",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/correlated.html",
+    "summary": ""
+  },
+  {
+    "function": "correlated_values",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/correlated_values.html",
+    "summary": ""
+  },
+  {
+    "function": "correlation",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/correlation.html",
+    "summary": ""
+  },
+  {
+    "function": "cos",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/cos.html",
+    "summary": ""
+  },
+  {
+    "function": "cosh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/cosh.html",
+    "summary": ""
+  },
+  {
+    "function": "covariance",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/covariance.html",
+    "summary": ""
+  },
+  {
+    "function": "covariance_batch",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/covariance_batch.html",
+    "summary": ""
+  },
+  {
+    "function": "covariance_matrix",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/covariance_matrix.html",
+    "summary": ""
+  },
+  {
+    "function": "derivatives",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/derivatives.html",
+    "summary": ""
+  },
+  {
+    "function": "erf",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/erf.html",
+    "summary": ""
+  },
+  {
+    "function": "erfc",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/erfc.html",
+    "summary": ""
+  },
+  {
+    "function": "exact",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/exact.html",
+    "summary": ""
+  },
+  {
+    "function": "exp",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/exp.html",
+    "summary": ""
+  },
+  {
+    "function": "exp2",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/exp2.html",
+    "summary": ""
+  },
+  {
+    "function": "exp_m1",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/exp_m1.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_gls",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_gls.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_line_weighted",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_line_weighted.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_line_york",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_line_york.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_linear_model",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_linear_model.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_parameters",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_parameters.html",
+    "summary": ""
+  },
+  {
+    "function": "fit_polynomial",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/fit_polynomial.html",
+    "summary": ""
+  },
+  {
+    "function": "gamma",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/gamma.html",
+    "summary": ""
+  },
+  {
+    "function": "hypot",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/hypot.html",
+    "summary": ""
+  },
+  {
+    "function": "input",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/input.html",
+    "summary": ""
+  },
+  {
+    "function": "line_predict",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/line_predict.html",
+    "summary": ""
+  },
+  {
+    "function": "ln",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/ln.html",
+    "summary": ""
+  },
+  {
+    "function": "ln_1p",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/ln_1p.html",
+    "summary": ""
+  },
+  {
+    "function": "log",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/log.html",
+    "summary": ""
+  },
+  {
+    "function": "log10",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/log10.html",
+    "summary": ""
+  },
+  {
+    "function": "log2",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/log2.html",
+    "summary": ""
+  },
+  {
+    "function": "monte_carlo",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/monte_carlo.html",
+    "summary": ""
+  },
+  {
+    "function": "new",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/new.html",
+    "summary": ""
+  },
+  {
+    "function": "nominal",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/nominal.html",
+    "summary": ""
+  },
+  {
+    "function": "pow",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/pow.html",
+    "summary": ""
+  },
+  {
+    "function": "powf",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/powf.html",
+    "summary": ""
+  },
+  {
+    "function": "powi",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/powi.html",
+    "summary": ""
+  },
+  {
+    "function": "propagate",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/propagate.html",
+    "summary": ""
+  },
+  {
+    "function": "propagate_many",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/propagate_many.html",
+    "summary": ""
+  },
+  {
+    "function": "propagate_numeric",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/propagate_numeric.html",
+    "summary": ""
+  },
+  {
+    "function": "sin",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/sin.html",
+    "summary": ""
+  },
+  {
+    "function": "sinh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/sinh.html",
+    "summary": ""
+  },
+  {
+    "function": "sqrt",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/sqrt.html",
+    "summary": ""
+  },
+  {
+    "function": "std_dev",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/std_dev.html",
+    "summary": ""
+  },
+  {
+    "function": "tan",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/tan.html",
+    "summary": ""
+  },
+  {
+    "function": "tanh",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/tanh.html",
+    "summary": ""
+  },
+  {
+    "function": "variance",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/variance.html",
+    "summary": ""
+  },
+  {
+    "function": "variance_batch",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/variance_batch.html",
+    "summary": ""
+  },
+  {
+    "function": "work_len_gls",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/work_len_gls.html",
+    "summary": ""
+  },
+  {
+    "function": "work_len_normal",
+    "group": "Misc",
+    "library": "uncertain",
+    "page": "uncertain/fn/work_len_normal.html",
+    "summary": ""
+  }
+]

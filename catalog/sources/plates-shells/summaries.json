@@ -1,0 +1,100 @@
+[
+  {
+    "function": "annular",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/annular.html",
+    "summary": "an annular plate with a free inner edge under a uniform load or an inner edge line load"
+  },
+  {
+    "function": "annular_edges",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/annular_edges.html",
+    "summary": "annular uniform pressure and total ring force with independent inner and outer edge conditions"
+  },
+  {
+    "function": "batch",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/batch.html",
+    "summary": "batch forms of spherepressure and cylinderpressure; each lane has the bits or the error of the scalar function"
+  },
+  {
+    "function": "circular",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/circular.html",
+    "summary": "a solid circular plate under a uniform load: w, slope, Mr, Mt, Qr (simply supported or clamped edge)"
+  },
+  {
+    "function": "circular_load",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/circular_load.html",
+    "summary": "a solid circular plate under a central point load and under a uniform load on a central disk"
+  },
+  {
+    "function": "circular_offcentre",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/circular_offcentre.html",
+    "summary": "solid circular plate, simply supported or clamped, under a point force at radius c; result [w, mr, mt, mrt] at (r, theta)"
+  },
+  {
+    "function": "cylinder_edge",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/cylinder_edge.html",
+    "summary": "the bending of a long thin cylinder under an edge moment and an edge shear force: w, slope, Mx, Qx"
+  },
+  {
+    "function": "dome",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/dome.html",
+    "summary": "membrane forces (meridian, hoop) of a spherical dome and a conical roof under their weight and snow"
+  },
+  {
+    "function": "levy",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/levy.html",
+    "summary": "a rectangular plate, edges x = 0, a simply supported, edges y = +-b/2 simply supported or clamped, uniform load: the Levy series (partial sum)"
+  },
+  {
+    "function": "levy_edges",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/levy_edges.html",
+    "summary": "a rectangular plate, edges x = 0, a simply supported, edges y = -b/2 and y = +b/2 each simply supported, clamped or free: Levy series for a uniform load, a l..."
+  },
+  {
+    "function": "membrane",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/membrane.html",
+    "summary": "membrane forces (meridian, hoop) of shells of revolution under internal pressure"
+  },
+  {
+    "function": "navier",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/navier.html",
+    "summary": "a simply supported rectangular plate: the Navier double series (partial sum) of w, Mx, My, Mxy"
+  },
+  {
+    "function": "plate",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/plate.html",
+    "summary": "the plate (E, h, nu) and its flexural rigidity D; the edge condition"
+  },
+  {
+    "function": "uncertain",
+    "group": "Engineering",
+    "library": "plates-shells",
+    "page": "platesshells/fn/uncertain.html",
+    "summary": "Opt-in measured inputs, available outputs, full gradients and correlation validation"
+  }
+]

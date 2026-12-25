@@ -1,0 +1,226 @@
+[
+  {
+    "function": "batch_kernel",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/batch_kernel.html",
+    "summary": "Reports the active implementation."
+  },
+  {
+    "function": "best_rational",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/best_rational.html",
+    "summary": "Finds the fraction that is closest to a number when the bottom of the fraction may not be too big."
+  },
+  {
+    "function": "cf_terms",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/cf_terms.html",
+    "summary": "Writes a number as a continued fraction, a list of whole numbers."
+  },
+  {
+    "function": "cf_value",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/cf_value.html",
+    "summary": "Gives the number that a list of continued-fraction terms stands for."
+  },
+  {
+    "function": "constant",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/constant.html",
+    "summary": "Gives a well-known constant, such as pi or e, as an f32 or f64 number."
+  },
+  {
+    "function": "constant_dd",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/constant_dd.html",
+    "summary": "Gives a well-known constant with about twice the digits of an f64."
+  },
+  {
+    "function": "convergents",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/convergents.html",
+    "summary": "Turns a list of continued-fraction terms into the simple fractions that they give."
+  },
+  {
+    "function": "farey_neighbors",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/farey_neighbors.html",
+    "summary": "Finds the fractions on each side of a reduced fraction in a Farey sequence."
+  },
+  {
+    "function": "find_poly",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/find_poly.html",
+    "summary": "Looks for a polynomial with whole-number factors that has your number as a root."
+  },
+  {
+    "function": "hermite_normal_form",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/hermite_normal_form.html",
+    "summary": "Puts a whole-number matrix in a standard row form."
+  },
+  {
+    "function": "identify_linear",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/identify_linear.html",
+    "summary": "Looks for a simple rule that ties your number to known numbers, such as pi."
+  },
+  {
+    "function": "integer_kernel",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/integer_kernel.html",
+    "summary": "Finds whole-number vectors that a matrix sends to zero."
+  },
+  {
+    "function": "lll_reduce",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/lll_reduce.html",
+    "summary": "the LLL reduction (delta = 3/4) of a small integer lattice basis, in place, and the number of swaps"
+  },
+  {
+    "function": "pade",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pade.html",
+    "summary": "Turns the first terms of a power series into a fraction of two short polynomials."
+  },
+  {
+    "function": "pade_eval",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pade_eval.html",
+    "summary": "Gives the value of a fraction of two polynomials at one point."
+  },
+  {
+    "function": "pade_eval_batch",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pade_eval_batch.html",
+    "summary": "Evaluates a rational polynomial at many points in one call."
+  },
+  {
+    "function": "pell",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pell.html",
+    "summary": "Solves the Pell equation: it finds the smallest whole numbers x and y with x times x minus n times y times y equal to 1."
+  },
+  {
+    "function": "pell_general",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pell_general.html",
+    "summary": "Finds primitive representatives for x times x minus n times y times y equal to c."
+  },
+  {
+    "function": "pell_general_next",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pell_general_next.html",
+    "summary": "Advances one solution of a generalized Pell equation to the next solution in its class."
+  },
+  {
+    "function": "pell_negative",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pell_negative.html",
+    "summary": "Finds the smallest positive whole-number solution of x times x minus n times y times y equal to minus 1."
+  },
+  {
+    "function": "pell_nth",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pell_nth.html",
+    "summary": "Finds a later positive Pell solution."
+  },
+  {
+    "function": "pslq",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/pslq.html",
+    "summary": "an integer relation m1 x1 + ... + mn xn = 0 by PSLQ in the float type"
+  },
+  {
+    "function": "quadratic_cf",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/quadratic_cf.html",
+    "summary": "Writes a number of the form (p plus the square root of d) divided by q as a continued fraction."
+  },
+  {
+    "function": "rational_within",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/rational_within.html",
+    "summary": "Finds the fraction with the smallest bottom number that is still close enough to a number."
+  },
+  {
+    "function": "series_exp",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/series_exp.html",
+    "summary": "Finds the first power-series factors of the exponential of a series."
+  },
+  {
+    "function": "series_log",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/series_log.html",
+    "summary": "Finds the first power-series factors of the natural logarithm of a series."
+  },
+  {
+    "function": "series_reciprocal",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/series_reciprocal.html",
+    "summary": "Finds the first power-series factors of one divided by a series."
+  },
+  {
+    "function": "series_reciprocal_batch",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/series_reciprocal_batch.html",
+    "summary": "Computes the reciprocal of each input power series in one call."
+  },
+  {
+    "function": "simplest_between",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/simplest_between.html",
+    "summary": "Finds a fraction strictly between two fractions with the smallest possible bottom number."
+  },
+  {
+    "function": "smith_normal_form",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/smith_normal_form.html",
+    "summary": "Finds the whole-number factors that describe a matrix in diagonal form."
+  },
+  {
+    "function": "solve_integer",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/solve_integer.html",
+    "summary": "Finds one whole-number vector that solves a matrix equation."
+  },
+  {
+    "function": "sqrt_cf",
+    "group": "Math",
+    "library": "expmath",
+    "page": "expmath/fn/sqrt_cf.html",
+    "summary": "Gives the continued fraction of the square root of a whole number."
+  }
+]

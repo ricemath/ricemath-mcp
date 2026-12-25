@@ -1,0 +1,100 @@
+[
+  {
+    "function": "batch",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/batch.html",
+    "summary": "independent scalar thickness, camber and elliptic-wing lanes; typed length errors; scalar kernel identification"
+  },
+  {
+    "function": "joukowski",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/joukowski.html",
+    "summary": "the exact potential flow of the Joukowski airfoil: surface points, circulation, chord and lift coefficient, surface pressure coefficient"
+  },
+  {
+    "function": "lifting_line",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/lifting_line.html",
+    "summary": "Prandtl lifting-line theory of a tapered, twisted wing by collocation (CL, CDi, span efficiency e), and the elliptic wing in closed form"
+  },
+  {
+    "function": "lifting_line_general",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/lifting_line_general.html",
+    "summary": "Unswept trapezoidal wing with arbitrary station angles, all Fourier orders, linear or caller-supplied nonlinear section lift; returns CL, CDi, rolling Cl"
+  },
+  {
+    "function": "linalg",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/linalg.html",
+    "summary": "a dense linear solve in a caller buffer (Gaussian elimination with partial pivoting), no allocation"
+  },
+  {
+    "function": "naca4",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/naca4.html",
+    "summary": "the NACA 4-digit half thickness (open or closed trailing edge), mean line and slope, surface points, and the point of largest thickness"
+  },
+  {
+    "function": "naca5",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/naca5.html",
+    "summary": "the NACA 5-digit standard mean line: m and k1 from their defining conditions, the mean line and slope, and the surface points"
+  },
+  {
+    "function": "naca5_reflexed",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/naca5_reflexed.html",
+    "summary": "the reflexed NACA 5-digit mean lines 221, 231, 241, 251: the printed junction point m and scale k1, the ratio k2/k1, the mean line and slope, and the surface..."
+  },
+  {
+    "function": "naca6",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/naca6.html",
+    "summary": "the NACA 6-series mean line with the loading extent a and the design lift coefficient: ordinate, slope and the constants g and h; the 6-series thickness form..."
+  },
+  {
+    "function": "nodes",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/nodes.html",
+    "summary": "cosine-spaced panel nodes of a NACA 4-digit airfoil, from the trailing edge along the lower surface to the leading edge and back along the upper surface"
+  },
+  {
+    "function": "panel",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/panel.html",
+    "summary": "the Hess-Smith panel method (constant sources and one constant vortex strength, Kutta condition): lift from the circulation and from the pressure, the moment..."
+  },
+  {
+    "function": "thin_airfoil",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/thin_airfoil.html",
+    "summary": "thin-airfoil theory of the NACA 4-digit mean line: zero-lift angle, lift coefficient, moment coefficients about the leading edge and the quarter chord, and t..."
+  },
+  {
+    "function": "vlm",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/vlm.html",
+    "summary": "a horseshoe vortex lattice (one chordwise row, n equal strips) of a flat swept tapered wing: CL and the Trefftz-plane CDi"
+  },
+  {
+    "function": "vlm_general",
+    "group": "Engineering",
+    "library": "aero-basic",
+    "page": "aerobasic/fn/vlm_general.html",
+    "summary": "a horseshoe vortex lattice with equal or cosine strips, several chordwise rows, camber slopes, dihedral and the pitching moment: [CL, CDi, CM]"
+  }
+]

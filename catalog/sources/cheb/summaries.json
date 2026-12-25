@@ -1,0 +1,303 @@
+[
+  {
+    "function": "amplitude_phase",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/amplitude_phase.html",
+    "summary": "Amplitude and phase of a complex output with independent errors in its two parts."
+  },
+  {
+    "function": "barycentric_derivative",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_derivative.html",
+    "summary": "Evaluates the derivative of the interpolant at second-kind points."
+  },
+  {
+    "function": "barycentric_derivative_first",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_derivative_first.html",
+    "summary": "Evaluates the derivative of the interpolant at first-kind points."
+  },
+  {
+    "function": "barycentric_eval",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_eval.html",
+    "summary": "Tells you the value of a curve between its samples, with no series."
+  },
+  {
+    "function": "barycentric_eval_first",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_eval_first.html",
+    "summary": "Tells you the value of a curve between its samples, with no series."
+  },
+  {
+    "function": "barycentric_weights_first",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_weights_first.html",
+    "summary": "Gives you the fixed weights for n first-kind points."
+  },
+  {
+    "function": "barycentric_weights_second",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/barycentric_weights_second.html",
+    "summary": "Gives you the fixed weights for n second-kind points."
+  },
+  {
+    "function": "chebyshev_points_first",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/chebyshev_points_first.html",
+    "summary": "Gives you the places where you should read a function, when you want n points that stay inside the interval."
+  },
+  {
+    "function": "chebyshev_points_second",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/chebyshev_points_second.html",
+    "summary": "Gives you the places where you should read a function, when you want n points that include both ends of the interval."
+  },
+  {
+    "function": "clenshaw_curtis_weights",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/clenshaw_curtis_weights.html",
+    "summary": "Writes Clenshaw-Curtis weights for second-kind points in rising order."
+  },
+  {
+    "function": "coeffs_to_values",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/coeffs_to_values.html",
+    "summary": "Turns the numbers of a series back into readings at the second-kind points."
+  },
+  {
+    "function": "coeffs_to_values_fast",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/coeffs_to_values_fast.html",
+    "summary": "FFT form of [coeffstovalues], with the same units and rising node order."
+  },
+  {
+    "function": "coeffs_to_values_first",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/coeffs_to_values_first.html",
+    "summary": "Turns the numbers of a series back into readings at the first-kind points."
+  },
+  {
+    "function": "coeffs_to_values_first_fast",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/coeffs_to_values_first_fast.html",
+    "summary": "FFT form of [coeffstovaluesfirst], with the same units and rising node order."
+  },
+  {
+    "function": "coeffs_to_values_u",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/coeffs_to_values_u.html",
+    "summary": "Values at the second-kind points and their standard deviations from coefficients."
+  },
+  {
+    "function": "definite_integral",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/definite_integral.html",
+    "summary": "Tells you the total area under a curve from its left end to its right end."
+  },
+  {
+    "function": "derivative",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/derivative.html",
+    "summary": "Gives you the series of the slope of a curve."
+  },
+  {
+    "function": "derivative_at",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/derivative_at.html",
+    "summary": "Returns dp/dt with one Clenshaw sum in the second-kind basis."
+  },
+  {
+    "function": "derivative_n",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/derivative_n.html",
+    "summary": "Writes the m-th derivative series without work space."
+  },
+  {
+    "function": "eval_series",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/eval_series.html",
+    "summary": "Tells you the value of a series at one point, when the series lives on the range -1 to 1."
+  },
+  {
+    "function": "eval_series_on",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/eval_series_on.html",
+    "summary": "Tells you the value of a series at one point of your own interval."
+  },
+  {
+    "function": "eval_series_u",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/eval_series_u.html",
+    "summary": "The value of a series at x and its standard deviation."
+  },
+  {
+    "function": "fast_work_len",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/fast_work_len.html",
+    "summary": "Scratch count for any fast transform."
+  },
+  {
+    "function": "fejer_weights",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/fejer_weights.html",
+    "summary": "Writes Fejer first-rule weights for first-kind points in rising order."
+  },
+  {
+    "function": "from_fn",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/from_fn.html",
+    "summary": "the n = coeffs.len() coefficients of the interpolant of f at the n second-kind points mapped to the interval"
+  },
+  {
+    "function": "from_fn_adaptive",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/from_fn_adaptive.html",
+    "summary": "a chopped Chebyshev series of f on the interval: sizes 17, 33, 65, ... until two sizes in a row are resolved; returns the length L"
+  },
+  {
+    "function": "hessenberg_eigenvalues",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/hessenberg_eigenvalues.html",
+    "summary": "all eigenvalues of a real n x n upper Hessenberg matrix (row major, overwritten), sorted by real part, then imaginary part"
+  },
+  {
+    "function": "integral",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/integral.html",
+    "summary": "Gives you the series of the area under a curve, counted from the left end."
+  },
+  {
+    "function": "integral_between",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/integral_between.html",
+    "summary": "Returns the oriented integral from u to v, without an output slice."
+  },
+  {
+    "function": "roots",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/roots.html",
+    "summary": "the real roots in [a, b] of the series, rising order, by the eigenvalues of the colleague matrix; returns their number"
+  },
+  {
+    "function": "series_add",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_add.html",
+    "summary": "Adds two series."
+  },
+  {
+    "function": "series_compose",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_compose.html",
+    "summary": "Writes the n = coeffs.len() coefficients of the interpolant of f(g(x)) on [-1, 1]."
+  },
+  {
+    "function": "series_extrema",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_extrema.html",
+    "summary": "Smallest and largest series value and their coordinates."
+  },
+  {
+    "function": "series_from_monomial",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_from_monomial.html",
+    "summary": "Converts ascending power coefficients to Chebyshev coefficients by Horner steps."
+  },
+  {
+    "function": "series_multiply",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_multiply.html",
+    "summary": "Multiplies two series."
+  },
+  {
+    "function": "series_multiply_x",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_multiply_x.html",
+    "summary": "Multiplies a Chebyshev series by the unit coordinate x = tounit(t)."
+  },
+  {
+    "function": "series_quotient",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_quotient.html",
+    "summary": "Writes the n = coeffs.len() coefficients of the interpolant of a(x) / b(x) on [-1, 1]."
+  },
+  {
+    "function": "series_to_monomial",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/series_to_monomial.html",
+    "summary": "Converts Chebyshev coefficients to ascending power coefficients."
+  },
+  {
+    "function": "values_first_to_coeffs",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/values_first_to_coeffs.html",
+    "summary": "Turns n readings of a function into the n numbers of its series."
+  },
+  {
+    "function": "values_first_to_coeffs_fast",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/values_first_to_coeffs_fast.html",
+    "summary": "FFT form of [valuesfirsttocoeffs], with the same units and rising node order."
+  },
+  {
+    "function": "values_to_coeffs",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/values_to_coeffs.html",
+    "summary": "Turns n readings of a function into the n numbers of its series."
+  },
+  {
+    "function": "values_to_coeffs_fast",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/values_to_coeffs_fast.html",
+    "summary": "FFT form of [valuestocoeffs], with the same units and rising node order."
+  },
+  {
+    "function": "values_to_coeffs_u",
+    "group": "Math",
+    "library": "cheb",
+    "page": "cheb/fn/values_to_coeffs_u.html",
+    "summary": "Coefficients and their standard deviations from values at the second-kind points."
+  }
+]

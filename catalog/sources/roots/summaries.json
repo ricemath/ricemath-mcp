@@ -1,0 +1,72 @@
+[
+  {
+    "function": "bisect",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/bisect.html",
+    "summary": "Halve a bracket with a sign change until it meets the tolerance rule of Options."
+  },
+  {
+    "function": "brent",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/brent.html",
+    "summary": "Brent's method (the form of scipy brentq): inverse quadratic interpolation, secant and bisection steps."
+  },
+  {
+    "function": "chandrupatla",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/chandrupatla.html",
+    "summary": "Chandrupatla's hybrid of inverse quadratic interpolation and bisection."
+  },
+  {
+    "function": "expand_bracket",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/expand_bracket.html",
+    "summary": "Widen an interval around its centre by a factor until the function changes sign."
+  },
+  {
+    "function": "halley",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/halley.html",
+    "summary": "Halley's method with a bracket safeguard (refused steps become bisection steps)."
+  },
+  {
+    "function": "implicit",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/implicit.html",
+    "summary": "Attaches dx/dp = -(df/dp) / (df/dx) to a root solved with plain numbers."
+  },
+  {
+    "function": "itp",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/itp.html",
+    "summary": "The ITP method with kappa1 = 0.2 / (b - a), kappa2 = 2, n0 = 1."
+  },
+  {
+    "function": "newton",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/newton.html",
+    "summary": "Newton's method with a bracket safeguard (refused steps become bisection steps)."
+  },
+  {
+    "function": "ridders",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/ridders.html",
+    "summary": "Ridders' method: the midpoint and an exponential correction."
+  },
+  {
+    "function": "toms748",
+    "group": "Math",
+    "library": "roots",
+    "page": "roots/fn/toms748.html",
+    "summary": "Algorithm 748 of Alefeld, Potra and Shi: inverse cubic interpolation and double-length secant steps."
+  }
+]

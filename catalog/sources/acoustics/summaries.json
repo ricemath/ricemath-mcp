@@ -1,0 +1,513 @@
+[
+  {
+    "function": "a_weighting",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/a_weighting.html",
+    "summary": "Tells you the correction that makes a level match how a person hears at one frequency."
+  },
+  {
+    "function": "absorption_area",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/absorption_area.html",
+    "summary": "Tells you how much sound all the surfaces of a room take in, as one number."
+  },
+  {
+    "function": "air_density",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/air_density.html",
+    "summary": "Tells you how heavy a cubic metre of dry air is, when you know the temperature and the pressure."
+  },
+  {
+    "function": "allowed_duration",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/allowed_duration.html",
+    "summary": "Tells you how long a level is allowed for a criterion, in the unit of the criterion duration."
+  },
+  {
+    "function": "amplitude_ratio_from_db",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/amplitude_ratio_from_db.html",
+    "summary": "Turns decibels back into a pressure ratio or a voltage ratio."
+  },
+  {
+    "function": "band_bank_accumulate",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_bank_accumulate.html",
+    "summary": "Adds the energy of a part of a recording to each band."
+  },
+  {
+    "function": "band_bank_design",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_bank_design.html",
+    "summary": "Designs the band filters of consecutive bands for a sample rate."
+  },
+  {
+    "function": "band_bank_levels",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_bank_levels.html",
+    "summary": "Turns the band energies of a recording into levels in decibels."
+  },
+  {
+    "function": "band_edges",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_edges.html",
+    "summary": "Tells you the lowest frequency, the middle frequency and the highest frequency of one band."
+  },
+  {
+    "function": "band_filter",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_filter.html",
+    "summary": "Butterworth band-pass filter of a fractional-octave band as second-order sections (prewarped bilinear transform), 0 dB at the image of the geometric centre"
+  },
+  {
+    "function": "band_index",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/band_index.html",
+    "summary": "Tells you which band a frequency is in."
+  },
+  {
+    "function": "c_weighting",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/c_weighting.html",
+    "summary": "Tells you the correction for the C weighting at one frequency."
+  },
+  {
+    "function": "calibration_factor",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/calibration_factor.html",
+    "summary": "Tells you the factor that turns your samples into pascal, from a recording of a calibrator."
+  },
+  {
+    "function": "calibration_level_u",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/calibration_level_u.html",
+    "summary": "Tells you how many decibels of uncertainty a calibration factor adds to every level."
+  },
+  {
+    "function": "centre_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/centre_time.html",
+    "summary": "Tells you the average time at which the sound energy arrives."
+  },
+  {
+    "function": "characteristic_impedance_air",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/characteristic_impedance_air.html",
+    "summary": "Tells you how much the air resists a sound wave."
+  },
+  {
+    "function": "clarity",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/clarity.html",
+    "summary": "Tells you how clear a room sounds."
+  },
+  {
+    "function": "critical_distance",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/critical_distance.html",
+    "summary": "Tells you how far from a source the reverberant sound is as strong as the direct sound, in metres."
+  },
+  {
+    "function": "critical_frequency",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/critical_frequency.html",
+    "summary": "Tells you the frequency where a plate, such as glass or a board, lets much more sound through."
+  },
+  {
+    "function": "daily_exposure_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/daily_exposure_level.html",
+    "summary": "Tells you the exposure level of a day from the levels and the durations of its parts, scaled to a reference duration."
+  },
+  {
+    "function": "db_difference",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/db_difference.html",
+    "summary": "Tells you the level of a sound source when you know the total level and the level of the background noise."
+  },
+  {
+    "function": "db_from_amplitude_ratio",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/db_from_amplitude_ratio.html",
+    "summary": "Turns a pressure ratio or a voltage ratio into decibels."
+  },
+  {
+    "function": "db_from_power_ratio",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/db_from_power_ratio.html",
+    "summary": "Turns a power ratio into decibels."
+  },
+  {
+    "function": "db_mean",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/db_mean.html",
+    "summary": "Tells you the average level of several sounds of equal length."
+  },
+  {
+    "function": "db_sum",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/db_sum.html",
+    "summary": "Tells you the total level of several sounds that play at the same time."
+  },
+  {
+    "function": "decay_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/decay_time.html",
+    "summary": "Tells you the reverberation time of a room from its measured impulse response."
+  },
+  {
+    "function": "decay_time_between",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/decay_time_between.html",
+    "summary": "Tells you the reverberation time of a room from its impulse response, for a range of levels that you choose."
+  },
+  {
+    "function": "definition",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/definition.html",
+    "summary": "Tells you what part of the sound energy comes early."
+  },
+  {
+    "function": "direct_reverberant_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/direct_reverberant_level.html",
+    "summary": "Tells you the sound pressure level at a distance from a source in a room, from direct and reverberant sound together."
+  },
+  {
+    "function": "dose_to_twa",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/dose_to_twa.html",
+    "summary": "Turns a noise dose in percent into a time-weighted average level in dB."
+  },
+  {
+    "function": "equivalent_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/equivalent_level.html",
+    "summary": "Tells you the steady level that has the same energy as a sound that changes."
+  },
+  {
+    "function": "exact_centre_frequency",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/exact_centre_frequency.html",
+    "summary": "Tells you the exact middle frequency of one band, for example one third-octave band."
+  },
+  {
+    "function": "exceedance_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/exceedance_level.html",
+    "summary": "Tells you the level that a sound is louder than for a chosen percent of the time."
+  },
+  {
+    "function": "exponential_mean_squares",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/exponential_mean_squares.html",
+    "summary": "Writes the time-weighted mean square of a pressure signal, as a sound level meter with Fast or Slow response does."
+  },
+  {
+    "function": "exposure_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/exposure_level.html",
+    "summary": "Tells you the total sound energy of an event."
+  },
+  {
+    "function": "exposure_level_from_leq",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/exposure_level_from_leq.html",
+    "summary": "Turns a known average level and a duration into the exposure level."
+  },
+  {
+    "function": "eyring_mean_coefficient",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/eyring_mean_coefficient.html",
+    "summary": "Tells you what mean absorption coefficient a room needs for a target Eyring reverberation time."
+  },
+  {
+    "function": "eyring_reverberation_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/eyring_reverberation_time.html",
+    "summary": "Tells you how long sound rings in a room, when you know the room volume, the total surface area and the mean absorption."
+  },
+  {
+    "function": "fitzroy_reverberation_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/fitzroy_reverberation_time.html",
+    "summary": "Tells you how long sound rings in a box-shaped room where the pairs of opposite walls differ in absorption."
+  },
+  {
+    "function": "frequency_weighting",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/frequency_weighting.html",
+    "summary": "Gives you the A, C or Z correction, and you choose which one when you call it."
+  },
+  {
+    "function": "heat_capacity_ratio_humid_air",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/heat_capacity_ratio_humid_air.html",
+    "summary": "Tells you the ratio of specific heats of air that holds some water vapour."
+  },
+  {
+    "function": "highest_band_index",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/highest_band_index.html",
+    "summary": "Tells you the highest band that a sample rate can give, so you know which bands a recording cannot give."
+  },
+  {
+    "function": "humid_air_density",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/humid_air_density.html",
+    "summary": "Tells you the mass of one cubic metre of humid air at a given temperature, absolute pressure and vapour fraction."
+  },
+  {
+    "function": "mass_law_diffuse",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/mass_law_diffuse.html",
+    "summary": "Tells you how much sound a heavy, thin wall stops when the sound comes from all directions, as in a room."
+  },
+  {
+    "function": "mass_law_normal",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/mass_law_normal.html",
+    "summary": "Tells you how much sound a heavy, thin wall stops when the sound hits it straight on."
+  },
+  {
+    "function": "max_time_weighted_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/max_time_weighted_level.html",
+    "summary": "Tells you the largest time-weighted level of a pressure signal (Lmax), in dB."
+  },
+  {
+    "function": "mean_absorption_coefficient",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/mean_absorption_coefficient.html",
+    "summary": "Tells you the average absorption of a room, when large surfaces count more than small ones."
+  },
+  {
+    "function": "mean_free_path",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/mean_free_path.html",
+    "summary": "Tells you the average distance that a sound ray travels between two wall reflections, in metres."
+  },
+  {
+    "function": "millington_reverberation_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/millington_reverberation_time.html",
+    "summary": "Tells you how long sound rings in a room, with the absorption of each surface counted on its own."
+  },
+  {
+    "function": "modal_density",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/modal_density.html",
+    "summary": "Tells you the estimated number of room modes for each hertz at a frequency."
+  },
+  {
+    "function": "mode_count",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/mode_count.html",
+    "summary": "Tells you the estimated number of room modes up to a frequency."
+  },
+  {
+    "function": "molar_mass_humid_air",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/molar_mass_humid_air.html",
+    "summary": "Tells you the average molar mass of air that holds some water vapour."
+  },
+  {
+    "function": "noise_dose",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/noise_dose.html",
+    "summary": "Tells you the noise dose in percent from the levels and the durations of the parts of a day."
+  },
+  {
+    "function": "peak_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/peak_level.html",
+    "summary": "Tells you the level of the highest instantaneous pressure of a signal (Lpeak), in dB."
+  },
+  {
+    "function": "power_ratio_from_db",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/power_ratio_from_db.html",
+    "summary": "Turns decibels back into a power ratio."
+  },
+  {
+    "function": "recording_band_levels",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/recording_band_levels.html",
+    "summary": "Tells you the level of each octave or fractional-octave band of a recording, in one call."
+  },
+  {
+    "function": "recording_level_series",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/recording_level_series.html",
+    "summary": "Tells you the level against time of a recording, with A, C or Z weighting and Fast or Slow time weighting."
+  },
+  {
+    "function": "recording_total_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/recording_total_level.html",
+    "summary": "Tells you the total A, C or Z level of a recording, in one call."
+  },
+  {
+    "function": "rectangular_mode_frequency",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/rectangular_mode_frequency.html",
+    "summary": "Tells you the frequency of one standing-wave mode of a box-shaped room, in Hz."
+  },
+  {
+    "function": "room_constant",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/room_constant.html",
+    "summary": "Tells you the room constant, a measure of how much a room absorbs sound in the diffuse field."
+  },
+  {
+    "function": "sabine_absorption_area",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/sabine_absorption_area.html",
+    "summary": "Tells you how much absorption area a room needs for a target Sabine reverberation time."
+  },
+  {
+    "function": "sabine_reverberation_time",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/sabine_reverberation_time.html",
+    "summary": "Tells you how long sound rings in a room, when you know the room volume and its absorption area."
+  },
+  {
+    "function": "schroeder_decay",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/schroeder_decay.html",
+    "summary": "Turns the response of a room into a decay curve."
+  },
+  {
+    "function": "schroeder_frequency",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/schroeder_frequency.html",
+    "summary": "Tells you the frequency above which a room acts as a diffuse sound field, in Hz."
+  },
+  {
+    "function": "sos_filter",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/sos_filter.html",
+    "summary": "Filters a block of samples with second-order sections and keeps the filter state between calls."
+  },
+  {
+    "function": "sos_response_db",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/sos_response_db.html",
+    "summary": "Tells you the magnitude response in dB of a filter that is given as second-order sections, at one frequency."
+  },
+  {
+    "function": "speed_of_sound_air",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/speed_of_sound_air.html",
+    "summary": "Tells you how fast sound moves through dry air at a given temperature."
+  },
+  {
+    "function": "speed_of_sound_humid_air",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/speed_of_sound_humid_air.html",
+    "summary": "Tells you how fast sound travels in air that holds some water vapour."
+  },
+  {
+    "function": "wavelength",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/wavelength.html",
+    "summary": "Tells you how long one sound wave is, when you know the speed of sound and the frequency."
+  },
+  {
+    "function": "weighted_band_levels",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/weighted_band_levels.html",
+    "summary": "Adds the A, C or Z correction to each band level of an octave or fractional-octave spectrum."
+  },
+  {
+    "function": "weighted_energy_accumulate",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/weighted_energy_accumulate.html",
+    "summary": "Adds the energy of a part of a recording after one filter (a weighting, or none)."
+  },
+  {
+    "function": "weighted_total_level",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/weighted_total_level.html",
+    "summary": "Tells you the total level in dB of a weighted octave or fractional-octave spectrum."
+  },
+  {
+    "function": "weighting_filter",
+    "group": "Engineering",
+    "library": "acoustics",
+    "page": "acoustics/fn/weighting_filter.html",
+    "summary": "Designs a digital A or C weighting filter as second-order sections."
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "function": "bar_forces",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/bar_forces.html",
+    "summary": "Tells you the pull or push in each bar of a truss after you solved it."
+  },
+  {
+    "function": "bar_forces_imposed",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/bar_forces_imposed.html",
+    "summary": "Returns tension-positive bar forces EA (elongation / L - strain)."
+  },
+  {
+    "function": "fef_axial_point",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_axial_point.html",
+    "summary": "Tells you the end forces of a beam that carries one push or pull along its axis at one place."
+  },
+  {
+    "function": "fef_axial_uniform",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_axial_uniform.html",
+    "summary": "Tells you the end forces of a beam that carries an even load along its own axis."
+  },
+  {
+    "function": "fef_couple",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_couple.html",
+    "summary": "Tells you the end forces of a beam that carries one turning force at one place."
+  },
+  {
+    "function": "fef_linear",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_linear.html",
+    "summary": "Tells you the end forces of a beam that carries a load that grows or falls in a straight line."
+  },
+  {
+    "function": "fef_partial_uniform",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_partial_uniform.html",
+    "summary": "Tells you the end forces of a beam when an even load covers only a part of it."
+  },
+  {
+    "function": "fef_point",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_point.html",
+    "summary": "Tells you the end forces of a beam that carries one force at one place."
+  },
+  {
+    "function": "fef_thermal",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_thermal.html",
+    "summary": "the fixed-end forces in local axes of a uniform temperature change and of a temperature difference over the depth"
+  },
+  {
+    "function": "fef_uniform",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/fef_uniform.html",
+    "summary": "Tells you the end forces of a beam that carries an even load along its whole length."
+  },
+  {
+    "function": "frame_global_geometric_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_global_geometric_stiffness.html",
+    "summary": "The global consistent geometric stiffness, T^T kg T; tension n positive."
+  },
+  {
+    "function": "frame_global_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_global_stiffness.html",
+    "summary": "Tells you how stiff one beam is, when it lies at any angle in the structure."
+  },
+  {
+    "function": "frame_local_geometric_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_local_geometric_stiffness.html",
+    "summary": "The consistent local geometric stiffness; n is positive in tension."
+  },
+  {
+    "function": "frame_local_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_local_stiffness.html",
+    "summary": "Tells you how stiff one beam is, in the axes of the beam."
+  },
+  {
+    "function": "frame_solve",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_solve.html",
+    "summary": "Tells you how a whole frame moves under its loads, and what force and moment each support gives."
+  },
+  {
+    "function": "frame_solve_p_delta",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_solve_p_delta.html",
+    "summary": "Iterates from zero axial force, updating tension-positive axial as (N2-N1)/2 from elastic end forces."
+  },
+  {
+    "function": "frame_solve_prescribed",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_solve_prescribed.html",
+    "summary": "Linear plane frame settlements and support rotations"
+  },
+  {
+    "function": "frame_solve_with_axial",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/frame_solve_with_axial.html",
+    "summary": "Solves with the released elastic stiffness plus consistent geometric stiffness."
+  },
+  {
+    "function": "local_load",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/local_load.html",
+    "summary": "Turns a load that you know in global directions into the directions along and across a member."
+  },
+  {
+    "function": "member_end_forces",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/member_end_forces.html",
+    "summary": "Tells you the forces at both ends of each member after you solved a frame."
+  },
+  {
+    "function": "projected_load",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/projected_load.html",
+    "summary": "Turns a vertical load that is given for each horizontal length into a load for each member length."
+  },
+  {
+    "function": "released_fixed_end",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/released_fixed_end.html",
+    "summary": "Changes the end forces of a load when a member has a hinge."
+  },
+  {
+    "function": "released_local_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/released_local_stiffness.html",
+    "summary": "Tells you how stiff a beam is when one or both ends have a hinge."
+  },
+  {
+    "function": "section_deflection",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_deflection.html",
+    "summary": "Tells you how far a member bends at one place along its length."
+  },
+  {
+    "function": "section_deflection_couple",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_deflection_couple.html",
+    "summary": "The local displacements [u, v] under a counterclockwise couple m at a."
+  },
+  {
+    "function": "section_deflection_linear",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_deflection_linear.html",
+    "summary": "The local displacements [u, v] under a load varying from w1 at a to w2 at b."
+  },
+  {
+    "function": "section_deflection_point",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_deflection_point.html",
+    "summary": "The local displacements [u, v] under a transverse point load p at a."
+  },
+  {
+    "function": "section_forces",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_forces.html",
+    "summary": "Tells you the axial force, shear force and moment at one place along a member."
+  },
+  {
+    "function": "section_forces_couple",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_forces_couple.html",
+    "summary": "The local section forces [N, V, M] under a counterclockwise couple m at a."
+  },
+  {
+    "function": "section_forces_linear",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_forces_linear.html",
+    "summary": "The section forces [N, V, M] at station x of a member with a partial linear load."
+  },
+  {
+    "function": "section_forces_point",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/section_forces_point.html",
+    "summary": "The section forces [N, V, M] at station x of a member with a point load p at a."
+  },
+  {
+    "function": "spring_fixed_end",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/spring_fixed_end.html",
+    "summary": "Fixed-end forces f - Kb (kr + S)^-1 fr, using [springlocalstiffness]'s inverse."
+  },
+  {
+    "function": "spring_local_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/spring_local_stiffness.html",
+    "summary": "Local stiffness K - Kb (kr + S)^-1 Kb^T, with Kb = K[:, [2,5]], S = diag(k1,k2)."
+  },
+  {
+    "function": "timoshenko_global_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/timoshenko_global_stiffness.html",
+    "summary": "Global plane-frame stiffness including shear deformation."
+  },
+  {
+    "function": "timoshenko_local_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/timoshenko_local_stiffness.html",
+    "summary": "Local plane-frame stiffness including shear deformation."
+  },
+  {
+    "function": "truss_global_stiffness",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/truss_global_stiffness.html",
+    "summary": "Tells you how stiff one truss bar is, when it lies at any angle."
+  },
+  {
+    "function": "truss_solve",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/truss_solve.html",
+    "summary": "Tells you how a whole truss moves under its loads, and what force each support gives."
+  },
+  {
+    "function": "truss_solve_imposed",
+    "group": "Engineering",
+    "library": "frame",
+    "page": "frame/fn/truss_solve_imposed.html",
+    "summary": "Solves initial bar strains and fixed support translations with Kff df = Ff - Kfs ds."
+  }
+]

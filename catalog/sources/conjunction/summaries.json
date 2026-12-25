@@ -1,0 +1,471 @@
+[
+  {
+    "function": "apsis_gap",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/apsis_gap.html",
+    "summary": "Tells you if the orbits of two objects can be at the same height at all."
+  },
+  {
+    "function": "apsis_gap_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/apsis_gap_propagate.html",
+    "summary": "Propagate input uncertainty through [apsisgap]."
+  },
+  {
+    "function": "apsis_gap_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/apsis_gap_u.html",
+    "summary": "Propagate input uncertainty through [apsisgap]."
+  },
+  {
+    "function": "closest_approach",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/closest_approach.html",
+    "summary": "Tells you when two objects come closest and how close they get."
+  },
+  {
+    "function": "cov_inertial_to_rtn",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/cov_inertial_to_rtn.html",
+    "summary": "Turns an uncertainty table on the fixed inertial axes into the same table on the radial, transverse and normal axes of an object."
+  },
+  {
+    "function": "cov_rtn_to_inertial",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/cov_rtn_to_inertial.html",
+    "summary": "Turns an uncertainty table that is given on the radial, transverse and normal axes of an object into the same table on the fixed inertial axes."
+  },
+  {
+    "function": "ellipsoid_duration",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/ellipsoid_duration.html",
+    "summary": "Gives how long a straight relative path stays inside a screening ellipsoid."
+  },
+  {
+    "function": "ellipsoid_entry_exit",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/ellipsoid_entry_exit.html",
+    "summary": "Gives the times at which a straight relative path enters and leaves a screening ellipsoid."
+  },
+  {
+    "function": "encounter_duration",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_duration.html",
+    "summary": "Tells you how long two objects stay inside a screening sphere around one of them."
+  },
+  {
+    "function": "encounter_duration_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_duration_propagate.html",
+    "summary": "Propagate input uncertainty through [encounterduration]."
+  },
+  {
+    "function": "encounter_duration_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_duration_u.html",
+    "summary": "Propagate input uncertainty through [encounterduration]."
+  },
+  {
+    "function": "encounter_frame",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_frame.html",
+    "summary": "Gives you three axes that fit the close pass: one along the relative velocity, one along the miss direction and one at right angles to both."
+  },
+  {
+    "function": "encounter_plane",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_plane.html",
+    "summary": "the miss point and the combined position covariance of two objects in the encounter plane"
+  },
+  {
+    "function": "encounter_plane_rtn",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/encounter_plane_rtn.html",
+    "summary": "Does the work of [crate::encounterplane] when each uncertainty table is given on the radial, transverse and normal axes of its own object."
+  },
+  {
+    "function": "mahalanobis_2d",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/mahalanobis_2d.html",
+    "summary": "Tells you how far the miss point is from the centre, counted in units of the uncertainty."
+  },
+  {
+    "function": "miss_vector_rtn",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/miss_vector_rtn.html",
+    "summary": "Gives the vector from object 1 to object 2 at the closest approach, written on the radial, transverse and normal axes of object 1."
+  },
+  {
+    "function": "normal_centred",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_centred.html",
+    "summary": "Tells you how much of a bell curve lies within a given distance of a centre."
+  },
+  {
+    "function": "normal_centred_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_centred_propagate.html",
+    "summary": "Return the full analytic gradient and correlated uncertainty of [normalcentred]."
+  },
+  {
+    "function": "normal_centred_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_centred_u.html",
+    "summary": "Return the nominal result and independent input uncertainty of [normalcentred]."
+  },
+  {
+    "function": "normal_interval",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_interval.html",
+    "summary": "Tells you how much of a bell curve lies between two values."
+  },
+  {
+    "function": "normal_interval_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_interval_propagate.html",
+    "summary": "Return the full analytic gradient and correlated uncertainty of [normalinterval]."
+  },
+  {
+    "function": "normal_interval_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_interval_u.html",
+    "summary": "Return the nominal result and independent input uncertainty of [normalinterval]."
+  },
+  {
+    "function": "normal_quantile",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_quantile.html",
+    "summary": "Gives the limit x below which a standard normal random value falls with chance p."
+  },
+  {
+    "function": "normal_quantile_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_quantile_propagate.html",
+    "summary": "Return the full analytic gradient and correlated uncertainty of [normalquantile]."
+  },
+  {
+    "function": "normal_quantile_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_quantile_u.html",
+    "summary": "Return the nominal result and independent input uncertainty of [normalquantile]."
+  },
+  {
+    "function": "normal_upper_quantile",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_quantile.html",
+    "summary": "Gives the limit x above which a standard normal random value falls with chance q."
+  },
+  {
+    "function": "normal_upper_quantile_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_quantile_propagate.html",
+    "summary": "Return the full analytic gradient and correlated uncertainty of [normalupperquantile]."
+  },
+  {
+    "function": "normal_upper_quantile_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_quantile_u.html",
+    "summary": "Return the nominal result and independent input uncertainty of [normalupperquantile]."
+  },
+  {
+    "function": "normal_upper_tail",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_tail.html",
+    "summary": "Gives the chance that a standard normal random value is above a limit x."
+  },
+  {
+    "function": "normal_upper_tail_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_tail_propagate.html",
+    "summary": "Return the full analytic gradient and correlated uncertainty of [normaluppertail]."
+  },
+  {
+    "function": "normal_upper_tail_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/normal_upper_tail_u.html",
+    "summary": "Return the nominal result and independent input uncertainty of [normaluppertail]."
+  },
+  {
+    "function": "pc_chan",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_chan.html",
+    "summary": "the probability of collision by the Chan series: the equal-area isotropic model summed to convergence"
+  },
+  {
+    "function": "pc_chan_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_chan_propagate.html",
+    "summary": "Return the full gradient and correlated uncertainty of [pcchan]."
+  },
+  {
+    "function": "pc_chan_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_chan_u.html",
+    "summary": "Return the nominal Chan probability and the input uncertainty of [pcchan]."
+  },
+  {
+    "function": "pc_dilution_scales",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_dilution_scales.html",
+    "summary": "Gives the two scale factors k at which the small-radius chance of a hit equals a threshold."
+  },
+  {
+    "function": "pc_dilution_scales_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_dilution_scales_propagate.html",
+    "summary": "Return the gradients and correlated uncertainty of [pcdilutionscales]."
+  },
+  {
+    "function": "pc_dilution_scales_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_dilution_scales_u.html",
+    "summary": "Return the two dilution scales with their uncertainties, from measured inputs."
+  },
+  {
+    "function": "pc_equal_area_square",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_equal_area_square.html",
+    "summary": "the probability of collision over the square of equal area on the principal axes: a product of two normal masses"
+  },
+  {
+    "function": "pc_equal_area_square_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_equal_area_square_propagate.html",
+    "summary": "Return the full gradient and correlated uncertainty of [pcequalareasquare]."
+  },
+  {
+    "function": "pc_equal_area_square_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_equal_area_square_u.html",
+    "summary": "Return the nominal equal-area square probability and its uncertainty."
+  },
+  {
+    "function": "pc_foster",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_foster.html",
+    "summary": "the two-dimensional probability of collision by Foster numerical integration over the disk of the hard-body radius"
+  },
+  {
+    "function": "pc_foster_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_foster_propagate.html",
+    "summary": "Return the full gradient and correlated uncertainty of [pcfoster]."
+  },
+  {
+    "function": "pc_foster_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_foster_u.html",
+    "summary": "Return the nominal Foster probability and the input uncertainty of [pcfoster]."
+  },
+  {
+    "function": "pc_max_major_axis",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_major_axis.html",
+    "summary": "Gives the largest small-radius chance of a hit when you scale only the long axis of the uncertainty and keep the short axis."
+  },
+  {
+    "function": "pc_max_major_axis_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_major_axis_propagate.html",
+    "summary": "Return the gradients and correlated uncertainty of [pcmaxmajoraxis]."
+  },
+  {
+    "function": "pc_max_major_axis_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_major_axis_u.html",
+    "summary": "Return the major-axis maximum and its scale with their uncertainties, from measured inputs."
+  },
+  {
+    "function": "pc_max_orientation_scale",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_orientation_scale.html",
+    "summary": "Gives the largest small-radius chance of a hit when you may turn and scale the uncertainty."
+  },
+  {
+    "function": "pc_max_orientation_scale_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_orientation_scale_propagate.html",
+    "summary": "Return the gradients and correlated uncertainty of [pcmaxorientationscale]."
+  },
+  {
+    "function": "pc_max_orientation_scale_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_orientation_scale_u.html",
+    "summary": "Return the orientation-and-scale maximum and its scale with their uncertainties."
+  },
+  {
+    "function": "pc_max_small_radius",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_small_radius.html",
+    "summary": "the largest small-radius probability of collision over a scale factor k of the covariance, and the k where it occurs"
+  },
+  {
+    "function": "pc_max_small_radius_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_small_radius_propagate.html",
+    "summary": "Return the gradients and correlated uncertainty of [pcmaxsmallradius]."
+  },
+  {
+    "function": "pc_max_small_radius_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_max_small_radius_u.html",
+    "summary": "Return the largest small-radius probability and its scale, from measured inputs."
+  },
+  {
+    "function": "pc_monte_carlo",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_monte_carlo.html",
+    "summary": "Full relative-state Gaussian sampling with caller draws and a conservative binomial confidence interval"
+  },
+  {
+    "function": "pc_orientation_bounds",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_orientation_bounds.html",
+    "summary": "Gives the smallest and the largest small-radius chance of a hit when the uncertainty ellipse turns around but keeps its shape."
+  },
+  {
+    "function": "pc_orientation_bounds_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_orientation_bounds_propagate.html",
+    "summary": "Return the gradients and correlated uncertainty of [pcorientationbounds]."
+  },
+  {
+    "function": "pc_orientation_bounds_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_orientation_bounds_u.html",
+    "summary": "Return the bounds over orientations with their uncertainties, from measured inputs."
+  },
+  {
+    "function": "pc_small_radius",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius.html",
+    "summary": "Gives a fast estimate of the chance of a hit when the hard body is small, compared to the uncertainty."
+  },
+  {
+    "function": "pc_small_radius_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius_propagate.html",
+    "summary": "Return the full gradient and correlated uncertainty of [pcsmallradius]."
+  },
+  {
+    "function": "pc_small_radius_scaled",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius_scaled.html",
+    "summary": "Gives the small-radius chance of a hit when the uncertainty is the stated one times k squared."
+  },
+  {
+    "function": "pc_small_radius_scaled_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius_scaled_propagate.html",
+    "summary": "Return the full gradient and correlated uncertainty of [pcsmallradiusscaled]."
+  },
+  {
+    "function": "pc_small_radius_scaled_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius_scaled_u.html",
+    "summary": "Return the scaled small-radius probability and its uncertainty, from measured inputs."
+  },
+  {
+    "function": "pc_small_radius_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/pc_small_radius_u.html",
+    "summary": "Return the small-radius probability and its uncertainty, from measured inputs."
+  },
+  {
+    "function": "principal_2d",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/principal_2d.html",
+    "summary": "Finds the longest and the shortest direction of an uncertainty in a plane, and how large the uncertainty is in each."
+  },
+  {
+    "function": "principal_2d_propagate",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/principal_2d_propagate.html",
+    "summary": "Return the full gradients and correlated uncertainty of [principal2d]."
+  },
+  {
+    "function": "principal_2d_u",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/principal_2d_u.html",
+    "summary": "Return the eigenvalues and angle of [principal2d] with their uncertainties."
+  },
+  {
+    "function": "relative_state_rtn",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/relative_state_rtn.html",
+    "summary": "Gives the position and the velocity of object 2 relative to object 1, written on the radial, transverse and normal axes of object 1."
+  },
+  {
+    "function": "rtn_frame",
+    "group": "Science",
+    "library": "conjunction",
+    "page": "conjunction/fn/rtn_frame.html",
+    "summary": "Gives the radial, transverse and normal axes of one object: away from the centre, along the motion and across the orbit plane."
+  }
+]

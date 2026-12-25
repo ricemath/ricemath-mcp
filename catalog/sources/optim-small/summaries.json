@@ -1,0 +1,128 @@
+[
+  {
+    "function": "bracket",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/bracket.html",
+    "summary": "three points a, b, c with b between a and c and f(b) <= f(a), f(b) <= f(c), by a downhill search with golden-ratio growth"
+  },
+  {
+    "function": "brent",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/brent.html",
+    "summary": "the minimum of a function on a closed interval by Brent's method (golden-section and parabolic steps)"
+  },
+  {
+    "function": "calibration",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/calibration.html",
+    "summary": "Four- and five-parameter logistic and Michaelis-Menten calibration curves: value, derivatives, start values, weighted fit, covariance, inverse with uncertain..."
+  },
+  {
+    "function": "cholesky_extras",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/cholesky_extras.html",
+    "summary": "Cholesky log determinant, inverse and rank-one update"
+  },
+  {
+    "function": "covariance",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/covariance.html",
+    "summary": "the covariance s^2 (J^T J)^-1 of the parameters of a least-squares fit, s^2 = 2 cost / (m - n)"
+  },
+  {
+    "function": "covariance_extras",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/covariance_extras.html",
+    "summary": "Unscaled covariance, standard errors and correlation matrix of a least-squares fit"
+  },
+  {
+    "function": "diff",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/diff.html",
+    "summary": "the central-difference gradient and the forward-difference Jacobian"
+  },
+  {
+    "function": "golden",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/golden.html",
+    "summary": "the minimum of a function on a closed interval by golden-section search"
+  },
+  {
+    "function": "gradient_richardson",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/gradient_richardson.html",
+    "summary": "Fourth-order gradient and scalar derivative by Richardson extrapolation"
+  },
+  {
+    "function": "hessian_fd",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/hessian_fd.html",
+    "summary": "Symmetric central-difference Hessian with caller output memory"
+  },
+  {
+    "function": "linalg",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/linalg.html",
+    "summary": "the Cholesky factorization A = L L^T of a symmetric positive definite matrix and the solve with it"
+  },
+  {
+    "function": "lm",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/lm.html",
+    "summary": "nonlinear least squares by the Levenberg-Marquardt method with a caller Jacobian or a forward-difference Jacobian"
+  },
+  {
+    "function": "lm_robust",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/lm_robust.html",
+    "summary": "Robust nonlinear least squares by reweighted LM"
+  },
+  {
+    "function": "lm_weighted",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/lm_weighted.html",
+    "summary": "Weighted nonlinear least squares using the shared LM loop"
+  },
+  {
+    "function": "nelder_mead",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/nelder_mead.html",
+    "summary": "a minimum of a function of n variables without derivatives by the Nelder-Mead simplex method"
+  },
+  {
+    "function": "nm_bounded",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/nm_bounded.html",
+    "summary": "Nelder-Mead within finite inclusive coordinate bounds"
+  },
+  {
+    "function": "powell",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/powell.html",
+    "summary": "a minimum of a function of n variables without derivatives by Powell's direction-set method"
+  },
+  {
+    "function": "powell_bounded",
+    "group": "Math",
+    "library": "optim-small",
+    "page": "optimsmall/fn/powell_bounded.html",
+    "summary": "Powell within finite inclusive coordinate bounds"
+  }
+]

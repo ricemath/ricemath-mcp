@@ -1,0 +1,240 @@
+[
+  {
+    "function": "accelerations",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/accelerations.html",
+    "summary": "Tells you how hard gravity pulls on each body, when you know where all the bodies are and how heavy they are."
+  },
+  {
+    "function": "angular_momentum",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/angular_momentum.html",
+    "summary": "Tells you how much the system spins about the origin."
+  },
+  {
+    "function": "center_of_mass",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/center_of_mass.html",
+    "summary": "Tells you the balance point of the system and how fast it moves."
+  },
+  {
+    "function": "changeover_weight",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/changeover_weight.html",
+    "summary": "Tells you how much of a force to treat as a close force and how much as a far force."
+  },
+  {
+    "function": "changeover_weight_derivative",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/changeover_weight_derivative.html",
+    "summary": "Tells you how fast changeoverweight changes with distance."
+  },
+  {
+    "function": "closest_pair",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/closest_pair.html",
+    "summary": "Tells you which two bodies are nearest to each other."
+  },
+  {
+    "function": "energy",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/energy.html",
+    "summary": "Tells you the total energy of the system: the motion energy plus the pull energy."
+  },
+  {
+    "function": "from_jacobi",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/from_jacobi.html",
+    "summary": "Turns the Jacobi coordinates back into the position and velocity of each body."
+  },
+  {
+    "function": "hill_radius",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/hill_radius.html",
+    "summary": "Tells you the size of the zone in which a body's own pull wins over the central body, at its closest point to the centre."
+  },
+  {
+    "function": "inertia_tensor",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/inertia_tensor.html",
+    "summary": "Tells you the shape of the mass cloud as a 3 by 3 table."
+  },
+  {
+    "function": "kepler_drift",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/kepler_drift.html",
+    "summary": "Two-body relative Kepler drift by universal variables"
+  },
+  {
+    "function": "leapfrog_dkd",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/leapfrog_dkd.html",
+    "summary": "Moves the bodies forward in time with a simple, steady method."
+  },
+  {
+    "function": "leapfrog_kdk",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/leapfrog_kdk.html",
+    "summary": "Moves the bodies forward in time with a simple, steady method."
+  },
+  {
+    "function": "leapfrog_kdk_compensated",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/leapfrog_kdk_compensated.html",
+    "summary": "KDK leapfrog with persistent Kahan corrections for positions and velocities"
+  },
+  {
+    "function": "linear_closest_approach",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/linear_closest_approach.html",
+    "summary": "Tells you when two bodies pass closest, when you let them fly straight."
+  },
+  {
+    "function": "linear_collision_time",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/linear_collision_time.html",
+    "summary": "Tells you when two balls first touch, when you let them fly straight."
+  },
+  {
+    "function": "merge_pair",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/merge_pair.html",
+    "summary": "Joins two bodies into one and keeps the total mass and the total push."
+  },
+  {
+    "function": "min_crossing_time",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/min_crossing_time.html",
+    "summary": "Tells you the shortest time in which two bodies would reach each other at their present speeds."
+  },
+  {
+    "function": "min_free_fall_time",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/min_free_fall_time.html",
+    "summary": "Tells you the shortest time in which two bodies would fall together."
+  },
+  {
+    "function": "min_pair_period",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/min_pair_period.html",
+    "summary": "Tells you the shortest orbit time among the bound pairs."
+  },
+  {
+    "function": "moment_of_inertia",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/moment_of_inertia.html",
+    "summary": "Tells you how spread out the mass is around the balance point."
+  },
+  {
+    "function": "moment_of_inertia_rate",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/moment_of_inertia_rate.html",
+    "summary": "Tells you how fast the spread of the mass changes."
+  },
+  {
+    "function": "momentum",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/momentum.html",
+    "summary": "Tells you the total push of the system in each direction."
+  },
+  {
+    "function": "mutual_hill_radius",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/mutual_hill_radius.html",
+    "summary": "Tells you how close two planets must be before their pull on each other matters more than the star."
+  },
+  {
+    "function": "pair_eccentricity",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/pair_eccentricity.html",
+    "summary": "Tells you how stretched the orbit of two bodies is."
+  },
+  {
+    "function": "pair_semi_major_axis",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/pair_semi_major_axis.html",
+    "summary": "Tells you the size of the orbit of two bodies."
+  },
+  {
+    "function": "suzuki4",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/suzuki4.html",
+    "summary": "Moves the bodies forward with a fourth-order method of another family."
+  },
+  {
+    "function": "suzuki6",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/suzuki6.html",
+    "summary": "Moves the bodies forward with a sixth-order method of the Suzuki family."
+  },
+  {
+    "function": "to_center_of_mass_frame",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/to_center_of_mass_frame.html",
+    "summary": "Moves the system so that its balance point sits at the origin and does not move."
+  },
+  {
+    "function": "to_jacobi",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/to_jacobi.html",
+    "summary": "Describes each body relative to the group of bodies before it."
+  },
+  {
+    "function": "triple_jump6",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/triple_jump6.html",
+    "summary": "Moves the bodies forward with a still more exact method, at more work for each step."
+  },
+  {
+    "function": "triple_jump8",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/triple_jump8.html",
+    "summary": "Moves the bodies forward with the most exact method of the triple-jump family, at the most work for each step."
+  },
+  {
+    "function": "virial_ratio",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/virial_ratio.html",
+    "summary": "Tells you whether a system is in balance."
+  },
+  {
+    "function": "yoshida4",
+    "group": "Science",
+    "library": "nbody",
+    "page": "nbody/fn/yoshida4.html",
+    "summary": "Moves the bodies forward with a more exact method."
+  }
+]

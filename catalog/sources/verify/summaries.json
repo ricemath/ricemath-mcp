@@ -1,0 +1,254 @@
+[
+  {
+    "function": "abs_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/abs_error.html",
+    "summary": "Tells you how far the got value is from the expected value."
+  },
+  {
+    "function": "check",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/check.html",
+    "summary": "Tells you if a result is close enough to the expected value."
+  },
+  {
+    "function": "class",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/class.html",
+    "summary": "Tells you what kind of number a float is."
+  },
+  {
+    "function": "class_match",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/class_match.html",
+    "summary": "Tells you if the got value is the right kind of number."
+  },
+  {
+    "function": "error_bin",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/error_bin.html",
+    "summary": "Tells you in which group an error size falls."
+  },
+  {
+    "function": "error_quantile",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/error_quantile.html",
+    "summary": "The first error bin reaching rank max(1, ceil(num n / den)) among the n cases inside the axis."
+  },
+  {
+    "function": "first_passing",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/first_passing.html",
+    "summary": "Tells you the first tolerance in a list that accepts a result."
+  },
+  {
+    "function": "growth_fit",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/growth_fit.html",
+    "summary": "Least-squares exponent p and log2 coefficient c of error growth over sizes."
+  },
+  {
+    "function": "histogram_total",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/histogram_total.html",
+    "summary": "The saturating sum of cells and under, over and NaN counts."
+  },
+  {
+    "function": "l1_norm",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/l1_norm.html",
+    "summary": "The sum of absolute entries, added in index order with one rounding per addition."
+  },
+  {
+    "function": "l2_norm",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/l2_norm.html",
+    "summary": "Tells you the length of a list of numbers."
+  },
+  {
+    "function": "list",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/list.html",
+    "summary": "Splits a text that holds a list into its items."
+  },
+  {
+    "function": "max_abs_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/max_abs_error.html",
+    "summary": "the largest absolute error of a computed vector and the first index where it occurs"
+  },
+  {
+    "function": "max_ulp_distance",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/max_ulp_distance.html",
+    "summary": "The largest ULP distance and its first index; signed zeros have distance zero."
+  },
+  {
+    "function": "max_ulp_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/max_ulp_error.html",
+    "summary": "The largest [ulperror] of a vector, with the first index where it occurs."
+  },
+  {
+    "function": "merge_histograms",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/merge_histograms.html",
+    "summary": "Add every count from from into into, saturating each at u64::MAX."
+  },
+  {
+    "function": "min_abs",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/min_abs.html",
+    "summary": "Return the smallest absolute bound that passes [check] with relative bound zero."
+  },
+  {
+    "function": "min_rel",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/min_rel.html",
+    "summary": "Return the smallest relative bound that passes [check] with absolute bound zero."
+  },
+  {
+    "function": "parse_expect",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/parse_expect.html",
+    "summary": "Reads the word that tells which error a test case must give."
+  },
+  {
+    "function": "parse_f32",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/parse_f32.html",
+    "summary": "Reads a decimal number from text and gives a 32-bit float."
+  },
+  {
+    "function": "parse_f64",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/parse_f64.html",
+    "summary": "Reads a decimal number from text and gives a 64-bit float."
+  },
+  {
+    "function": "parse_table",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/parse_table.html",
+    "summary": "Reads a table of test data from text."
+  },
+  {
+    "function": "read_file",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/read_file.html",
+    "summary": "Reads a file into text."
+  },
+  {
+    "function": "rel_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/rel_error.html",
+    "summary": "the relative error |got - expected| / |expected| with an overflow path, within 2 eps"
+  },
+  {
+    "function": "rel_l1_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/rel_l1_error.html",
+    "summary": "L1 of rounded differences divided by L1 of expected, both summed in type and index order."
+  },
+  {
+    "function": "rel_l2_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/rel_l2_error.html",
+    "summary": "Tells you how far a list of results is from a list of right answers, as a share of the size of the right answers."
+  },
+  {
+    "function": "rel_max_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/rel_max_error.html",
+    "summary": "Tells you the worst single error in a list, as a share of the largest right answer."
+  },
+  {
+    "function": "signed_ulp_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/signed_ulp_error.html",
+    "summary": "The signed error (got.tof64() - oracle) / u, where u is the ULP of T at |oracle|."
+  },
+  {
+    "function": "ulp_distance",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/ulp_distance.html",
+    "summary": "Tells you how many steps lie between two floats."
+  },
+  {
+    "function": "ulp_error",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/ulp_error.html",
+    "summary": "the error of a computed value of type T in units of the ULP of T at a high-precision oracle value given as f64"
+  },
+  {
+    "function": "ulp_size",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/ulp_size.html",
+    "summary": "Tells you the size of one step at a number."
+  },
+  {
+    "function": "write_markdown",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/write_markdown.html",
+    "summary": "a markdown report of a score: the table of counts and largest errors and the heat map of the histogram"
+  },
+  {
+    "function": "write_repr_f32",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/write_repr_f32.html",
+    "summary": "Shortest f32 round-trip digits in Python repr layout without allocation"
+  },
+  {
+    "function": "write_repr_f64",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/write_repr_f64.html",
+    "summary": "Writes a float as the shortest text that gives the same float back."
+  },
+  {
+    "function": "write_summary",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/write_summary.html",
+    "summary": "the streaming score of a test set (cases per tier, failed, class mismatches, no verdict, largest ULP and absolute errors with the case index, the histogram)..."
+  },
+  {
+    "function": "x_bin",
+    "group": "Misc",
+    "library": "verify",
+    "page": "verify/fn/x_bin.html",
+    "summary": "Tells you in which group an input value falls."
+  }
+]

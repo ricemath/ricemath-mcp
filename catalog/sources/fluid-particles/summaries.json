@@ -1,0 +1,646 @@
+[
+  {
+    "function": "almedeij_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/almedeij_drag_coefficient.html",
+    "summary": "The drag coefficient of a sphere by the fit of Almedeij: Cd = (1 / (1 / (p1 + p2) + 1 / p3) + p4)^0.1, with p1 = (24 / Re)^10 + (21 Re^-0.67)^10 + (4 Re^-0.3..."
+  },
+  {
+    "function": "almedeij_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/almedeij_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [almedeijdragcoefficient] with its full derivative."
+  },
+  {
+    "function": "almedeij_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/almedeij_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [almedeijdragcoefficient]."
+  },
+  {
+    "function": "archimedes_number",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/archimedes_number.html",
+    "summary": "Tells you how strongly gravity drives a particle through a fluid, compared with the drag of the fluid."
+  },
+  {
+    "function": "babu_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/babu_minimum_fluidization_reynolds.html",
+    "summary": "The Babu et al."
+  },
+  {
+    "function": "bed_height_at_voidage",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/bed_height_at_voidage.html",
+    "summary": "Bed height after expansion from one voidage to another."
+  },
+  {
+    "function": "ceylan_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ceylan_drag_coefficient.html",
+    "summary": "The drag coefficient of a sphere by the complete correlation of Ceylan: Cd = 1 - 0.5 exp(0.182) + 10.11 Re^(-2/3) exp(0.952 Re^(-1/4)) - 0.03859 Re^(-4/3) ex..."
+  },
+  {
+    "function": "ceylan_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ceylan_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [ceylandragcoefficient] with its full derivative."
+  },
+  {
+    "function": "ceylan_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ceylan_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [ceylandragcoefficient]."
+  },
+  {
+    "function": "cheng_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/cheng_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere with a short formula by Cheng."
+  },
+  {
+    "function": "cheng_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/cheng_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [chengdragcoefficient] with its full derivative."
+  },
+  {
+    "function": "cheng_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/cheng_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [chengdragcoefficient]."
+  },
+  {
+    "function": "chitester_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/chitester_minimum_fluidization_reynolds.html",
+    "summary": "Tells you at which flow the bed starts to float, with the fit of Chitester and others."
+  },
+  {
+    "function": "clift_gauvin_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/clift_gauvin_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere over a very wide range of flow speed."
+  },
+  {
+    "function": "clift_gauvin_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/clift_gauvin_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [cliftgauvindragcoefficient] with its full derivative."
+  },
+  {
+    "function": "clift_gauvin_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/clift_gauvin_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [cliftgauvindragcoefficient]."
+  },
+  {
+    "function": "di_felice_wall_factor",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/di_felice_wall_factor.html",
+    "summary": "Di Felice wall factor ((1 - l) / (1 - 0.33 l))^a, where a = (3.3 + 0.085 Re) / (1 + 0.1 Re)."
+  },
+  {
+    "function": "dimensionless_diameter",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/dimensionless_diameter.html",
+    "summary": "Dimensionless diameter d (g rhof |rhop-rhof| / mu^2)^(1/3)."
+  },
+  {
+    "function": "dimensionless_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/dimensionless_velocity.html",
+    "summary": "Dimensionless velocity |v| (rhof^2 / (g mu |rhop-rhof|))^(1/3)."
+  },
+  {
+    "function": "drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/drag_coefficient.html",
+    "summary": "Gives the drag coefficient with the law that you choose."
+  },
+  {
+    "function": "engelund_hansen_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/engelund_hansen_drag_coefficient.html",
+    "summary": "Engelund-Hansen's sphere drag coefficient: Cd = 24 / re + 1.5."
+  },
+  {
+    "function": "engelund_hansen_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/engelund_hansen_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [engelundhansendragcoefficient] with its full derivative."
+  },
+  {
+    "function": "engelund_hansen_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/engelund_hansen_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [engelundhansendragcoefficient]."
+  },
+  {
+    "function": "ergun_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ergun_minimum_fluidization_reynolds.html",
+    "summary": "Tells you at which flow the bed starts to float, when you know the grain shape and the bed voidage."
+  },
+  {
+    "function": "ergun_pressure_gradient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ergun_pressure_gradient.html",
+    "summary": "Tells you how much pressure you lose for each metre of a packed bed."
+  },
+  {
+    "function": "ergun_superficial_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ergun_superficial_velocity.html",
+    "summary": "Tells you how fast the fluid can flow through a packed bed for a pressure loss that you allow."
+  },
+  {
+    "function": "expanded_bed_voidage",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/expanded_bed_voidage.html",
+    "summary": "Tells you how open a bed of particles becomes when fluid flows up through it at a given speed."
+  },
+  {
+    "function": "ferguson_church_dimensionless_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ferguson_church_dimensionless_velocity.html",
+    "summary": "Ferguson–Church settling law d^2 / (c1 + sqrt(0.75 c2 d^3))."
+  },
+  {
+    "function": "fluidized_bed_pressure_drop",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/fluidized_bed_pressure_drop.html",
+    "summary": "Pressure drop across a fluidized bed."
+  },
+  {
+    "function": "francis_wall_factor",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/francis_wall_factor.html",
+    "summary": "Francis wall factor ((1 - l) / (1 - 0.475 l))^4."
+  },
+  {
+    "function": "ganser_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/ganser_drag_coefficient.html",
+    "summary": "Gives the drag on a grain of about equal size in all directions (such as a cube or a rounded stone), when you know its sphericity."
+  },
+  {
+    "function": "garside_al_dibouni_exponent",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/garside_al_dibouni_exponent.html",
+    "summary": "Gives the exponent for the slowdown of a crowd of particles, with the method of Garside and Al-Dibouni."
+  },
+  {
+    "function": "grace_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/grace_minimum_fluidization_reynolds.html",
+    "summary": "Tells you at which flow the bed starts to float, with the fit of Grace."
+  },
+  {
+    "function": "graf_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/graf_drag_coefficient.html",
+    "summary": "Graf's sphere drag coefficient: Cd = 24 / re + 7.3 / (1 + sqrt(re)) + 0.25."
+  },
+  {
+    "function": "graf_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/graf_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [grafdragcoefficient] with its full derivative."
+  },
+  {
+    "function": "graf_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/graf_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [grafdragcoefficient]."
+  },
+  {
+    "function": "haberman_sayre_wall_factor",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/haberman_sayre_wall_factor.html",
+    "summary": "Haberman-Sayre wall factor: a sixth-degree numerator over 1 - 0.75857 l^5."
+  },
+  {
+    "function": "hadamard_rybczynski_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/hadamard_rybczynski_drag_coefficient.html",
+    "summary": "Hadamard–Rybczynski drag coefficient: the viscosity factor times Stokes' sphere coefficient."
+  },
+  {
+    "function": "hadamard_rybczynski_factor",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/hadamard_rybczynski_factor.html",
+    "summary": "Hadamard–Rybczynski viscosity correction for a fluid sphere: (2 + 3 kappa)/(3 (1 + kappa))."
+  },
+  {
+    "function": "hadamard_rybczynski_terminal_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/hadamard_rybczynski_terminal_velocity.html",
+    "summary": "Hadamard–Rybczynski terminal velocity of a bubble or drop, with a Stokes-range check."
+  },
+  {
+    "function": "haider_levenspiel_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/haider_levenspiel_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere with the sphere form of the Haider and Levenspiel fit."
+  },
+  {
+    "function": "haider_levenspiel_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/haider_levenspiel_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [haiderlevenspieldragcoefficient] with its full derivative."
+  },
+  {
+    "function": "haider_levenspiel_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/haider_levenspiel_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [haiderlevenspieldragcoefficient]."
+  },
+  {
+    "function": "haider_levenspiel_shape_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/haider_levenspiel_shape_drag_coefficient.html",
+    "summary": "Gives the drag on a grain that is not round, when you know its sphericity."
+  },
+  {
+    "function": "hindered_settling_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/hindered_settling_velocity.html",
+    "summary": "Tells you how fast a particle settles in a crowd, when you know how fast it settles alone."
+  },
+  {
+    "function": "holzer_sommerfeld_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/holzer_sommerfeld_drag_coefficient.html",
+    "summary": "Holzer-Sommerfeld drag coefficient from two sphericities: Cd = 8/(re sqrt(pc)) + 16/(re sqrt(p)) + 3/(sqrt(re) p^0.75) + 0.42 10^(0.4 (-log10 p)^0.2)/pc, wit..."
+  },
+  {
+    "function": "khan_richardson_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/khan_richardson_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere with a short formula by Khan and Richardson."
+  },
+  {
+    "function": "khan_richardson_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/khan_richardson_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [khanrichardsondragcoefficient] with its full derivative."
+  },
+  {
+    "function": "khan_richardson_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/khan_richardson_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [khanrichardsondragcoefficient]."
+  },
+  {
+    "function": "kozeny_carman_pressure_gradient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/kozeny_carman_pressure_gradient.html",
+    "summary": "Tells you the pressure loss for each metre of a packed bed when the flow is slow."
+  },
+  {
+    "function": "kta_pressure_gradient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/kta_pressure_gradient.html",
+    "summary": "Tells you the pressure loss for each metre of a packed bed, with the KTA rule."
+  },
+  {
+    "function": "mikhailov_freire_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/mikhailov_freire_drag_coefficient.html",
+    "summary": "Mikhailov-Freire's sphere drag coefficient in Horner form: Cd = (3808/681) (a0 + re (a1 + a2 re)) / (b0 + re (b1 - b2 re)) / re, with a = (1617933/2030, 1788..."
+  },
+  {
+    "function": "mikhailov_freire_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/mikhailov_freire_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [mikhailovfreiredragcoefficient] with its full derivative."
+  },
+  {
+    "function": "mikhailov_freire_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/mikhailov_freire_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [mikhailovfreiredragcoefficient]."
+  },
+  {
+    "function": "morrison_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/morrison_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere for the widest range of the sphere fits of this library."
+  },
+  {
+    "function": "morrison_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/morrison_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [morrisondragcoefficient] with its full derivative."
+  },
+  {
+    "function": "morrison_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/morrison_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [morrisondragcoefficient]."
+  },
+  {
+    "function": "munroe_wall_factor",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/munroe_wall_factor.html",
+    "summary": "Munroe wall factor 1 - l^1.5."
+  },
+  {
+    "function": "oseen_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/oseen_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere for slow flow, a little more exact than the Stokes value."
+  },
+  {
+    "function": "oseen_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/oseen_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [oseendragcoefficient] with its full derivative."
+  },
+  {
+    "function": "oseen_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/oseen_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [oseendragcoefficient]."
+  },
+  {
+    "function": "packed_bed_reynolds_number",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/packed_bed_reynolds_number.html",
+    "summary": "Tells you if the flow between the grains of a packed bed is smooth or turbulent."
+  },
+  {
+    "function": "particle_reynolds_number",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/particle_reynolds_number.html",
+    "summary": "Tells you if the flow around a moving particle is smooth or turbulent."
+  },
+  {
+    "function": "richardson_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/richardson_minimum_fluidization_reynolds.html",
+    "summary": "The Richardson fit Re = sqrt(25.7^2 + 0.0365 Ar) - 25.7, evaluated without subtraction."
+  },
+  {
+    "function": "richardson_zaki_exponent",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/richardson_zaki_exponent.html",
+    "summary": "Gives the exponent that tells how strongly a crowd of particles slows the settling."
+  },
+  {
+    "function": "rouse_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/rouse_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere with the simple formula that Rouse proposed."
+  },
+  {
+    "function": "rouse_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/rouse_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [rousedragcoefficient] with its full derivative."
+  },
+  {
+    "function": "rouse_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/rouse_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [rousedragcoefficient]."
+  },
+  {
+    "function": "rowe_exponent",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/rowe_exponent.html",
+    "summary": "Gives the exponent for the slowdown of a crowd of particles, with the method of Rowe."
+  },
+  {
+    "function": "saxena_vogel_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/saxena_vogel_minimum_fluidization_reynolds.html",
+    "summary": "The Saxena-Vogel fit Re = sqrt(25.28^2 + 0.0571 Ar) - 25.28, evaluated without subtraction."
+  },
+  {
+    "function": "schiller_naumann_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/schiller_naumann_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere for flow from slow up to fast but not yet chaotic."
+  },
+  {
+    "function": "schiller_naumann_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/schiller_naumann_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [schillernaumanndragcoefficient] with its full derivative."
+  },
+  {
+    "function": "schiller_naumann_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/schiller_naumann_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [schillernaumanndragcoefficient]."
+  },
+  {
+    "function": "settling_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/settling_velocity.html",
+    "summary": "Tells you how fast a particle falls at a steady speed, with the drag law that you choose."
+  },
+  {
+    "function": "stokes_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere when the flow is very slow and smooth."
+  },
+  {
+    "function": "stokes_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [stokesdragcoefficient] with its full derivative."
+  },
+  {
+    "function": "stokes_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [stokesdragcoefficient]."
+  },
+  {
+    "function": "stokes_number",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_number.html",
+    "summary": "Stokes number rhop d^2 |v| / (18 mu length)."
+  },
+  {
+    "function": "stokes_relaxation_time",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_relaxation_time.html",
+    "summary": "Tells you how long a particle needs to adjust to a new fluid speed."
+  },
+  {
+    "function": "stokes_terminal_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_terminal_velocity.html",
+    "summary": "Tells you how fast a small particle falls in a thick fluid."
+  },
+  {
+    "function": "stokes_transient_distance",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_transient_distance.html",
+    "summary": "Tells you how far a particle has moved some time after it starts to fall or to slow down."
+  },
+  {
+    "function": "stokes_transient_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/stokes_transient_velocity.html",
+    "summary": "Tells you how fast a particle moves some time after it starts to fall or to slow down."
+  },
+  {
+    "function": "swamee_ojha_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/swamee_ojha_drag_coefficient.html",
+    "summary": "Gives the drag on a sphere with a short formula by Swamee and Ojha."
+  },
+  {
+    "function": "swamee_ojha_drag_coefficient_propagate",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/swamee_ojha_drag_coefficient_propagate.html",
+    "summary": "First-order uncertainty for [swameeojhadragcoefficient] with its full derivative."
+  },
+  {
+    "function": "swamee_ojha_drag_coefficient_u",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/swamee_ojha_drag_coefficient_u.html",
+    "summary": "First-order uncertainty for [swameeojhadragcoefficient]."
+  },
+  {
+    "function": "terminal_reynolds_number",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/terminal_reynolds_number.html",
+    "summary": "Finds the Reynolds number of a particle that falls at its steady speed."
+  },
+  {
+    "function": "terminal_velocity",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/terminal_velocity.html",
+    "summary": "Tells you how fast a particle falls at a steady speed in a fluid, with the drag law that you give."
+  },
+  {
+    "function": "thonglimp_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/thonglimp_minimum_fluidization_reynolds.html",
+    "summary": "The Thonglimp et al."
+  },
+  {
+    "function": "tran_cong_drag_coefficient",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/tran_cong_drag_coefficient.html",
+    "summary": "Tran-Cong drag coefficient from the area diameter and the circularity: Cd = 24 r/re (1 + 0.15/sqrt(c) (r re)^0.687) + 0.42 r^2/(sqrt(c) (1 + 42500 (r re)^-1...."
+  },
+  {
+    "function": "wen_yu_minimum_fluidization_reynolds",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/wen_yu_minimum_fluidization_reynolds.html",
+    "summary": "Tells you at which flow the bed starts to float, with the fit of Wen and Yu."
+  },
+  {
+    "function": "wen_yu_voidage_inertial",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/wen_yu_voidage_inertial.html",
+    "summary": "Wen-Yu inertial-limit minimum-fluidization voidage."
+  },
+  {
+    "function": "wen_yu_voidage_viscous",
+    "group": "Engineering",
+    "library": "fluid-particles",
+    "page": "fluidparticles/fn/wen_yu_voidage_viscous.html",
+    "summary": "Wen-Yu viscous-limit minimum-fluidization voidage, solved by bisection."
+  }
+]

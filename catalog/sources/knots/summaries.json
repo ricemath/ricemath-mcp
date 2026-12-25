@@ -1,0 +1,219 @@
+[
+  {
+    "function": "alexander_polynomial",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/alexander_polynomial.html",
+    "summary": "Gives you the Alexander polynomial, a formula that is the same for the same knot."
+  },
+  {
+    "function": "all_a_state_circles",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/all_a_state_circles.html",
+    "summary": "Tells you how many circles you get when you smooth every crossing the A way."
+  },
+  {
+    "function": "all_b_state_circles",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/all_b_state_circles.html",
+    "summary": "Tells you how many circles you get when you smooth every crossing the B way."
+  },
+  {
+    "function": "arf_invariant",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/arf_invariant.html",
+    "summary": "the Arf invariant of a knot from the z^2 coefficient of its Conway polynomial"
+  },
+  {
+    "function": "braid_closure",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/braid_closure.html",
+    "summary": "Turns a braid into the diagram of its closed loop."
+  },
+  {
+    "function": "braid_index_lower_bound",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/braid_index_lower_bound.html",
+    "summary": "Morton–Franks–Williams lower bound spanv(P) / 2 + 1"
+  },
+  {
+    "function": "braids_equal",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/braids_equal.html",
+    "summary": "Tells you if two braid words give the same braid, even when they look different."
+  },
+  {
+    "function": "burau_matrix",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/burau_matrix.html",
+    "summary": "unreduced Burau matrix over Z[t, t^-1] in a caller buffer"
+  },
+  {
+    "function": "component_count",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/component_count.html",
+    "summary": "Tells you how many separate loops the diagram has."
+  },
+  {
+    "function": "conway_polynomial",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/conway_polynomial.html",
+    "summary": "Gives you the Conway polynomial, the same knot formula in another letter."
+  },
+  {
+    "function": "exponent_sum",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/exponent_sum.html",
+    "summary": "Tells you the number of positive letters minus the number of negative letters of a braid word."
+  },
+  {
+    "function": "fox_coloring_count",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/fox_coloring_count.html",
+    "summary": "Tells you how many ways you can colour the edges with numbers modulo a prime so that the colour rule holds at each crossing."
+  },
+  {
+    "function": "fox_coloring_count_mod",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/fox_coloring_count_mod.html",
+    "summary": "Tells you the same count for any modulus, not only a prime."
+  },
+  {
+    "function": "handle_reduce",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/handle_reduce.html",
+    "summary": "Makes a braid word shorter without a change of the braid."
+  },
+  {
+    "function": "homfly_polynomial",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/homfly_polynomial.html",
+    "summary": "the HOMFLY-PT polynomial P(v, z) with v^-1 P(L+) - v P(L-) = z P(L0), P(unknot) = 1"
+  },
+  {
+    "function": "is_alternating",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_alternating.html",
+    "summary": "Tells you if the string goes over, under, over, under all along each loop."
+  },
+  {
+    "function": "is_fox_colorable",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_fox_colorable.html",
+    "summary": "Tells you if a diagram has a colouring with at least two different colours modulo n."
+  },
+  {
+    "function": "is_minus_adequate",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_minus_adequate.html",
+    "summary": "Tells you if a diagram passes the minus adequacy test."
+  },
+  {
+    "function": "is_plus_adequate",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_plus_adequate.html",
+    "summary": "Tells you if a diagram passes the plus adequacy test."
+  },
+  {
+    "function": "is_tricolorable",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_tricolorable.html",
+    "summary": "Tells you if a diagram can be coloured with three colours and at least two different colours."
+  },
+  {
+    "function": "is_trivial_braid",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/is_trivial_braid.html",
+    "summary": "Tells you if a braid does nothing, so that it is the same as no crossings at all."
+  },
+  {
+    "function": "jones_polynomial",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/jones_polynomial.html",
+    "summary": "Gives you the Jones polynomial, a well known knot formula."
+  },
+  {
+    "function": "kauffman_bracket",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/kauffman_bracket.html",
+    "summary": "Gives you the Kauffman bracket, a raw formula that you make from the diagram."
+  },
+  {
+    "function": "kink_count",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/kink_count.html",
+    "summary": "Tells you how many small twists a diagram has."
+  },
+  {
+    "function": "knot_determinant",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/knot_determinant.html",
+    "summary": "Gives you one whole number of a knot."
+  },
+  {
+    "function": "linking_number",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/linking_number.html",
+    "summary": "Tells you how many times two loops of a link wind around each other."
+  },
+  {
+    "function": "mirror",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/mirror.html",
+    "summary": "Gives you the mirror image of a diagram."
+  },
+  {
+    "function": "remove_kinks",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/remove_kinks.html",
+    "summary": "Removes all small twists from a diagram."
+  },
+  {
+    "function": "seifert_circle_count",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/seifert_circle_count.html",
+    "summary": "Tells you how many circles you get when you smooth every crossing along the direction of the string."
+  },
+  {
+    "function": "sigma_compare",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/sigma_compare.html",
+    "summary": "Tells you which of two braids is smaller in the Dehornoy order."
+  },
+  {
+    "function": "writhe",
+    "group": "Math",
+    "library": "knots",
+    "page": "knots/fn/writhe.html",
+    "summary": "Tells you the sum of the signs of all crossings."
+  }
+]

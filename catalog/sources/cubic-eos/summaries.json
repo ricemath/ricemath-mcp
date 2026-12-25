@@ -1,0 +1,415 @@
+[
+  {
+    "function": "alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/alpha.html",
+    "summary": "Tells you how much to change attraction at a chosen temperature."
+  },
+  {
+    "function": "alpha_derivs",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/alpha_derivs.html",
+    "summary": "Calculates how the attraction multiplier changes with temperature for a chosen alpha form."
+  },
+  {
+    "function": "bubble_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/bubble_pressure.html",
+    "summary": "Finds the pressure where the first vapor forms from a liquid mixture."
+  },
+  {
+    "function": "critical_point",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/critical_point.html",
+    "summary": "Finds the temperature, pressure and molar volume where the two phases of a mixture become identical."
+  },
+  {
+    "function": "critical_point_from",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/critical_point_from.html",
+    "summary": "Finds the critical point of a mixture from your temperature and volume estimate."
+  },
+  {
+    "function": "critical_work_size",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/critical_work_size.html",
+    "summary": "Tells you how many scratch entries the mixture critical-point solver needs."
+  },
+  {
+    "function": "dew_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/dew_pressure.html",
+    "summary": "Finds the pressure where the first liquid forms from a vapor mixture."
+  },
+  {
+    "function": "full_envelope_work_size",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/full_envelope_work_size.html",
+    "summary": "Tells you how many scratch entries the joined bubble and dew curve needs."
+  },
+  {
+    "function": "full_phase_envelope",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/full_phase_envelope.html",
+    "summary": "Joins the bubble and dew curves at the critical point and refines their highest temperature and pressure."
+  },
+  {
+    "function": "huron_vidal_params",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/huron_vidal_params.html",
+    "summary": "Finds a and b with the Huron-Vidal rule from the molar excess Gibbs energy and ln gamma that you give."
+  },
+  {
+    "function": "ln_phi",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ln_phi.html",
+    "summary": "the logarithms of the fugacity coefficients of the components of a mixture at a given compressibility factor Z"
+  },
+  {
+    "function": "ln_phi_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ln_phi_alpha.html",
+    "summary": "Calculates a correction for the tendency of one substance to leave a phase using a chosen alpha form."
+  },
+  {
+    "function": "ln_phi_ge",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ln_phi_ge.html",
+    "summary": "Finds the natural log of the fugacity coefficient of each component for any rule of this module."
+  },
+  {
+    "function": "ln_phi_shift",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ln_phi_shift.html",
+    "summary": "Finds the change to a component fugacity coefficient caused by a volume shift."
+  },
+  {
+    "function": "m_factor",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/m_factor.html",
+    "summary": "Tells you how strongly the model changes attraction with temperature for this substance."
+  },
+  {
+    "function": "mixture_d2a_dt2",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/mixture_d2a_dt2.html",
+    "summary": "second temperature derivative of mixture a for the van der Waals one-fluid mixing rule"
+  },
+  {
+    "function": "mixture_ln_phi_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/mixture_ln_phi_alpha.html",
+    "summary": "Calculates phase corrections for every substance in a mixture using chosen alpha forms."
+  },
+  {
+    "function": "mixture_params",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/mixture_params.html",
+    "summary": "the van der Waals one-fluid mixing rules: a, b and da/dT of a mixture with binary interaction parameters kij, and sumj xj aij in the work slice"
+  },
+  {
+    "function": "mixture_pressure_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/mixture_pressure_alpha.html",
+    "summary": "Calculates mixture pressure with a chosen alpha form for each substance."
+  },
+  {
+    "function": "mixture_z_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/mixture_z_alpha.html",
+    "summary": "Finds the volume ratio of a mixture to an ideal gas with a chosen alpha form for each substance."
+  },
+  {
+    "function": "omega_a",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/omega_a.html",
+    "summary": "Gives the fixed scale for attraction in your chosen model."
+  },
+  {
+    "function": "omega_b",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/omega_b.html",
+    "summary": "Gives the fixed scale for co-volume in your chosen model."
+  },
+  {
+    "function": "ph_flash",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ph_flash.html",
+    "summary": "Finds temperature and the liquid and vapor amounts from pressure and molar enthalpy."
+  },
+  {
+    "function": "phase_compositions",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/phase_compositions.html",
+    "summary": "Finds what is in the liquid and vapor when their relative amounts are known."
+  },
+  {
+    "function": "phase_envelope",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/phase_envelope.html",
+    "summary": "Follows a chosen number of points where a fixed liquid mixture begins to form vapor."
+  },
+  {
+    "function": "phase_envelope_with_options",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/phase_envelope_with_options.html",
+    "summary": "Follows part of a bubble or dew curve, with a chosen direction, step size and number of points."
+  },
+  {
+    "function": "pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pressure.html",
+    "summary": "Finds the pressure of a mixture when you know its temperature and the space per mole."
+  },
+  {
+    "function": "pressure_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pressure_alpha.html",
+    "summary": "Calculates the pressure of one substance using a chosen alpha form."
+  },
+  {
+    "function": "ps_flash",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/ps_flash.html",
+    "summary": "Finds temperature and the liquid and vapor amounts from pressure and molar entropy."
+  },
+  {
+    "function": "pt_flash",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pt_flash.html",
+    "summary": "the isothermal two-phase flash at (T, P) by successive substitution from Wilson K values, with the phase compositions, the vapor fraction and the roots of bo..."
+  },
+  {
+    "function": "pt_flash_stable",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pt_flash_stable.html",
+    "summary": "stability-screened PT flash with safeguarded dominant-eigenvalue and Newton steps"
+  },
+  {
+    "function": "pure_a",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pure_a.html",
+    "summary": "Finds how strongly one substance attracts itself at a temperature."
+  },
+  {
+    "function": "pure_a_derivs",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pure_a_derivs.html",
+    "summary": "Calculates attraction and its temperature changes for one substance using a chosen alpha form."
+  },
+  {
+    "function": "pure_b",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pure_b.html",
+    "summary": "Finds the model space taken by particles of one substance."
+  },
+  {
+    "function": "pure_da_dt",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/pure_da_dt.html",
+    "summary": "Finds how fast attraction changes as you heat one substance."
+  },
+  {
+    "function": "rachford_rice",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/rachford_rice.html",
+    "summary": "Finds the share of a feed that becomes vapor for K values you already know."
+  },
+  {
+    "function": "residual_enthalpy",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/residual_enthalpy.html",
+    "summary": "Finds the energy correction to an ideal-gas heat calculation."
+  },
+  {
+    "function": "residual_entropy",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/residual_entropy.html",
+    "summary": "Finds the entropy correction to an ideal-gas calculation."
+  },
+  {
+    "function": "residual_gibbs",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/residual_gibbs.html",
+    "summary": "Finds the energy correction used to compare phase states."
+  },
+  {
+    "function": "saturation_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/saturation_pressure.html",
+    "summary": "Finds the pressure where a pure substance has liquid and vapor together."
+  },
+  {
+    "function": "saturation_temperature",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/saturation_temperature.html",
+    "summary": "Finds the boiling temperature of a pure substance at a pressure."
+  },
+  {
+    "function": "saturation_z",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/saturation_z.html",
+    "summary": "Finds the liquid and vapor volume factors where a pure substance boils."
+  },
+  {
+    "function": "stability_test",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/stability_test.html",
+    "summary": "Checks two trial splits for evidence that the feed can separate."
+  },
+  {
+    "function": "tangent_plane_distance",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/tangent_plane_distance.html",
+    "summary": "Tests whether a proposed composition has an energy advantage over the feed."
+  },
+  {
+    "function": "translated_volume",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/translated_volume.html",
+    "summary": "Adjusts the model volume with shifts that you supply."
+  },
+  {
+    "function": "vdw_asym_params",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/vdw_asym_params.html",
+    "summary": "Finds the mixture a and b with the van der Waals one-fluid rule and an asymmetric, temperature-dependent kij."
+  },
+  {
+    "function": "wilson_bubble_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_bubble_pressure.html",
+    "summary": "Estimates the pressure where the first vapor forms from a liquid."
+  },
+  {
+    "function": "wilson_bubble_temperature",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_bubble_temperature.html",
+    "summary": "Estimates the temperature where the first vapor forms from a liquid."
+  },
+  {
+    "function": "wilson_dew_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_dew_pressure.html",
+    "summary": "Estimates the pressure where the first liquid forms from a vapor."
+  },
+  {
+    "function": "wilson_dew_temperature",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_dew_temperature.html",
+    "summary": "Estimates the temperature where the first liquid forms from a vapor."
+  },
+  {
+    "function": "wilson_flash",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_flash.html",
+    "summary": "Estimates the vapor share and the contents of both phases."
+  },
+  {
+    "function": "wilson_k",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_k.html",
+    "summary": "Estimates how much a substance favors vapor over liquid."
+  },
+  {
+    "function": "wilson_ln_k",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_ln_k.html",
+    "summary": "Estimates the vapor-to-liquid ratio on a logarithmic scale."
+  },
+  {
+    "function": "wilson_pressure",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_pressure.html",
+    "summary": "Estimates the pressure where a pure substance can change between liquid and vapor."
+  },
+  {
+    "function": "wilson_vapor_fraction",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wilson_vapor_fraction.html",
+    "summary": "Estimates the vapor share from temperature, pressure and substance data."
+  },
+  {
+    "function": "wong_sandler_params",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/wong_sandler_params.html",
+    "summary": "Finds a and b with the Wong-Sandler rule from the molar excess Gibbs energy and ln gamma that you give, with the interaction matrix kij(T)."
+  },
+  {
+    "function": "z_alpha",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/z_alpha.html",
+    "summary": "Finds the volume ratio of one substance to an ideal gas using a chosen alpha form."
+  },
+  {
+    "function": "z_phase",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/z_phase.html",
+    "summary": "Finds the volume state for liquid, vapor or the lowest-energy root."
+  },
+  {
+    "function": "z_roots",
+    "group": "Science",
+    "library": "cubic-eos",
+    "page": "cubiceos/fn/z_roots.html",
+    "summary": "Finds the possible volume states in the chosen model."
+  }
+]

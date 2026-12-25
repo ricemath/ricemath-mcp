@@ -1,0 +1,177 @@
+[
+  {
+    "function": "a_weighted_level",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/a_weighted_level.html",
+    "summary": "Combines sound levels from several frequency bands into one level adjusted for human hearing."
+  },
+  {
+    "function": "attenuation_coefficient",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/attenuation_coefficient.html",
+    "summary": "Tells you how much sound the air removes per metre at one frequency."
+  },
+  {
+    "function": "barrier_attenuation",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/barrier_attenuation.html",
+    "summary": "Estimates how much a barrier reduces sound at the listener."
+  },
+  {
+    "function": "barrier_path_difference",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/barrier_path_difference.html",
+    "summary": "Tells you how much farther sound must travel over a wall edge."
+  },
+  {
+    "function": "delany_bazley_impedance",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/delany_bazley_impedance.html",
+    "summary": "Estimates how a porous ground surface responds to sound."
+  },
+  {
+    "function": "divergence_between",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/divergence_between.html",
+    "summary": "Tells you how much the level from a small source drops when the listener moves."
+  },
+  {
+    "function": "finite_line_source_level",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/finite_line_source_level.html",
+    "summary": "Tells you the sound level beside a line of sources with two ends."
+  },
+  {
+    "function": "fresnel_number",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/fresnel_number.html",
+    "summary": "Tells you how large the detour over an edge is compared with a sound wave."
+  },
+  {
+    "function": "ground_attenuation_alternative",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/ground_attenuation_alternative.html",
+    "summary": "Estimates the sound reduction due to ground with a simple height-and-distance model."
+  },
+  {
+    "function": "kurze_anderson_attenuation",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/kurze_anderson_attenuation.html",
+    "summary": "Estimates the sound reduction from a screen."
+  },
+  {
+    "function": "line_source_level",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/line_source_level.html",
+    "summary": "Tells you the sound level beside a very long line of sources."
+  },
+  {
+    "function": "meteorological_correction",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/meteorological_correction.html",
+    "summary": "Tells you the weather correction for a source and listener at a chosen distance."
+  },
+  {
+    "function": "molar_concentration_water_vapour",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/molar_concentration_water_vapour.html",
+    "summary": "Tells you what share of the air molecules are water."
+  },
+  {
+    "function": "path_length_difference",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/path_length_difference.html",
+    "summary": "Tells you how much farther sound travels when it reflects from flat ground."
+  },
+  {
+    "function": "plane_wave_reflection_coefficient",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/plane_wave_reflection_coefficient.html",
+    "summary": "Tells you how much of a wave a ground surface reflects and how its timing changes."
+  },
+  {
+    "function": "point_source_level",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/point_source_level.html",
+    "summary": "Tells you the sound level at a chosen distance from a small source."
+  },
+  {
+    "function": "ray_height",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/ray_height.html",
+    "summary": "Tells you how far a sound path rises or falls at a chosen distance."
+  },
+  {
+    "function": "ray_radius_of_curvature",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/ray_radius_of_curvature.html",
+    "summary": "Tells you how tightly a sound path bends when sound speed changes steadily with height."
+  },
+  {
+    "function": "receiver_level",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/receiver_level.html",
+    "summary": "Tells you the level left at the listener after the losses you supply."
+  },
+  {
+    "function": "relaxation_frequency_nitrogen",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/relaxation_frequency_nitrogen.html",
+    "summary": "Tells you the frequency that describes how nitrogen takes up sound energy."
+  },
+  {
+    "function": "relaxation_frequency_oxygen",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/relaxation_frequency_oxygen.html",
+    "summary": "Tells you the frequency that describes how oxygen takes up sound energy."
+  },
+  {
+    "function": "saturation_pressure_ratio",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/saturation_pressure_ratio.html",
+    "summary": "Tells you how much water vapour the air can hold at a given temperature."
+  },
+  {
+    "function": "shadow_zone_distance",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/shadow_zone_distance.html",
+    "summary": "Tells you where direct sound stops reaching the ground-level region in the upward-bending model."
+  },
+  {
+    "function": "specular_cos_angle",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/specular_cos_angle.html",
+    "summary": "Tells you the angle measure needed to calculate a flat ground reflection."
+  },
+  {
+    "function": "two_ray_excess_attenuation",
+    "group": "Engineering",
+    "library": "outdoor-sound",
+    "page": "outdoorsound/fn/two_ray_excess_attenuation.html",
+    "summary": "Tells you how a ground reflection changes the sound level at a listener."
+  }
+]

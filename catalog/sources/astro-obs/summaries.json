@@ -1,0 +1,429 @@
+[
+  {
+    "function": "ab_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ab_magnitude.html",
+    "summary": "Gives the AB magnitude of a source, when you know how much light it sends for each unit of frequency."
+  },
+  {
+    "function": "absolute_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/absolute_magnitude.html",
+    "summary": "Tells you how bright a star would look from 10 parsec away."
+  },
+  {
+    "function": "airmass_exponential",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/airmass_exponential.html",
+    "summary": "the airmass of an exponential (isothermal) spherical atmosphere without refraction (the Chapman grazing-incidence integral)"
+  },
+  {
+    "function": "airmass_plane_parallel",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/airmass_plane_parallel.html",
+    "summary": "Tells you how much air a star's light crosses when you treat the air as a flat sheet."
+  },
+  {
+    "function": "airmass_spherical",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/airmass_spherical.html",
+    "summary": "Tells you how much air a star's light crosses when the air is a round shell of equal density around the planet."
+  },
+  {
+    "function": "angstrom_exponent",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/angstrom_exponent.html",
+    "summary": "Tells you how fast the haze changes with color, from two optical depths measured at two colors."
+  },
+  {
+    "function": "angular_size",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/angular_size.html",
+    "summary": "Tells you how much sky a pixel or a sensor covers, when you know its size and the focal length."
+  },
+  {
+    "function": "apparent_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/apparent_magnitude.html",
+    "summary": "Tells you how bright a star looks from Earth, when you know its true brightness and its distance."
+  },
+  {
+    "function": "count_rate",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/count_rate.html",
+    "summary": "Tells you how many counts each second your camera records from a source, when you know its magnitude and the zero point of your camera."
+  },
+  {
+    "function": "dawes_limit",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/dawes_limit.html",
+    "summary": "Tells you the smallest pair of stars a telescope can just split, from the size of its opening (Dawes' empirical rule)."
+  },
+  {
+    "function": "differential_refraction",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/differential_refraction.html",
+    "summary": "Tells you how far apart the air puts two colours of one star."
+  },
+  {
+    "function": "diffraction_limit",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/diffraction_limit.html",
+    "summary": "Tells you the smallest detail that a telescope can show, set by the wave nature of light."
+  },
+  {
+    "function": "distance_from_modulus",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/distance_from_modulus.html",
+    "summary": "Tells you how far away a star is, when you know its distance modulus."
+  },
+  {
+    "function": "distance_modulus",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/distance_modulus.html",
+    "summary": "Tells you the difference between the apparent and the true brightness of a star, when you know its distance."
+  },
+  {
+    "function": "exposure_time",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/exposure_time.html",
+    "summary": "Tells you how long to expose to reach the signal-to-noise ratio that you want."
+  },
+  {
+    "function": "exposure_time_ccd",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/exposure_time_ccd.html",
+    "summary": "Tells you how long to expose a camera to reach a wanted ratio, when the sky level is measured with noise and the count is rounded."
+  },
+  {
+    "function": "extinction_from_optical_depth",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/extinction_from_optical_depth.html",
+    "summary": "Changes the opaqueness of the air into the extinction in magnitudes."
+  },
+  {
+    "function": "extra_atmospheric_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/extra_atmospheric_magnitude.html",
+    "summary": "Tells you how bright a star is above the air, when you measured it from the ground."
+  },
+  {
+    "function": "flux_density_from_ab",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/flux_density_from_ab.html",
+    "summary": "Gives the flux density in jansky of a source, when you know its AB magnitude."
+  },
+  {
+    "function": "flux_density_from_st",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/flux_density_from_st.html",
+    "summary": "Gives the flux density per angstrom of a source, when you know its ST magnitude."
+  },
+  {
+    "function": "flux_lambda_from_nu",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/flux_lambda_from_nu.html",
+    "summary": "Changes a flux density for each unit of frequency into a flux density for each unit of wavelength."
+  },
+  {
+    "function": "flux_nu_from_lambda",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/flux_nu_from_lambda.html",
+    "summary": "Changes a flux density for each unit of wavelength into a flux density for each unit of frequency."
+  },
+  {
+    "function": "flux_ratio_from_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/flux_ratio_from_magnitude.html",
+    "summary": "Tells you how many times brighter one source is than another, when you know the difference in their magnitudes."
+  },
+  {
+    "function": "focal_plane_angle",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/focal_plane_angle.html",
+    "summary": "Tells you the angle in the sky of a point on the sensor, when you know how far it is from the centre."
+  },
+  {
+    "function": "focal_plane_offset",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/focal_plane_offset.html",
+    "summary": "Tells you where on the sensor a point of the sky lands, when you know its angle from the centre."
+  },
+  {
+    "function": "hour_angle_at_zenith_distance",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/hour_angle_at_zenith_distance.html",
+    "summary": "Tells you when an object reaches a zenith distance that you choose."
+  },
+  {
+    "function": "langley_fit",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/langley_fit.html",
+    "summary": "Finds how much the air dims starlight, from a set of measurements of one star at different heights in the sky."
+  },
+  {
+    "function": "limiting_source_rate",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/limiting_source_rate.html",
+    "summary": "Tells you the faintest source that you can measure at the wanted ratio in a fixed exposure time."
+  },
+  {
+    "function": "limiting_source_rate_ccd",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/limiting_source_rate_ccd.html",
+    "summary": "Tells you the faintest source that you can measure at the wanted ratio in a fixed time, when the sky level is measured with noise and the count is rounded."
+  },
+  {
+    "function": "magnitude_error_from_snr",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/magnitude_error_from_snr.html",
+    "summary": "Tells you how much error a magnitude has, from the signal-to-noise ratio of the measurement."
+  },
+  {
+    "function": "magnitude_from_flux_ratio",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/magnitude_from_flux_ratio.html",
+    "summary": "Tells you the difference in magnitude between two sources, when you know how many times one is brighter than the other."
+  },
+  {
+    "function": "magnitude_per_pixel",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/magnitude_per_pixel.html",
+    "summary": "Tells you the magnitude in one pixel of a picture, when you know the brightness of the sky or of a nebula for each square arcsecond."
+  },
+  {
+    "function": "magnitude_sum",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/magnitude_sum.html",
+    "summary": "Tells you the magnitude of two sources that you cannot see apart, for example a close pair of stars."
+  },
+  {
+    "function": "magnitude_total",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/magnitude_total.html",
+    "summary": "Tells you the magnitude of several sources that you cannot tell apart, when they share one magnitude system."
+  },
+  {
+    "function": "observed_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/observed_magnitude.html",
+    "summary": "Tells you how faint a star looks from the ground, when you know its brightness above the air."
+  },
+  {
+    "function": "optical_depth_from_extinction",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/optical_depth_from_extinction.html",
+    "summary": "Changes the extinction in magnitudes into the opaqueness of the air."
+  },
+  {
+    "function": "optical_depth_power_law",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/optical_depth_power_law.html",
+    "summary": "Tells you how thick the haze is at one color of light, when you know how thick it is at another color."
+  },
+  {
+    "function": "ozone_column_from_dobson",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ozone_column_from_dobson.html",
+    "summary": "Changes an ozone column in Dobson units into molecules for each square centimetre."
+  },
+  {
+    "function": "ozone_cross_section_interpolated",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ozone_cross_section_interpolated.html",
+    "summary": "Reads the cross section of ozone at a wavelength from your table, with a straight line between two table points."
+  },
+  {
+    "function": "ozone_extinction_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ozone_extinction_magnitude.html",
+    "summary": "Gives the dimming in magnitudes that an optical depth causes at an airmass."
+  },
+  {
+    "function": "ozone_optical_depth",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ozone_optical_depth.html",
+    "summary": "Gives the optical depth of ozone for one wavelength, when you give the cross section of the molecule and the column."
+  },
+  {
+    "function": "ozone_optical_depth_from_table",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/ozone_optical_depth_from_table.html",
+    "summary": "Gives the optical depth of ozone at a wavelength, when you give a table of cross sections and the column."
+  },
+  {
+    "function": "parallactic_angle",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/parallactic_angle.html",
+    "summary": "Tells you how the up direction of the sky tilts at an object."
+  },
+  {
+    "function": "parallactic_angle_rate",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/parallactic_angle_rate.html",
+    "summary": "Tells you how fast the picture turns on a telescope with an altitude and azimuth mount, as the sky moves."
+  },
+  {
+    "function": "plate_scale",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/plate_scale.html",
+    "summary": "Tells you how many radians of sky fit in one unit of length on the camera sensor."
+  },
+  {
+    "function": "rayleigh_optical_depth",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/rayleigh_optical_depth.html",
+    "summary": "Tells you how much the air molecules themselves dim the light at one color, scaled from a known value for a given air pressure."
+  },
+  {
+    "function": "refraction_from_apparent",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/refraction_from_apparent.html",
+    "summary": "Tells you how much the air lifts a star, when you know where you see it."
+  },
+  {
+    "function": "refraction_from_true",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/refraction_from_true.html",
+    "summary": "Tells you how much the air lifts a star, when you know where the star truly is."
+  },
+  {
+    "function": "refraction_shell_from_apparent",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/refraction_shell_from_apparent.html",
+    "summary": "Tells you how much the air bends the light, when the air is a round shell of equal density, from the angle that you see."
+  },
+  {
+    "function": "refraction_shell_from_true",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/refraction_shell_from_true.html",
+    "summary": "Tells you how much the air bends the light, when the air is a round shell of equal density, from the true angle of the object."
+  },
+  {
+    "function": "refraction_tan_series",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/refraction_tan_series.html",
+    "summary": "Gives the bend of the air from a short formula with your own two coefficients."
+  },
+  {
+    "function": "seeing_fwhm_fried",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/seeing_fwhm_fried.html",
+    "summary": "Tells you how wide a star looks in a long exposure through turbulent air, from the air's coherence length (Fried's form)."
+  },
+  {
+    "function": "seeing_fwhm_power",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/seeing_fwhm_power.html",
+    "summary": "Tells you how a measured star width at one wavelength changes at another wavelength."
+  },
+  {
+    "function": "signal_to_noise",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/signal_to_noise.html",
+    "summary": "Tells you how clean a measurement will be, when you know the source, the sky, the camera and the exposure time."
+  },
+  {
+    "function": "signal_to_noise_ccd",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/signal_to_noise_ccd.html",
+    "summary": "Tells you how clean a measurement is on a camera, when the sky level is itself measured with noise and the count is rounded to whole numbers."
+  },
+  {
+    "function": "size_from_angle",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/size_from_angle.html",
+    "summary": "Tells you how long a patch of sky is on the sensor, when you know the angle."
+  },
+  {
+    "function": "st_magnitude",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/st_magnitude.html",
+    "summary": "Gives the ST magnitude of a source, when you know how much light it sends for each unit of wavelength."
+  },
+  {
+    "function": "surface_brightness",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/surface_brightness.html",
+    "summary": "Tells you how bright a patch of sky or a faint extended object is for each square arcsecond, from the magnitude in one pixel."
+  },
+  {
+    "function": "transmission",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/transmission.html",
+    "summary": "Tells you what part of the light gets through the air."
+  },
+  {
+    "function": "zenith_distance",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/zenith_distance.html",
+    "summary": "Tells you how far an object is from straight overhead."
+  },
+  {
+    "function": "zenith_distance_rate",
+    "group": "Science",
+    "library": "astro-obs",
+    "page": "astroobs/fn/zenith_distance_rate.html",
+    "summary": "Tells you how fast the angle from straight overhead changes as the sky turns, for an object at a given place."
+  }
+]

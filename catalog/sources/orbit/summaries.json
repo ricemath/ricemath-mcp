@@ -1,0 +1,387 @@
+[
+  {
+    "function": "apsidal_period",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/apsidal_period.html",
+    "summary": "Estimates how long the nearest point of an orbit takes to turn once in the orbit plane."
+  },
+  {
+    "function": "bielliptic",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/bielliptic.html",
+    "summary": "Tells you the three velocity changes and travel time for a change through an intermediate high point."
+  },
+  {
+    "function": "classical_to_delaunay",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/classical_to_delaunay.html",
+    "summary": "Changes an oval path description into size and angle coordinates used in orbit theory."
+  },
+  {
+    "function": "classical_to_equinoctial",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/classical_to_equinoctial.html",
+    "summary": "Changes a description by size and angles into coordinates suited to nearly circular or untilted paths."
+  },
+  {
+    "function": "classical_to_state",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/classical_to_state.html",
+    "summary": "Gives position and velocity from six path coordinates."
+  },
+  {
+    "function": "combined_plane_change",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/combined_plane_change.html",
+    "summary": "Tells you the velocity change needed to turn and change speed in one burn."
+  },
+  {
+    "function": "delaunay_to_classical",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/delaunay_to_classical.html",
+    "summary": "Recovers an oval path description from its Delaunay coordinates."
+  },
+  {
+    "function": "departure_delta_v",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/departure_delta_v.html",
+    "summary": "Tells you the speed increase needed to leave a circular orbit with a chosen escape speed."
+  },
+  {
+    "function": "eccentric_from_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/eccentric_from_mean.html",
+    "summary": "Finds the helper-circle angle after a known amount of progress around an oval path."
+  },
+  {
+    "function": "eccentric_from_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/eccentric_from_true.html",
+    "summary": "Finds the helper-circle angle for a known direction on an oval path."
+  },
+  {
+    "function": "eccentric_longitude_from_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/eccentric_longitude_from_mean.html",
+    "summary": "Finds the helper-circle longitude from a mean longitude."
+  },
+  {
+    "function": "equinoctial_to_classical",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/equinoctial_to_classical.html",
+    "summary": "Changes modified equinoctial coordinates into familiar size, shape, and orientation angles."
+  },
+  {
+    "function": "equinoctial_to_state",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/equinoctial_to_state.html",
+    "summary": "Gives position and velocity from path coordinates that also work for circular or untilted orbits."
+  },
+  {
+    "function": "flight_path_angle",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/flight_path_angle.html",
+    "summary": "Tells you how steeply a body moves toward or away from the central body."
+  },
+  {
+    "function": "hohmann",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/hohmann.html",
+    "summary": "Tells you the two velocity changes and travel time between circular paths in the same plane."
+  },
+  {
+    "function": "hyperbolic_from_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/hyperbolic_from_mean.html",
+    "summary": "Finds the helper coordinate after a known amount of progress along an open escape path."
+  },
+  {
+    "function": "hyperbolic_from_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/hyperbolic_from_true.html",
+    "summary": "Finds the helper coordinate for a known direction on an open escape path."
+  },
+  {
+    "function": "j2_rates",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/j2_rates.html",
+    "summary": "Estimates how a planet's bulge slowly turns an oval orbit and changes its timing."
+  },
+  {
+    "function": "lambert",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert.html",
+    "summary": "the Lambert problem without a full revolution by the universal-variable method: the velocities at both ends of a transfer of given time"
+  },
+  {
+    "function": "lambert_izzo",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert_izzo.html",
+    "summary": "Finds the departure and arrival velocities needed to reach a chosen place at a chosen time, by the Izzo method."
+  },
+  {
+    "function": "lambert_izzo_multi",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert_izzo_multi.html",
+    "summary": "Finds departure and arrival velocities by the Izzo method for travel that can include full trips around the central body."
+  },
+  {
+    "function": "lambert_min_energy",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert_min_energy.html",
+    "summary": "Finds the oval transfer path with the least orbital energy between two positions."
+  },
+  {
+    "function": "lambert_multi",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert_multi.html",
+    "summary": "Lambert endpoint velocities for N full revolutions and either universal-variable branch"
+  },
+  {
+    "function": "lambert_parabolic_time",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/lambert_parabolic_time.html",
+    "summary": "Finds the travel time at the boundary between a bound transfer and an escape transfer."
+  },
+  {
+    "function": "mean_from_eccentric",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/mean_from_eccentric.html",
+    "summary": "Turns an oval path location into a time coordinate."
+  },
+  {
+    "function": "mean_from_hyperbolic",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/mean_from_hyperbolic.html",
+    "summary": "Turns a location on an open escape path into a time coordinate."
+  },
+  {
+    "function": "mean_longitude_from_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/mean_longitude_from_true.html",
+    "summary": "Turns a current path direction into a mean longitude."
+  },
+  {
+    "function": "nodal_period",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/nodal_period.html",
+    "summary": "Estimates the time between two upward crossings of the reference plane."
+  },
+  {
+    "function": "parabolic_mean_from_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/parabolic_mean_from_true.html",
+    "summary": "Finds the time coordinate at a known direction on a parabolic path."
+  },
+  {
+    "function": "parse_tle",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/parse_tle.html",
+    "summary": "Reads the two lines of a two-line element set into named numbers."
+  },
+  {
+    "function": "phasing",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/phasing.html",
+    "summary": "Tells you how to leave a circular path briefly and return at a different time."
+  },
+  {
+    "function": "plane_change",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/plane_change.html",
+    "summary": "Tells you the velocity change needed to turn the direction of motion without a speed change."
+  },
+  {
+    "function": "propagate",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/propagate.html",
+    "summary": "Tells you where a body will be and how fast it will move after a time step."
+  },
+  {
+    "function": "propagate_j2_secular",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/propagate_j2_secular.html",
+    "summary": "Elliptic mean-element propagation with first-order J2 secular rates"
+  },
+  {
+    "function": "radius_at_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/radius_at_true.html",
+    "summary": "Tells you the distance from the central body at a chosen direction on a path."
+  },
+  {
+    "function": "rendezvous_phase_angle",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/rendezvous_phase_angle.html",
+    "summary": "Tells you how far ahead a target must be when a direct two-burn transfer starts."
+  },
+  {
+    "function": "sgp4_init",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/sgp4_init.html",
+    "summary": "Prepares an Earth satellite model from a parsed two-line element set."
+  },
+  {
+    "function": "sgp4_propagate",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/sgp4_propagate.html",
+    "summary": "Predicts an Earth satellite's position and velocity from its prepared model."
+  },
+  {
+    "function": "speed_at_true",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/speed_at_true.html",
+    "summary": "Tells you how fast a body moves at a chosen direction on a path."
+  },
+  {
+    "function": "state_to_classical",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/state_to_classical.html",
+    "summary": "Finds the size, shape, and orientation of a path from position and velocity."
+  },
+  {
+    "function": "state_to_equinoctial",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/state_to_equinoctial.html",
+    "summary": "Describes a measured path with coordinates that stay useful near a circle or an untilted plane."
+  },
+  {
+    "function": "stumpff_c2",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/stumpff_c2.html",
+    "summary": "Calculates a helper value for a calculation of time and position that works for open and closed paths."
+  },
+  {
+    "function": "stumpff_c3",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/stumpff_c3.html",
+    "summary": "Calculates a helper value for a calculation of time and position that works for open and closed paths."
+  },
+  {
+    "function": "sun_synchronous_inclination",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/sun_synchronous_inclination.html",
+    "summary": "Finds the tilt that makes an orbit plane turn at a chosen rate."
+  },
+  {
+    "function": "sun_synchronous_semi_major_axis",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/sun_synchronous_semi_major_axis.html",
+    "summary": "Finds the size of an oval path whose plane turns at a chosen rate."
+  },
+  {
+    "function": "time_of_flight",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/time_of_flight.html",
+    "summary": "Tells you how long travel takes between two directions on the same path."
+  },
+  {
+    "function": "tle_checksum",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/tle_checksum.html",
+    "summary": "Gives the check digit of one line of a two-line element set."
+  },
+  {
+    "function": "true_at_radius",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_at_radius.html",
+    "summary": "Finds a direction on a path that reaches a chosen distance."
+  },
+  {
+    "function": "true_at_time",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_at_time.html",
+    "summary": "Tells you the direction to a body after a time step."
+  },
+  {
+    "function": "true_from_eccentric",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_from_eccentric.html",
+    "summary": "Tells you where a body is on an oval path from its helper-circle angle."
+  },
+  {
+    "function": "true_from_hyperbolic",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_from_hyperbolic.html",
+    "summary": "Tells you the direction to a body on an open escape path."
+  },
+  {
+    "function": "true_from_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_from_mean.html",
+    "summary": "Tells you the direction to a body from its time coordinate."
+  },
+  {
+    "function": "true_from_parabolic_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_from_parabolic_mean.html",
+    "summary": "Tells you the direction to a body on the boundary between a bound orbit and escape."
+  },
+  {
+    "function": "true_longitude_from_mean",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/true_longitude_from_mean.html",
+    "summary": "Finds the current path direction from a mean longitude."
+  },
+  {
+    "function": "universal_anomaly",
+    "group": "Science",
+    "library": "orbit",
+    "page": "orbit/fn/universal_anomaly.html",
+    "summary": "Finds the shared helper coordinate for travel during a time step."
+  }
+]

@@ -1,0 +1,492 @@
+[
+  {
+    "function": "add",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/add.html",
+    "summary": "Adds two coefficient lists in this algebra."
+  },
+  {
+    "function": "bch_decode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/bch_decode.html",
+    "summary": "the bounded-distance decoder of the binary BCH codes: Berlekamp-Massey over GF(2^m) and Chien search"
+  },
+  {
+    "function": "bch_dimension",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/bch_dimension.html",
+    "summary": "Tells you how many message bits one word of a BCH code holds."
+  },
+  {
+    "function": "bch_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/bch_encode.html",
+    "summary": "Turns a message into a BCH codeword that can survive a few wrong bits."
+  },
+  {
+    "function": "bch_generator",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/bch_generator.html",
+    "summary": "Gives the polynomial that all words of a BCH code share."
+  },
+  {
+    "function": "bch_syndromes",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/bch_syndromes.html",
+    "summary": "Computes the check values of a received word."
+  },
+  {
+    "function": "count_irreducible",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/count_irreducible.html",
+    "summary": "Counts the monic polynomials of a degree that cannot split over the field."
+  },
+  {
+    "function": "count_primitive",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/count_primitive.html",
+    "summary": "Counts the monic polynomials of a degree whose roots generate all nonzero extension-field elements."
+  },
+  {
+    "function": "cyclic_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/cyclic_encode.html",
+    "summary": "Adds check bits to a binary message using a supplied cyclic-code generator."
+  },
+  {
+    "function": "degree",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/degree.html",
+    "summary": "Returns how many coefficients each element of this algebra needs."
+  },
+  {
+    "function": "derivative",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/derivative.html",
+    "summary": "Builds a polynomial’s formal derivative by lowering each power and scaling its coefficient."
+  },
+  {
+    "function": "distinct_degree_factorization",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/distinct_degree_factorization.html",
+    "summary": "Groups the factors of a polynomial by their degree."
+  },
+  {
+    "function": "div",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/div.html",
+    "summary": "Divides one field element by another."
+  },
+  {
+    "function": "div_rem",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/div_rem.html",
+    "summary": "Divides one polynomial by another and returns both the quotient and the leftover polynomial."
+  },
+  {
+    "function": "equal_degree_factorization",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/equal_degree_factorization.html",
+    "summary": "Splits a polynomial whose factors all have the same degree into those factors."
+  },
+  {
+    "function": "eval",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/eval.html",
+    "summary": "Calculates a polynomial’s value at a field element."
+  },
+  {
+    "function": "extended_hamming_decode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/extended_hamming_decode.html",
+    "summary": "Repairs one wrong bit and reports when two bits are wrong, which it cannot repair."
+  },
+  {
+    "function": "extended_hamming_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/extended_hamming_encode.html",
+    "summary": "Like the Hamming encoder, but it adds one more check bit."
+  },
+  {
+    "function": "factor",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/factor.html",
+    "summary": "Splits a polynomial into its irreducible parts, with the number of times each part occurs."
+  },
+  {
+    "function": "first_irreducible",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/first_irreducible.html",
+    "summary": "Finds the first irreducible polynomial of a given degree."
+  },
+  {
+    "function": "first_primitive",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/first_primitive.html",
+    "summary": "Finds the first primitive polynomial of a given degree."
+  },
+  {
+    "function": "frobenius",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/frobenius.html",
+    "summary": "Raises an element to the power of the starting field’s prime."
+  },
+  {
+    "function": "gcd",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/gcd.html",
+    "summary": "Finds the largest polynomial factor shared by two inputs, with highest coefficient one."
+  },
+  {
+    "function": "gilbert_varshamov_bound",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/gilbert_varshamov_bound.html",
+    "summary": "Tells you how many codewords a code can surely have."
+  },
+  {
+    "function": "griesmer_length",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/griesmer_length.html",
+    "summary": "Tells you the shortest length that a code with k message symbols and distance d can have."
+  },
+  {
+    "function": "hamming_bound",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/hamming_bound.html",
+    "summary": "Tells you the most codewords that a code can have if the spheres around the codewords must not overlap."
+  },
+  {
+    "function": "hamming_decode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/hamming_decode.html",
+    "summary": "Repairs a received word that has at most one wrong bit, and gives back the message."
+  },
+  {
+    "function": "hamming_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/hamming_encode.html",
+    "summary": "Turns a short message into a longer word with check bits."
+  },
+  {
+    "function": "hamming_syndrome",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/hamming_syndrome.html",
+    "summary": "Computes a check number for a received word."
+  },
+  {
+    "function": "inv",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/inv.html",
+    "summary": "Finds an element that multiplies the input to give one in this algebra."
+  },
+  {
+    "function": "is_irreducible",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/is_irreducible.html",
+    "summary": "Tells you if a polynomial can be split into smaller polynomials."
+  },
+  {
+    "function": "is_prime",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/is_prime.html",
+    "summary": "Tells you if a number is a prime."
+  },
+  {
+    "function": "is_primitive",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/is_primitive.html",
+    "summary": "Tells you if a polynomial is irreducible and if its root makes every non-zero element."
+  },
+  {
+    "function": "krawtchouk",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/krawtchouk.html",
+    "summary": "Computes a number that you need to move between a code and its dual code."
+  },
+  {
+    "function": "macwilliams",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/macwilliams.html",
+    "summary": "Gives the weight counts of the dual code when you know the weight counts of the code."
+  },
+  {
+    "function": "min_poly",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/min_poly.html",
+    "summary": "Finds the smallest monic polynomial that becomes zero at an element."
+  },
+  {
+    "function": "modulus",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/modulus.html",
+    "summary": "Returns the prime where this field wraps around."
+  },
+  {
+    "function": "monic",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/monic.html",
+    "summary": "Scales a nonzero polynomial so its highest coefficient becomes one."
+  },
+  {
+    "function": "mul",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/mul.html",
+    "summary": "Multiplies two elements and reduces their polynomial product using this algebra’s modulus."
+  },
+  {
+    "function": "mul_mod",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/mul_mod.html",
+    "summary": "Multiplies two polynomials and keeps the remainder after division by a modulus polynomial."
+  },
+  {
+    "function": "neg",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/neg.html",
+    "summary": "Finds the number that adds to the input to give zero in this field."
+  },
+  {
+    "function": "new",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/new.html",
+    "summary": "Builds arithmetic on coefficient lists using a chosen polynomial for remainders."
+  },
+  {
+    "function": "norm",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/norm.html",
+    "summary": "Calculates the determinant of the matrix describing multiplication by an element."
+  },
+  {
+    "function": "order",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/order.html",
+    "summary": "Finds the repeating cycle length of an element’s powers within the stated group order."
+  },
+  {
+    "function": "order_of_x",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/order_of_x.html",
+    "summary": "Tells you how many times you must multiply x by itself, modulo a polynomial, to get 1."
+  },
+  {
+    "function": "plotkin_bound",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/plotkin_bound.html",
+    "summary": "Tells you the most codewords of a binary code when the distance is large."
+  },
+  {
+    "function": "pow",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/pow.html",
+    "summary": "Raises an element to a whole-number power in this algebra."
+  },
+  {
+    "function": "pow_mod",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/pow_mod.html",
+    "summary": "Raises a polynomial to a power while keeping remainders modulo another polynomial."
+  },
+  {
+    "function": "primitive_root",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/primitive_root.html",
+    "summary": "Finds the smallest element whose powers visit every nonzero field element."
+  },
+  {
+    "function": "qr_generators",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/qr_generators.html",
+    "summary": "Builds the two generator polynomials of the supported binary quadratic-residue codes."
+  },
+  {
+    "function": "reduce",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/reduce.html",
+    "summary": "Wraps a wide whole number into this field."
+  },
+  {
+    "function": "rem",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rem.html",
+    "summary": "Finds the polynomial left over after division by another polynomial."
+  },
+  {
+    "function": "rm1_decode_ml",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm1_decode_ml.html",
+    "summary": "Finds the first-order Reed-Muller codeword closest to a received binary word."
+  },
+  {
+    "function": "rm1_decode_soft",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm1_decode_soft.html",
+    "summary": "Finds the first-order Reed-Muller codeword with the best score against signed bit reliabilities."
+  },
+  {
+    "function": "rm_decode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm_decode.html",
+    "summary": "Repairs a received word that has some wrong bits, and gives back the message."
+  },
+  {
+    "function": "rm_dimension",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm_dimension.html",
+    "summary": "Tells you how many message bits one word of a Reed-Muller code holds."
+  },
+  {
+    "function": "rm_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm_encode.html",
+    "summary": "Turns a message into a Reed-Muller codeword."
+  },
+  {
+    "function": "rm_generator",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rm_generator.html",
+    "summary": "Gives the rows that make up the code."
+  },
+  {
+    "function": "rs_decode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rs_decode.html",
+    "summary": "Repairs a received word that has up to (n - k) / 2 wrong symbols."
+  },
+  {
+    "function": "rs_decode_erasures",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rs_decode_erasures.html",
+    "summary": "Repairs wrong symbols together with symbols whose positions are known to be missing."
+  },
+  {
+    "function": "rs_encode",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rs_encode.html",
+    "summary": "Turns a message into a Reed-Solomon codeword."
+  },
+  {
+    "function": "rs_generator",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rs_generator.html",
+    "summary": "Gives the polynomial that all words of a Reed-Solomon code share."
+  },
+  {
+    "function": "rs_syndromes",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/rs_syndromes.html",
+    "summary": "Computes the check values of a received word."
+  },
+  {
+    "function": "scale",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/scale.html",
+    "summary": "Multiplies every coefficient of a polynomial by one field element."
+  },
+  {
+    "function": "singleton_bound",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/singleton_bound.html",
+    "summary": "Tells you the most codewords that a code of a given length and distance can have, by a simple rule."
+  },
+  {
+    "function": "sphere_volume",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/sphere_volume.html",
+    "summary": "Counts the words that differ from a given word in at most r places."
+  },
+  {
+    "function": "squarefree_factorization",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/squarefree_factorization.html",
+    "summary": "Splits a polynomial into parts that have no repeated factor."
+  },
+  {
+    "function": "sub",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/sub.html",
+    "summary": "Subtracts one coefficient list from another in this algebra."
+  },
+  {
+    "function": "trace",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/trace.html",
+    "summary": "Adds the diagonal entries of the matrix describing multiplication by an element."
+  },
+  {
+    "function": "weight_distribution",
+    "group": "Math",
+    "library": "finite-fields-codes",
+    "page": "ffcodes/fn/weight_distribution.html",
+    "summary": "Counts how many codewords have each number of non-zero symbols."
+  }
+]

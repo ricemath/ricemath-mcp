@@ -1,0 +1,163 @@
+[
+  {
+    "function": "cjdetonation",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/cjdetonation.html",
+    "summary": "Chapman-Jouguet Mach number and jump ratios [M, p2/p1, rho2/rho1, T2/T1] for a perfect gas with one gamma and heat release qrt = q / (R T1)"
+  },
+  {
+    "function": "equilibrium_condensed",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_condensed.html",
+    "summary": "ideal gas and pure condensed phases, active phase selection"
+  },
+  {
+    "function": "equilibrium_derivatives",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_derivatives.html",
+    "summary": "equilibrium heat capacity, volume derivatives, isentropic exponent and sound speed from the converged equilibrium matrix"
+  },
+  {
+    "function": "equilibrium_hs",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_hs.html",
+    "summary": "the chemical equilibrium at fixed enthalpy and pressure (the adiabatic flame temperature with dissociation) and at fixed entropy and pressure"
+  },
+  {
+    "function": "equilibrium_ions",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_ions.html",
+    "summary": "ideal gas ions, caller-supplied electron, signed charge row"
+  },
+  {
+    "function": "equilibrium_newton",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_newton.html",
+    "summary": "gas-phase equilibrium by one Newton system in the element potentials, d ln N and d ln T, for assigned (t, p), (h, p) or (s, p)"
+  },
+  {
+    "function": "equilibrium_tp",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/equilibrium_tp.html",
+    "summary": "the chemical equilibrium of an ideal-gas mixture at fixed temperature and pressure: the minimum of the Gibbs energy under the element balance (Gordon-McBride..."
+  },
+  {
+    "function": "falloff",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/falloff.html",
+    "summary": "Lindemann, Troe and SRI pressure falloff rate constants"
+  },
+  {
+    "function": "flame",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/flame.html",
+    "summary": "the adiabatic flame temperature at constant pressure and at constant volume with a given product composition, the internal energy of a mixture, and the press..."
+  },
+  {
+    "function": "flameloss",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/flameloss.html",
+    "summary": "constant-pressure flame temperature with heat loss and preheat for a wanted flame temperature"
+  },
+  {
+    "function": "kinetics",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/kinetics.html",
+    "summary": "Arrhenius, reverse equilibrium rate constant, and one-reaction mass-action rate"
+  },
+  {
+    "function": "linalg",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/linalg.html",
+    "summary": "the solution of a small dense linear system by Gaussian elimination with partial pivoting, in place"
+  },
+  {
+    "function": "mixture",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/mixture.html",
+    "summary": "the heat capacity, enthalpy and entropy of an ideal-gas mixture of fixed composition, and the temperature at a given enthalpy or entropy"
+  },
+  {
+    "function": "nasa7",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/nasa7.html",
+    "summary": "the NASA 7-term polynomial form of cp/R, h/(R t), s/R and g/(R t) of an ideal-gas species with two temperature intervals; the caller gives the coefficients"
+  },
+  {
+    "function": "nasa9",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/nasa9.html",
+    "summary": "the NASA 9-term polynomial form of cp/R, h/(R t), s/R and g/(R t) of an ideal-gas species with 1 to 3 temperature intervals; the caller gives the coefficients"
+  },
+  {
+    "function": "normalshock",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/normalshock.html",
+    "summary": "normal shock of a perfect gas with constant gamma and inverse pressure jump"
+  },
+  {
+    "function": "reaction",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/reaction.html",
+    "summary": "element totals of a mixture, the stoichiometric oxidizer-to-fuel ratio and the equivalence ratio from element valences, and the enthalpy and ln Kp of a reaction"
+  },
+  {
+    "function": "reflected_shock",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/reflected_shock.html",
+    "summary": "closed-end normal-shock reflection for one calorically perfect gas"
+  },
+  {
+    "function": "rocket_finite_area",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/rocket_finite_area.html",
+    "summary": "gas-phase equilibrium finite-area constant-section combustor and isentropic nozzle"
+  },
+  {
+    "function": "rocket_frozen",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/rocket_frozen.html",
+    "summary": "rocket performance with frozen composition and variable heat capacity: the frozen gamma, the frozen speed of sound and the ideal expansion (c, Cf, vacuum Isp..."
+  },
+  {
+    "function": "rocket_gamma",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/rocket_gamma.html",
+    "summary": "ideal rocket and isentropic nozzle relations for a perfect gas with constant gamma: c, Cf, exhaust velocity, area ratio, pressure ratio and Mach number"
+  },
+  {
+    "function": "rocket_shifting",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/rocket_shifting.html",
+    "summary": "ideal rocket performance with shifting equilibrium: the chamber at equilibrium at fixed enthalpy and pressure, and the isentropic expansion at equilibrium"
+  },
+  {
+    "function": "rxthermo",
+    "group": "Science",
+    "library": "combustion",
+    "page": "combustion/fn/rxthermo.html",
+    "summary": "standard reaction entropy and heat capacity divided by R, and ln Kc for mol/m^3 concentrations"
+  }
+]

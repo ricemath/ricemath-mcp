@@ -1,0 +1,226 @@
+[
+  {
+    "function": "asimov_discovery_z",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/asimov_discovery_z.html",
+    "summary": "Tells you how strong a signal of size s over a background b will look on average."
+  },
+  {
+    "function": "asimov_discovery_z_unc",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/asimov_discovery_z_unc.html",
+    "summary": "Does the same as asimovdiscoveryz, and also counts the doubt about the background."
+  },
+  {
+    "function": "asimov_exclusion_z",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/asimov_exclusion_z.html",
+    "summary": "Tells you how strongly an experiment can rule out a signal of size s over a background b."
+  },
+  {
+    "function": "batch_kernel",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/batch_kernel.html",
+    "summary": "Names the kernel used by the Rust batch functions."
+  },
+  {
+    "function": "central_interval",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/central_interval.html",
+    "summary": "Gives you a low and a high value for the average that fit a count of n events."
+  },
+  {
+    "function": "cls_expected_limits",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/cls_expected_limits.html",
+    "summary": "Tells you the limits that you expect to get when only the background is present."
+  },
+  {
+    "function": "cls_from_q",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/cls_from_q.html",
+    "summary": "Gives you CLs from the test statistic of your data and the test statistic of the Asimov data."
+  },
+  {
+    "function": "cls_upper_limit",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/cls_upper_limit.html",
+    "summary": "Tells you the largest signal that the data still allows, when you counted n events over a background b."
+  },
+  {
+    "function": "cls_values",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/cls_values.html",
+    "summary": "Tells you how well the data fits a signal of size s over a background b, for a count of n."
+  },
+  {
+    "function": "discovery_count",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/discovery_count.html",
+    "summary": "Tells you the smallest count that would be a discovery at significance z over a background b."
+  },
+  {
+    "function": "discovery_p_value",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/discovery_p_value.html",
+    "summary": "Tells you how likely it is that the background alone gives n events or more."
+  },
+  {
+    "function": "expected_cls_limit",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/expected_cls_limit.html",
+    "summary": "Tells you the limit that you expect, at a chosen band, from the spread of the signal estimate."
+  },
+  {
+    "function": "fc_acceptance",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/fc_acceptance.html",
+    "summary": "Tells you which counts the method accepts when the true signal is mu."
+  },
+  {
+    "function": "fc_interval",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/fc_interval.html",
+    "summary": "Gives you the range of signal values that fit your count n over a background b."
+  },
+  {
+    "function": "gross_vitells_p_global",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/gross_vitells_p_global.html",
+    "summary": "Tells you the chance that a peak this high shows up anywhere in your search range."
+  },
+  {
+    "function": "li_ma_z",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/li_ma_z.html",
+    "summary": "Tells you how strong a signal looks when you count non events in the signal region and noff in the control region."
+  },
+  {
+    "function": "lower_limit",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/lower_limit.html",
+    "summary": "Tells you the smallest average that still fits a count of n events at your confidence level."
+  },
+  {
+    "function": "lr_discovery_z",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/lr_discovery_z.html",
+    "summary": "Tells you the significance of n events over a background b by the likelihood ratio."
+  },
+  {
+    "function": "normal_cdf",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/normal_cdf.html",
+    "summary": "Tells you how likely it is to land at most z standard deviations above the middle of a bell curve."
+  },
+  {
+    "function": "normal_sf",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/normal_sf.html",
+    "summary": "Tells you how likely it is to land at least z standard deviations above the middle of a bell curve."
+  },
+  {
+    "function": "onoff_profile_b",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/onoff_profile_b.html",
+    "summary": "Tells you the best fit for the background when the signal is fixed to s."
+  },
+  {
+    "function": "onoff_profile_b_batch",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/onoff_profile_b_batch.html",
+    "summary": "Profiles the background for each set of on/off inputs."
+  },
+  {
+    "function": "onoff_q",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/onoff_q.html",
+    "summary": "Gives you the test statistic for a signal s in an on/off search."
+  },
+  {
+    "function": "p_value_from_q",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/p_value_from_q.html",
+    "summary": "Turns a test statistic q into a p-value and a significance."
+  },
+  {
+    "function": "p_value_q_tilde",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/p_value_q_tilde.html",
+    "summary": "Does the same for the one-sided limit statistic, which cannot go below zero signal."
+  },
+  {
+    "function": "poisson_cdf",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/poisson_cdf.html",
+    "summary": "Tells you how likely it is to count n events or fewer when you expect mu."
+  },
+  {
+    "function": "poisson_pmf",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/poisson_pmf.html",
+    "summary": "Tells you how likely it is to count exactly n events when you expect mu."
+  },
+  {
+    "function": "poisson_sf",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/poisson_sf.html",
+    "summary": "Tells you how likely it is to count n events or more when you expect mu."
+  },
+  {
+    "function": "sidak_p_global",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/sidak_p_global.html",
+    "summary": "Tells you the chance that at least one of several independent trials gives a p-value this small."
+  },
+  {
+    "function": "trials_factor",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/trials_factor.html",
+    "summary": "Tells you how many times larger the global p-value is than the local one."
+  },
+  {
+    "function": "upper_limit",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/upper_limit.html",
+    "summary": "Tells you the largest average that still fits a count of n events at your confidence level."
+  },
+  {
+    "function": "z_from_p",
+    "group": "Science",
+    "library": "phys-stats",
+    "page": "physstats/fn/z_from_p.html",
+    "summary": "Tells you how many standard deviations a p-value is worth."
+  }
+]

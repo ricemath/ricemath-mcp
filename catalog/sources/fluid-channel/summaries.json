@@ -1,0 +1,380 @@
+[
+  {
+    "function": "alternate_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/alternate_depth.html",
+    "summary": "Tells you the second depth at which the water has the same energy."
+  },
+  {
+    "function": "bedload_eb",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/bedload_eb.html",
+    "summary": "Bed load by Einstein-Brown (EB), volume of solids per unit width and time."
+  },
+  {
+    "function": "bedload_mpm",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/bedload_mpm.html",
+    "summary": "Bed load by Meyer-Peter and Mueller (MPM), volume of solids per unit width and time."
+  },
+  {
+    "function": "broad_crested_weir_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/broad_crested_weir_discharge.html",
+    "summary": "Tells you how much water flows over a wide, flat-topped weir, when you know its width and the head."
+  },
+  {
+    "function": "centroid_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/centroid_depth.html",
+    "summary": "Tells you how far below the water surface the centre of the water area lies."
+  },
+  {
+    "function": "chezy_coefficient",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/chezy_coefficient.html",
+    "summary": "Tells you the Chezy coefficient of a channel, when you measured the discharge, the depth and the slope."
+  },
+  {
+    "function": "chezy_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/chezy_discharge.html",
+    "summary": "Tells you how much water a channel carries at a steady depth, when you give the Chezy coefficient for the wall drag."
+  },
+  {
+    "function": "chezy_normal_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/chezy_normal_depth.html",
+    "summary": "Tells you how deep the water is when it flows at a steady speed, when you use the Chezy coefficient for the wall drag."
+  },
+  {
+    "function": "compound_conveyance_dcm",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_conveyance_dcm.html",
+    "summary": "Conveyance K = Q / sqrt(S) of a compound section by the divided-channel method (DCM): the Manning conveyances of main channel (nmain) and floodplains (nplain..."
+  },
+  {
+    "function": "compound_conveyance_scm",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_conveyance_scm.html",
+    "summary": "Conveyance K = Q / sqrt(S) of a compound section by the single-channel method (SCM): whole area and perimeter with ne = (sum(Pi ni^1.5) / P)^(2/3)."
+  },
+  {
+    "function": "compound_flow_area",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_flow_area.html",
+    "summary": "Flow area of a compound section (floodplains dry below the bank height)."
+  },
+  {
+    "function": "compound_hydraulic_radius",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_hydraulic_radius.html",
+    "summary": "Hydraulic radius of a compound section: area over wetted perimeter."
+  },
+  {
+    "function": "compound_top_width",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_top_width.html",
+    "summary": "Top width of a compound section."
+  },
+  {
+    "function": "compound_wetted_perimeter",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/compound_wetted_perimeter.html",
+    "summary": "Wetted perimeter of a compound section; the cuts between main channel and floodplain are not wetted, each floodplain adds its width and the outer wall depth..."
+  },
+  {
+    "function": "critical_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/critical_depth.html",
+    "summary": "Tells you the depth at which the water is at the limit between slow and fast flow, when you know the discharge."
+  },
+  {
+    "function": "critical_shear_stress",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/critical_shear_stress.html",
+    "summary": "Bed shear stress at incipient motion, thetac (rhos - rho) g d."
+  },
+  {
+    "function": "critical_slope",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/critical_slope.html",
+    "summary": "Tells you the bed slope at which the water flows at the critical depth for a given discharge."
+  },
+  {
+    "function": "culvert_full_flow_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/culvert_full_flow_discharge.html",
+    "summary": "Tells you how much water a full culvert carries, when you know how much head it loses."
+  },
+  {
+    "function": "culvert_full_flow_loss",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/culvert_full_flow_loss.html",
+    "summary": "Tells you how much energy the water loses as it goes through a full culvert, when you know the discharge."
+  },
+  {
+    "function": "culvert_outlet_control_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/culvert_outlet_control_discharge.html",
+    "summary": "Tells you how much water a culvert carries, when you know the headwater level and the outlet depth."
+  },
+  {
+    "function": "culvert_outlet_control_headwater",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/culvert_outlet_control_headwater.html",
+    "summary": "Tells you how high the water rises upstream of a culvert, when the outlet limits the flow and you know the discharge."
+  },
+  {
+    "function": "direct_step_length",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/direct_step_length.html",
+    "summary": "Tells you how far along the channel the water goes from one depth to another depth."
+  },
+  {
+    "function": "energy_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/energy_discharge.html",
+    "summary": "Tells you how much water flows at a given depth, when the water has a given energy."
+  },
+  {
+    "function": "flow_area",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/flow_area.html",
+    "summary": "Tells you how big the cross section of the water is, when you know the shape of the channel and the depth of the water."
+  },
+  {
+    "function": "friction_slope",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/friction_slope.html",
+    "summary": "Tells you how much energy the water loses to wall drag for each unit of channel length, at a given depth and discharge."
+  },
+  {
+    "function": "froude_number",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/froude_number.html",
+    "summary": "Tells you how fast the water moves compared with a small surface wave, when you know the depth and the discharge."
+  },
+  {
+    "function": "gvf_slope",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/gvf_slope.html",
+    "summary": "Tells you how fast the depth of the water changes along the channel, at one place."
+  },
+  {
+    "function": "hydraulic_radius",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/hydraulic_radius.html",
+    "summary": "Tells you how well the channel shape carries water at a given depth."
+  },
+  {
+    "function": "jump_head_loss",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/jump_head_loss.html",
+    "summary": "Tells you how much energy the water loses in a hydraulic jump, when you know the depth before the jump."
+  },
+  {
+    "function": "manning_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/manning_discharge.html",
+    "summary": "Tells you how much water a channel carries at a steady depth, when you know its shape, slope and wall roughness."
+  },
+  {
+    "function": "manning_roughness",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/manning_roughness.html",
+    "summary": "Tells you the Manning roughness of a channel, when you measured the discharge, the depth and the slope."
+  },
+  {
+    "function": "max_discharge_at_energy",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/max_discharge_at_energy.html",
+    "summary": "Tells you the largest discharge that a channel can pass at a given energy."
+  },
+  {
+    "function": "mean_boundary_shear_stress",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/mean_boundary_shear_stress.html",
+    "summary": "Tells you the average drag force of the water on the channel wall, for each unit of wall area."
+  },
+  {
+    "function": "minimum_specific_energy",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/minimum_specific_energy.html",
+    "summary": "Tells you the smallest energy at which a given discharge can flow in the channel."
+  },
+  {
+    "function": "normal_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/normal_depth.html",
+    "summary": "Tells you how deep the water is when it flows at a steady speed down a channel, when you know the discharge, the slope and the roughness."
+  },
+  {
+    "function": "parabola_area",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/parabola_area.html",
+    "summary": "Flow area of a parabolic section, (4/3) c y^(3/2)."
+  },
+  {
+    "function": "parabola_hydraulic_radius",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/parabola_hydraulic_radius.html",
+    "summary": "Hydraulic radius of a parabolic section: area over wetted perimeter."
+  },
+  {
+    "function": "parabola_top_width",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/parabola_top_width.html",
+    "summary": "Top width of a parabolic section, 2 c sqrt(y)."
+  },
+  {
+    "function": "parabola_wetted_perimeter",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/parabola_wetted_perimeter.html",
+    "summary": "Wetted perimeter of a parabolic section: arc length of x = c sqrt(y) on both sides, X sqrt(1 + u^2) + asinh(u) / k with X = c sqrt(y), k = 2 / c^2, u = k X."
+  },
+  {
+    "function": "profile_class",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/profile_class.html",
+    "summary": "classify a gradually varied flow profile by normal and critical depths"
+  },
+  {
+    "function": "rectangular_weir_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/rectangular_weir_discharge.html",
+    "summary": "Tells you how much water flows over a rectangular weir, when you know its width and the water head."
+  },
+  {
+    "function": "rectangular_weir_head",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/rectangular_weir_head.html",
+    "summary": "Tells you how high the water rises over a rectangular weir, when you know the discharge and the width."
+  },
+  {
+    "function": "sequent_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/sequent_depth.html",
+    "summary": "Tells you how deep the water is after a hydraulic jump, when you know the depth before the jump."
+  },
+  {
+    "function": "shields_parameter",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/shields_parameter.html",
+    "summary": "Shields parameter tau / ((rhos - rho) g d), dimensionless."
+  },
+  {
+    "function": "specific_energy",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/specific_energy.html",
+    "summary": "Tells you how much energy the water has, as a height, when you know the depth and the discharge."
+  },
+  {
+    "function": "specific_force",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/specific_force.html",
+    "summary": "Tells you how hard the water pushes, at a given depth and discharge."
+  },
+  {
+    "function": "standard_step_depth",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/standard_step_depth.html",
+    "summary": "the depth one standard step upstream (subcritical) or downstream (supercritical) of a station"
+  },
+  {
+    "function": "standard_step_profile",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/standard_step_profile.html",
+    "summary": "the water surface depths at caller stations by repeated standard steps from a known start depth"
+  },
+  {
+    "function": "top_width",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/top_width.html",
+    "summary": "Tells you how wide the water surface is, when you know the shape and the depth."
+  },
+  {
+    "function": "trapezoidal_weir_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/trapezoidal_weir_discharge.html",
+    "summary": "Tells you how much water flows over a weir with a trapezoid opening, when you know its width, side slope and head."
+  },
+  {
+    "function": "trapezoidal_weir_head",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/trapezoidal_weir_head.html",
+    "summary": "Tells you how high the water rises over a trapezoid weir, when you know the discharge, the width and the side slope."
+  },
+  {
+    "function": "v_notch_weir_discharge",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/v_notch_weir_discharge.html",
+    "summary": "Tells you how much water flows through a V-shaped notch in a weir, when you know the notch angle and the head."
+  },
+  {
+    "function": "v_notch_weir_head",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/v_notch_weir_head.html",
+    "summary": "Tells you how high the water rises in a V-notch, when you know the discharge and the notch angle."
+  },
+  {
+    "function": "wetted_perimeter",
+    "group": "Engineering",
+    "library": "fluid-channel",
+    "page": "fluidchannel/fn/wetted_perimeter.html",
+    "summary": "Tells you how much of the channel wall the water touches, when you know the shape and the depth."
+  }
+]

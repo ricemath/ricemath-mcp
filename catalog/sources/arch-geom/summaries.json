@@ -1,0 +1,135 @@
+[
+  {
+    "function": "arc",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/arc.html",
+    "summary": "radius, central angle, chord, rise, arc length and segment area of a circular arc from a chord and a rise or a radius and an angle"
+  },
+  {
+    "function": "batch",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/batch.html",
+    "summary": "Parallel volume inputs with scalar bits and errors, in chunks of at most 64 lanes"
+  },
+  {
+    "function": "curved_ramp",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/curved_ramp.html",
+    "summary": "running slopes at curved ramp edges and resultant slope"
+  },
+  {
+    "function": "finite_overhang",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/finite_overhang.html",
+    "summary": "window area fraction shaded by a finite overhang with side extensions"
+  },
+  {
+    "function": "framing",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/framing.html",
+    "summary": "common, hip and jack rafter groups of a hip roof over a rectangle, into a caller buffer"
+  },
+  {
+    "function": "grid_volume",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/grid_volume.html",
+    "summary": "earthwork volume of a height grid by the four-point rule and volume under a triangle with three heights"
+  },
+  {
+    "function": "pitch",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/pitch.html",
+    "summary": "the angle of a roof pitch, the pitch of an angle, the slope factor and the common rafter length"
+  },
+  {
+    "function": "polygon",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/polygon.html",
+    "summary": "area, signed area, perimeter and centroid of a simple polygon, and the volume under a sloped plane over it"
+  },
+  {
+    "function": "rafter_cuts",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/rafter_cuts.html",
+    "summary": "backing and side-cut angles of a hip or valley rafter over a right-angle corner"
+  },
+  {
+    "function": "ramp",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/ramp.html",
+    "summary": "the layout of a ramp in equal runs with landings, and a check of a run against a slope and a rise of the caller"
+  },
+  {
+    "function": "roof",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/roof.html",
+    "summary": "the hip or valley of two roof planes over a square corner (lengths, pitch, plan angle, dihedral), the area of a roof plane, the gable end area"
+  },
+  {
+    "function": "roof_corner",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/roof_corner.html",
+    "summary": "hip or valley intersection of roof planes over any interior plan corner angle"
+  },
+  {
+    "function": "shade",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/shade.html",
+    "summary": "horizontal and vertical shadow angles of the sun on a wall, and the shaded fraction of a window under an overhang or beside a fin"
+  },
+  {
+    "function": "shade_window",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/shade_window.html",
+    "summary": "window area fraction shaded by an overhang with side fins, and shaded area of a window grid"
+  },
+  {
+    "function": "spiral_stair",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/spiral_stair.html",
+    "summary": "spiral stair layout on the walking line: equal risers, tread angle, walkline tread, rise per turn"
+  },
+  {
+    "function": "stair",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/stair.html",
+    "summary": "the layout of a straight flight from the total rise, and a check of riser, tread and 2R + T against limits of the caller"
+  },
+  {
+    "function": "stair_headroom",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/stair_headroom.html",
+    "summary": "clear height under an opening above a straight or winder flight, the opening position for a clear height, and flights with landings"
+  },
+  {
+    "function": "stair_winder",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/stair_winder.html",
+    "summary": "winder tread widths at the narrow end, the walking line and the wide end, and the tread area"
+  },
+  {
+    "function": "volume",
+    "group": "Engineering",
+    "library": "arch-geom",
+    "page": "archgeom/fn/volume.html",
+    "summary": "volumes of prismoids, average end areas, pyramid and cone frustums and spherical caps"
+  }
+]

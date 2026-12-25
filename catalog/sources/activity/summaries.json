@@ -1,0 +1,289 @@
+[
+  {
+    "function": "bubble_pressure",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/bubble_pressure.html",
+    "summary": "Tells you the pressure at which a liquid mixture starts to boil, and what the first vapour holds."
+  },
+  {
+    "function": "dew_pressure",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/dew_pressure.html",
+    "summary": "Tells you the pressure at which a vapour mixture starts to condense, and what the first drop holds."
+  },
+  {
+    "function": "margules_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/margules_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a two-liquid mixture compared with an ideal one, with the Margules equation."
+  },
+  {
+    "function": "margules_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/margules_ln_gamma.html",
+    "summary": "Tells you how far each of two liquids is from ideal behaviour, with the Margules equation."
+  },
+  {
+    "function": "margules_ln_gamma_dx",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/margules_ln_gamma_dx.html",
+    "summary": "The Margules derivatives [d ln gamma1/dx1, d ln gamma2/dx1]."
+  },
+  {
+    "function": "margules_stability",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/margules_stability.html",
+    "summary": "The Margules stability function D = 1 + x1 d ln gamma1/dx1."
+  },
+  {
+    "function": "nrtl_excess_enthalpy",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/nrtl_excess_enthalpy.html",
+    "summary": "Compute molar excess enthalpy."
+  },
+  {
+    "function": "nrtl_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/nrtl_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the NRTL model."
+  },
+  {
+    "function": "nrtl_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/nrtl_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the NRTL model."
+  },
+  {
+    "function": "nrtl_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/nrtl_ln_gamma_dn.html",
+    "summary": "NRTL composition matrix s d ln gammai / d Nj, row-major, fixed t"
+  },
+  {
+    "function": "nrtl_ln_gamma_dt",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/nrtl_ln_gamma_dt.html",
+    "summary": "Compute temperature derivatives of activity logarithms."
+  },
+  {
+    "function": "regular_flory_huggins_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_flory_huggins_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the regular solution model with the Flory-Huggins size term."
+  },
+  {
+    "function": "regular_flory_huggins_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_flory_huggins_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the regular solution model with the Flory-Huggins size term."
+  },
+  {
+    "function": "regular_flory_huggins_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_flory_huggins_ln_gamma_dn.html",
+    "summary": "Scaled mole-amount derivatives including the Flory-Huggins combinatorial term."
+  },
+  {
+    "function": "regular_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the regular solution model."
+  },
+  {
+    "function": "regular_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the regular solution model."
+  },
+  {
+    "function": "regular_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/regular_ln_gamma_dn.html",
+    "summary": "Scaled mole-amount derivatives of the regular solution activity logarithms."
+  },
+  {
+    "function": "unifac_dortmund_excess_enthalpy",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_dortmund_excess_enthalpy.html",
+    "summary": "Molar excess enthalpy in J/mol for Dortmund UNIFAC, at fixed mole amounts."
+  },
+  {
+    "function": "unifac_dortmund_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_dortmund_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the Dortmund UNIFAC model."
+  },
+  {
+    "function": "unifac_dortmund_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_dortmund_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the Dortmund UNIFAC model."
+  },
+  {
+    "function": "unifac_dortmund_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_dortmund_ln_gamma_dn.html",
+    "summary": "The matrix s d(ln gammai)/d(Nj) of Dortmund UNIFAC at N = x, row-major."
+  },
+  {
+    "function": "unifac_dortmund_ln_gamma_dt",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_dortmund_ln_gamma_dt.html",
+    "summary": "Writes d ln gammai / dT in 1/K for Dortmund UNIFAC at fixed mole amounts."
+  },
+  {
+    "function": "unifac_excess_enthalpy",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_excess_enthalpy.html",
+    "summary": "Molar excess enthalpy in J/mol for original UNIFAC, at fixed mole amounts."
+  },
+  {
+    "function": "unifac_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the original UNIFAC model."
+  },
+  {
+    "function": "unifac_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the original UNIFAC model."
+  },
+  {
+    "function": "unifac_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_ln_gamma_dn.html",
+    "summary": "The matrix s d(ln gammai)/d(Nj) of original UNIFAC at N = x, row-major."
+  },
+  {
+    "function": "unifac_ln_gamma_dt",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/unifac_ln_gamma_dt.html",
+    "summary": "Writes d ln gammai / dT in 1/K for original UNIFAC at fixed mole amounts."
+  },
+  {
+    "function": "uniquac_excess_enthalpy",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/uniquac_excess_enthalpy.html",
+    "summary": "Compute molar excess enthalpy."
+  },
+  {
+    "function": "uniquac_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/uniquac_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with UNIQUAC."
+  },
+  {
+    "function": "uniquac_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/uniquac_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, when the molecules differ in size and shape."
+  },
+  {
+    "function": "uniquac_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/uniquac_ln_gamma_dn.html",
+    "summary": "UNIQUAC composition matrix s d ln gammai / d Nj, row-major, fixed t"
+  },
+  {
+    "function": "uniquac_ln_gamma_dt",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/uniquac_ln_gamma_dt.html",
+    "summary": "Compute temperature derivatives of activity logarithms."
+  },
+  {
+    "function": "van_laar_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/van_laar_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a two-liquid mixture compared with an ideal one, with the Van Laar equation."
+  },
+  {
+    "function": "van_laar_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/van_laar_ln_gamma.html",
+    "summary": "Tells you how far each of two liquids is from ideal behaviour, with the Van Laar equation."
+  },
+  {
+    "function": "van_laar_ln_gamma_dx",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/van_laar_ln_gamma_dx.html",
+    "summary": "The van Laar derivatives [d ln gamma1/dx1, d ln gamma2/dx1]."
+  },
+  {
+    "function": "van_laar_stability",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/van_laar_stability.html",
+    "summary": "The van Laar stability function D = 1 + x1 d ln gamma1/dx1."
+  },
+  {
+    "function": "wilson_excess_enthalpy",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/wilson_excess_enthalpy.html",
+    "summary": "Compute molar excess enthalpy."
+  },
+  {
+    "function": "wilson_gibbs_excess",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/wilson_gibbs_excess.html",
+    "summary": "Tells you the extra energy of a whole mixture compared with an ideal one, with the Wilson model."
+  },
+  {
+    "function": "wilson_ln_gamma",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/wilson_ln_gamma.html",
+    "summary": "Tells you how far each liquid in a mixture is from ideal behaviour, with the Wilson model."
+  },
+  {
+    "function": "wilson_ln_gamma_dn",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/wilson_ln_gamma_dn.html",
+    "summary": "Analytic Wilson scaled amount derivative matrix, dimensionless"
+  },
+  {
+    "function": "wilson_ln_gamma_dt",
+    "group": "Science",
+    "library": "activity",
+    "page": "activity/fn/wilson_ln_gamma_dt.html",
+    "summary": "Compute temperature derivatives of activity logarithms."
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "function": "apply_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/apply_kraus.html",
+    "summary": "Applies a channel to a state and gives you the new state."
+  },
+  {
+    "function": "average_gate_fidelity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/average_gate_fidelity.html",
+    "summary": "Tells you how well a channel acts on an average input, compared with the gate that you wanted."
+  },
+  {
+    "function": "bloch_vector",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/bloch_vector.html",
+    "summary": "Tells you where the state of one qubit sits in the Bloch ball."
+  },
+  {
+    "function": "bures_distance",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/bures_distance.html",
+    "summary": "Tells you how far apart two states are, as a true distance that comes from the fidelity."
+  },
+  {
+    "function": "ccnr_norm",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/ccnr_norm.html",
+    "summary": "Gives you a number that can show that a state is entangled."
+  },
+  {
+    "function": "choi_from_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/choi_from_kraus.html",
+    "summary": "Turns the Kraus operators of a channel into one big table, the Choi matrix."
+  },
+  {
+    "function": "choi_from_superoperator",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/choi_from_superoperator.html",
+    "summary": "Changes the superoperator of a channel into its Choi matrix."
+  },
+  {
+    "function": "complementary_channel",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/complementary_channel.html",
+    "summary": "Tells you what the surroundings of a system learn when a channel acts on it."
+  },
+  {
+    "function": "concurrence",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/concurrence.html",
+    "summary": "Tells you how strongly two qubits are linked."
+  },
+  {
+    "function": "concurrence_pure",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/concurrence_pure.html",
+    "summary": "Tells you how strongly two qubits are linked when you know their pure state exactly."
+  },
+  {
+    "function": "conditional_entropy",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/conditional_entropy.html",
+    "summary": "Tells you how much uncertainty is left in part A when you know part B."
+  },
+  {
+    "function": "density_from_bloch",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/density_from_bloch.html",
+    "summary": "Builds the density matrix of one qubit from its three Bloch numbers."
+  },
+  {
+    "function": "density_from_gell_mann",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/density_from_gell_mann.html",
+    "summary": "Builds a density matrix back from the coordinates of gellmannvector."
+  },
+  {
+    "function": "density_from_ket",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/density_from_ket.html",
+    "summary": "Turns the list of numbers of a pure state into its density matrix."
+  },
+  {
+    "function": "depolarize",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/depolarize.html",
+    "summary": "Mixes a state with pure noise."
+  },
+  {
+    "function": "entanglement_of_formation",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/entanglement_of_formation.html",
+    "summary": "Tells you how many bits of entanglement two qubits hold."
+  },
+  {
+    "function": "fidelity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/fidelity.html",
+    "summary": "Tells you how much two states look alike."
+  },
+  {
+    "function": "gell_mann_vector",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/gell_mann_vector.html",
+    "summary": "Tells you the coordinates of a state that has more than two levels."
+  },
+  {
+    "function": "generalized_amplitude_damping_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/generalized_amplitude_damping_kraus.html",
+    "summary": "Gives you the Kraus operators of a qubit that loses energy to a warm surrounding."
+  },
+  {
+    "function": "haar_state",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/haar_state.html",
+    "summary": "Turns random numbers into a random pure state of a system."
+  },
+  {
+    "function": "haar_unitary",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/haar_unitary.html",
+    "summary": "Turns random numbers into a random rotation of a system."
+  },
+  {
+    "function": "hermitian_eigen",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/hermitian_eigen.html",
+    "summary": "Gives you the eigenvalues and the eigenvectors of a Hermitian table."
+  },
+  {
+    "function": "hermitian_eigenvalues",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/hermitian_eigenvalues.html",
+    "summary": "Gives you the eigenvalues of a Hermitian table, from small to large."
+  },
+  {
+    "function": "hilbert_schmidt_distance",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/hilbert_schmidt_distance.html",
+    "summary": "Tells you how far apart two tables are, entry by entry."
+  },
+  {
+    "function": "i_concurrence",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/i_concurrence.html",
+    "summary": "Tells you how strongly the two parts of a pure state are linked, when the parts can be larger than a qubit."
+  },
+  {
+    "function": "jensen_shannon_divergence",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/jensen_shannon_divergence.html",
+    "summary": "Tells you how different two states are, on a scale from 0 to 1 bit."
+  },
+  {
+    "function": "kraus_from_choi",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/kraus_from_choi.html",
+    "summary": "Turns the Choi matrix of a channel back into Kraus operators."
+  },
+  {
+    "function": "kraus_from_stinespring",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/kraus_from_stinespring.html",
+    "summary": "Takes the Kraus operators back out of the tall table of stinespringfromkraus."
+  },
+  {
+    "function": "kron",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/kron.html",
+    "summary": "Joins two systems into one bigger system."
+  },
+  {
+    "function": "log_negativity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/log_negativity.html",
+    "summary": "Tells you the entanglement of two parts as a number of bits."
+  },
+  {
+    "function": "mutual_information",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/mutual_information.html",
+    "summary": "Tells you how much part A and part B know about each other."
+  },
+  {
+    "function": "negativity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/negativity.html",
+    "summary": "Tells you how entangled two parts are, for parts of any size."
+  },
+  {
+    "function": "partial_trace",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/partial_trace.html",
+    "summary": "Cuts one part away from a two-part system and keeps the other."
+  },
+  {
+    "function": "partial_trace_multi",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/partial_trace_multi.html",
+    "summary": "Cuts away any set of parts from a system that has many parts."
+  },
+  {
+    "function": "partial_transpose",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/partial_transpose.html",
+    "summary": "Flips one part of a two-part state and keeps the other."
+  },
+  {
+    "function": "pauli_channel_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/pauli_channel_kraus.html",
+    "summary": "Gives you the Kraus operators of noise that flips a qubit by X, Y or Z with chances that you choose."
+  },
+  {
+    "function": "pauli_expectation",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/pauli_expectation.html",
+    "summary": "Tells you the average result of a Pauli measurement on a state."
+  },
+  {
+    "function": "permute_subsystems",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/permute_subsystems.html",
+    "summary": "Changes the order of the parts of a system."
+  },
+  {
+    "function": "process_fidelity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/process_fidelity.html",
+    "summary": "Tells you how close a noisy channel is to the gate that you wanted."
+  },
+  {
+    "function": "psd_sqrt",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/psd_sqrt.html",
+    "summary": "Gives you the square root of a table that has no negative eigenvalue."
+  },
+  {
+    "function": "ptm_from_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/ptm_from_kraus.html",
+    "summary": "Turns the Kraus operators of a channel on qubits into a table of real numbers, the Pauli transfer matrix."
+  },
+  {
+    "function": "purity",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/purity.html",
+    "summary": "Tells you how pure a state is."
+  },
+  {
+    "function": "qubit_channel_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/qubit_channel_kraus.html",
+    "summary": "Gives you the Kraus operators of a common kind of noise on one qubit."
+  },
+  {
+    "function": "realign",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/realign.html",
+    "summary": "Rearranges the entries of a two-part state into a new table."
+  },
+  {
+    "function": "relative_entropy",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/relative_entropy.html",
+    "summary": "Tells you how bad it is to take one state for another."
+  },
+  {
+    "function": "renyi_entropy",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/renyi_entropy.html",
+    "summary": "Tells you how mixed a state is, with a setting that you choose."
+  },
+  {
+    "function": "shannon_entropy",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/shannon_entropy.html",
+    "summary": "Tells you how uncertain a set of chances is."
+  },
+  {
+    "function": "stinespring_from_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/stinespring_from_kraus.html",
+    "summary": "Packs the Kraus operators of a channel into one tall table."
+  },
+  {
+    "function": "superoperator_from_choi",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/superoperator_from_choi.html",
+    "summary": "Changes the Choi matrix of a channel into its superoperator."
+  },
+  {
+    "function": "superoperator_from_kraus",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/superoperator_from_kraus.html",
+    "summary": "Turns the Kraus operators of a channel into a table that you can multiply by a state."
+  },
+  {
+    "function": "trace_distance",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/trace_distance.html",
+    "summary": "Tells you how well an observer can tell two states apart."
+  },
+  {
+    "function": "trace_preserving_defect",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/trace_preserving_defect.html",
+    "summary": "Tells you how far a channel is from keeping the total chance equal to 1."
+  },
+  {
+    "function": "unital_defect",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/unital_defect.html",
+    "summary": "Tells you how far a channel is from keeping the fully mixed state unchanged."
+  },
+  {
+    "function": "von_neumann_entropy",
+    "group": "Science",
+    "library": "qinfo",
+    "page": "qinfo/fn/von_neumann_entropy.html",
+    "summary": "Tells you how mixed a quantum state is."
+  }
+]

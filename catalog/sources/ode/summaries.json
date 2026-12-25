@@ -1,0 +1,198 @@
+[
+  {
+    "function": "band_lu",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/band_lu.html",
+    "summary": "the LU factorization with partial pivoting of a banded matrix and the solve with it"
+  },
+  {
+    "function": "bdf",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/bdf.html",
+    "summary": "BDF of variable order 1 to 5 in backward-difference form for stiff problems y' = f(t, y): simplified Newton, Jacobian and LU reuse, error estimates of the or..."
+  },
+  {
+    "function": "cash_karp",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/cash_karp.html",
+    "summary": "the CASHKARP tableau of an embedded 5(4) pair"
+  },
+  {
+    "function": "control",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/control.html",
+    "summary": "the error norm of a step and the start step rule"
+  },
+  {
+    "function": "dense",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/dense.html",
+    "summary": "the solution at the output times from the cubic Hermite form of each accepted step"
+  },
+  {
+    "function": "dop853",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/dop853.html",
+    "summary": "one DOP853 step of order 8 with two error estimates (orders 5 and 3), the combined error norm, and the dense output of order 7"
+  },
+  {
+    "function": "dop853_solve",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/dop853_solve.html",
+    "summary": "adaptive DOP853 with the combined error norm, dense output at chosen times, and the first sign change of a function"
+  },
+  {
+    "function": "dopri5",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/dopri5.html",
+    "summary": "the DOPRI5 tableau of an embedded 5(4) pair"
+  },
+  {
+    "function": "error_norm_batch",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/error_norm_batch.html",
+    "summary": "independent errornorm calls with scalar bits; BatchError names an outer length mismatch"
+  },
+  {
+    "function": "event",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/event.html",
+    "summary": "the first sign change of g(t, y) along the solution, found by bisection on the Hermite form"
+  },
+  {
+    "function": "event_dir",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/event_dir.html",
+    "summary": "first accepted crossing in the requested integration direction"
+  },
+  {
+    "function": "fd_jacobian",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/fd_jacobian.html",
+    "summary": "forward-difference Jacobian df/dy (row-major n n) and df/dt for the Rosenbrock 2(3) method, n + 1 calls of f"
+  },
+  {
+    "function": "fixed",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/fixed.html",
+    "summary": "the classical RK4 tableau and a fixed-step solve with any tableau"
+  },
+  {
+    "function": "fixed_richardson",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/fixed_richardson.html",
+    "summary": "Fixed-step solve with step doubling, Richardson extrapolation and a global error estimate"
+  },
+  {
+    "function": "fixed_tableaus",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/fixed_tableaus.html",
+    "summary": "Fixed-step explicit methods of orders one through four, without error estimates"
+  },
+  {
+    "function": "hermite",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/hermite.html",
+    "summary": "the cubic Hermite value of an accepted step"
+  },
+  {
+    "function": "hermite_batch",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/hermite_batch.html",
+    "summary": "independent hermite calls with scalar bits; BatchError names an outer length mismatch"
+  },
+  {
+    "function": "linalg",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/linalg.html",
+    "summary": "the LU factorization with partial pivoting and the solve with it"
+  },
+  {
+    "function": "lu_extras",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/lu_extras.html",
+    "summary": "Determinants and transpose solves from existing LU factors"
+  },
+  {
+    "function": "lu_rcond",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/lu_rcond.html",
+    "summary": "Matrix 1-norm and reciprocal condition estimate from LU factors"
+  },
+  {
+    "function": "radau5",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/radau5.html",
+    "summary": "Radau IIA with 3 stages (order 5) for stiff problems M y' = f(t, y): simplified Newton, embedded error estimate of order 3, collocation dense output, Jacobia..."
+  },
+  {
+    "function": "rkf45",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/rkf45.html",
+    "summary": "the RKF45 tableau of an embedded 5(4) pair"
+  },
+  {
+    "function": "rosenbrock23",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/rosenbrock23.html",
+    "summary": "a Rosenbrock 2(3) method (the method of MATLAB ode23s) for stiff problems, one step and the adaptive solve"
+  },
+  {
+    "function": "rosenbrock23_fd",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/rosenbrock23_fd.html",
+    "summary": "adaptive Rosenbrock 2(3) solve with a forward-difference Jacobian from fdjacobian; needs only f"
+  },
+  {
+    "function": "solve",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/solve.html",
+    "summary": "the adaptive driver of the embedded pairs, with an observer of the accepted steps"
+  },
+  {
+    "function": "solve_integral",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/solve_integral.html",
+    "summary": "integral of the accepted-step cubic Hermite solution without extra RHS calls"
+  },
+  {
+    "function": "step",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/step.html",
+    "summary": "one step of an explicit tableau with its error estimate"
+  },
+  {
+    "function": "tableau",
+    "group": "Math",
+    "library": "ode",
+    "page": "ode/fn/tableau.html",
+    "summary": "the Bogacki-Shampine 3(2) pair (4 stages, first same as last)"
+  }
+]

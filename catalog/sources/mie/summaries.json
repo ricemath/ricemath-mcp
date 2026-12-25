@@ -1,0 +1,324 @@
+[
+  {
+    "function": "amplitude_s1",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/amplitude_s1.html",
+    "summary": "Tells you the scattered wave strength and timing for light polarized perpendicular to the scattering plane."
+  },
+  {
+    "function": "amplitude_s2",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/amplitude_s2.html",
+    "summary": "Tells you the scattered wave strength and timing for light polarized parallel to the scattering plane."
+  },
+  {
+    "function": "anomalous_diffraction_q_abs",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/anomalous_diffraction_q_abs.html",
+    "summary": "Estimates how much light a large sphere takes in."
+  },
+  {
+    "function": "anomalous_diffraction_q_ext",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/anomalous_diffraction_q_ext.html",
+    "summary": "Estimates how much light a large sphere removes from the beam."
+  },
+  {
+    "function": "asymmetry",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/asymmetry.html",
+    "summary": "Tells you whether scattered light mostly goes forward or backward."
+  },
+  {
+    "function": "back_amplitude",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/back_amplitude.html",
+    "summary": "Tells you the wave strength and timing straight back toward the source."
+  },
+  {
+    "function": "batch_kernel",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/batch_kernel.html",
+    "summary": "Tells you which batch calculation method is in use."
+  },
+  {
+    "function": "coefficients",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/coefficients.html",
+    "summary": "the Mie coefficients an and bn of a homogeneous sphere, n = 1..nmax, written to the caller's slices"
+  },
+  {
+    "function": "cross_section",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/cross_section.html",
+    "summary": "Turns an efficiency into an effective area."
+  },
+  {
+    "function": "efficiency_from_cross_section",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/efficiency_from_cross_section.html",
+    "summary": "Turns an effective area into an efficiency."
+  },
+  {
+    "function": "forward_amplitude",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/forward_amplitude.html",
+    "summary": "Tells you the wave strength and timing straight ahead."
+  },
+  {
+    "function": "henyey_greenstein_phase",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/henyey_greenstein_phase.html",
+    "summary": "Gives a simple estimate of the chance of scattering in a direction."
+  },
+  {
+    "function": "henyey_greenstein_sample",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/henyey_greenstein_sample.html",
+    "summary": "Chooses a scattering direction from a random number and a forward bias."
+  },
+  {
+    "function": "internal_coefficients",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/internal_coefficients.html",
+    "summary": "Internal field coefficients of a homogeneous sphere, orders 1 through terms(x)"
+  },
+  {
+    "function": "lidar_ratio",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/lidar_ratio.html",
+    "summary": "the lidar ratio: extinction cross section divided by differential backscatter cross section at 180 degrees"
+  },
+  {
+    "function": "mass_extinction_coefficient",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mass_extinction_coefficient.html",
+    "summary": "Tells you the beam loss per unit mass of particles."
+  },
+  {
+    "function": "mean_q_abs",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mean_q_abs.html",
+    "summary": "Tells you the mean efficiency for light taken in by particles of different sizes."
+  },
+  {
+    "function": "mean_q_ext",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mean_q_ext.html",
+    "summary": "Tells you the mean efficiency for light removed from the beam by particles of different sizes."
+  },
+  {
+    "function": "mean_q_sca",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mean_q_sca.html",
+    "summary": "Tells you the mean efficiency for light redirected by particles of different sizes."
+  },
+  {
+    "function": "mueller_s11",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mueller_s11.html",
+    "summary": "Tells you the scattered intensity factor for light with no preferred polarization."
+  },
+  {
+    "function": "mueller_s12",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mueller_s12.html",
+    "summary": "Tells you how two perpendicular linear polarizations differ in intensity."
+  },
+  {
+    "function": "mueller_s33",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mueller_s33.html",
+    "summary": "Tells you how scattering keeps part of the relation between two polarization directions."
+  },
+  {
+    "function": "mueller_s34",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/mueller_s34.html",
+    "summary": "Tells you how scattering transfers between tilted linear and circular polarization."
+  },
+  {
+    "function": "q_abs",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_abs.html",
+    "summary": "Tells you how much light energy the particle takes in."
+  },
+  {
+    "function": "q_back",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_back.html",
+    "summary": "the backscattering efficiency Qback (4 pi times the differential cross section at 180 degrees, over pi r^2)"
+  },
+  {
+    "function": "q_ext",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_ext.html",
+    "summary": "Tells you how much light the particle removes from the original beam."
+  },
+  {
+    "function": "q_ext_optical_theorem",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_ext_optical_theorem.html",
+    "summary": "Tells you the beam loss from the wave that travels straight ahead."
+  },
+  {
+    "function": "q_pr",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_pr.html",
+    "summary": "Tells you how strongly light pushes the particle along the incoming beam."
+  },
+  {
+    "function": "q_sca",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/q_sca.html",
+    "summary": "Tells you how much light the particle sends into other directions."
+  },
+  {
+    "function": "radius_from_size_parameter",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/radius_from_size_parameter.html",
+    "summary": "Tells you the particle radius for a chosen optical size."
+  },
+  {
+    "function": "rayleigh_phase",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_phase.html",
+    "summary": "Gives the relative chance of each direction for scattering by a very small sphere."
+  },
+  {
+    "function": "rayleigh_phase_sample",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_phase_sample.html",
+    "summary": "Chooses a scattering direction for a very small sphere from a random number."
+  },
+  {
+    "function": "rayleigh_q_abs",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_abs.html",
+    "summary": "Estimates how much light energy a very small sphere takes in."
+  },
+  {
+    "function": "rayleigh_q_abs_batch",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_abs_batch.html",
+    "summary": "Calculates small-sphere absorption for a list of particles."
+  },
+  {
+    "function": "rayleigh_q_back",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_back.html",
+    "summary": "Estimates how much light a very small sphere returns toward its source."
+  },
+  {
+    "function": "rayleigh_q_ext",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_ext.html",
+    "summary": "Estimates how much light a very small sphere removes from a beam."
+  },
+  {
+    "function": "rayleigh_q_ext_batch",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_ext_batch.html",
+    "summary": "Calculates small-sphere extinction for a list of particles."
+  },
+  {
+    "function": "rayleigh_q_ext_second_order",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_ext_second_order.html",
+    "summary": "Estimates beam loss with a correction to the simplest small-sphere model."
+  },
+  {
+    "function": "rayleigh_q_sca",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_sca.html",
+    "summary": "Estimates how much light a very small sphere redirects."
+  },
+  {
+    "function": "rayleigh_q_sca_batch",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/rayleigh_q_sca_batch.html",
+    "summary": "Calculates small-sphere scattering for a list of particles."
+  },
+  {
+    "function": "relative_index",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/relative_index.html",
+    "summary": "Compares the optical material of the particle with its surroundings."
+  },
+  {
+    "function": "single_scattering_albedo",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/single_scattering_albedo.html",
+    "summary": "Tells you what share of the removed light is redirected rather than taken in."
+  },
+  {
+    "function": "size_parameter",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/size_parameter.html",
+    "summary": "Compares the particle size with the light wavelength in its surroundings."
+  },
+  {
+    "function": "terms",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/terms.html",
+    "summary": "Tells you how many wave contributions the calculation needs."
+  },
+  {
+    "function": "wavelength_from_size_parameter",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/wavelength_from_size_parameter.html",
+    "summary": "Tells you which vacuum wavelength gives a chosen optical size."
+  },
+  {
+    "function": "work_len",
+    "group": "Science",
+    "library": "mie",
+    "page": "mie/fn/work_len.html",
+    "summary": "Tells you how much temporary memory a full scattering calculation needs."
+  }
+]

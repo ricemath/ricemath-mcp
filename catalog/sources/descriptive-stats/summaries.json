@@ -1,0 +1,443 @@
+[
+  {
+    "function": "autocorrelation_biased",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/autocorrelation_biased.html",
+    "summary": "How strongly a series follows its own past, from -1 to 1."
+  },
+  {
+    "function": "autocorrelation_unbiased",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/autocorrelation_unbiased.html",
+    "summary": "How strongly a series follows its own past, with divisor n - k."
+  },
+  {
+    "function": "autocovariance_biased",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/autocovariance_biased.html",
+    "summary": "How a series moves with its own past, dividing by n."
+  },
+  {
+    "function": "autocovariance_unbiased",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/autocovariance_unbiased.html",
+    "summary": "How a series moves with its own past, dividing by n - k."
+  },
+  {
+    "function": "bandwidth_scott",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/bandwidth_scott.html",
+    "summary": "Choose how much to smooth a density estimate, by the rule of Scott."
+  },
+  {
+    "function": "bandwidth_silverman",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/bandwidth_silverman.html",
+    "summary": "Choose how much to smooth a density estimate, by the normal-reference rule."
+  },
+  {
+    "function": "bin_width_freedman_diaconis",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/bin_width_freedman_diaconis.html",
+    "summary": "Suggest a bin width from the interquartile range."
+  },
+  {
+    "function": "bin_width_scott",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/bin_width_scott.html",
+    "summary": "Suggest a bin width from the spread of the data."
+  },
+  {
+    "function": "bin_width_sturges",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/bin_width_sturges.html",
+    "summary": "Suggest a bin width from the number of values."
+  },
+  {
+    "function": "fisher_conditional_odds_ratio",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/fisher_conditional_odds_ratio.html",
+    "summary": "Estimate how much the odds differ between two groups while keeping the table totals fixed."
+  },
+  {
+    "function": "fisher_exact",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/fisher_exact.html",
+    "summary": "Fisher's exact test of a 2x2 table: the sample odds ratio and the one- or two-sided p-value of the hypergeometric distribution"
+  },
+  {
+    "function": "fisher_odds_ratio_interval",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/fisher_odds_ratio_interval.html",
+    "summary": "Find bounds for the odds ratio between two groups."
+  },
+  {
+    "function": "fit_work_len",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/fit_work_len.html",
+    "summary": "Tell how much work memory a QR fit needs."
+  },
+  {
+    "function": "histogram_counts",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_counts.html",
+    "summary": "Count how many values fall in each interval you choose."
+  },
+  {
+    "function": "histogram_density",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_density.html",
+    "summary": "Turn bin counts into a density that adds up to 1."
+  },
+  {
+    "function": "histogram_equal_counts",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_equal_counts.html",
+    "summary": "Count values in bins of equal width between two limits."
+  },
+  {
+    "function": "histogram_equal_density",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_equal_density.html",
+    "summary": "Turn counts in equal bins into a density that adds up to 1."
+  },
+  {
+    "function": "histogram_weighted",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_weighted.html",
+    "summary": "Add up the weights of the values in each interval."
+  },
+  {
+    "function": "histogram_weighted_density",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/histogram_weighted_density.html",
+    "summary": "Turn weighted bin totals into a density that adds up to 1."
+  },
+  {
+    "function": "hodges_lehmann",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/hodges_lehmann.html",
+    "summary": "Find a typical value from the centres of pairs of observations."
+  },
+  {
+    "function": "hodges_lehmann_shift",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/hodges_lehmann_shift.html",
+    "summary": "the median of all pairwise differences xi - yj"
+  },
+  {
+    "function": "iqr",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/iqr.html",
+    "summary": "Measure the width of the middle half of your measurements."
+  },
+  {
+    "function": "kde_gaussian",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/kde_gaussian.html",
+    "summary": "Estimate the density of the data at a point with a smooth bump on every value."
+  },
+  {
+    "function": "kde_gaussian_cdf",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/kde_gaussian_cdf.html",
+    "summary": "Estimate the share of the data below a point, smoothed."
+  },
+  {
+    "function": "kendall_tau_b",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/kendall_tau_b.html",
+    "summary": "Measure whether pairs agree about the ordering of two measurements."
+  },
+  {
+    "function": "kendall_tau_b_merge",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/kendall_tau_b_merge.html",
+    "summary": "Kendall tau-b in O(n log n) time, with 3 n caller scratch and unchanged inputs"
+  },
+  {
+    "function": "kurtosis",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/kurtosis.html",
+    "summary": "Measure how strongly the tails of your measurements differ from a bell-shaped distribution."
+  },
+  {
+    "function": "linear_band",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/linear_band.html",
+    "summary": "Give the range around the line at one x."
+  },
+  {
+    "function": "linear_fit",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/linear_fit.html",
+    "summary": "Draw the best straight line through paired points, with how sure the line is."
+  },
+  {
+    "function": "linear_fit_origin",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/linear_fit_origin.html",
+    "summary": "Fit a straight line that must pass through the point (0, 0)."
+  },
+  {
+    "function": "linear_fit_weighted",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/linear_fit_weighted.html",
+    "summary": "Fit the best straight line when some points count more than others."
+  },
+  {
+    "function": "ljung_box",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/ljung_box.html",
+    "summary": "Test whether a series has autocorrelation at any of the first lags."
+  },
+  {
+    "function": "mad",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/mad.html",
+    "summary": "Measure a typical distance from the middle of your observations."
+  },
+  {
+    "function": "mad_normal",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/mad_normal.html",
+    "summary": "Measure spread with less influence from extremes, on the standard-deviation scale of bell-shaped data."
+  },
+  {
+    "function": "mann_whitney",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/mann_whitney.html",
+    "summary": "the Mann-Whitney U test of two independent samples: U of x, the exact p-value (no ties) or the normal approximation with the tie and continuity corrections"
+  },
+  {
+    "function": "mean",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/mean.html",
+    "summary": "Find the average measurement."
+  },
+  {
+    "function": "median",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/median.html",
+    "summary": "Find a typical middle value."
+  },
+  {
+    "function": "multi_fit",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/multi_fit.html",
+    "summary": "Fit several predictors at once."
+  },
+  {
+    "function": "pearson",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/pearson.html",
+    "summary": "Measure how closely two measurements follow a straight-line relation."
+  },
+  {
+    "function": "pearson_test",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/pearson_test.html",
+    "summary": "Check for evidence of a straight-line association between two measurements."
+  },
+  {
+    "function": "poly_fit",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/poly_fit.html",
+    "summary": "Fit a curve of chosen degree through paired points."
+  },
+  {
+    "function": "qn",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/qn.html",
+    "summary": "Measure spread from the smaller distances between pairs of observations."
+  },
+  {
+    "function": "quantile",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/quantile.html",
+    "summary": "Find a value at a chosen point in a sorted sample."
+  },
+  {
+    "function": "quantile_sorted",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/quantile_sorted.html",
+    "summary": "Find a percentile when your measurements are already in order."
+  },
+  {
+    "function": "rank",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/rank.html",
+    "summary": "Find where each measurement stands in a sorted list."
+  },
+  {
+    "function": "skewness",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/skewness.html",
+    "summary": "Check whether one side of your measurements stretches farther than the other."
+  },
+  {
+    "function": "sn",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/sn.html",
+    "summary": "Measure spread from typical distances between observations."
+  },
+  {
+    "function": "sort_values",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/sort_values.html",
+    "summary": "Put measurements in order from smallest to largest."
+  },
+  {
+    "function": "spearman",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/spearman.html",
+    "summary": "Measure whether larger values of one measurement tend to go with larger values of another."
+  },
+  {
+    "function": "spearman_test",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/spearman_test.html",
+    "summary": "Check for evidence that two measurements tend to move in the same direction."
+  },
+  {
+    "function": "theil_sen",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/theil_sen.html",
+    "summary": "Fit a line that outliers hardly move, with a range for the slope."
+  },
+  {
+    "function": "theil_sen_work_len",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/theil_sen_work_len.html",
+    "summary": "Tell how much work memory the Theil-Sen line needs."
+  },
+  {
+    "function": "trimmed_mean",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/trimmed_mean.html",
+    "summary": "Find an average after removing the smallest and largest observations."
+  },
+  {
+    "function": "variance",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/variance.html",
+    "summary": "Measure how widely your measurements vary around their average."
+  },
+  {
+    "function": "weighted_mean",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_mean.html",
+    "summary": "Find an average when observations have different weights."
+  },
+  {
+    "function": "weighted_median",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_median.html",
+    "summary": "Find a middle value when observations have different weights."
+  },
+  {
+    "function": "weighted_quantile",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_quantile.html",
+    "summary": "Find a percentile when observations have different weights."
+  },
+  {
+    "function": "weighted_quantile_sorted",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_quantile_sorted.html",
+    "summary": "Find a percentile when observations have different weights."
+  },
+  {
+    "function": "weighted_variance",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_variance.html",
+    "summary": "Measure spread when observations have different weights."
+  },
+  {
+    "function": "weighted_variance_frequency",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_variance_frequency.html",
+    "summary": "Estimate spread when weights describe how often observations occur."
+  },
+  {
+    "function": "weighted_variance_reliability",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/weighted_variance_reliability.html",
+    "summary": "Estimate spread when weights describe the relative reliability of measurements."
+  },
+  {
+    "function": "wilcoxon",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/wilcoxon.html",
+    "summary": "the Wilcoxon signed-rank test of differences: T+, the exact p-value (no zero, no tie) or the normal approximation, with the zero rules wilcox, pratt and zsplit"
+  },
+  {
+    "function": "winsorized_mean",
+    "group": "Math",
+    "library": "descriptive-stats",
+    "page": "stats/fn/winsorized_mean.html",
+    "summary": "Find an average after limiting the effect of the smallest and largest observations."
+  }
+]

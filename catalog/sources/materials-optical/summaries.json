@@ -1,0 +1,604 @@
+[
+  {
+    "function": "abbe_number",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/abbe_number.html",
+    "summary": "Tells you how strongly a glass spreads colours."
+  },
+  {
+    "function": "abbe_number_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/abbe_number_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [abbenumber]."
+  },
+  {
+    "function": "abbe_number_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/abbe_number_u.html",
+    "summary": "Propagate independent measured inputs through [abbenumber]."
+  },
+  {
+    "function": "absorption_coefficient",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/absorption_coefficient.html",
+    "summary": "Tells you how fast light fades inside a material, per unit of length."
+  },
+  {
+    "function": "absorption_coefficient_batch",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/absorption_coefficient_batch.html",
+    "summary": "Computes the absorption for each pair of extinction coefficient and wavelength."
+  },
+  {
+    "function": "absorption_coefficient_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/absorption_coefficient_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [absorptioncoefficient]."
+  },
+  {
+    "function": "absorption_coefficient_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/absorption_coefficient_u.html",
+    "summary": "Propagate independent measured inputs through [absorptioncoefficient]."
+  },
+  {
+    "function": "brendel_bormann",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/brendel_bormann.html",
+    "summary": "the Brendel-Bormann model (Gaussian-broadened Lorentz oscillators) by the Faddeeva function"
+  },
+  {
+    "function": "cauchy",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/cauchy.html",
+    "summary": "Tells you the refractive index from a Cauchy power series."
+  },
+  {
+    "function": "cauchy_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/cauchy_derivatives.html",
+    "summary": "Gives the index of a Cauchy series and its first two slopes in one call."
+  },
+  {
+    "function": "conrady",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady.html",
+    "summary": "Tells you the refractive index from the three Conrady numbers of a glass."
+  },
+  {
+    "function": "conrady_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady_derivatives.html",
+    "summary": "Gives the index of the Conrady formula and its first two slopes in one call."
+  },
+  {
+    "function": "conrady_derivatives_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady_derivatives_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [conradyderivatives]."
+  },
+  {
+    "function": "conrady_derivatives_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady_derivatives_u.html",
+    "summary": "Propagate independent measured inputs through [conradyderivatives]."
+  },
+  {
+    "function": "conrady_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [conrady]."
+  },
+  {
+    "function": "conrady_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/conrady_u.html",
+    "summary": "Propagate independent measured inputs through [conrady]."
+  },
+  {
+    "function": "dispersion_parameter",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/dispersion_parameter.html",
+    "summary": "Tells you how much pulses spread in a fibre, in the form that telecom engineers use (the D number)."
+  },
+  {
+    "function": "dispersion_parameter_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/dispersion_parameter_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [dispersionparameter]."
+  },
+  {
+    "function": "dispersion_parameter_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/dispersion_parameter_u.html",
+    "summary": "Propagate independent measured inputs through [dispersionparameter]."
+  },
+  {
+    "function": "drude",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/drude.html",
+    "summary": "Tells you how a metal answers light of one frequency, in the Drude model."
+  },
+  {
+    "function": "drude_lorentz",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/drude_lorentz.html",
+    "summary": "Tells you how a metal answers light of one frequency, with free electrons and bound electrons together."
+  },
+  {
+    "function": "drude_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/drude_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [drude]."
+  },
+  {
+    "function": "drude_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/drude_u.html",
+    "summary": "Propagate independent measured inputs through [drude]."
+  },
+  {
+    "function": "evaluate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/evaluate.html",
+    "summary": "evaluate a refractiveindex.info formula 1 to 9 from its number and coefficient list"
+  },
+  {
+    "function": "exotic",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/exotic.html",
+    "summary": "Tells you the refractive index for formula 9 of the database."
+  },
+  {
+    "function": "exotic_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/exotic_derivatives.html",
+    "summary": "Gives the index of formula 9 and its first two slopes in one call."
+  },
+  {
+    "function": "extinction_coefficient",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/extinction_coefficient.html",
+    "summary": "Turns an absorption coefficient into the extinction coefficient k."
+  },
+  {
+    "function": "extinction_coefficient_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/extinction_coefficient_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [extinctioncoefficient]."
+  },
+  {
+    "function": "extinction_coefficient_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/extinction_coefficient_u.html",
+    "summary": "Propagate independent measured inputs through [extinctioncoefficient]."
+  },
+  {
+    "function": "find",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/find.html",
+    "summary": "Gives you a built-in material record by its name."
+  },
+  {
+    "function": "formula4",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/formula4.html",
+    "summary": "Tells you the refractive index for formula 4 of the database."
+  },
+  {
+    "function": "formula4_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/formula4_derivatives.html",
+    "summary": "Gives the index of formula 4 and its first two slopes in one call."
+  },
+  {
+    "function": "frequency_thz",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/frequency_thz.html",
+    "summary": "Turns a vacuum wavelength in micrometres into a frequency in terahertz."
+  },
+  {
+    "function": "frequency_thz_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/frequency_thz_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [frequencythz]."
+  },
+  {
+    "function": "frequency_thz_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/frequency_thz_u.html",
+    "summary": "Propagate independent measured inputs through [frequencythz]."
+  },
+  {
+    "function": "gas",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/gas.html",
+    "summary": "Tells you the refractive index of a gas at one wavelength."
+  },
+  {
+    "function": "gas_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/gas_derivatives.html",
+    "summary": "Gives the index of formula 6 (gases) and its first two slopes in one call."
+  },
+  {
+    "function": "group_index",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_index.html",
+    "summary": "Tells you how fast a pulse of light travels in a material, as an index."
+  },
+  {
+    "function": "group_index_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_index_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [groupindex]."
+  },
+  {
+    "function": "group_index_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_index_u.html",
+    "summary": "Propagate independent measured inputs through [groupindex]."
+  },
+  {
+    "function": "group_velocity_dispersion",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_velocity_dispersion.html",
+    "summary": "Tells you how much a pulse of light spreads out as it travels in a material."
+  },
+  {
+    "function": "group_velocity_dispersion_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_velocity_dispersion_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [groupvelocitydispersion]."
+  },
+  {
+    "function": "group_velocity_dispersion_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/group_velocity_dispersion_u.html",
+    "summary": "Propagate independent measured inputs through [groupvelocitydispersion]."
+  },
+  {
+    "function": "herzberger",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/herzberger.html",
+    "summary": "Tells you the refractive index from the six Herzberger numbers."
+  },
+  {
+    "function": "herzberger_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/herzberger_derivatives.html",
+    "summary": "Gives the index of formula 7 and its first two slopes in one call."
+  },
+  {
+    "function": "interpolate_nk",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/interpolate_nk.html",
+    "summary": "the complex index n + i k from a table by linear interpolation in the wavelength"
+  },
+  {
+    "function": "kk_eps1",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/kk_eps1.html",
+    "summary": "Kramers-Kronig real permittivity from piecewise-linear loss"
+  },
+  {
+    "function": "lorentz",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/lorentz.html",
+    "summary": "Tells you how a material with bound electrons answers light of one frequency."
+  },
+  {
+    "function": "material",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/material.html",
+    "summary": "Gives you one of the 13 built-in material records by its place in the list."
+  },
+  {
+    "function": "nk_from_permittivity",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/nk_from_permittivity.html",
+    "summary": "Turns a relative permittivity into the refractive index n and the absorption number k."
+  },
+  {
+    "function": "nk_from_permittivity_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/nk_from_permittivity_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [nkfrompermittivity]."
+  },
+  {
+    "function": "nk_from_permittivity_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/nk_from_permittivity_u.html",
+    "summary": "Propagate independent measured inputs through [nkfrompermittivity]."
+  },
+  {
+    "function": "parse_formula",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/parse_formula.html",
+    "summary": "Reads the text of a refractiveindex.info data file and gives you its formula number, wavelength range and numbers."
+  },
+  {
+    "function": "parse_tabulated",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/parse_tabulated.html",
+    "summary": "Reads the text of a data file that holds a table of wavelength, n and k."
+  },
+  {
+    "function": "permittivity_from_nk",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/permittivity_from_nk.html",
+    "summary": "Turns a refractive index n and an absorption number k into a relative permittivity."
+  },
+  {
+    "function": "permittivity_from_nk_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/permittivity_from_nk_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [permittivityfromnk]."
+  },
+  {
+    "function": "permittivity_from_nk_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/permittivity_from_nk_u.html",
+    "summary": "Propagate independent measured inputs through [permittivityfromnk]."
+  },
+  {
+    "function": "photon_energy_ev",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/photon_energy_ev.html",
+    "summary": "Tells you the energy of one light particle (photon) in electron volts (eV), when you know the wavelength."
+  },
+  {
+    "function": "photon_energy_ev_batch",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/photon_energy_ev_batch.html",
+    "summary": "Converts each vacuum wavelength in micrometres to photon energy in eV."
+  },
+  {
+    "function": "photon_energy_ev_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/photon_energy_ev_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [photonenergyev]."
+  },
+  {
+    "function": "photon_energy_ev_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/photon_energy_ev_u.html",
+    "summary": "Propagate independent measured inputs through [photonenergyev]."
+  },
+  {
+    "function": "polynomial",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/polynomial.html",
+    "summary": "Tells you the refractive index when the material is given as a power series."
+  },
+  {
+    "function": "polynomial_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/polynomial_derivatives.html",
+    "summary": "Gives the index of formula 3 and its first two slopes in one call."
+  },
+  {
+    "function": "refractive_index",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/refractive_index.html",
+    "summary": "13 built-in records of material coefficients and the refractive index of a record at a wavelength"
+  },
+  {
+    "function": "refractive_index_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/refractive_index_propagate.html",
+    "summary": "Propagate wavelength covariance and return the full wavelength derivative."
+  },
+  {
+    "function": "refractive_index_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/refractive_index_u.html",
+    "summary": "Propagate wavelength uncertainty through [refractiveindex]."
+  },
+  {
+    "function": "retro",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/retro.html",
+    "summary": "Tells you the refractive index for formula 8 of the database."
+  },
+  {
+    "function": "retro_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/retro_derivatives.html",
+    "summary": "Gives the index of formula 8 and its first two slopes in one call."
+  },
+  {
+    "function": "sellmeier",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/sellmeier.html",
+    "summary": "Tells you the refractive index of a glass or crystal at one wavelength, when you have its Sellmeier numbers."
+  },
+  {
+    "function": "sellmeier2",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/sellmeier2.html",
+    "summary": "Tells you the refractive index at one wavelength for the second Sellmeier form."
+  },
+  {
+    "function": "sellmeier_derivatives",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/sellmeier_derivatives.html",
+    "summary": "Tells you the refractive index and how fast it changes with the wavelength, in one call."
+  },
+  {
+    "function": "tauc_lorentz",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/tauc_lorentz.html",
+    "summary": "Tauc-Lorentz complex relative permittivity with a finite threshold limit"
+  },
+  {
+    "function": "tauc_lorentz_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/tauc_lorentz_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [tauclorentz]."
+  },
+  {
+    "function": "tauc_lorentz_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/tauc_lorentz_u.html",
+    "summary": "Propagate independent measured inputs through [tauclorentz]."
+  },
+  {
+    "function": "wavelength_from_frequency_um",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_frequency_um.html",
+    "summary": "Turns a frequency in terahertz into a vacuum wavelength in micrometres."
+  },
+  {
+    "function": "wavelength_from_frequency_um_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_frequency_um_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [wavelengthfromfrequencyum]."
+  },
+  {
+    "function": "wavelength_from_frequency_um_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_frequency_um_u.html",
+    "summary": "Propagate independent measured inputs through [wavelengthfromfrequencyum]."
+  },
+  {
+    "function": "wavelength_from_wavenumber_um",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_wavenumber_um.html",
+    "summary": "Turns a wavenumber in 1/cm into a vacuum wavelength in micrometres."
+  },
+  {
+    "function": "wavelength_from_wavenumber_um_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_wavenumber_um_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [wavelengthfromwavenumberum]."
+  },
+  {
+    "function": "wavelength_from_wavenumber_um_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_from_wavenumber_um_u.html",
+    "summary": "Propagate independent measured inputs through [wavelengthfromwavenumberum]."
+  },
+  {
+    "function": "wavelength_um",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_um.html",
+    "summary": "Tells you the wavelength of light in micrometres (um), when you know the photon energy."
+  },
+  {
+    "function": "wavelength_um_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_um_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [wavelengthum]."
+  },
+  {
+    "function": "wavelength_um_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavelength_um_u.html",
+    "summary": "Propagate independent measured inputs through [wavelengthum]."
+  },
+  {
+    "function": "wavenumber_per_cm",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavenumber_per_cm.html",
+    "summary": "Turns a vacuum wavelength in micrometres into a wavenumber in 1/cm."
+  },
+  {
+    "function": "wavenumber_per_cm_propagate",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavenumber_per_cm_propagate.html",
+    "summary": "Propagate a covariance matrix and return every partial derivative of [wavenumberpercm]."
+  },
+  {
+    "function": "wavenumber_per_cm_u",
+    "group": "Science",
+    "library": "materials-optical",
+    "page": "matoptical/fn/wavenumber_per_cm_u.html",
+    "summary": "Propagate independent measured inputs through [wavenumberpercm]."
+  }
+]

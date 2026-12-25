@@ -1,0 +1,373 @@
+[
+  {
+    "function": "angular_separation",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/angular_separation.html",
+    "summary": "Tells you how far apart two points on the sky are, as an angle."
+  },
+  {
+    "function": "bright_limb_angle",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/bright_limb_angle.html",
+    "summary": "Tells you which way the lit edge of the Moon points in the sky."
+  },
+  {
+    "function": "calendar_date",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/calendar_date.html",
+    "summary": "Turns a Julian day number back into a calendar date."
+  },
+  {
+    "function": "constellation_at",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/constellation_at.html",
+    "summary": "The label of the constellation of a direction in the mean equatorial frame of the epoch jdtt: the direction is precessed to B1875.0 with [precessequatorial]..."
+  },
+  {
+    "function": "constellation_at_b1875",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/constellation_at_b1875.html",
+    "summary": "The label of the first row of boundaries that holds a direction given in the B1875.0 frame, or None when no row holds it (an empty or partial table)."
+  },
+  {
+    "function": "day_of_week",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/day_of_week.html",
+    "summary": "The weekday, Sunday = 0 through Saturday = 6, from floor(jd + 1.5) modulo 7."
+  },
+  {
+    "function": "day_of_year",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/day_of_year.html",
+    "summary": "The ordinal day of a proleptic Gregorian date, in 1 ..= 366."
+  },
+  {
+    "function": "delta_t",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/delta_t.html",
+    "summary": "Tells you how much the Earth's turning differs from a perfect clock in a given year."
+  },
+  {
+    "function": "ecliptic_to_equatorial",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/ecliptic_to_equatorial.html",
+    "summary": "Changes a place on the sky from ecliptic coordinates to right ascension and declination."
+  },
+  {
+    "function": "equation_of_time",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/equation_of_time.html",
+    "summary": "The equation of time, apparent minus mean solar time, radians in (-pi, pi]."
+  },
+  {
+    "function": "equatorial_to_ecliptic",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/equatorial_to_ecliptic.html",
+    "summary": "Convert right ascension and declination to ecliptic longitude and latitude by inverse rotation of the equatorial unit vector about the x axis by negative obl..."
+  },
+  {
+    "function": "equatorial_to_galactic",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/equatorial_to_galactic.html",
+    "summary": "The galactic direction of a J2000.0 equatorial direction, radians."
+  },
+  {
+    "function": "equatorial_to_horizontal",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/equatorial_to_horizontal.html",
+    "summary": "Tells you where in your own sky a body is: its compass direction and its height above the horizon."
+  },
+  {
+    "function": "equinox_solstice",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/equinox_solstice.html",
+    "summary": "Returns March, June, September or December's seasonal TT event (k = 0..=3)."
+  },
+  {
+    "function": "galactic_to_equatorial",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/galactic_to_equatorial.html",
+    "summary": "The J2000.0 equatorial direction of a galactic direction, radians: the inverse of [equatorialtogalactic]."
+  },
+  {
+    "function": "geocentric_observer",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/geocentric_observer.html",
+    "summary": "Tells you where an observer stands, as seen from the centre of the Earth."
+  },
+  {
+    "function": "greenwich_apparent_sidereal_time",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/greenwich_apparent_sidereal_time.html",
+    "summary": "Tells you the star time at Greenwich with the wobble of the axis included."
+  },
+  {
+    "function": "greenwich_mean_sidereal_time",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/greenwich_mean_sidereal_time.html",
+    "summary": "Tells you which part of the sky is on the meridian at Greenwich, in star time."
+  },
+  {
+    "function": "gregorian_easter",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/gregorian_easter.html",
+    "summary": "The Gregorian Easter Sunday (month, day) by integer Gregorian computus."
+  },
+  {
+    "function": "horizontal_to_equatorial",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/horizontal_to_equatorial.html",
+    "summary": "Convert azimuth and altitude to local hour angle and declination by inverse rotation of the local unit vector."
+  },
+  {
+    "function": "illuminated_fraction",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/illuminated_fraction.html",
+    "summary": "Tells you how much of the Moon's face is lit, from 0 (dark) to 1 (fully lit)."
+  },
+  {
+    "function": "jd_from_unix",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/jd_from_unix.html",
+    "summary": "Convert Unix seconds to a Julian day: 2440587.5 + seconds / 86400."
+  },
+  {
+    "function": "julian_day",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/julian_day.html",
+    "summary": "Turns a calendar date into a Julian day number."
+  },
+  {
+    "function": "local_solar_eclipse",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/local_solar_eclipse.html",
+    "summary": "contact times, magnitude and Sun altitude of a solar eclipse for one observer"
+  },
+  {
+    "function": "lunar_shadow_radii",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/lunar_shadow_radii.html",
+    "summary": "Computes angular umbral and penumbral radii at the lunar distance, in radians."
+  },
+  {
+    "function": "mean_obliquity",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/mean_obliquity.html",
+    "summary": "Tells you the tilt of the Earth's axis at a given time."
+  },
+  {
+    "function": "moon_horizontal",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/moon_horizontal.html",
+    "summary": "The Moon's topocentric azimuth (north through east) and altitude, radians."
+  },
+  {
+    "function": "moon_illumination",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/moon_illumination.html",
+    "summary": "Tells you how lit the Moon is at a given time."
+  },
+  {
+    "function": "moon_position",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/moon_position.html",
+    "summary": "the geocentric ecliptic longitude, latitude, distance, horizontal parallax and apparent right ascension and declination of the Moon (a truncated lunar series..."
+  },
+  {
+    "function": "moon_rise_set",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/moon_rise_set.html",
+    "summary": "moonrise, lunar upper transit and moonset within one day"
+  },
+  {
+    "function": "moon_topocentric",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/moon_topocentric.html",
+    "summary": "The Moon's apparent topocentric right ascension and declination, radians."
+  },
+  {
+    "function": "next_lunar_eclipse",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_lunar_eclipse.html",
+    "summary": "Finds the next lunar eclipse among at most eight subsequent full Moons."
+  },
+  {
+    "function": "next_moon_apsis",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_moon_apsis.html",
+    "summary": "Finds the next lunar perigee or apogee after jdtt."
+  },
+  {
+    "function": "next_moon_node",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_moon_node.html",
+    "summary": "Finds the next ascending or descending lunar node after jdtt."
+  },
+  {
+    "function": "next_moon_quarter",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_moon_quarter.html",
+    "summary": "Tells you the next new Moon, first quarter, full Moon or last quarter after a given time, and when it happens."
+  },
+  {
+    "function": "next_solar_eclipse",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_solar_eclipse.html",
+    "summary": "greatest solar eclipse among eight new Moons from the shadow-axis distance"
+  },
+  {
+    "function": "next_solar_longitude",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/next_solar_longitude.html",
+    "summary": "Finds the first subsequent TT crossing of longitude, reduced to [0, 2 pi)."
+  },
+  {
+    "function": "nutation",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/nutation.html",
+    "summary": "Tells you how much the Earth's axis wobbles at a given time."
+  },
+  {
+    "function": "parallactic_angle",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/parallactic_angle.html",
+    "summary": "The parallactic angle, radians, from hour angle, declination and geodetic latitude."
+  },
+  {
+    "function": "phase_angle",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/phase_angle.html",
+    "summary": "Tells you the angle Sun-Moon-Earth, seen from the Moon."
+  },
+  {
+    "function": "precess_equatorial",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/precess_equatorial.html",
+    "summary": "The equatorial direction at the epoch jdttto of the direction (rightascension, declination) at the epoch jdttfrom, radians: the IAU 1976 precession."
+  },
+  {
+    "function": "refraction_from_apparent",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/refraction_from_apparent.html",
+    "summary": "Tells you how much the air lifts a body that you see at a given height."
+  },
+  {
+    "function": "refraction_from_true",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/refraction_from_true.html",
+    "summary": "Tells you how much the air lifts a body at a given true height."
+  },
+  {
+    "function": "rise_transit_set",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/rise_transit_set.html",
+    "summary": "the first rise, upper transit and set within one day of a body given by a function of time (hourly samples, then bisection to 2^-30 day)"
+  },
+  {
+    "function": "sun_horizontal",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/sun_horizontal.html",
+    "summary": "The Sun's geocentric azimuth (north through east) and altitude, radians."
+  },
+  {
+    "function": "sun_hour_angle",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/sun_hour_angle.html",
+    "summary": "The Sun's local apparent hour angle, westward in [0, 2 pi) radians."
+  },
+  {
+    "function": "sun_position",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/sun_position.html",
+    "summary": "the true and apparent ecliptic longitude, the distance and the apparent right ascension and declination of the Sun (a short series, about 0.01 degree)"
+  },
+  {
+    "function": "sun_rise_set",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/sun_rise_set.html",
+    "summary": "Tells you when the Sun rises, when it is highest and when it sets on a given day at a given place."
+  },
+  {
+    "function": "topocentric_equatorial",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/topocentric_equatorial.html",
+    "summary": "Tells you where a near body, such as the Moon, appears from your place, and not from the centre of the Earth."
+  },
+  {
+    "function": "tt_from_ut1",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/tt_from_ut1.html",
+    "summary": "Changes a time on the Earth-turning scale (UT1) to the smooth scale (TT)."
+  },
+  {
+    "function": "twilight",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/twilight.html",
+    "summary": "Tells you when the sky becomes light in the morning and dark in the evening."
+  },
+  {
+    "function": "unix_from_jd",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/unix_from_jd.html",
+    "summary": "Convert a Julian day to Unix seconds: (jd - 2440587.5) 86400."
+  },
+  {
+    "function": "ut1_from_tt",
+    "group": "Science",
+    "library": "sky",
+    "page": "sky/fn/ut1_from_tt.html",
+    "summary": "Changes a time on the smooth scale (TT) to the Earth-turning scale (UT1)."
+  }
+]

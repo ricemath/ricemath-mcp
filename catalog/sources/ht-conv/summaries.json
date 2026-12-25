@@ -1,0 +1,443 @@
+[
+  {
+    "function": "annular_fin_efficiency_adiabatic_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/annular_fin_efficiency_adiabatic_tip.html",
+    "summary": "Tells how well a ring-shaped fin uses its two faces to transfer heat."
+  },
+  {
+    "function": "annular_fin_efficiency_convective_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/annular_fin_efficiency_convective_tip.html",
+    "summary": "Tells how well a ring-shaped fin uses its two faces to transfer heat."
+  },
+  {
+    "function": "catton_vertical_enclosure_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/catton_vertical_enclosure_nusselt.html",
+    "summary": "Tells you how well heat crosses a fluid layer between two upright plates, when the layer is not very tall."
+  },
+  {
+    "function": "churchill_bernstein_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_bernstein_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a round rod and a fluid that flows across it."
+  },
+  {
+    "function": "churchill_chu_horizontal_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_chu_horizontal_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a horizontal rod or pipe and the still fluid around it."
+  },
+  {
+    "function": "churchill_chu_vertical_plate_laminar_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_chu_vertical_plate_laminar_nusselt.html",
+    "summary": "Tells you how well heat moves between a tall wall and the still fluid next to it, when the flow along the wall is smooth."
+  },
+  {
+    "function": "churchill_chu_vertical_plate_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_chu_vertical_plate_nusselt.html",
+    "summary": "Tells you how well heat moves between a tall wall and the still air or liquid next to it."
+  },
+  {
+    "function": "churchill_ozoe_flat_plate_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_ozoe_flat_plate_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot of a flat plate in smooth flow, for any fluid."
+  },
+  {
+    "function": "churchill_ozoe_heat_flux_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_ozoe_heat_flux_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot on an evenly heated plate with smooth flow."
+  },
+  {
+    "function": "churchill_sphere_natural_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/churchill_sphere_natural_nusselt.html",
+    "summary": "Tells you how well heat moves between a ball and the still fluid around it."
+  },
+  {
+    "function": "colburn_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/colburn_nusselt.html",
+    "summary": "Tells you how well heat moves in a smooth tube with rough flow, when the fluid properties stay almost the same from the wall to the middle."
+  },
+  {
+    "function": "colebrook_friction_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/colebrook_friction_factor.html",
+    "summary": "Tells you how much a rough pipe resists the fluid flowing through it."
+  },
+  {
+    "function": "concentric_cylinders_conductivity_ratio",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/concentric_cylinders_conductivity_ratio.html",
+    "summary": "Tells you how much better a fluid moves heat in the gap between two pipes, one inside the other, than the same fluid with no flow would."
+  },
+  {
+    "function": "concentric_spheres_conductivity_ratio",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/concentric_spheres_conductivity_ratio.html",
+    "summary": "Tells you how much better a fluid moves heat in the gap between two balls, one inside the other, than the same fluid with no flow would."
+  },
+  {
+    "function": "corrected_fin_length",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/corrected_fin_length.html",
+    "summary": "Adds an equivalent length to account approximately for heat lost from a fin tip."
+  },
+  {
+    "function": "dittus_boelter_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/dittus_boelter_nusselt.html",
+    "summary": "Tells you how well heat moves between a smooth round tube and the fluid inside it, when the flow is rough and fully developed."
+  },
+  {
+    "function": "fand_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/fand_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a round pipe and fluid flowing across it."
+  },
+  {
+    "function": "flat_plate_laminar_average_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_laminar_average_nusselt.html",
+    "summary": "Tells you the mean heat transfer of a whole flat plate, when the flow stays smooth over the full length."
+  },
+  {
+    "function": "flat_plate_laminar_heat_flux_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_laminar_heat_flux_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot on a plate with smooth flow and a fixed heat input per unit area."
+  },
+  {
+    "function": "flat_plate_laminar_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_laminar_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot of a flat plate, when the air or liquid flows over it in smooth layers."
+  },
+  {
+    "function": "flat_plate_mixed_average_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_mixed_average_nusselt.html",
+    "summary": "Tells you the mean heat transfer of a whole flat plate, when the flow starts smooth and turns rough part of the way along."
+  },
+  {
+    "function": "flat_plate_turbulent_heat_flux_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_turbulent_heat_flux_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot on a plate with rough flow and a fixed heat input per unit area."
+  },
+  {
+    "function": "flat_plate_turbulent_local_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/flat_plate_turbulent_local_nusselt.html",
+    "summary": "Tells you how well heat moves at one spot of a flat plate, when the flow there is rough."
+  },
+  {
+    "function": "globe_dropkin_horizontal_enclosure_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/globe_dropkin_horizontal_enclosure_nusselt.html",
+    "summary": "Tells you how well heat crosses a fluid layer between two horizontal plates with a hot lower plate, when the flow is strong."
+  },
+  {
+    "function": "gnielinski_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/gnielinski_nusselt.html",
+    "summary": "Tells you how well heat moves between a smooth tube and the fluid in it, when you know the friction factor of the tube."
+  },
+  {
+    "function": "haaland_friction_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/haaland_friction_factor.html",
+    "summary": "Tells you how much a rough pipe resists the fluid flowing through it."
+  },
+  {
+    "function": "hausen_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/hausen_nusselt.html",
+    "summary": "Tells you how well heat moves in a tube with smooth flow, when the fluid is still warming up along the first part of the tube."
+  },
+  {
+    "function": "hollands_horizontal_enclosure_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/hollands_horizontal_enclosure_nusselt.html",
+    "summary": "Tells you how well heat crosses a flat air layer between two horizontal plates, when the lower plate is hot."
+  },
+  {
+    "function": "horizontal_plate_lower_hot_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/horizontal_plate_lower_hot_nusselt.html",
+    "summary": "Tells you how well heat moves for a flat plate that lies flat, when the hot side faces down or the cold side faces up."
+  },
+  {
+    "function": "horizontal_plate_upper_hot_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/horizontal_plate_upper_hot_nusselt.html",
+    "summary": "Tells you how well heat moves for a flat plate that lies flat, when the hot side faces up or the cold side faces down."
+  },
+  {
+    "function": "kuehn_goldstein_horizontal_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/kuehn_goldstein_horizontal_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a horizontal pipe and still fluid around it."
+  },
+  {
+    "function": "lyon_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/lyon_nusselt.html",
+    "summary": "Tells you how well heat moves between a liquid metal and its tube when heat enters the wall at a fixed rate per unit area."
+  },
+  {
+    "function": "macgregor_emery_vertical_enclosure_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/macgregor_emery_vertical_enclosure_nusselt.html",
+    "summary": "Tells you how well heat crosses a tall, narrow fluid layer between two upright plates."
+  },
+  {
+    "function": "mixed_convection_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/mixed_convection_nusselt.html",
+    "summary": "Tells you the combined heat transfer when both a fan or pump and natural flow move the fluid."
+  },
+  {
+    "function": "overall_surface_efficiency",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/overall_surface_efficiency.html",
+    "summary": "Tells how well a base surface and all its fins transfer heat together."
+  },
+  {
+    "function": "perkins_leppert_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/perkins_leppert_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves across a pipe when fluid thickness changes between the main flow and the wall."
+  },
+  {
+    "function": "petukhov_friction_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/petukhov_friction_factor.html",
+    "summary": "Tells you the Darcy friction factor of a smooth tube."
+  },
+  {
+    "function": "petukhov_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/petukhov_nusselt.html",
+    "summary": "Tells you how well heat moves in a smooth tube over a very wide range of flows, when you know the friction factor."
+  },
+  {
+    "function": "pin_fin_efficiency_adiabatic_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/pin_fin_efficiency_adiabatic_tip.html",
+    "summary": "Tells how well a cylindrical pin fin transfers heat with a insulated tip."
+  },
+  {
+    "function": "pin_fin_efficiency_convective_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/pin_fin_efficiency_convective_tip.html",
+    "summary": "Tells how well a cylindrical pin fin transfers heat with a convective tip."
+  },
+  {
+    "function": "popiel_churchill_vertical_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/popiel_churchill_vertical_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between an upright pipe and still fluid around it."
+  },
+  {
+    "function": "rectangular_hydraulic_diameter",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/rectangular_hydraulic_diameter.html",
+    "summary": "Tells you which length to use for flow and heat transfer numbers in a rectangular duct."
+  },
+  {
+    "function": "richardson_number",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/richardson_number.html",
+    "summary": "Tells you whether natural flow matters next to a forced flow."
+  },
+  {
+    "function": "sanitjai_goldstein_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/sanitjai_goldstein_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a pipe and fluid flowing across it."
+  },
+  {
+    "function": "scaled",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/scaled.html",
+    "summary": "Crate-private scaled modified Bessel I0, I1, K0 and K1"
+  },
+  {
+    "function": "seban_shimazaki_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/seban_shimazaki_nusselt.html",
+    "summary": "Tells you how well heat moves between a liquid metal and its tube when the wall stays at one temperature."
+  },
+  {
+    "function": "shah_entry_mean_nusselt_t",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/shah_entry_mean_nusselt_t.html",
+    "summary": "Shah mean Nusselt number of laminar thermal entry tube flow, constant wall temperature"
+  },
+  {
+    "function": "shah_london_rectangular_nusselt_h1",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/shah_london_rectangular_nusselt_h1.html",
+    "summary": "Tells you the heat transfer in a rectangular duct with smooth flow, when heat input per unit length stays the same and the temperature is the same around eac..."
+  },
+  {
+    "function": "shah_london_rectangular_nusselt_t",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/shah_london_rectangular_nusselt_t.html",
+    "summary": "Tells you the heat transfer in a rectangular duct with smooth flow, when the wall stays at one temperature."
+  },
+  {
+    "function": "sieder_tate_laminar_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/sieder_tate_laminar_nusselt.html",
+    "summary": "Tells you how well heat moves in a tube with smooth flow when the fluid is much thicker at the wall than in the middle."
+  },
+  {
+    "function": "sieder_tate_turbulent_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/sieder_tate_turbulent_nusselt.html",
+    "summary": "Tells you how well heat moves in a tube with rough flow when the fluid is much thicker at the wall than in the middle."
+  },
+  {
+    "function": "skupinski_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/skupinski_nusselt.html",
+    "summary": "Tells you how well heat moves between a liquid metal and its tube when heat enters the wall at a fixed rate per unit area."
+  },
+  {
+    "function": "straight_fin_efficiency_adiabatic_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/straight_fin_efficiency_adiabatic_tip.html",
+    "summary": "Tells how well a thin straight fin transfers heat with a insulated tip."
+  },
+  {
+    "function": "straight_fin_efficiency_convective_tip",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/straight_fin_efficiency_convective_tip.html",
+    "summary": "Tells how well a thin straight fin transfers heat with a convective tip."
+  },
+  {
+    "function": "swamee_jain_friction_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/swamee_jain_friction_factor.html",
+    "summary": "Tells you how much a rough pipe resists the fluid flowing through it."
+  },
+  {
+    "function": "tube_bank_max_velocity_ratio",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/tube_bank_max_velocity_ratio.html",
+    "summary": "Tells you how much faster the fluid moves in the narrow gaps of a tube bank than in front of the bank."
+  },
+  {
+    "function": "unheated_start_laminar_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/unheated_start_laminar_factor.html",
+    "summary": "Tells you how an unheated front part changes heat transfer farther along a plate with smooth flow."
+  },
+  {
+    "function": "unheated_start_turbulent_factor",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/unheated_start_turbulent_factor.html",
+    "summary": "Tells you how an unheated front part changes heat transfer farther along a plate with rough flow."
+  },
+  {
+    "function": "vdi_laminar_mean_nusselt_t",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/vdi_laminar_mean_nusselt_t.html",
+    "summary": "mean Nusselt number of laminar tube flow with developing profiles, wall temperature, VDI form"
+  },
+  {
+    "function": "whitaker_sphere_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/whitaker_sphere_nusselt.html",
+    "summary": "Tells you how well heat moves between a ball and a fluid that flows past it."
+  },
+  {
+    "function": "zukauskas_cylinder_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/zukauskas_cylinder_nusselt.html",
+    "summary": "Tells you how well heat moves between a round rod and a fluid that flows across it, when the fluid changes a lot between the wall and the stream."
+  },
+  {
+    "function": "zukauskas_row_correction",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/zukauskas_row_correction.html",
+    "summary": "Tells you by how much to lower the heat transfer for a bank with fewer than 20 rows."
+  },
+  {
+    "function": "zukauskas_tube_bank_nusselt",
+    "group": "Engineering",
+    "library": "ht-conv",
+    "page": "htconv/fn/zukauskas_tube_bank_nusselt.html",
+    "summary": "Tells you how well heat moves in a bank of tubes with a fluid that flows across them."
+  }
+]

@@ -1,0 +1,394 @@
+[
+  {
+    "function": "apply_circuit",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_circuit.html",
+    "summary": "Adds a whole list of gates to a tableau."
+  },
+  {
+    "function": "apply_cx",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_cx.html",
+    "summary": "Adds the controlled-NOT gate."
+  },
+  {
+    "function": "apply_cy",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_cy.html",
+    "summary": "Conjugates every row by CY: Xc -> Xc Yt, Xt -> Zc Xt, Zt -> Zc Zt; Zc stays fixed."
+  },
+  {
+    "function": "apply_cz",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_cz.html",
+    "summary": "Adds the controlled-Z gate."
+  },
+  {
+    "function": "apply_gate",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_gate.html",
+    "summary": "Adds one gate of any kind to a tableau."
+  },
+  {
+    "function": "apply_h",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_h.html",
+    "summary": "Adds the Hadamard gate to a tableau."
+  },
+  {
+    "function": "apply_iswap",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_iswap.html",
+    "summary": "Conjugates every row by ISWAP: Xa -> Za Yb, Xb -> Ya Zb, Za and Zb are exchanged."
+  },
+  {
+    "function": "apply_iswap_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_iswap_dag.html",
+    "summary": "Conjugates every row by the adjoint of ISWAP: the inverse of [applyiswap]."
+  },
+  {
+    "function": "apply_s",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_s.html",
+    "summary": "Adds the phase gate S to a tableau."
+  },
+  {
+    "function": "apply_s_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_s_dag.html",
+    "summary": "Adds the gate that undoes S."
+  },
+  {
+    "function": "apply_sqrt_x",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_x.html",
+    "summary": "Applies SQRTX on qubit q."
+  },
+  {
+    "function": "apply_sqrt_x_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_x_dag.html",
+    "summary": "Applies SQRTX^dagger on qubit q."
+  },
+  {
+    "function": "apply_sqrt_xx",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_xx.html",
+    "summary": "Conjugates each row by SQRTXX: U = ((1+i) I + (1-i) XX) / 2."
+  },
+  {
+    "function": "apply_sqrt_xx_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_xx_dag.html",
+    "summary": "Conjugates each row by the adjoint of SQRTXX: U = ((1+i) I + (1-i) XX) / 2."
+  },
+  {
+    "function": "apply_sqrt_y",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_y.html",
+    "summary": "Applies SQRTY on qubit q."
+  },
+  {
+    "function": "apply_sqrt_y_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_y_dag.html",
+    "summary": "Applies SQRTY^dagger on qubit q."
+  },
+  {
+    "function": "apply_sqrt_yy",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_yy.html",
+    "summary": "Conjugates each row by SQRTYY: U = ((1+i) I + (1-i) YY) / 2."
+  },
+  {
+    "function": "apply_sqrt_yy_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_yy_dag.html",
+    "summary": "Conjugates each row by the adjoint of SQRTYY: U = ((1+i) I + (1-i) YY) / 2."
+  },
+  {
+    "function": "apply_sqrt_zz",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_zz.html",
+    "summary": "Conjugates each row by SQRTZZ: U = ((1+i) I + (1-i) ZZ) / 2."
+  },
+  {
+    "function": "apply_sqrt_zz_dag",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_sqrt_zz_dag.html",
+    "summary": "Conjugates each row by the adjoint of SQRTZZ: U = ((1+i) I + (1-i) ZZ) / 2."
+  },
+  {
+    "function": "apply_swap",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_swap.html",
+    "summary": "Adds a swap of two qubits."
+  },
+  {
+    "function": "apply_x",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_x.html",
+    "summary": "Adds the Pauli X gate, the bit flip, to a tableau."
+  },
+  {
+    "function": "apply_y",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_y.html",
+    "summary": "Adds the Pauli Y gate to a tableau."
+  },
+  {
+    "function": "apply_z",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/apply_z.html",
+    "summary": "Adds the Pauli Z gate, the phase flip, to a tableau."
+  },
+  {
+    "function": "cancel_inverse_pairs",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/cancel_inverse_pairs.html",
+    "summary": "Removes adjacent gates that undo each other."
+  },
+  {
+    "function": "commutes",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/commutes.html",
+    "summary": "Tells you if two Pauli strings can swap places without a sign change."
+  },
+  {
+    "function": "compose",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/compose.html",
+    "summary": "Joins two Clifford operations into one."
+  },
+  {
+    "function": "conjugate",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/conjugate.html",
+    "summary": "Tells you what a Clifford operation does to a Pauli string."
+  },
+  {
+    "function": "conjugate_inverse",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/conjugate_inverse.html",
+    "summary": "the inverse conjugation of a Pauli string without building an inverse tableau"
+  },
+  {
+    "function": "inverse",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/inverse.html",
+    "summary": "the tableau of the inverse Clifford operation"
+  },
+  {
+    "function": "invert_circuit",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/invert_circuit.html",
+    "summary": "Gives you the circuit that undoes a list of gates."
+  },
+  {
+    "function": "is_symplectic",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/is_symplectic.html",
+    "summary": "Tells you if the bits of a table can come from a real Clifford operation."
+  },
+  {
+    "function": "parse_pauli",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/parse_pauli.html",
+    "summary": "Reads a Pauli string from text such as -XZI."
+  },
+  {
+    "function": "parse_pauli_reversed",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/parse_pauli_reversed.html",
+    "summary": "Parses a Pauli label with qubit zero as the last letter."
+  },
+  {
+    "function": "parse_pauli_sparse",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/parse_pauli_sparse.html",
+    "summary": "Parses an optional D8 sign followed by I or ascending factors such as X0Z5Y64."
+  },
+  {
+    "function": "parse_tableau",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/parse_tableau.html",
+    "summary": "Reads a Clifford operation from text such as +Z,+X."
+  },
+  {
+    "function": "pauli_to_z_bound",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/pauli_to_z_bound.html",
+    "summary": "Tells you the largest number of gates needed to turn a nonidentity Pauli string into one Z letter."
+  },
+  {
+    "function": "pauli_to_z_circuit",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/pauli_to_z_circuit.html",
+    "summary": "Builds gates that turn a nonidentity Pauli string into one positive Z letter."
+  },
+  {
+    "function": "product",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/product.html",
+    "summary": "Multiplies two Pauli strings and gives the exact phase of the result."
+  },
+  {
+    "function": "propagate_pauli",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/propagate_pauli.html",
+    "summary": "Follows a Pauli string forward through a circuit."
+  },
+  {
+    "function": "propagate_pauli_back",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/propagate_pauli_back.html",
+    "summary": "Follows a Pauli string backward through a circuit."
+  },
+  {
+    "function": "random_clifford",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/random_clifford.html",
+    "summary": "a uniform random Clifford tableau from a caller's source of uniform 64-bit words"
+  },
+  {
+    "function": "random_pauli",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/random_pauli.html",
+    "summary": "Makes a random Pauli string with a real sign."
+  },
+  {
+    "function": "random_pauli_nonidentity",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/random_pauli_nonidentity.html",
+    "summary": "Makes a random Pauli string with a real sign and at least one letter other than I."
+  },
+  {
+    "function": "support",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/support.html",
+    "summary": "Gives you the list of qubits that a Pauli string changes."
+  },
+  {
+    "function": "symplectic_inner_product",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/symplectic_inner_product.html",
+    "summary": "Gives 0 when two Pauli strings commute and 1 when they anticommute."
+  },
+  {
+    "function": "synthesis_bound",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/synthesis_bound.html",
+    "summary": "Tells you how many gates you must make room for before you ask for a circuit."
+  },
+  {
+    "function": "synthesize",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/synthesize.html",
+    "summary": "Builds a circuit of gates for a Clifford operation that you have as a tableau."
+  },
+  {
+    "function": "tableau_bits_len",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/tableau_bits_len.html",
+    "summary": "Tells you how long the bits storage of a tableau must be."
+  },
+  {
+    "function": "tableau_signs_len",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/tableau_signs_len.html",
+    "summary": "Tells you how long the signs storage of a tableau must be."
+  },
+  {
+    "function": "weight",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/weight.html",
+    "summary": "Tells you how many qubits a Pauli string changes."
+  },
+  {
+    "function": "words",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/words.html",
+    "summary": "Tells you how many 64-bit blocks you need to hold one bit for each of n qubits."
+  },
+  {
+    "function": "write_pauli",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/write_pauli.html",
+    "summary": "Writes a Pauli string as text, such as +iXYZI."
+  },
+  {
+    "function": "write_pauli_reversed",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/write_pauli_reversed.html",
+    "summary": "Writes a Pauli label with qubit zero as the last letter."
+  },
+  {
+    "function": "write_pauli_sparse",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/write_pauli_sparse.html",
+    "summary": "Writes a D8 sign and I or ascending nonidentity factors joined by ."
+  },
+  {
+    "function": "write_tableau",
+    "group": "Science",
+    "library": "pauli",
+    "page": "pauli/fn/write_tableau.html",
+    "summary": "Writes a tableau as text."
+  }
+]

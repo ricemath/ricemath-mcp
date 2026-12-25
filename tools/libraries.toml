@@ -1,23 +1,369 @@
 # Libraries whose stubs and summaries the fetch tool collects.
 # Each table: package (PyPI name, rule pyrmath<name>), version, title.
-# Versions here are examples. Set the real released version before a run.
+# The versions are the newest releases on PyPI on 2026-12-25. Set the new version before a new run.
+# Not here, because their wheels have no .pyi file: combinatorics, czt, fftlog, numconv, rounding, spectral-core, xprec-fft.
 
-[units-glue]
-package = "pyrmathunitsglue"
-version = "0.1.0"
-title = "Units glue"
+[acoustics]
+package = "pyrmathacoustics"
+version = "0.1.2"
+title = "Sound and room acoustics maths for Python: decibels, noise levels, frequency bands and reverberation time"
+
+[activity]
+package = "pyrmathactivity"
+version = "0.1.2"
+title = "Calculate how liquid mixtures deviate from ideal behaviour: activity coefficients, and bubble and dew pressures"
+
+[aero-basic]
+package = "pyrmathaerobasic"
+version = "0.1.2"
+title = "Calculate lift and drag of airfoils and wings: NACA sections, panels, lifting line and vortex lattice"
+
+[algebras]
+package = "pyrmathalgebras"
+version = "0.1.2"
+title = "Calculate with complex numbers, quaternions and numbers that carry a value and a slope in Python"
+
+[arch-geom]
+package = "pyrmatharchgeom"
+version = "0.1.2"
+title = "Python functions for the geometry of buildings: roofs, stairs, ramps, arcs, areas, volumes and sun shade"
+
+[astro-obs]
+package = "pyrmathastroobs"
+version = "0.1.2"
+title = "Python functions for the sums of night-sky observing: airmass, star brightness, camera noise and telescope scale"
+
+[beams]
+package = "pyrmathbeams"
+version = "0.1.2"
+title = "Calculate beam bending, influence lines, moving loads and continuous beams in Python"
+
+[cgt]
+package = "pyrmathcgt"
+version = "0.1.2"
+title = "Exact answers for two-player games with no luck: nim, Grundy values, Wythoff, Hackenbush and surreal numbers"
+
+[cheb]
+package = "pyrmathcheb"
+version = "0.1.2"
+title = "Store a smooth curve as a short list of numbers, then read it, find its slope and area, and find its roots"
+
+[chem-props]
+package = "pyrmathchemprops"
+version = "0.1.2"
+title = "Calculate chemical properties, such as vapor pressure and heat capacity, from your own coefficients"
+
+[combustion]
+package = "pyrmathcombustion"
+version = "0.1.2"
+title = "Calculate how hot a flame gets, which gases form, and how fast gas leaves a rocket nozzle"
+
+[conjunction]
+package = "pyrmathconjunction"
+version = "0.1.2"
+title = "Find how close two spacecraft pass and how likely they are to collide"
+
+[conv]
+package = "pyrmathconv"
+version = "0.1.2"
+title = "Smooth signals, find patterns and undo blur: convolution, correlation, FFT and Wiener deconvolution"
+
+[cosmo]
+package = "pyrmathcosmo"
+version = "0.1.2"
+title = "Calculate distances, times, volumes and densities of the expanding universe from a redshift"
+
+[cubic-eos]
+package = "pyrmathcubiceos"
+version = "0.1.2"
+title = "Calculate the pressure, volume and liquid-vapor split of gases and liquids with cubic equations of state"
+
+[descriptive-stats]
+package = "pyrmathstats"
+version = "0.1.2"
+title = "Find typical values, spread, percentiles, rank tests and correlations of your numbers in Python"
+
+[diamond]
+package = "pyrmathdiamond"
+version = "0.1.2"
+title = "Measure how different two quantum gates or noise models are, and how well a test can tell them apart"
 
 [dimensional]
 package = "pyrmathdimensional"
-version = "0.1.0"
-title = "Dimensional analysis"
+version = "0.1.2"
+title = "Calculate dimensionless numbers, such as the Reynolds number, and compare tests of different sizes"
+
+[dynamics]
+package = "pyrmathdynamics"
+version = "0.1.2"
+title = "Calculate how buildings, bridges and machines shake: vibration, earthquake spectra and modes"
+
+[elliptic-modular]
+package = "pyrmathellipticmodular"
+version = "0.1.2"
+title = "Special math functions for Python: elliptic integrals, Jacobi functions, theta functions and modular forms"
+
+[energy-basic]
+package = "pyrmathenergybasic"
+version = "0.1.2"
+title = "Building energy sums for Python: degree days, heat models and air leakage"
+
+[expmath]
+package = "pyrmathexpmath"
+version = "0.1.2"
+title = "Find simple fractions, number patterns and whole-number solutions to equations in Python"
+
+[extreme]
+package = "pyrmathextreme"
+version = "0.1.2"
+title = "Estimate rare events, such as a 100-year flood, from your data. Fits GEV and GPD curves"
+
+[finite-fields-codes]
+package = "pyrmathfinitefieldscodes"
+version = "0.1.2"
+title = "Exact arithmetic in finite fields, polynomial factoring and error-correcting codes for Python"
+
+[finite-math]
+package = "pyrmathfinitemath"
+version = "0.1.2"
+title = "Python functions for loans, savings, interest, depreciation, cash flows, matrices and Markov chains"
+
+[fluid-channel]
+package = "pyrmathfluidchannel"
+version = "0.1.2"
+title = "Calculate how water flows in channels, over weirs and through culverts: depth, discharge and jumps"
+
+[fluid-compressible]
+package = "pyrmathfluidcompressible"
+version = "0.1.2"
+title = "Calculate high-speed gas flow in Python: nozzles, shock waves, friction and heating"
+
+[fluid-fittings]
+package = "pyrmathfluidfittings"
+version = "0.1.2"
+title = "Calculate the pressure loss of pipe fittings and valves, and read orifice and nozzle flow meters"
+
+[fluid-friction]
+package = "pyrmathfluidfriction"
+version = "0.1.2"
+title = "Find how much a fluid is slowed by the wall of a round pipe, and how much pressure it loses"
+
+[fluid-network]
+package = "pyrmathfluidnetwork"
+version = "0.1.2"
+title = "Calculate how water flows in pipe networks: head loss, pumps, tanks and the pressure at each node"
+
+[fluid-particles]
+package = "pyrmathfluidparticles"
+version = "0.1.2"
+title = "Calculate how particles settle in a fluid and how a fluid flows through a bed of particles"
+
+[fluid-twophase]
+package = "pyrmathfluidtwophase"
+version = "0.1.2"
+title = "Calculate gas and liquid flow in a pipe: void fraction, slip and pressure loss"
+
+[frame]
+package = "pyrmathframe"
+version = "0.1.2"
+title = "Calculate how plane frames and trusses bend, and the forces in their beams and supports"
+
+[graph-invariants]
+package = "pyrmathgraphinvariants"
+version = "0.1.2"
+title = "Count and measure things in a network, such as spanning trees, distances and colourings, with exact results"
 
 [gum]
 package = "pyrmathgum"
-version = "0.1.0"
-title = "GUM uncertainty"
+version = "0.1.2"
+title = "Calculate measurement uncertainty in Python: GUM budgets, coverage factors and Monte Carlo"
+
+[ht-conv]
+package = "pyrmathhtconv"
+version = "0.1.2"
+title = "Estimate how well heat moves between a surface and a gas or liquid in pipes, over surfaces and in enclosures"
+
+[ht-hx]
+package = "pyrmathhthx"
+version = "0.1.2"
+title = "Calculate heat moved between flowing liquids or gases, device size and outlet temperatures in Python"
+
+[interp]
+package = "pyrmathinterp"
+version = "0.1.2"
+title = "Find values between known points, with slopes and integrals. Same results on every platform"
+
+[knots]
+package = "pyrmathknots"
+version = "0.1.2"
+title = "Exact knot and braid invariants for Python, such as Jones, Alexander and HOMFLY-PT polynomials"
+
+[lindblad]
+package = "pyrmathlindblad"
+version = "0.1.2"
+title = "Calculate how small quantum systems change over time and lose energy to their surroundings"
+
+[materials-optical]
+package = "pyrmathmaterialsoptical"
+version = "0.1.2"
+title = "Calculate how glass, crystal, gas and metal bend and absorb light, for each wavelength"
+
+[mie]
+package = "pyrmathmie"
+version = "0.1.2"
+title = "Calculate how light is scattered and absorbed by a round particle (Mie scattering), from Python"
+
+[nbody]
+package = "pyrmathnbody"
+version = "0.1.2"
+title = "Work out how bodies move under gravity: forces, energy and orbit steps for planets and stars"
+
+[ode]
+package = "pyrmathode"
+version = "0.1.2"
+title = "Find how values change with time and solve systems of linear equations in Python"
+
+[optim-small]
+package = "pyrmathoptimsmall"
+version = "0.1.2"
+title = "Find the lowest point of a function and fit models to measured data. Small, with no other package needed"
+
+[orbit]
+package = "pyrmathorbit"
+version = "0.1.2"
+title = "Calculate satellite paths, predict positions and plan changes between orbits"
+
+[orthopoly]
+package = "pyrmathorthopoly"
+version = "0.1.2"
+title = "Calculate orthogonal polynomials and the Gauss rules that find the area under a curve"
+
+[outdoor-sound]
+package = "pyrmathoutdoorsound"
+version = "0.1.2"
+title = "Calculate how sound travels outdoors: air absorption, spreading, ground, barriers and bent sound paths"
+
+[padic]
+package = "pyrmathpadic"
+version = "0.1.2"
+title = "Exact p-adic numbers for Python: digits, roots, logarithms and more, with a stated precision"
+
+[paraxial]
+package = "pyrmathparaxial"
+version = "0.1.2"
+title = "Calculate paraxial optics: ray matrices, Gaussian beams, laser cavities, lenses and Seidel aberrations"
+
+[pauli]
+package = "pyrmathpauli"
+version = "0.1.2"
+title = "Exact Pauli string products, commutation and Clifford tableaux for quantum information work"
+
+[phys-stats]
+package = "pyrmathphysstats"
+version = "0.1.2"
+title = "Statistics for experiments that count rare events: p-values, significance and limits"
+
+[plates-shells]
+package = "pyrmathplatesshells"
+version = "0.1.2"
+title = "Calculate how flat plates and curved shells bend and what forces act in them"
+
+[psychro]
+package = "pyrmathpsychro"
+version = "0.1.2"
+title = "Psychrometrics (moist air) for Python: dew point, wet bulb, humidity, enthalpy, density in SI and IP units"
+
+[qinfo]
+package = "pyrmathqinfo"
+version = "0.1.2"
+title = "Calculate entropy, fidelity, entanglement and noise for small quantum systems, with no dependency"
+
+[qmc]
+package = "pyrmathqmc"
+version = "0.1.2"
+title = "Quasi-random points for simulations: Halton, Sobol and lattice points, scrambling and evenness checks"
+
+[quad]
+package = "pyrmathquad"
+version = "0.1.2"
+title = "Calculate the area under a curve from a Python function or measured values"
+
+[roots]
+package = "pyrmathroots"
+version = "0.1.2"
+title = "Find the input that makes a function give zero, with bracketing, Newton and Halley methods"
+
+[sampling]
+package = "pyrmathsampling"
+version = "0.1.2"
+title = "Reproducible random sampling for Python: normal, gamma, beta, reservoir and more, from your own random words"
+
+[sections]
+package = "pyrmathsections"
+version = "0.1.2"
+title = "Measure the area, balance point, bending and twisting properties of beam and shaft cross sections"
+
+[sequences]
+package = "pyrmathsequences"
+version = "0.1.2"
+title = "Exact answers for Fibonacci numbers, primes, counting numbers and other whole-number sequences"
+
+[sky]
+package = "pyrmathsky"
+version = "0.1.2"
+title = "Find where the Sun and Moon are, when they rise and set, and the Moon phase"
+
+[solar]
+package = "pyrmathsolar"
+version = "0.1.2"
+title = "Solar position, clear-sky irradiance, transposition and PV cell temperature for Python"
+
+[special]
+package = "pyrmathspecial"
+version = "0.1.2"
+title = "Special math functions for Python: gamma, beta and error functions, with f64 and f32 forms"
+
+[stability]
+package = "pyrmathstability"
+version = "0.1.2"
+title = "Python functions that calculate when columns, beams and plates buckle: loads, stresses and moments"
+
+[steam]
+package = "pyrmathsteam"
+version = "0.1.2"
+title = "Calculate the properties of water and steam, such as density and enthalpy, with the IAPWS-IF97 standard"
+
+[teos10]
+package = "pyrmathteos10"
+version = "0.1.2"
+title = "Calculate the density, sound speed and freezing point of seawater with the TEOS-10 standard"
+
+[thinfilm]
+package = "pyrmaththinfilm"
+version = "0.1.2"
+title = "Thin-film optics for Python: Fresnel, multilayer, ellipsometry and CIELAB calculations"
 
 [uncertain]
 package = "pyrmathuncertain"
-version = "0.1.0"
-title = "Uncertain numbers"
+version = "0.1.2"
+title = "Calculate how measurement errors affect the results of your formulas"
+
+[unitary]
+package = "pyrmathunitary"
+version = "0.1.2"
+title = "Build, compare and take apart one-qubit and two-qubit quantum gates in Python, with a fast Rust core"
+
+[units-glue]
+package = "pyrmathunitsglue"
+version = "0.1.2"
+title = "Convert values between SI and US customary units, read unit text and catch unit mistakes"
+
+[verify]
+package = "pyrmathverify"
+version = "0.1.2"
+title = "Check how close a computed number is to the right answer, with the error in plain Python"
+
+[viewfactor]
+package = "pyrmathviewfactor"
+version = "0.1.2"
+title = "Find how much heat radiation travels between plates, pipes, balls and other shapes"

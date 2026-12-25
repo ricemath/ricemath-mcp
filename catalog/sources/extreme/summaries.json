@@ -1,0 +1,359 @@
+[
+  {
+    "function": "gev_cdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_cdf.html",
+    "summary": "Tells you the chance that a block maximum is at most a value."
+  },
+  {
+    "function": "gev_fit_mle",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_fit_mle.html",
+    "summary": "the maximum likelihood fit of a GEV distribution to block maxima"
+  },
+  {
+    "function": "gev_fit_pwm",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_fit_pwm.html",
+    "summary": "Finds the GEV curve that suits your block maxima."
+  },
+  {
+    "function": "gev_l_kurtosis",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_l_kurtosis.html",
+    "summary": "Gives the L-kurtosis t4 of a GEV curve: a number for how heavy its tails are."
+  },
+  {
+    "function": "gev_l_moments",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_l_moments.html",
+    "summary": "Tells you the L-moments of a GEV curve."
+  },
+  {
+    "function": "gev_ln_pdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_ln_pdf.html",
+    "summary": "Gives the natural logarithm of the density at a value."
+  },
+  {
+    "function": "gev_log_likelihood",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_log_likelihood.html",
+    "summary": "Scores how well a GEV curve fits your block maxima."
+  },
+  {
+    "function": "gev_mean",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_mean.html",
+    "summary": "Tells you the average value of a GEV curve."
+  },
+  {
+    "function": "gev_observed_information",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_observed_information.html",
+    "summary": "Gives the curvature of the GEV log-likelihood in loc, scale and shape."
+  },
+  {
+    "function": "gev_pdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_pdf.html",
+    "summary": "Tells you how tightly the probability packs near a value."
+  },
+  {
+    "function": "gev_quantile",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_quantile.html",
+    "summary": "Tells you which value has a given cumulative probability."
+  },
+  {
+    "function": "gev_r_largest_log_likelihood",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_r_largest_log_likelihood.html",
+    "summary": "Scores how well a GEV curve fits the r largest values of each block, not only the largest."
+  },
+  {
+    "function": "gev_return_level",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_return_level.html",
+    "summary": "Tells you how high a level is that a block maximum passes once in a given number of blocks."
+  },
+  {
+    "function": "gev_return_level_gradient",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_return_level_gradient.html",
+    "summary": "Gives how much the GEV return level changes when you change loc, scale or shape a little."
+  },
+  {
+    "function": "gev_return_level_interval",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_return_level_interval.html",
+    "summary": "Gives a range around a GEV return level that reflects the uncertainty of the fit."
+  },
+  {
+    "function": "gev_return_level_variance",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_return_level_variance.html",
+    "summary": "Gives the variance of the GEV return level that comes from the uncertainty of the fitted numbers."
+  },
+  {
+    "function": "gev_return_period",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_return_period.html",
+    "summary": "Gives how many blocks pass, on average, between two block maxima above a level."
+  },
+  {
+    "function": "gev_score",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_score.html",
+    "summary": "Gives the slope of the GEV log-likelihood in loc, scale and shape."
+  },
+  {
+    "function": "gev_sf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_sf.html",
+    "summary": "Tells you the chance that a block maximum is above a value."
+  },
+  {
+    "function": "gev_variance",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gev_variance.html",
+    "summary": "Tells you how much a GEV curve spreads."
+  },
+  {
+    "function": "gpd_cdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_cdf.html",
+    "summary": "Tells you the chance that a value above the threshold is at most x."
+  },
+  {
+    "function": "gpd_fit_mle",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_fit_mle.html",
+    "summary": "the maximum likelihood fit of a GPD to the exceedances over a known threshold"
+  },
+  {
+    "function": "gpd_fit_pwm",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_fit_pwm.html",
+    "summary": "Finds the GPD curve that suits the values above a threshold."
+  },
+  {
+    "function": "gpd_l_kurtosis",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_l_kurtosis.html",
+    "summary": "Gives the L-kurtosis t4 of a GPD curve: a number for how heavy its tail is."
+  },
+  {
+    "function": "gpd_l_moments",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_l_moments.html",
+    "summary": "Tells you the L-moments of a GPD curve."
+  },
+  {
+    "function": "gpd_ln_pdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_ln_pdf.html",
+    "summary": "Gives the natural logarithm of the density at a value."
+  },
+  {
+    "function": "gpd_log_likelihood",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_log_likelihood.html",
+    "summary": "Scores how well a GPD curve fits your values above a threshold."
+  },
+  {
+    "function": "gpd_mean",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_mean.html",
+    "summary": "Tells you the average value of a GPD curve."
+  },
+  {
+    "function": "gpd_mean_excess",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_mean_excess.html",
+    "summary": "Tells you the average distance above a level for a GPD curve."
+  },
+  {
+    "function": "gpd_observed_information",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_observed_information.html",
+    "summary": "Gives the curvature of the GPD log-likelihood in scale and shape at a fixed threshold."
+  },
+  {
+    "function": "gpd_pdf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_pdf.html",
+    "summary": "Tells you how tightly the probability packs near a value above the threshold."
+  },
+  {
+    "function": "gpd_profile_log_likelihood",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_profile_log_likelihood.html",
+    "summary": "Gives the best log-likelihood that a GPD can reach when you fix the shape and let the scale vary."
+  },
+  {
+    "function": "gpd_quantile",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_quantile.html",
+    "summary": "Tells you which value has a given cumulative probability."
+  },
+  {
+    "function": "gpd_return_level",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_return_level.html",
+    "summary": "Tells you how high a level is that your data pass once in a given number of observations."
+  },
+  {
+    "function": "gpd_return_level_gradient",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_return_level_gradient.html",
+    "summary": "Gives how much the GPD return level changes when you change rate, scale or shape a little."
+  },
+  {
+    "function": "gpd_return_level_interval",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_return_level_interval.html",
+    "summary": "Gives a range around a GPD return level that reflects the uncertainty of the fit."
+  },
+  {
+    "function": "gpd_return_level_variance",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_return_level_variance.html",
+    "summary": "Gives the variance of the GPD return level that comes from the uncertainty of the fitted numbers."
+  },
+  {
+    "function": "gpd_return_period",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_return_period.html",
+    "summary": "Gives how many observations pass, on average, between two values above a level."
+  },
+  {
+    "function": "gpd_score",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_score.html",
+    "summary": "Gives the slope of the GPD log-likelihood in scale and shape at a fixed threshold."
+  },
+  {
+    "function": "gpd_sf",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_sf.html",
+    "summary": "Tells you the chance that a value above the threshold is also above x."
+  },
+  {
+    "function": "gpd_shape_profile_interval",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_shape_profile_interval.html",
+    "summary": "Gives a range of shapes that fit your data nearly as well as the best shape."
+  },
+  {
+    "function": "gpd_variance",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/gpd_variance.html",
+    "summary": "Tells you how much a GPD curve spreads."
+  },
+  {
+    "function": "hill_estimator",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/hill_estimator.html",
+    "summary": "Estimates how heavy a heavy tail is from the k largest values of sorted data."
+  },
+  {
+    "function": "intervals_extremal_index",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/intervals_extremal_index.html",
+    "summary": "Estimates the extremal index from the gaps between values above a threshold."
+  },
+  {
+    "function": "mean_excess",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/mean_excess.html",
+    "summary": "Tells you the average distance of your values above a threshold."
+  },
+  {
+    "function": "moment_estimator",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/moment_estimator.html",
+    "summary": "Estimates the tail shape, of any sign, from the k largest values of sorted positive data."
+  },
+  {
+    "function": "pickands_estimator",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/pickands_estimator.html",
+    "summary": "Estimates the tail shape, of any sign, from three ranks of sorted data."
+  },
+  {
+    "function": "point_process_log_likelihood",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/point_process_log_likelihood.html",
+    "summary": "Scores how well a GEV curve fits all values above a threshold, with their number and their size."
+  },
+  {
+    "function": "runs_cluster_count",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/runs_cluster_count.html",
+    "summary": "Counts the groups (clusters) of values above a threshold in time-ordered data."
+  },
+  {
+    "function": "runs_extremal_index",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/runs_extremal_index.html",
+    "summary": "Estimates the extremal index with the runs method."
+  },
+  {
+    "function": "sample_l_moments",
+    "group": "Math",
+    "library": "extreme",
+    "page": "extreme/fn/sample_l_moments.html",
+    "summary": "the sample L-moments l1, l2, l3 and the L-skewness t3 of sorted data"
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "function": "bend_miter",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/bend_miter.html",
+    "summary": "Tells you the loss in a miter bend, which is a sharp corner made of two cut pipes joined together."
+  },
+  {
+    "function": "bend_rounded",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/bend_rounded.html",
+    "summary": "Tells you the loss in a smooth bend."
+  },
+  {
+    "function": "change_k_basis",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/change_k_basis.html",
+    "summary": "Moves a loss coefficient K from one pipe size to another."
+  },
+  {
+    "function": "contraction_beveled",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/contraction_beveled.html",
+    "summary": "loss coefficient of a beveled contraction from d1 to d2 <= d1, referred to the velocity in d2"
+  },
+  {
+    "function": "contraction_conical",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/contraction_conical.html",
+    "summary": "Tells you the loss in a tapered reducer, where a pipe narrows along a cone."
+  },
+  {
+    "function": "contraction_rounded",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/contraction_rounded.html",
+    "summary": "Tells you the loss when a pipe gets narrower and the edge is rounded."
+  },
+  {
+    "function": "contraction_sudden",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/contraction_sudden.html",
+    "summary": "Tells you the loss when a pipe gets narrower in one step."
+  },
+  {
+    "function": "cv_to_k",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/cv_to_k.html",
+    "summary": "Tells you the loss coefficient K of a valve when you know its US rating (Cv) and the pipe size."
+  },
+  {
+    "function": "cv_to_kv",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/cv_to_kv.html",
+    "summary": "Changes a US valve rating (Cv) into the metric rating (Kv)."
+  },
+  {
+    "function": "differential_pressure",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/differential_pressure.html",
+    "summary": "Tells you the pressure difference that a meter shows for a given flow."
+  },
+  {
+    "function": "diffuser_conical",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/diffuser_conical.html",
+    "summary": "the loss coefficient of a conical diffuser from d1 to d2 >= d1 with the full cone angle in degrees, referred to the velocity in d1"
+  },
+  {
+    "function": "diffuser_curved",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/diffuser_curved.html",
+    "summary": "Tells you the loss in a widening pipe with curved walls."
+  },
+  {
+    "function": "diffuser_pipe_reducer",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/diffuser_pipe_reducer.html",
+    "summary": "Tells you the loss in a pipe reducer that is used backwards, so that the flow goes from the small end to the large end."
+  },
+  {
+    "function": "entrance_angled",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_angled.html",
+    "summary": "Tells you the loss when a fluid enters a pipe through a cut that is not square to the pipe."
+  },
+  {
+    "function": "entrance_beveled",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_beveled.html",
+    "summary": "Tells you the loss when a fluid enters a pipe through a bevelled edge (a sloped cut on the wall)."
+  },
+  {
+    "function": "entrance_beveled_orifice",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_beveled_orifice.html",
+    "summary": "beveled orifice entrance from a reservoir, K referred to the velocity in do"
+  },
+  {
+    "function": "entrance_distance",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_distance.html",
+    "summary": "Tells you the loss when a pipe sticks into a tank, so that its end is inside the wall."
+  },
+  {
+    "function": "entrance_rounded",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_rounded.html",
+    "summary": "Tells you the loss when a fluid enters a pipe through a rounded edge."
+  },
+  {
+    "function": "entrance_sharp",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/entrance_sharp.html",
+    "summary": "Tells you the loss when a fluid enters a pipe through a sharp square edge."
+  },
+  {
+    "function": "exit_normal",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/exit_normal.html",
+    "summary": "Tells you the loss when a fluid leaves a pipe into a large tank."
+  },
+  {
+    "function": "expansion_sudden",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/expansion_sudden.html",
+    "summary": "the loss coefficient of a sudden expansion from d1 to d2 >= d1 (Borda-Carnot), referred to the velocity in d1"
+  },
+  {
+    "function": "isa_1932_nozzle_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/isa_1932_nozzle_coefficient.html",
+    "summary": "Tells you the discharge coefficient of an ISA 1932 nozzle."
+  },
+  {
+    "function": "k_from_pressure_drop",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/k_from_pressure_drop.html",
+    "summary": "Tells you the loss coefficient K of a fitting from a pressure drop that you measured."
+  },
+  {
+    "function": "k_to_cv",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/k_to_cv.html",
+    "summary": "Tells you the US valve rating (Cv) of a fitting when you know its loss coefficient K."
+  },
+  {
+    "function": "k_to_kv",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/k_to_kv.html",
+    "summary": "Tells you the metric valve rating (Kv) of a fitting when you know its loss coefficient K."
+  },
+  {
+    "function": "kv_to_cv",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/kv_to_cv.html",
+    "summary": "Changes a metric valve rating (Kv) into the US rating (Cv)."
+  },
+  {
+    "function": "kv_to_k",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/kv_to_k.html",
+    "summary": "Tells you the loss coefficient K of a valve when you know its metric rating (Kv) and the pipe size."
+  },
+  {
+    "function": "long_radius_nozzle_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/long_radius_nozzle_coefficient.html",
+    "summary": "Tells you the discharge coefficient of a long radius nozzle."
+  },
+  {
+    "function": "mass_flow",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/mass_flow.html",
+    "summary": "Tells you how much fluid flows in a pipe when you measured the pressure difference across a meter."
+  },
+  {
+    "function": "nozzle_expansibility",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/nozzle_expansibility.html",
+    "summary": "Tells you the expansion factor of a gas that flows through a nozzle."
+  },
+  {
+    "function": "orifice_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_coefficient.html",
+    "summary": "Tells you the discharge coefficient of an orifice plate."
+  },
+  {
+    "function": "orifice_coefficient_from_loss",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_coefficient_from_loss.html",
+    "summary": "Tells you the discharge coefficient of an orifice when you know its loss coefficient K."
+  },
+  {
+    "function": "orifice_expansibility",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_expansibility.html",
+    "summary": "Tells you the expansion factor of a gas that flows through an orifice plate."
+  },
+  {
+    "function": "orifice_loss_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_loss_coefficient.html",
+    "summary": "Tells you the loss coefficient K of an orifice plate."
+  },
+  {
+    "function": "orifice_pressure_loss",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_pressure_loss.html",
+    "summary": "Tells you how much pressure the orifice plate takes from the flow for good."
+  },
+  {
+    "function": "orifice_quarter_circle_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/orifice_quarter_circle_coefficient.html",
+    "summary": "Tells you the discharge coefficient of a quarter-circle orifice, a plate with a rounded hole edge."
+  },
+  {
+    "function": "pressure_drop",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/pressure_drop.html",
+    "summary": "Tells you how much pressure a fitting takes from the flow."
+  },
+  {
+    "function": "venturi_nozzle_coefficient",
+    "group": "Engineering",
+    "library": "fluid-fittings",
+    "page": "fluidfittings/fn/venturi_nozzle_coefficient.html",
+    "summary": "Tells you the discharge coefficient of a venturi nozzle."
+  }
+]

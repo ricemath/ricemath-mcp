@@ -1,0 +1,499 @@
+[
+  {
+    "function": "bragg_bandwidth",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/bragg_bandwidth.html",
+    "summary": "Tells you how wide the band of high reflection of a quarter-wave mirror is."
+  },
+  {
+    "function": "bragg_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/bragg_reflectance.html",
+    "summary": "Tells you how much light a quarter-wave mirror reflects at its design wavelength."
+  },
+  {
+    "function": "brewster_angle",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/brewster_angle.html",
+    "summary": "Tells you at which angle the light of one polarization (P) does not reflect at all from a boundary."
+  },
+  {
+    "function": "brewster_angle_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/brewster_angle_u.html",
+    "summary": "Brewster angle with independent measured inputs."
+  },
+  {
+    "function": "cascade_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/cascade_reflectance.html",
+    "summary": "Tells you the total reflection of a thick layer when you know the values of its two surfaces."
+  },
+  {
+    "function": "cascade_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/cascade_transmittance.html",
+    "summary": "Tells you the total light that goes through a thick layer when you know the values of its two surfaces."
+  },
+  {
+    "function": "chromaticity",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/chromaticity.html",
+    "summary": "Tells you the colour of a light apart from its brightness."
+  },
+  {
+    "function": "cielab",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/cielab.html",
+    "summary": "Tells you a colour in the CIELAB system, where the distance between two colours is close to what the eye sees."
+  },
+  {
+    "function": "cielch",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/cielch.html",
+    "summary": "CIE LCh coordinates [L, C, h] of the CIELAB coordinates lab."
+  },
+  {
+    "function": "critical_angle",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/critical_angle.html",
+    "summary": "Tells you at which angle the light stays fully inside a dense material and does not come out."
+  },
+  {
+    "function": "critical_angle_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/critical_angle_u.html",
+    "summary": "Critical angle with independent measured inputs."
+  },
+  {
+    "function": "debye_waller_reflection",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/debye_waller_reflection.html",
+    "summary": "Rough-interface amplitude: r exp(-2 k1^2 sigma^2)."
+  },
+  {
+    "function": "debye_waller_reflection_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/debye_waller_reflection_u.html",
+    "summary": "Debye waller reflection with analytic uncertainty propagation."
+  },
+  {
+    "function": "delta_e2000",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/delta_e2000.html",
+    "summary": "The colour difference CIEDE2000 of two CIELAB colours, with kL = kC = kH = 1."
+  },
+  {
+    "function": "delta_e76",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/delta_e76.html",
+    "summary": "The colour difference CIE 1976 Delta Eab of two CIELAB colours: hypot of the differences."
+  },
+  {
+    "function": "ellipsometric_angles",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/ellipsometric_angles.html",
+    "summary": "Tells you the two ellipsometer angles, psi and delta, from the reflection of the two polarizations."
+  },
+  {
+    "function": "ellipsometric_nsc",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/ellipsometric_nsc.html",
+    "summary": "Normalized ellipsometric [N, C, S] values."
+  },
+  {
+    "function": "film_extremum_wavelength",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_extremum_wavelength.html",
+    "summary": "The vacuum wavelength of the interference extremum of order: lambda = 4 d q / order, with q = sqrt(n^2 - xi^2) and xi = ambient sin(angle) (that is, 2 beta =..."
+  },
+  {
+    "function": "film_phase_thickness",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_phase_thickness.html",
+    "summary": "The complex phase thickness beta = 2 pi d q1 / wavelength of the film, as used in [filmreflection] (same operation order)."
+  },
+  {
+    "function": "film_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_reflectance.html",
+    "summary": "Tells you how much of the light one film reflects."
+  },
+  {
+    "function": "film_reflection",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_reflection.html",
+    "summary": "Tells you the size and phase of the reflected light wave from one film on a substrate."
+  },
+  {
+    "function": "film_thickness_from_fringes",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_thickness_from_fringes.html",
+    "summary": "The film thickness from two adjacent extrema of one kind (orders m and m + 2): d = l1 l2 / (2 q |l1 - l2|), with q = sqrt(n^2 - xi^2)."
+  },
+  {
+    "function": "film_transmission",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_transmission.html",
+    "summary": "Tells you the size and phase of the light wave that goes through one film into the substrate."
+  },
+  {
+    "function": "film_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/film_transmittance.html",
+    "summary": "Tells you how much of the light goes through one film into the substrate."
+  },
+  {
+    "function": "fresnel_reflection",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/fresnel_reflection.html",
+    "summary": "Tells you the size and phase of the reflected wave at one boundary."
+  },
+  {
+    "function": "fresnel_reflection_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/fresnel_reflection_u.html",
+    "summary": "Fresnel reflection with analytic uncertainty propagation."
+  },
+  {
+    "function": "fresnel_transmission",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/fresnel_transmission.html",
+    "summary": "Tells you the size and phase of the wave that crosses one boundary."
+  },
+  {
+    "function": "fresnel_transmission_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/fresnel_transmission_u.html",
+    "summary": "Fresnel transmission with analytic uncertainty propagation."
+  },
+  {
+    "function": "ideal_ar_index",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/ideal_ar_index.html",
+    "summary": "The film index of an ideal single-layer antireflection coating at normal incidence: sqrt(ambient) sqrt(substrate)."
+  },
+  {
+    "function": "incoherent_stack_absorptance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/incoherent_stack_absorptance.html",
+    "summary": "Absorptance is 1 - R - T; rounding is not clamped."
+  },
+  {
+    "function": "incoherent_stack_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/incoherent_stack_reflectance.html",
+    "summary": "Reflectance of any number of bare, thick, incoherent slabs."
+  },
+  {
+    "function": "incoherent_stack_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/incoherent_stack_transmittance.html",
+    "summary": "Transmittance includes interface and bulk losses."
+  },
+  {
+    "function": "interface_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/interface_reflectance.html",
+    "summary": "Tells you how much of the light one boundary reflects."
+  },
+  {
+    "function": "interface_reflectance_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/interface_reflectance_u.html",
+    "summary": "Interface reflectance with analytic uncertainty propagation."
+  },
+  {
+    "function": "interface_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/interface_transmittance.html",
+    "summary": "Tells you how much of the light goes through one boundary."
+  },
+  {
+    "function": "interface_transmittance_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/interface_transmittance_u.html",
+    "summary": "Interface transmittance with analytic uncertainty propagation."
+  },
+  {
+    "function": "internal_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/internal_transmittance.html",
+    "summary": "Tells you what share of the light power crosses a layer once, with no boundary loss."
+  },
+  {
+    "function": "normal_index",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/normal_index.html",
+    "summary": "Tells you how fast a light wave moves toward a boundary in a material, at a given angle."
+  },
+  {
+    "function": "normal_index_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/normal_index_u.html",
+    "summary": "Normal index with analytic uncertainty propagation."
+  },
+  {
+    "function": "penetration_depth",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/penetration_depth.html",
+    "summary": "Field 1/e penetration depth of the evanescent transmitted wave."
+  },
+  {
+    "function": "penetration_depth_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/penetration_depth_u.html",
+    "summary": "Penetration depth with independent measured inputs."
+  },
+  {
+    "function": "pseudo_dielectric",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/pseudo_dielectric.html",
+    "summary": "Tells you the one material property that would give the measured reflection if the sample was one bare, flat material."
+  },
+  {
+    "function": "pseudo_dielectric_from_angles",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/pseudo_dielectric_from_angles.html",
+    "summary": "Two-phase pseudo dielectric function from measured angles."
+  },
+  {
+    "function": "quarter_wave_ar_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/quarter_wave_ar_reflectance.html",
+    "summary": "The reflectance of a quarter-wave film on a substrate at normal incidence, at the design wavelength."
+  },
+  {
+    "function": "quarter_wave_thickness",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/quarter_wave_thickness.html",
+    "summary": "Tells you how thick a layer must be for a quarter-wave coating at your wavelength."
+  },
+  {
+    "function": "refraction_angle",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/refraction_angle.html",
+    "summary": "Tells you in which direction the light goes after it crosses a boundary."
+  },
+  {
+    "function": "refraction_angle_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/refraction_angle_u.html",
+    "summary": "Refraction angle with independent measured inputs."
+  },
+  {
+    "function": "rho_from_angles",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/rho_from_angles.html",
+    "summary": "Reflection ratio rho = tan(psi) exp(i delta)."
+  },
+  {
+    "function": "rough_interface_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/rough_interface_reflectance.html",
+    "summary": "Rough-interface power: |roughreflection|^2."
+  },
+  {
+    "function": "rough_reflection",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/rough_reflection.html",
+    "summary": "Rough-interface amplitude: r exp(-2 k1 k2 sigma^2)."
+  },
+  {
+    "function": "rough_reflection_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/rough_reflection_u.html",
+    "summary": "Rough reflection with analytic uncertainty propagation."
+  },
+  {
+    "function": "rough_transmission",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/rough_transmission.html",
+    "summary": "Rough-interface amplitude: t exp((k1-k2)^2 sigma^2 / 2)."
+  },
+  {
+    "function": "slab_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/slab_reflectance.html",
+    "summary": "Tells you how much light a thick plate reflects, with no fringes."
+  },
+  {
+    "function": "slab_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/slab_transmittance.html",
+    "summary": "Tells you how much light goes through a thick plate, with no fringes."
+  },
+  {
+    "function": "stack_absorptance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_absorptance.html",
+    "summary": "Tells you how much of the light the layers absorb."
+  },
+  {
+    "function": "stack_absorption_density",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_absorption_density.html",
+    "summary": "Absorbed power density per caller length unit, divided by incident flux."
+  },
+  {
+    "function": "stack_ellipsometric_angles",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_ellipsometric_angles.html",
+    "summary": "Ellipsometric angles [psi, delta] of a coherent layer stack, in radians."
+  },
+  {
+    "function": "stack_flux_at",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_flux_at.html",
+    "summary": "Net normal Poynting flux divided by incident flux."
+  },
+  {
+    "function": "stack_layer_absorptance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_layer_absorptance.html",
+    "summary": "The absorptance Aj of layers[layer]: the net normal Poynting flux at its top less that at its bottom, over the incident flux."
+  },
+  {
+    "function": "stack_layer_absorptances",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_layer_absorptances.html",
+    "summary": "The absorptance of every layer: out[j] is [stacklayerabsorptance] of layer j, bit for bit."
+  },
+  {
+    "function": "stack_reflectance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_reflectance.html",
+    "summary": "Tells you how much of the light a stack of layers reflects."
+  },
+  {
+    "function": "stack_reflection",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_reflection.html",
+    "summary": "Tells you the size and phase of the reflected light wave from a stack of layers."
+  },
+  {
+    "function": "stack_transmission",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_transmission.html",
+    "summary": "Tells you the size and phase of the light wave that goes through a stack of layers."
+  },
+  {
+    "function": "stack_transmittance",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/stack_transmittance.html",
+    "summary": "Tells you how much of the light goes through a stack of layers."
+  },
+  {
+    "function": "tir_phase_difference",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/tir_phase_difference.html",
+    "summary": "Total-internal-reflection p-minus-s phase difference, in radians."
+  },
+  {
+    "function": "tir_phase_difference_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/tir_phase_difference_u.html",
+    "summary": "Tir phase difference with independent measured inputs."
+  },
+  {
+    "function": "tir_phase_shifts",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/tir_phase_shifts.html",
+    "summary": "Total-internal-reflection Fresnel phase shifts [s, p], in radians."
+  },
+  {
+    "function": "tir_phase_shifts_u",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/tir_phase_shifts_u.html",
+    "summary": "Independently available s and p phase shifts with uncertainty."
+  },
+  {
+    "function": "tristimulus",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/tristimulus.html",
+    "summary": "Tells you the three colour values (X, Y and Z) of a film from its spectrum."
+  },
+  {
+    "function": "v_coat_thicknesses",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/v_coat_thicknesses.html",
+    "summary": "The thicknesses [douter, dinner] of a two-layer V-coat with zero reflectance at wavelength, at normal incidence."
+  },
+  {
+    "function": "xyz_from_cielab",
+    "group": "Science",
+    "library": "thinfilm",
+    "page": "thinfilm/fn/xyz_from_cielab.html",
+    "summary": "The CIE tristimulus values [X, Y, Z] of the CIELAB coordinates lab for the white point white."
+  }
+]

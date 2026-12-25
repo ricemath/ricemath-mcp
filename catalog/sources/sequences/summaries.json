@@ -1,0 +1,268 @@
+[
+  {
+    "function": "bell",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/bell.html",
+    "summary": "Tells you how many ways exist to split a set of n things into groups."
+  },
+  {
+    "function": "berlekamp_massey",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/berlekamp_massey.html",
+    "summary": "the shortest linear recurrence of a finite sequence over GF(p), by the Berlekamp-Massey algorithm"
+  },
+  {
+    "function": "big_omega",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/big_omega.html",
+    "summary": "Tells you how many prime factors n has when you count repeats."
+  },
+  {
+    "function": "binomial",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/binomial.html",
+    "summary": "Tells you how many ways exist to pick k things from n things when the order does not matter."
+  },
+  {
+    "function": "binomial_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/binomial_transform.html",
+    "summary": "Turns one list of numbers into another with binomial weights."
+  },
+  {
+    "function": "catalan",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/catalan.html",
+    "summary": "Tells you the n-th Catalan number."
+  },
+  {
+    "function": "distinct_partitions_into",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/distinct_partitions_into.html",
+    "summary": "Fills a list with the number of ways to write each whole number as a sum of different whole numbers."
+  },
+  {
+    "function": "divisor_count",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/divisor_count.html",
+    "summary": "Tells you how many numbers divide n with no remainder."
+  },
+  {
+    "function": "divisor_sigma",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/divisor_sigma.html",
+    "summary": "Tells you the sum of the k-th powers of all divisors of n."
+  },
+  {
+    "function": "double_factorial",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/double_factorial.html",
+    "summary": "Tells you the product of n, n-2, n-4 and so on, down to 1 or 2."
+  },
+  {
+    "function": "euler_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/euler_transform.html",
+    "summary": "Turns a list of counts into the list of counts of the whole."
+  },
+  {
+    "function": "factorial",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/factorial.html",
+    "summary": "Tells you the product of all whole numbers from 1 up to n."
+  },
+  {
+    "function": "fibonacci",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/fibonacci.html",
+    "summary": "Tells you the n-th Fibonacci number."
+  },
+  {
+    "function": "fibonacci_index",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/fibonacci_index.html",
+    "summary": "Tells you if a number is a Fibonacci number, and which one."
+  },
+  {
+    "function": "fibonacci_into",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/fibonacci_into.html",
+    "summary": "Fills a list with the first Fibonacci numbers."
+  },
+  {
+    "function": "guess_linear_recurrence",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/guess_linear_recurrence.html",
+    "summary": "a guess of an integer linear recurrence from the first terms of a sequence"
+  },
+  {
+    "function": "inverse_binomial_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/inverse_binomial_transform.html",
+    "summary": "Undoes the binomial transform."
+  },
+  {
+    "function": "inverse_euler_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/inverse_euler_transform.html",
+    "summary": "Undoes the Euler transform."
+  },
+  {
+    "function": "inverse_mobius_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/inverse_mobius_transform.html",
+    "summary": "Turns a list into a new list by adding the terms at the divisors of each place."
+  },
+  {
+    "function": "is_prime",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/is_prime.html",
+    "summary": "Tells you if a number is prime."
+  },
+  {
+    "function": "linear_recurrence_nth",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/linear_recurrence_nth.html",
+    "summary": "Tells you the n-th term of a sequence that follows a rule on its earlier terms."
+  },
+  {
+    "function": "linear_recurrence_nth_mod",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/linear_recurrence_nth_mod.html",
+    "summary": "Tells you the remainder of the n-th term of a sequence that follows a rule."
+  },
+  {
+    "function": "lucas",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/lucas.html",
+    "summary": "Tells you the n-th Lucas number."
+  },
+  {
+    "function": "mobius",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/mobius.html",
+    "summary": "Tells you 0 if a square divides n."
+  },
+  {
+    "function": "mobius_transform",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/mobius_transform.html",
+    "summary": "Turns a list into a new list by a signed sum over the divisors of each place."
+  },
+  {
+    "function": "next_prime",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/next_prime.html",
+    "summary": "Tells you the first prime above a number."
+  },
+  {
+    "function": "nth_prime",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/nth_prime.html",
+    "summary": "Tells you the n-th prime."
+  },
+  {
+    "function": "omega",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/omega.html",
+    "summary": "Tells you how many different primes divide n."
+  },
+  {
+    "function": "partitions_into",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/partitions_into.html",
+    "summary": "Fills a list with the number of ways to write each whole number as a sum of smaller whole numbers."
+  },
+  {
+    "function": "polygonal",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/polygonal.html",
+    "summary": "Tells you the n-th number of a polygon family."
+  },
+  {
+    "function": "polygonal_index",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/polygonal_index.html",
+    "summary": "Tells you if a number is a polygon number for a given number of sides, and which one."
+  },
+  {
+    "function": "prev_prime",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/prev_prime.html",
+    "summary": "Tells you the last prime below a number."
+  },
+  {
+    "function": "primes_into",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/primes_into.html",
+    "summary": "Fills a list with the first primes in order."
+  },
+  {
+    "function": "pyramidal",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/pyramidal.html",
+    "summary": "Tells you how many dots stand in a pyramid with n layers when each layer is a polygon."
+  },
+  {
+    "function": "stirling1",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/stirling1.html",
+    "summary": "Tells you how many ways exist to seat n people at k round tables."
+  },
+  {
+    "function": "stirling2",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/stirling2.html",
+    "summary": "Tells you how many ways exist to split n things into exactly k non-empty groups."
+  },
+  {
+    "function": "subfactorial",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/subfactorial.html",
+    "summary": "Tells you how many ways exist to put n things in a new order so that none stays in its old place."
+  },
+  {
+    "function": "totient",
+    "group": "Math",
+    "library": "sequences",
+    "page": "sequences/fn/totient.html",
+    "summary": "Tells you how many numbers from 1 to n share no factor with n."
+  }
+]

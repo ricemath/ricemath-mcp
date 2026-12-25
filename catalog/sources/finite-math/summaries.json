@@ -1,0 +1,296 @@
+[
+  {
+    "function": "absorption_probabilities",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/absorption_probabilities.html",
+    "summary": "Absorbing Markov chains in canonical form: the fundamental matrix, the expected steps to absorption and the absorption probabilities."
+  },
+  {
+    "function": "add",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/add.html",
+    "summary": "Small matrices in row order in caller slices: add, multiply, power by repeated squaring."
+  },
+  {
+    "function": "annuity_fv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/annuity_fv.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "annuity_pv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/annuity_pv.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "balance_after",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/balance_after.html",
+    "summary": "A loan amortization schedule as an iterator with no allocation, and its totals."
+  },
+  {
+    "function": "compound_amount",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/compound_amount.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "continuous_amount",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/continuous_amount.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "declining_balance",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/declining_balance.html",
+    "summary": "Depreciation for teaching: straight line, declining balance, double declining balance and sum of the years' digits."
+  },
+  {
+    "function": "determinant",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/determinant.html",
+    "summary": "Determinant, the solution of a linear system and the inverse, by elimination with partial pivoting."
+  },
+  {
+    "function": "distribution_after",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/distribution_after.html",
+    "summary": "Markov chains: the row-stochastic check, the distribution after n steps and the stationary distribution."
+  },
+  {
+    "function": "double_declining_balance",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/double_declining_balance.html",
+    "summary": "Depreciation for teaching: straight line, declining balance, double declining balance and sum of the years' digits."
+  },
+  {
+    "function": "effective_rate",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/effective_rate.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "expected_steps",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/expected_steps.html",
+    "summary": "Absorbing Markov chains in canonical form: the fundamental matrix, the expected steps to absorption and the absorption probabilities."
+  },
+  {
+    "function": "fundamental_matrix",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/fundamental_matrix.html",
+    "summary": "Absorbing Markov chains in canonical form: the fundamental matrix, the expected steps to absorption and the absorption probabilities."
+  },
+  {
+    "function": "fv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/fv.html",
+    "summary": "Future value, present value and payment (seed)."
+  },
+  {
+    "function": "growing_annuity_pv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/growing_annuity_pv.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "growing_perpetuity",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/growing_perpetuity.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "inverse",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/inverse.html",
+    "summary": "Determinant, the solution of a linear system and the inverse, by elimination with partial pivoting."
+  },
+  {
+    "function": "ipmt",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/ipmt.html",
+    "summary": "The interest part and the principal part of payment per."
+  },
+  {
+    "function": "irr",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/irr.html",
+    "summary": "Net present value, internal rate of return and modified internal rate of return of a cash flow series."
+  },
+  {
+    "function": "is_row_stochastic",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/is_row_stochastic.html",
+    "summary": "Markov chains: the row-stochastic check, the distribution after n steps and the stationary distribution."
+  },
+  {
+    "function": "mirr",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/mirr.html",
+    "summary": "Net present value, internal rate of return and modified internal rate of return of a cash flow series."
+  },
+  {
+    "function": "multiply",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/multiply.html",
+    "summary": "Small matrices in row order in caller slices: add, multiply, power by repeated squaring."
+  },
+  {
+    "function": "nominal_rate",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/nominal_rate.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "nper",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/nper.html",
+    "summary": "The number of periods and the rate per period of the time-value equation."
+  },
+  {
+    "function": "npv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/npv.html",
+    "summary": "Net present value, internal rate of return and modified internal rate of return of a cash flow series."
+  },
+  {
+    "function": "perpetuity",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/perpetuity.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "pmt",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/pmt.html",
+    "summary": "Future value, present value and payment (seed)."
+  },
+  {
+    "function": "power",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/power.html",
+    "summary": "Small matrices in row order in caller slices: add, multiply, power by repeated squaring."
+  },
+  {
+    "function": "ppmt",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/ppmt.html",
+    "summary": "The interest part and the principal part of payment per."
+  },
+  {
+    "function": "pv",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/pv.html",
+    "summary": "Future value, present value and payment (seed)."
+  },
+  {
+    "function": "rate",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/rate.html",
+    "summary": "The number of periods and the rate per period of the time-value equation."
+  },
+  {
+    "function": "schedule",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/schedule.html",
+    "summary": "A loan amortization schedule as an iterator with no allocation, and its totals."
+  },
+  {
+    "function": "simple_interest",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/simple_interest.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "sinking_fund_payment",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/sinking_fund_payment.html",
+    "summary": "Annuities (ordinary and due), the growing annuity, perpetuities and the sinking fund payment (textbook sign convention: amounts are positive)."
+  },
+  {
+    "function": "solve",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/solve.html",
+    "summary": "Determinant, the solution of a linear system and the inverse, by elimination with partial pivoting."
+  },
+  {
+    "function": "stationary_distribution",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/stationary_distribution.html",
+    "summary": "Markov chains: the row-stochastic check, the distribution after n steps and the stationary distribution."
+  },
+  {
+    "function": "straight_line",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/straight_line.html",
+    "summary": "Depreciation for teaching: straight line, declining balance, double declining balance and sum of the years' digits."
+  },
+  {
+    "function": "sum_of_years_digits",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/sum_of_years_digits.html",
+    "summary": "Depreciation for teaching: straight line, declining balance, double declining balance and sum of the years' digits."
+  },
+  {
+    "function": "time_to_multiple",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/time_to_multiple.html",
+    "summary": "Simple, compound and continuous interest, effective and nominal annual rates, and the time to reach a multiple."
+  },
+  {
+    "function": "total_interest",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/total_interest.html",
+    "summary": "A loan amortization schedule as an iterator with no allocation, and its totals."
+  },
+  {
+    "function": "total_paid",
+    "group": "Math",
+    "library": "finite-math",
+    "page": "finitemath/fn/total_paid.html",
+    "summary": "A loan amortization schedule as an iterator with no allocation, and its totals."
+  }
+]

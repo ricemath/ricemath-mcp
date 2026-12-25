@@ -1,0 +1,1017 @@
+[
+  {
+    "function": "airy",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy.html",
+    "summary": "Gives Ai(x), Ai'(x), Bi(x) and Bi'(x) in one call."
+  },
+  {
+    "function": "airy_ai",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_ai.html",
+    "summary": "Gives the Airy function Ai(x), the solution that goes to 0 for large positive x."
+  },
+  {
+    "function": "airy_ai_zeros",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_ai_zeros.html",
+    "summary": "Fills a slice with the first zeros of Ai, from the nearest to 0 downward."
+  },
+  {
+    "function": "airy_aie",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_aie.html",
+    "summary": "Gives exp(2/3 x^(3/2)) Ai(x), the scaled Ai, so that it does not underflow."
+  },
+  {
+    "function": "airy_aip",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_aip.html",
+    "summary": "Gives the derivative Ai'(x) of the Airy function Ai."
+  },
+  {
+    "function": "airy_aip_zeros",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_aip_zeros.html",
+    "summary": "Fills a slice with the first zeros of Ai', from the nearest to 0 downward."
+  },
+  {
+    "function": "airy_aipe",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_aipe.html",
+    "summary": "Gives exp(2/3 x^(3/2)) Ai'(x), the scaled derivative of Ai."
+  },
+  {
+    "function": "airy_bi",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bi.html",
+    "summary": "Gives the Airy function Bi(x), the solution that grows for large positive x."
+  },
+  {
+    "function": "airy_bi_zeros",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bi_zeros.html",
+    "summary": "Fills a slice with the first zeros of Bi, from the nearest to 0 downward."
+  },
+  {
+    "function": "airy_bie",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bie.html",
+    "summary": "Gives exp(-2/3 x^(3/2)) Bi(x), the scaled Bi, so that it does not overflow."
+  },
+  {
+    "function": "airy_bip",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bip.html",
+    "summary": "Gives the derivative Bi'(x) of the Airy function Bi."
+  },
+  {
+    "function": "airy_bip_zeros",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bip_zeros.html",
+    "summary": "Fills a slice with the first zeros of Bi', from the nearest to 0 downward."
+  },
+  {
+    "function": "airy_bipe",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_bipe.html",
+    "summary": "Gives exp(-2/3 x^(3/2)) Bi'(x), the scaled derivative of Bi."
+  },
+  {
+    "function": "airy_scaled",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/airy_scaled.html",
+    "summary": "Gives the four scaled values (exp(z) Ai, exp(z) Ai', exp(-z) Bi, exp(-z) Bi'), z = 2/3 x^(3/2), in one call."
+  },
+  {
+    "function": "bessel_i0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_i0.html",
+    "summary": "Gives the modified Bessel function I of integer order n."
+  },
+  {
+    "function": "bessel_i0e",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_i0e.html",
+    "summary": "Gives exp(-|x|) times besselin."
+  },
+  {
+    "function": "bessel_i1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_i1.html",
+    "summary": "Gives the modified Bessel function I of integer order n."
+  },
+  {
+    "function": "bessel_i1e",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_i1e.html",
+    "summary": "Gives exp(-|x|) times besselin."
+  },
+  {
+    "function": "bessel_i_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_i_fill.html",
+    "summary": "Fills a caller-owned slice out with I of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_ie_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_ie_fill.html",
+    "summary": "Fills a caller-owned slice out with the scaled I of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_in",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_in.html",
+    "summary": "Gives the modified Bessel function I of integer order n."
+  },
+  {
+    "function": "bessel_ine",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_ine.html",
+    "summary": "Gives exp(-|x|) times besselin."
+  },
+  {
+    "function": "bessel_j0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_j0.html",
+    "summary": "Gives the Bessel function of the first kind J of integer order n."
+  },
+  {
+    "function": "bessel_j1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_j1.html",
+    "summary": "Gives the Bessel function of the first kind J of integer order n."
+  },
+  {
+    "function": "bessel_j_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_j_fill.html",
+    "summary": "Fills a caller-owned slice out with J of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_jn",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_jn.html",
+    "summary": "Gives the Bessel function of the first kind J of integer order n."
+  },
+  {
+    "function": "bessel_k0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_k0.html",
+    "summary": "Gives the modified Bessel function K of integer order n."
+  },
+  {
+    "function": "bessel_k0e",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_k0e.html",
+    "summary": "Gives exp(x) times besselkn."
+  },
+  {
+    "function": "bessel_k1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_k1.html",
+    "summary": "Gives the modified Bessel function K of integer order n."
+  },
+  {
+    "function": "bessel_k1e",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_k1e.html",
+    "summary": "Gives exp(x) times besselkn."
+  },
+  {
+    "function": "bessel_k_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_k_fill.html",
+    "summary": "Fills a caller-owned slice out with K of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_ke_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_ke_fill.html",
+    "summary": "Fills a caller-owned slice out with the scaled K of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_kn",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_kn.html",
+    "summary": "Gives the modified Bessel function K of integer order n."
+  },
+  {
+    "function": "bessel_kne",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_kne.html",
+    "summary": "Gives exp(x) times besselkn."
+  },
+  {
+    "function": "bessel_y0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_y0.html",
+    "summary": "Gives the Bessel function of the second kind Y of integer order n."
+  },
+  {
+    "function": "bessel_y1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_y1.html",
+    "summary": "Gives the Bessel function of the second kind Y of integer order n."
+  },
+  {
+    "function": "bessel_y_fill",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_y_fill.html",
+    "summary": "Fills a caller-owned slice out with Y of every order from 0 to out.len() - 1 in one call, at the same x."
+  },
+  {
+    "function": "bessel_yn",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/bessel_yn.html",
+    "summary": "Gives the Bessel function of the second kind Y of integer order n."
+  },
+  {
+    "function": "beta",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta.html",
+    "summary": "Gives the beta function."
+  },
+  {
+    "function": "beta_inc",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta_inc.html",
+    "summary": "the regularized incomplete beta function Ix(a, b)"
+  },
+  {
+    "function": "beta_inc_c",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta_inc_c.html",
+    "summary": "the complement 1 - Ix(a, b), evaluated without upper-tail cancellation"
+  },
+  {
+    "function": "beta_inc_inv",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta_inc_inv.html",
+    "summary": "the inverse in x of the regularized incomplete beta function"
+  },
+  {
+    "function": "beta_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta_propagate.html",
+    "summary": "[beta] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "beta_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/beta_u.html",
+    "summary": "[beta] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "binomial",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/binomial.html",
+    "summary": "The real binomial coefficient C(n, k)."
+  },
+  {
+    "function": "binomial_cdf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/binomial_cdf.html",
+    "summary": "Binomial cumulative probability for whole finite k, whole finite n >= 0, and p in [0,1]."
+  },
+  {
+    "function": "binomial_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/binomial_propagate.html",
+    "summary": "[binomial] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "binomial_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/binomial_u.html",
+    "summary": "[binomial] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "dawson",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/dawson.html",
+    "summary": "the Dawson function F(x) = exp(-x^2) integral from 0 to x of exp(t^2) dt"
+  },
+  {
+    "function": "dawson_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/dawson_propagate.html",
+    "summary": "[dawson] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "dawson_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/dawson_u.html",
+    "summary": "[dawson] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "digamma",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/digamma.html",
+    "summary": "Gives the rate of change of ln(gamma) at a point."
+  },
+  {
+    "function": "dilog",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/dilog.html",
+    "summary": "The real dilogarithm Li2(x) for finite x <= 1."
+  },
+  {
+    "function": "dirichlet_eta",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/dirichlet_eta.html",
+    "summary": "The Dirichlet eta function (1 - 2^(1-s)) zeta(s) for finite real s."
+  },
+  {
+    "function": "erf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf.html",
+    "summary": "Gives the error function."
+  },
+  {
+    "function": "erf_inv",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf_inv.html",
+    "summary": "Answers this question: which x gives erf(x) = p?"
+  },
+  {
+    "function": "erf_inv_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf_inv_propagate.html",
+    "summary": "[erfinv] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erf_inv_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf_inv_u.html",
+    "summary": "[erfinv] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "erf_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf_propagate.html",
+    "summary": "[erf] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erf_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erf_u.html",
+    "summary": "[erf] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "erfc",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc.html",
+    "summary": "Gives 1 minus the error function."
+  },
+  {
+    "function": "erfc_inv",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc_inv.html",
+    "summary": "Answers this question: which x gives erfc(x) = q?"
+  },
+  {
+    "function": "erfc_inv_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc_inv_propagate.html",
+    "summary": "[erfcinv] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erfc_inv_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc_inv_u.html",
+    "summary": "[erfcinv] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "erfc_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc_propagate.html",
+    "summary": "[erfc] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erfc_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfc_u.html",
+    "summary": "[erfc] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "erfcx",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfcx.html",
+    "summary": "the scaled complementary error function erfcx(x) = exp(x^2) erfc(x)"
+  },
+  {
+    "function": "erfcx_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfcx_propagate.html",
+    "summary": "[erfcx] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erfcx_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfcx_u.html",
+    "summary": "[erfcx] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "erfi",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfi.html",
+    "summary": "The imaginary error function, real on real inputs."
+  },
+  {
+    "function": "erfi_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfi_propagate.html",
+    "summary": "[erfi] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "erfi_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/erfi_u.html",
+    "summary": "[erfi] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "expint_e1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/expint_e1.html",
+    "summary": "The exponential integral E1(x) = integral from x to infinity of exp(-t) / t dt."
+  },
+  {
+    "function": "expint_en",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/expint_en.html",
+    "summary": "The exponential integral En(x) = integral from 1 to infinity of exp(-x t) / t^n dt."
+  },
+  {
+    "function": "f_cdf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/f_cdf.html",
+    "summary": "F distribution cumulative probability for finite positive degrees and finite x >= 0."
+  },
+  {
+    "function": "f_sf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/f_sf.html",
+    "summary": "F distribution survival probability for finite positive degrees and finite x >= 0."
+  },
+  {
+    "function": "gamma",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma.html",
+    "summary": "Gives the gamma function."
+  },
+  {
+    "function": "gamma_p",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_p.html",
+    "summary": "Gives the chance that a gamma-distributed random value is at most x."
+  },
+  {
+    "function": "gamma_p_inv",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_p_inv.html",
+    "summary": "Answers this question: which x gives gammap(a, x) = p?"
+  },
+  {
+    "function": "gamma_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_propagate.html",
+    "summary": "[gamma] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "gamma_q",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_q.html",
+    "summary": "Gives the chance that a gamma-distributed random value is more than x."
+  },
+  {
+    "function": "gamma_q_inv",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_q_inv.html",
+    "summary": "Answers this question: which x gives gammaq(a, x) = q?"
+  },
+  {
+    "function": "gamma_ratio",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_ratio.html",
+    "summary": "Gives gamma(a) divided by gamma(b) without storing the two big numbers."
+  },
+  {
+    "function": "gamma_ratio_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_ratio_propagate.html",
+    "summary": "[gammaratio] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "gamma_ratio_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_ratio_u.html",
+    "summary": "[gammaratio] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "gamma_sign",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_sign.html",
+    "summary": "Tells you if gamma is positive or negative at a point."
+  },
+  {
+    "function": "gamma_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/gamma_u.html",
+    "summary": "[gamma] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "hurwitz_zeta",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/hurwitz_zeta.html",
+    "summary": "The Hurwitz zeta function, sum (q + k)^(-s) for nonnegative integer k."
+  },
+  {
+    "function": "lambert_w0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_w0.html",
+    "summary": "Gives the Lambert W function of branch 0: the solution w >= -1 of w exp(w) = x."
+  },
+  {
+    "function": "lambert_w0_branch",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_w0_branch.html",
+    "summary": "Gives W0(p - 1/e) for the distance p from the branch point -1/e: all digits are kept for very small p."
+  },
+  {
+    "function": "lambert_w0_prime",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_w0_prime.html",
+    "summary": "Gives the slope W0'(x) = 1 / (exp(W) (1 + W)) of branch 0."
+  },
+  {
+    "function": "lambert_w0_prime_branch",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_w0_prime_branch.html",
+    "summary": "Gives the slope of branch 0 at x = p - 1/e."
+  },
+  {
+    "function": "lambert_w0_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_w0_u.html",
+    "summary": "Gives W0(x) for a measured x (a value and a standard deviation) with the standard deviation of the result."
+  },
+  {
+    "function": "lambert_wm1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_wm1.html",
+    "summary": "Gives the Lambert W function of branch -1: the solution w <= -1 of w exp(w) = x."
+  },
+  {
+    "function": "lambert_wm1_branch",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_wm1_branch.html",
+    "summary": "Gives W-1(p - 1/e) for the distance p from the branch point -1/e."
+  },
+  {
+    "function": "lambert_wm1_prime",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_wm1_prime.html",
+    "summary": "Gives the slope W-1'(x) = 1 / (exp(W) (1 + W)) of branch -1."
+  },
+  {
+    "function": "lambert_wm1_prime_branch",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_wm1_prime_branch.html",
+    "summary": "Gives the slope of branch -1 at x = p - 1/e."
+  },
+  {
+    "function": "lambert_wm1_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/lambert_wm1_u.html",
+    "summary": "Gives W-1(x) for a measured x with the standard deviation of the result."
+  },
+  {
+    "function": "ln_beta",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_beta.html",
+    "summary": "Gives the natural logarithm of the beta function."
+  },
+  {
+    "function": "ln_beta_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_beta_propagate.html",
+    "summary": "[lnbeta] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_beta_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_beta_u.html",
+    "summary": "[lnbeta] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_binomial",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_binomial.html",
+    "summary": "The natural logarithm of the real binomial coefficient."
+  },
+  {
+    "function": "ln_binomial_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_binomial_propagate.html",
+    "summary": "[lnbinomial] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_binomial_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_binomial_u.html",
+    "summary": "[lnbinomial] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_erfc",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_erfc.html",
+    "summary": "Natural logarithm of the complementary error function, without tail underflow."
+  },
+  {
+    "function": "ln_erfc_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_erfc_propagate.html",
+    "summary": "[lnerfc] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_erfc_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_erfc_u.html",
+    "summary": "[lnerfc] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_gamma",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_gamma.html",
+    "summary": "Gives the natural logarithm of the absolute value of gamma."
+  },
+  {
+    "function": "ln_gamma_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_gamma_propagate.html",
+    "summary": "[lngamma] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_gamma_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_gamma_u.html",
+    "summary": "[lngamma] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_normal_cdf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_cdf.html",
+    "summary": "Natural logarithm of the standard normal cumulative distribution function."
+  },
+  {
+    "function": "ln_normal_cdf_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_cdf_propagate.html",
+    "summary": "[lnnormalcdf] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_normal_cdf_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_cdf_u.html",
+    "summary": "[lnnormalcdf] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_normal_quantile",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_quantile.html",
+    "summary": "Standard normal quantile from the natural logarithm of a probability."
+  },
+  {
+    "function": "ln_normal_quantile_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_quantile_propagate.html",
+    "summary": "[lnnormalquantile] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_normal_quantile_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_normal_quantile_u.html",
+    "summary": "[lnnormalquantile] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "ln_pochhammer",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_pochhammer.html",
+    "summary": "The natural logarithm of the rising factorial (x)n."
+  },
+  {
+    "function": "ln_pochhammer_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_pochhammer_propagate.html",
+    "summary": "[lnpochhammer] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "ln_pochhammer_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/ln_pochhammer_u.html",
+    "summary": "[lnpochhammer] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "normal_cdf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_cdf.html",
+    "summary": "Standard normal cumulative distribution function."
+  },
+  {
+    "function": "normal_cdf_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_cdf_propagate.html",
+    "summary": "[normalcdf] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "normal_cdf_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_cdf_u.html",
+    "summary": "[normalcdf] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "normal_quantile",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile.html",
+    "summary": "Standard normal quantile, the x with Phi(x) = p."
+  },
+  {
+    "function": "normal_quantile_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile_propagate.html",
+    "summary": "[normalquantile] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "normal_quantile_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile_u.html",
+    "summary": "[normalquantile] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "normal_quantile_upper",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile_upper.html",
+    "summary": "Standard normal upper-tail quantile, the x with 1 - Phi(x) = q."
+  },
+  {
+    "function": "normal_quantile_upper_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile_upper_propagate.html",
+    "summary": "[normalquantileupper] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "normal_quantile_upper_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/normal_quantile_upper_u.html",
+    "summary": "[normalquantileupper] for a measured input: the same value and its standard deviation."
+  },
+  {
+    "function": "pochhammer",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/pochhammer.html",
+    "summary": "Gives the rising product x times (x + 1) times (x + 2) and so on, for n factors."
+  },
+  {
+    "function": "pochhammer_propagate",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/pochhammer_propagate.html",
+    "summary": "[pochhammer] with arrays of value and standard deviation, an optional correlation matrix and the gradient."
+  },
+  {
+    "function": "pochhammer_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/pochhammer_u.html",
+    "summary": "[pochhammer] for measured inputs: the same value and its standard deviation."
+  },
+  {
+    "function": "polygamma",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/polygamma.html",
+    "summary": "order n derivative of digamma for 2 <= n <= 64 and x > 0, delegating orders 0 and 1"
+  },
+  {
+    "function": "spherical_bessel_j",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/spherical_bessel_j.html",
+    "summary": "Gives the spherical Bessel function j of integer order n."
+  },
+  {
+    "function": "spherical_bessel_y",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/spherical_bessel_y.html",
+    "summary": "Gives the spherical Bessel function y of integer order n; the second solution, which grows at 0."
+  },
+  {
+    "function": "struve_h0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/struve_h0.html",
+    "summary": "The Struve function H0(x) = (2/pi) integral from 0 to pi/2 of sin(x sin t) dt."
+  },
+  {
+    "function": "struve_h1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/struve_h1.html",
+    "summary": "The Struve function H1(x), an even function."
+  },
+  {
+    "function": "struve_l0",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/struve_l0.html",
+    "summary": "The modified Struve function L0(x), an odd function."
+  },
+  {
+    "function": "struve_l1",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/struve_l1.html",
+    "summary": "The modified Struve function L1(x), an even function."
+  },
+  {
+    "function": "student_t_cdf",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/student_t_cdf.html",
+    "summary": "Student t cumulative probability with finite df > 0 and finite t."
+  },
+  {
+    "function": "trigamma",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/trigamma.html",
+    "summary": "Gives the rate of change of digamma at a point."
+  },
+  {
+    "function": "wright_omega",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/wright_omega.html",
+    "summary": "Gives the Wright omega function omega(x) = W0(exp(x)), with no overflow of exp(x)."
+  },
+  {
+    "function": "wright_omega_prime",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/wright_omega_prime.html",
+    "summary": "Gives the slope omega'(x) = omega / (1 + omega) of the Wright omega function."
+  },
+  {
+    "function": "wright_omega_u",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/wright_omega_u.html",
+    "summary": "Gives omega(x) for a measured x with the standard deviation of the result."
+  },
+  {
+    "function": "zeta",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/zeta.html",
+    "summary": "The Riemann zeta function for finite real arguments other than its pole at 1."
+  },
+  {
+    "function": "zetac",
+    "group": "Math",
+    "library": "special",
+    "page": "special/fn/zetac.html",
+    "summary": "zeta(s) - 1, retaining small positive tails at large s."
+  }
+]

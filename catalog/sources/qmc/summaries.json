@@ -1,0 +1,352 @@
+[
+  {
+    "function": "batch_kernel",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/batch_kernel.html",
+    "summary": "Show the batch method in use."
+  },
+  {
+    "function": "cbc_generator",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/cbc_generator.html",
+    "summary": "Component-by-component construction of a rank-1 lattice vector"
+  },
+  {
+    "function": "centered_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/centered_discrepancy_squared.html",
+    "summary": "the square of the centered L2 discrepancy"
+  },
+  {
+    "function": "centered_discrepancy_squared_batch",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/centered_discrepancy_squared_batch.html",
+    "summary": "Compute centered discrepancy squared for each point set."
+  },
+  {
+    "function": "digital_shift_sobol_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/digital_shift_sobol_point.html",
+    "summary": "The Sobol point of index n with a random digital shift of each coordinate."
+  },
+  {
+    "function": "dimension_seed",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/dimension_seed.html",
+    "summary": "the seed of coordinate j of a scrambled point"
+  },
+  {
+    "function": "embedded_lattice_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/embedded_lattice_point.html",
+    "summary": "A point of an extensible base-2 rank-1 lattice sequence, truncated to T."
+  },
+  {
+    "function": "embedded_lattice_point_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/embedded_lattice_point_u64.html",
+    "summary": "Exact integer numerators of an extensible base-2 rank-1 lattice sequence."
+  },
+  {
+    "function": "halton_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/halton_point.html",
+    "summary": "the Halton point of index n in dimension out.len() (bases: the first primes)"
+  },
+  {
+    "function": "halton_points",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/halton_points.html",
+    "summary": "consecutive Halton points written row by row into one slice"
+  },
+  {
+    "function": "hammersley_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/hammersley_point.html",
+    "summary": "point i of the Hammersley set of N points"
+  },
+  {
+    "function": "interlaced_sobol_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/interlaced_sobol_point.html",
+    "summary": "The digit-interlaced Sobol point of index n, truncated to T."
+  },
+  {
+    "function": "interlaced_sobol_point_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/interlaced_sobol_point_u64.html",
+    "summary": "The digit-interlaced Sobol point of index n as 64-bit fixed-point values."
+  },
+  {
+    "function": "korobov_generator",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/korobov_generator.html",
+    "summary": "the Korobov generating vector (1, a, a^2, ...) modulo N"
+  },
+  {
+    "function": "l2_star_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/l2_star_discrepancy_squared.html",
+    "summary": "the square of the L2-star discrepancy (Warnock formula)"
+  },
+  {
+    "function": "l2_star_discrepancy_squared_batch",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/l2_star_discrepancy_squared_batch.html",
+    "summary": "Compute l2 star discrepancy squared for each point set."
+  },
+  {
+    "function": "lattice_criterion",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/lattice_criterion.html",
+    "summary": "Weighted squared L2 criterion for a caller supplied rank-1 lattice vector"
+  },
+  {
+    "function": "lattice_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/lattice_point.html",
+    "summary": "the point n of a rank-1 lattice rule with N points and a generating vector"
+  },
+  {
+    "function": "leaped_halton_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/leaped_halton_point.html",
+    "summary": "the Halton point of index n leap"
+  },
+  {
+    "function": "lms_sobol_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/lms_sobol_point.html",
+    "summary": "The Sobol point of index n with linear matrix scrambling and a digital shift."
+  },
+  {
+    "function": "lms_sobol_point_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/lms_sobol_point_u64.html",
+    "summary": "The Sobol point of index n with linear matrix scrambling and a digital shift, as u64."
+  },
+  {
+    "function": "mix64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/mix64.html",
+    "summary": "the 64-bit mixer of the scrambling functions (the output step of SplitMix64)"
+  },
+  {
+    "function": "mixture_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/mixture_discrepancy_squared.html",
+    "summary": "the square of the mixture discrepancy"
+  },
+  {
+    "function": "mixture_discrepancy_squared_batch",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/mixture_discrepancy_squared_batch.html",
+    "summary": "Compute mixture discrepancy squared for each point set."
+  },
+  {
+    "function": "nth_prime",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/nth_prime.html",
+    "summary": "the prime of index j (the base of Halton coordinate j)"
+  },
+  {
+    "function": "owen_scramble_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/owen_scramble_u64.html",
+    "summary": "nested uniform scrambling of a 64-bit fixed-point value"
+  },
+  {
+    "function": "owen_sobol_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/owen_sobol_point.html",
+    "summary": "the Sobol point of index n with nested uniform scrambling of each coordinate"
+  },
+  {
+    "function": "owen_van_der_corput",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/owen_van_der_corput.html",
+    "summary": "the van der Corput sequence with nested uniform scrambling"
+  },
+  {
+    "function": "permuted_halton_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/permuted_halton_point.html",
+    "summary": "Halton point with Fisher–Yates digit permutations, in dimension out.len()."
+  },
+  {
+    "function": "permuted_radical_inverse",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/permuted_radical_inverse.html",
+    "summary": "Radical inverse with a Fisher–Yates permutation of each digit, truncated to T."
+  },
+  {
+    "function": "radical_inverse",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/radical_inverse.html",
+    "summary": "the radical inverse of n in a base, truncated to the type"
+  },
+  {
+    "function": "radical_inverse_exact",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/radical_inverse_exact.html",
+    "summary": "the radical inverse of n in a base as an exact fraction (num, den), den = base^(number of digits of n)"
+  },
+  {
+    "function": "scrambled_halton_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/scrambled_halton_point.html",
+    "summary": "Fills one Halton point with scrambled digits."
+  },
+  {
+    "function": "scrambled_radical_inverse",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/scrambled_radical_inverse.html",
+    "summary": "Gives a mirrored-digit number whose digits you scrambled with a seed."
+  },
+  {
+    "function": "shifted_lattice_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/shifted_lattice_point.html",
+    "summary": "the point n of a rank-1 lattice rule with a shift modulo 1"
+  },
+  {
+    "function": "sobol_point",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/sobol_point.html",
+    "summary": "the Sobol point of index n, truncated to the type"
+  },
+  {
+    "function": "sobol_point_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/sobol_point_u64.html",
+    "summary": "the Sobol point of index n as 64-bit fixed-point values (direction numbers of this crate)"
+  },
+  {
+    "function": "sobol_point_u64_with",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/sobol_point_u64_with.html",
+    "summary": "Fills one Sobol point as fixed-point whole numbers, with a table that you made before."
+  },
+  {
+    "function": "sobol_point_with",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/sobol_point_with.html",
+    "summary": "Fills one Sobol point as floats, with a table that you made before."
+  },
+  {
+    "function": "sobol_points_with",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/sobol_points_with.html",
+    "summary": "Fills a block of Sobol points in a row, with a table that you made before."
+  },
+  {
+    "function": "star_discrepancy_1d",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/star_discrepancy_1d.html",
+    "summary": "The star discrepancy of a nonempty one-dimensional point set in [0, 1]."
+  },
+  {
+    "function": "star_discrepancy_2d",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/star_discrepancy_2d.html",
+    "summary": "The star discrepancy of interleaved two-dimensional points (x, y)."
+  },
+  {
+    "function": "symmetric_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/symmetric_discrepancy_squared.html",
+    "summary": "The square of the symmetric L2 discrepancy of row-major points in [0, 1]."
+  },
+  {
+    "function": "unanchored_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/unanchored_discrepancy_squared.html",
+    "summary": "The square of the unanchored L2 discrepancy of row-major points in [0, 1]."
+  },
+  {
+    "function": "unit_from_u64",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/unit_from_u64.html",
+    "summary": "Turns a fixed-point whole number into a float below 1."
+  },
+  {
+    "function": "van_der_corput",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/van_der_corput.html",
+    "summary": "Gives the point of index n of the simplest quasi-random sequence, in one dimension."
+  },
+  {
+    "function": "weighted_centered_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/weighted_centered_discrepancy_squared.html",
+    "summary": "Square of the product-weighted centered L2 discrepancy of row-major points."
+  },
+  {
+    "function": "weighted_l2_star_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/weighted_l2_star_discrepancy_squared.html",
+    "summary": "Square of the product-weighted L2-star discrepancy of row-major points."
+  },
+  {
+    "function": "wrap_around_discrepancy_squared",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/wrap_around_discrepancy_squared.html",
+    "summary": "the square of the wrap-around L2 discrepancy"
+  },
+  {
+    "function": "wrap_around_discrepancy_squared_batch",
+    "group": "Math",
+    "library": "qmc",
+    "page": "qmc/fn/wrap_around_discrepancy_squared_batch.html",
+    "summary": "Compute wrap around discrepancy squared for each point set."
+  }
+]

@@ -1,0 +1,401 @@
+[
+  {
+    "function": "carlson_rc",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/carlson_rc.html",
+    "summary": "Gives the Carlson degenerate RC integral."
+  },
+  {
+    "function": "carlson_rd",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/carlson_rd.html",
+    "summary": "Gives the Carlson second-kind RD integral."
+  },
+  {
+    "function": "carlson_rf",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/carlson_rf.html",
+    "summary": "Gives the Carlson first-kind RF integral."
+  },
+  {
+    "function": "carlson_rg",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/carlson_rg.html",
+    "summary": "Gives the Carlson second-kind RG integral."
+  },
+  {
+    "function": "carlson_rj",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/carlson_rj.html",
+    "summary": "Gives the Carlson third-kind RJ integral."
+  },
+  {
+    "function": "dedekind_eta",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/dedekind_eta.html",
+    "summary": "the Dedekind eta function of tau in the upper half plane"
+  },
+  {
+    "function": "eisenstein_e2",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/eisenstein_e2.html",
+    "summary": "Quasi-modular Eisenstein series E2 in the upper half plane"
+  },
+  {
+    "function": "eisenstein_e4",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/eisenstein_e4.html",
+    "summary": "Tells you the Eisenstein series E4 at tau."
+  },
+  {
+    "function": "eisenstein_e6",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/eisenstein_e6.html",
+    "summary": "Tells you the Eisenstein series E6 at tau."
+  },
+  {
+    "function": "ellipe",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellipe.html",
+    "summary": "the complete elliptic integral of the second kind E(m), parameter m = k^2"
+  },
+  {
+    "function": "ellipe_incomplete",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellipe_incomplete.html",
+    "summary": "Gives the second-kind elliptic integral up to the angle phi."
+  },
+  {
+    "function": "ellipf",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellipf.html",
+    "summary": "Gives the first-kind elliptic integral up to the angle phi."
+  },
+  {
+    "function": "ellipk",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellipk.html",
+    "summary": "the complete elliptic integral of the first kind K(m), parameter m = k^2"
+  },
+  {
+    "function": "ellippi",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellippi.html",
+    "summary": "Gives the third-kind elliptic integral over a complete quarter period."
+  },
+  {
+    "function": "ellippi_incomplete",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/ellippi_incomplete.html",
+    "summary": "Gives the third-kind elliptic integral up to the angle phi."
+  },
+  {
+    "function": "jacobi_am",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_am.html",
+    "summary": "the Jacobi amplitude am(u | m), continuous in u (am(u + 2K) = am(u) + pi)"
+  },
+  {
+    "function": "jacobi_arccn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_arccn.html",
+    "summary": "Finds the real argument whose Jacobi cn value is x."
+  },
+  {
+    "function": "jacobi_arcdn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_arcdn.html",
+    "summary": "Finds the real argument whose Jacobi dn value is x."
+  },
+  {
+    "function": "jacobi_arcsn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_arcsn.html",
+    "summary": "Finds the real argument whose Jacobi sn value is x."
+  },
+  {
+    "function": "jacobi_cn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_cn.html",
+    "summary": "Tells you the cosine-like Jacobi value."
+  },
+  {
+    "function": "jacobi_cn_any_m",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_cn_any_m.html",
+    "summary": "Gives the Jacobi cn value for any finite parameter m."
+  },
+  {
+    "function": "jacobi_cn_complex",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_cn_complex.html",
+    "summary": "Tells you the cosine-like Jacobi value for a complex input."
+  },
+  {
+    "function": "jacobi_dn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_dn.html",
+    "summary": "Tells you the third Jacobi value, dn."
+  },
+  {
+    "function": "jacobi_dn_any_m",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_dn_any_m.html",
+    "summary": "Gives the Jacobi dn value for any finite parameter m."
+  },
+  {
+    "function": "jacobi_dn_complex",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_dn_complex.html",
+    "summary": "Tells you the third Jacobi value for a complex input."
+  },
+  {
+    "function": "jacobi_epsilon",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_epsilon.html",
+    "summary": "Gives the second-kind integral at the Jacobi amplitude."
+  },
+  {
+    "function": "jacobi_sn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn.html",
+    "summary": "Tells you the sine-like Jacobi value."
+  },
+  {
+    "function": "jacobi_sn_any_m",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn_any_m.html",
+    "summary": "Gives the Jacobi sn value for any finite parameter m."
+  },
+  {
+    "function": "jacobi_sn_cn_dn",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn_cn_dn.html",
+    "summary": "Gives the three Jacobi values for one input, in one call."
+  },
+  {
+    "function": "jacobi_sn_cn_dn_any_m",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn_cn_dn_any_m.html",
+    "summary": "Gives the three Jacobi values sn, cn and dn for any finite parameter m."
+  },
+  {
+    "function": "jacobi_sn_cn_dn_complex",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn_cn_dn_complex.html",
+    "summary": "Gives the three Jacobi values for a complex input, in one call."
+  },
+  {
+    "function": "jacobi_sn_complex",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_sn_complex.html",
+    "summary": "Tells you the sine-like Jacobi value for a complex input."
+  },
+  {
+    "function": "jacobi_zeta",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/jacobi_zeta.html",
+    "summary": "Gives the part of Jacobi epsilon left after its linear term is removed."
+  },
+  {
+    "function": "klein_j",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/klein_j.html",
+    "summary": "Tells you the Klein j-invariant at tau."
+  },
+  {
+    "function": "modular_discriminant",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/modular_discriminant.html",
+    "summary": "Tells you the modular discriminant at tau."
+  },
+  {
+    "function": "nome",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/nome.html",
+    "summary": "the nome q(m) = exp(-pi K(1 - m) / K(m)) of the parameter m"
+  },
+  {
+    "function": "parameter_from_nome",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/parameter_from_nome.html",
+    "summary": "the parameter m of the nome q (the inverse of nome)"
+  },
+  {
+    "function": "reduce_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/reduce_tau.html",
+    "summary": "the reduction of tau (Im tau > 0) to the fundamental domain of SL(2, Z), with the matrix and the eta root"
+  },
+  {
+    "function": "theta1",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta1.html",
+    "summary": "Tells you the value of the theta function number 1 at the point z."
+  },
+  {
+    "function": "theta1_prime",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta1_prime.html",
+    "summary": "Gives the rate of change of theta 1 with z."
+  },
+  {
+    "function": "theta1_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta1_tau.html",
+    "summary": "Computes theta1 from a complex period ratio, which specifies two directions of repetition."
+  },
+  {
+    "function": "theta2",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta2.html",
+    "summary": "Tells you the value of the theta function number 2 at the point z."
+  },
+  {
+    "function": "theta2_prime",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta2_prime.html",
+    "summary": "Gives the rate of change of theta 2 with z."
+  },
+  {
+    "function": "theta2_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta2_tau.html",
+    "summary": "Computes theta2 from a complex period ratio, which specifies two directions of repetition."
+  },
+  {
+    "function": "theta3",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta3.html",
+    "summary": "Tells you the value of the theta function number 3 at the point z."
+  },
+  {
+    "function": "theta3_prime",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta3_prime.html",
+    "summary": "Gives the rate of change of theta 3 with z."
+  },
+  {
+    "function": "theta3_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta3_tau.html",
+    "summary": "Computes theta3 from a complex period ratio, which specifies two directions of repetition."
+  },
+  {
+    "function": "theta4",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta4.html",
+    "summary": "Tells you the value of the theta function number 4 at the point z."
+  },
+  {
+    "function": "theta4_prime",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta4_prime.html",
+    "summary": "Gives the rate of change of theta 4 with z."
+  },
+  {
+    "function": "theta4_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta4_tau.html",
+    "summary": "Computes theta4 from a complex period ratio, which specifies two directions of repetition."
+  },
+  {
+    "function": "theta_tau",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/theta_tau.html",
+    "summary": "Gives all four theta values from the point tau."
+  },
+  {
+    "function": "weierstrass_g2",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_g2.html",
+    "summary": "Gives the lattice value g2 for periods 1 and tau."
+  },
+  {
+    "function": "weierstrass_g3",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_g3.html",
+    "summary": "Gives the lattice value g3 for periods 1 and tau."
+  },
+  {
+    "function": "weierstrass_p",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_p.html",
+    "summary": "Gives the Weierstrass p value at z for periods 1 and tau."
+  },
+  {
+    "function": "weierstrass_p_prime",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_p_prime.html",
+    "summary": "Gives the rate of change of Weierstrass p with z."
+  },
+  {
+    "function": "weierstrass_sigma",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_sigma.html",
+    "summary": "Gives the Weierstrass sigma value at z for periods 1 and tau."
+  },
+  {
+    "function": "weierstrass_zeta",
+    "group": "Math",
+    "library": "elliptic-modular",
+    "page": "elliptic/fn/weierstrass_zeta.html",
+    "summary": "Gives the Weierstrass zeta value at z for periods 1 and tau."
+  }
+]

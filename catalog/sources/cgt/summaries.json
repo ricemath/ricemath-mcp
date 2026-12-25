@@ -1,0 +1,261 @@
+[
+  {
+    "function": "birthday",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/birthday.html",
+    "summary": "Tells you on which day a surreal number is made."
+  },
+  {
+    "function": "blue_red_string_value",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/blue_red_string_value.html",
+    "summary": "Gives the value of a stalk of blue and red edges."
+  },
+  {
+    "function": "canonical_options",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/canonical_options.html",
+    "summary": "Gives the left and right options that build a surreal number in its simplest form."
+  },
+  {
+    "function": "from_sign_expansion",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/from_sign_expansion.html",
+    "summary": "Turns a path of up and down steps back into a surreal number."
+  },
+  {
+    "function": "green_graph_value",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/green_graph_value.html",
+    "summary": "The nimber of a Green Hackenbush graph by fusion."
+  },
+  {
+    "function": "green_tree_value",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/green_tree_value.html",
+    "summary": "Gives the nimber of a green tree."
+  },
+  {
+    "function": "hex_grundy",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/hex_grundy.html",
+    "summary": "exact single-heap Grundy values of hexadecimal games, including splitting without taking"
+  },
+  {
+    "function": "is_wythoff_p_position",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/is_wythoff_p_position.html",
+    "summary": "Tells you if the player to move loses at Wythoff's game."
+  },
+  {
+    "function": "lasker_nim_grundy",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/lasker_nim_grundy.html",
+    "summary": "Gives the Grundy value of one heap in Lasker's nim."
+  },
+  {
+    "function": "lasker_nim_is_p_position",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/lasker_nim_is_p_position.html",
+    "summary": "Tells you if the player to move loses at Lasker's nim."
+  },
+  {
+    "function": "misere_nim_is_p_position",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/misere_nim_is_p_position.html",
+    "summary": "Tells you if the player to move loses at nim when the last token loses."
+  },
+  {
+    "function": "moore_nim_is_p_position",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/moore_nim_is_p_position.html",
+    "summary": "Tells you if the player to move loses at Moore's nim."
+  },
+  {
+    "function": "nim_discrete_log",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_discrete_log.html",
+    "summary": "Finds the exponent that turns one nimber into another."
+  },
+  {
+    "function": "nim_inverse",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_inverse.html",
+    "summary": "Finds the nimber that gives 1 when you multiply it with a."
+  },
+  {
+    "function": "nim_inverse_128",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_inverse_128.html",
+    "summary": "Finds the inverse of a large nimber."
+  },
+  {
+    "function": "nim_is_primitive",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_is_primitive.html",
+    "summary": "Tells you if a nimber makes all other non-zero nimbers when you take its powers."
+  },
+  {
+    "function": "nim_order",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_order.html",
+    "summary": "Tells you how many times you must multiply a nimber by itself to get 1."
+  },
+  {
+    "function": "nim_power",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_power.html",
+    "summary": "Multiplies a nimber by itself e times under the nimber rules."
+  },
+  {
+    "function": "nim_power_128",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_power_128.html",
+    "summary": "Raises a large nimber to a power."
+  },
+  {
+    "function": "nim_product",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_product.html",
+    "summary": "Multiplies two nimbers by the nimber rules."
+  },
+  {
+    "function": "nim_product_128",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_product_128.html",
+    "summary": "Multiplies two large nimbers by the nimber rules."
+  },
+  {
+    "function": "nim_sqrt",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_sqrt.html",
+    "summary": "Finds the square root of a nimber."
+  },
+  {
+    "function": "nim_square",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_square.html",
+    "summary": "Gives the nim product of a nimber with itself."
+  },
+  {
+    "function": "nim_square_128",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_square_128.html",
+    "summary": "Gives the nim square of a large nimber."
+  },
+  {
+    "function": "nim_trace",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_trace.html",
+    "summary": "Reduces a nimber to a single bit, 0 or 1."
+  },
+  {
+    "function": "nim_winning_move",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/nim_winning_move.html",
+    "summary": "Tells you which heap to reduce, and to what size, so that you win at nim."
+  },
+  {
+    "function": "octal_grundy",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/octal_grundy.html",
+    "summary": "Gives the Grundy value of each heap size in an octal game."
+  },
+  {
+    "function": "octal_period",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/octal_period.html",
+    "summary": "Fills in the Grundy values and tells you when they start to repeat, if the list is long enough to prove it."
+  },
+  {
+    "function": "sign_expansion",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/sign_expansion.html",
+    "summary": "Writes a surreal number as a path of up and down steps from 0."
+  },
+  {
+    "function": "simplest_between",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/simplest_between.html",
+    "summary": "Finds the simplest surreal number between two bounds."
+  },
+  {
+    "function": "staircase_nim_winning_move",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/staircase_nim_winning_move.html",
+    "summary": "Tells you which move wins at staircase nim."
+  },
+  {
+    "function": "subtraction_grundy",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/subtraction_grundy.html",
+    "summary": "Gives the Grundy value of each heap size in a game where a move removes a number of tokens from a fixed list."
+  },
+  {
+    "function": "subtraction_period",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/subtraction_period.html",
+    "summary": "Tells you when the Grundy values of a subtraction game start to repeat and how long the repeating part is."
+  },
+  {
+    "function": "thermograph",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/thermograph.html",
+    "summary": "Builds the thermograph of a game from the thermographs of its left and right options."
+  },
+  {
+    "function": "thermograph_of_number",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/thermograph_of_number.html",
+    "summary": "Builds the thermograph of a surreal number."
+  },
+  {
+    "function": "wythoff_pair",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/wythoff_pair.html",
+    "summary": "Gives the k-th losing position of Wythoff's game."
+  },
+  {
+    "function": "wythoff_winning_move",
+    "group": "Math",
+    "library": "cgt",
+    "page": "cgt/fn/wythoff_winning_move.html",
+    "summary": "Tells you what heap sizes to leave so that you win at Wythoff's game."
+  }
+]

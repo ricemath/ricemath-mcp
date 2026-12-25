@@ -1,0 +1,499 @@
+[
+  {
+    "function": "age",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/age.html",
+    "summary": "the age of the universe at z, in Gyr"
+  },
+  {
+    "function": "amplitude_from_sigma8",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/amplitude_from_sigma8.html",
+    "summary": "Tells you which amplitude gives a chosen sigma8."
+  },
+  {
+    "function": "angular_diameter_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/angular_diameter_distance.html",
+    "summary": "Tells you the distance that links the size of an object to the angle it covers in the sky."
+  },
+  {
+    "function": "angular_diameter_distance_between",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/angular_diameter_distance_between.html",
+    "summary": "Tells you the distance that links size and angle for an object at z2 seen from an observer at z1."
+  },
+  {
+    "function": "angular_diameter_distance_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/angular_diameter_distance_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "angular_diameter_distance_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/angular_diameter_distance_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "comoving_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_distance.html",
+    "summary": "the comoving distance on the line of sight DC(z), in Mpc"
+  },
+  {
+    "function": "comoving_distance_between",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_distance_between.html",
+    "summary": "Tells you how far apart two objects are along the line of sight, when you know both redshifts."
+  },
+  {
+    "function": "comoving_distance_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_distance_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "comoving_distance_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_distance_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "comoving_kpc_per_arcmin",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_kpc_per_arcmin.html",
+    "summary": "Tells you how many kiloparsecs one arcminute covers in the sky at a redshift, measured as today."
+  },
+  {
+    "function": "comoving_volume",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_volume.html",
+    "summary": "Tells you how much space lies inside a shell around us, up to a redshift, over the whole sky."
+  },
+  {
+    "function": "comoving_volume_between",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/comoving_volume_between.html",
+    "summary": "whole-sky comoving shell volume in Mpc^3 without subtracting enclosed volumes"
+  },
+  {
+    "function": "critical_density",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/critical_density.html",
+    "summary": "the critical density at z, in kg/m^3"
+  },
+  {
+    "function": "critical_density_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/critical_density_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "critical_density_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/critical_density_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "dark_energy_density_scale",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_density_scale.html",
+    "summary": "Tells you how much the dark energy density changed since today, at a redshift."
+  },
+  {
+    "function": "dark_energy_density_scale_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_density_scale_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "dark_energy_density_scale_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_density_scale_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "dark_energy_w",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_w.html",
+    "summary": "Tells you the pressure ratio of dark energy at a redshift."
+  },
+  {
+    "function": "dark_energy_w_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_w_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "dark_energy_w_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/dark_energy_w_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "differential_comoving_volume",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/differential_comoving_volume.html",
+    "summary": "Tells you how much space lies in a thin slice of redshift, in one patch of sky."
+  },
+  {
+    "function": "distance_modulus",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/distance_modulus.html",
+    "summary": "the distance modulus m - M of the luminosity distance, in magnitudes"
+  },
+  {
+    "function": "drag_redshift_eh98",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/drag_redshift_eh98.html",
+    "summary": "Estimates when matter stops being dragged along by light."
+  },
+  {
+    "function": "e_function",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/e_function.html",
+    "summary": "Tells you how fast the universe expands at a redshift, compared with now."
+  },
+  {
+    "function": "e_function_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/e_function_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "e_function_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/e_function_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "growth_factor",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_factor.html",
+    "summary": "Tells you how much matter has clumped since redshift z, compared with today."
+  },
+  {
+    "function": "growth_factor_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_factor_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "growth_factor_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_factor_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "growth_rate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_rate.html",
+    "summary": "Tells you how fast matter clumps at redshift z, as the logarithmic rate d ln D / d ln a."
+  },
+  {
+    "function": "growth_rate_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_rate_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "growth_rate_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/growth_rate_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "hubble_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/hubble_distance.html",
+    "summary": "Tells you the basic length scale of the model: the speed of light divided by the Hubble constant."
+  },
+  {
+    "function": "hubble_parameter",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/hubble_parameter.html",
+    "summary": "Tells you how fast space expands at a redshift, in km/s for each Mpc of distance."
+  },
+  {
+    "function": "hubble_time",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/hubble_time.html",
+    "summary": "Tells you the basic time scale of the model: one divided by the Hubble constant."
+  },
+  {
+    "function": "inv_e_function",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/inv_e_function.html",
+    "summary": "Tells you the inverse of the expansion ratio at a redshift."
+  },
+  {
+    "function": "lookback_time",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/lookback_time.html",
+    "summary": "Tells you how long ago the light of an object left it, when you know its redshift."
+  },
+  {
+    "function": "luminosity_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/luminosity_distance.html",
+    "summary": "Tells you the distance that links how bright an object looks to how bright it really is."
+  },
+  {
+    "function": "luminosity_distance_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/luminosity_distance_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "luminosity_distance_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/luminosity_distance_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_curvature",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_curvature.html",
+    "summary": "Tells you what share of the total density comes from the bend of space at a redshift."
+  },
+  {
+    "function": "omega_curvature_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_curvature_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_curvature_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_curvature_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_dark_energy",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_dark_energy.html",
+    "summary": "Tells you what share of the total density is dark energy at a redshift."
+  },
+  {
+    "function": "omega_dark_energy_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_dark_energy_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_dark_energy_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_dark_energy_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_matter",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_matter.html",
+    "summary": "Tells you what share of the total density is matter at a redshift."
+  },
+  {
+    "function": "omega_matter_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_matter_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_matter_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_matter_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_neutrino",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_neutrino.html",
+    "summary": "Tells you what share of the total density is neutrinos at a redshift."
+  },
+  {
+    "function": "omega_neutrino_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_neutrino_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_neutrino_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_neutrino_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_photon",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_photon.html",
+    "summary": "Tells you what share of the total density is light from the cosmic microwave background at a redshift."
+  },
+  {
+    "function": "omega_photon_propagate",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_photon_propagate.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "omega_photon_u",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/omega_photon_u.html",
+    "summary": "Tells you the value with its uncertainty."
+  },
+  {
+    "function": "particle_horizon",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/particle_horizon.html",
+    "summary": "the comoving particle horizon at redshift z, in Mpc: c times the conformal age"
+  },
+  {
+    "function": "power_spectrum_eh98",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/power_spectrum_eh98.html",
+    "summary": "Tells you how strongly matter clumps at a given size scale and redshift."
+  },
+  {
+    "function": "proper_kpc_per_arcmin",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/proper_kpc_per_arcmin.html",
+    "summary": "Tells you how many kiloparsecs one arcminute covers in the sky at a redshift, as the object was when its light left."
+  },
+  {
+    "function": "recombination_redshift_hs96",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/recombination_redshift_hs96.html",
+    "summary": "Estimates when the oldest freely travelling light was last scattered."
+  },
+  {
+    "function": "redshift_at_age",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/redshift_at_age.html",
+    "summary": "Tells you the redshift at which the universe had a given age."
+  },
+  {
+    "function": "redshift_at_comoving_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/redshift_at_comoving_distance.html",
+    "summary": "Tells you the redshift of an object, when you know its comoving distance."
+  },
+  {
+    "function": "redshift_at_distance_modulus",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/redshift_at_distance_modulus.html",
+    "summary": "Tells you the redshift of an object, when you know its distance modulus."
+  },
+  {
+    "function": "redshift_at_lookback_time",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/redshift_at_lookback_time.html",
+    "summary": "Tells you the redshift of an object, when you know how long ago its light left."
+  },
+  {
+    "function": "redshift_at_luminosity_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/redshift_at_luminosity_distance.html",
+    "summary": "Tells you the redshift of an object, when you know its luminosity distance."
+  },
+  {
+    "function": "sigma8_from_amplitude",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/sigma8_from_amplitude.html",
+    "summary": "Tells you how lumpy matter is inside spheres of 8 Mpc/h, for a given amplitude."
+  },
+  {
+    "function": "sound_horizon",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/sound_horizon.html",
+    "summary": "the comoving photon-baryon sound horizon at a caller's redshift, in Mpc"
+  },
+  {
+    "function": "transfer_eh98",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/transfer_eh98.html",
+    "summary": "Tells you how early pressure and gravity changed the strength of matter clumping across scales, including baryon oscillations."
+  },
+  {
+    "function": "transfer_eh98_nowiggle",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/transfer_eh98_nowiggle.html",
+    "summary": "Tells you the smooth change in matter clumping across scales, with the baryon oscillations removed."
+  },
+  {
+    "function": "transverse_comoving_distance",
+    "group": "Science",
+    "library": "cosmo",
+    "page": "cosmo/fn/transverse_comoving_distance.html",
+    "summary": "Tells you the distance to use to convert an angle on the sky into a length across the line of sight, today."
+  }
+]

@@ -1,0 +1,457 @@
+[
+  {
+    "function": "annihilator",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/annihilator.html",
+    "summary": "A basis of all w with v w = 0 (the right annihilator), exact."
+  },
+  {
+    "function": "annihilator_float",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/annihilator_float.html",
+    "summary": "An orthonormal basis of all w with v w = 0, for floats."
+  },
+  {
+    "function": "associator",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/associator.html",
+    "summary": "Tells you how much the grouping of three elements changes their product."
+  },
+  {
+    "function": "basis_product",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/basis_product.html",
+    "summary": "Tells you what you get when you multiply two basic building blocks of an algebra."
+  },
+  {
+    "function": "commutator",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/commutator.html",
+    "summary": "Tells you how much the order of two elements changes their product."
+  },
+  {
+    "function": "conj",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/conj.html",
+    "summary": "Flips the sign of every part of an element except its real part."
+  },
+  {
+    "function": "cos",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/cos.html",
+    "summary": "Computes element cos using the quadratic relation and scaled norm."
+  },
+  {
+    "function": "cosh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/cosh.html",
+    "summary": "Computes element cosh using the quadratic relation and scaled norm."
+  },
+  {
+    "function": "cross7",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/cross7.html",
+    "summary": "Gives a vector at a right angle to two vectors in seven dimensions."
+  },
+  {
+    "function": "div_left",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/div_left.html",
+    "summary": "Divides a by b when b stands on the left."
+  },
+  {
+    "function": "div_left_exact",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/div_left_exact.html",
+    "summary": "The exact left quotient inverse(b) a."
+  },
+  {
+    "function": "div_right",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/div_right.html",
+    "summary": "Divides a by b when b stands on the right."
+  },
+  {
+    "function": "div_right_exact",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/div_right_exact.html",
+    "summary": "The exact right quotient a inverse(b)."
+  },
+  {
+    "function": "dual_acos",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_acos.html",
+    "summary": "Inverse cosine in radians, with derivative -b/sqrt(1-aa)."
+  },
+  {
+    "function": "dual_acosh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_acosh.html",
+    "summary": "Inverse hyperbolic cosine, with derivative b/sqrt(aa-1)."
+  },
+  {
+    "function": "dual_asin",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_asin.html",
+    "summary": "Inverse sine in radians, with derivative b/sqrt(1-aa)."
+  },
+  {
+    "function": "dual_asinh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_asinh.html",
+    "summary": "Inverse hyperbolic sine, with derivative b/hypot(1,a)."
+  },
+  {
+    "function": "dual_atan",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_atan.html",
+    "summary": "Gives the angle whose tangent is the number, and its slope."
+  },
+  {
+    "function": "dual_atanh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_atanh.html",
+    "summary": "Inverse hyperbolic tangent, with derivative b/(1-aa)."
+  },
+  {
+    "function": "dual_cos",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_cos.html",
+    "summary": "Gives the cosine of a number and its slope."
+  },
+  {
+    "function": "dual_cosh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_cosh.html",
+    "summary": "Gives the hyperbolic cosine of a number and its slope."
+  },
+  {
+    "function": "dual_exp_m1",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_exp_m1.html",
+    "summary": "Exponential minus one, accurate near zero, with derivative bexp(a)."
+  },
+  {
+    "function": "dual_ln_1p",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_ln_1p.html",
+    "summary": "Logarithm of one plus the input, with derivative b/(1+a)."
+  },
+  {
+    "function": "dual_powf",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_powf.html",
+    "summary": "Raises a positive number to a real power and gives its slope."
+  },
+  {
+    "function": "dual_sin",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_sin.html",
+    "summary": "Gives the sine of a number and its slope."
+  },
+  {
+    "function": "dual_sinh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_sinh.html",
+    "summary": "Gives the hyperbolic sine of a number and its slope."
+  },
+  {
+    "function": "dual_sqrt",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_sqrt.html",
+    "summary": "Gives the square root of a number and its slope."
+  },
+  {
+    "function": "dual_tan",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_tan.html",
+    "summary": "Gives the tangent of a number and its slope."
+  },
+  {
+    "function": "dual_tanh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/dual_tanh.html",
+    "summary": "Gives the hyperbolic tangent of a number and its slope."
+  },
+  {
+    "function": "exp",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/exp.html",
+    "summary": "Gives e raised to an element."
+  },
+  {
+    "function": "from_null_basis",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/from_null_basis.html",
+    "summary": "Turns the two light-like parts back into the usual two parts."
+  },
+  {
+    "function": "inverse",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/inverse.html",
+    "summary": "Tells you the element that undoes a, the same as 1 divided by a."
+  },
+  {
+    "function": "inverse_exact",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/inverse_exact.html",
+    "summary": "The exact two-sided inverse conj(a) / norm(a)."
+  },
+  {
+    "function": "is_alternative",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_alternative.html",
+    "summary": "Tells you if regrouping a product that repeats one element is safe in this algebra."
+  },
+  {
+    "function": "is_associative",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_associative.html",
+    "summary": "Tells you if the grouping of a product never matters in this algebra."
+  },
+  {
+    "function": "is_commutative",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_commutative.html",
+    "summary": "Tells you if the order of a product never matters in this algebra."
+  },
+  {
+    "function": "is_composition",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_composition.html",
+    "summary": "Tells you if the size of a product always equals the product of the sizes in this algebra."
+  },
+  {
+    "function": "is_flexible",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_flexible.html",
+    "summary": "Tells you if (ab)a equals a(ba) in this algebra."
+  },
+  {
+    "function": "is_zero_divisor",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_zero_divisor.html",
+    "summary": "Tests exactly whether a sedenion is a nonzero zero divisor."
+  },
+  {
+    "function": "is_zero_divisor_float",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_zero_divisor_float.html",
+    "summary": "Three-way zero-divisor test for floats, from the interval of D2."
+  },
+  {
+    "function": "is_zero_divisor_pair",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/is_zero_divisor_pair.html",
+    "summary": "Tests whether two nonzero elements have ordered product zero."
+  },
+  {
+    "function": "left_determinant",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/left_determinant.html",
+    "summary": "The determinant of the left multiplication matrix, N^4 D2^2."
+  },
+  {
+    "function": "left_mul_matrix",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/left_mul_matrix.html",
+    "summary": "Gives the matrix that multiplies by a on the left."
+  },
+  {
+    "function": "ln",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/ln.html",
+    "summary": "Gives the natural logarithm of an element, the opposite of exp."
+  },
+  {
+    "function": "moufang_left",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/moufang_left.html",
+    "summary": "The left Moufang defect z (x (z y)) - ((z x) z) y."
+  },
+  {
+    "function": "moufang_middle",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/moufang_middle.html",
+    "summary": "The middle Moufang defect (z x) (y z) - (z (x y)) z."
+  },
+  {
+    "function": "moufang_right",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/moufang_right.html",
+    "summary": "The right Moufang defect x (z (y z)) - ((x z) y) z."
+  },
+  {
+    "function": "mul",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/mul.html",
+    "summary": "Multiplies two elements of the same algebra."
+  },
+  {
+    "function": "norm",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/norm.html",
+    "summary": "Tells you the squared size of an element."
+  },
+  {
+    "function": "powf",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/powf.html",
+    "summary": "Raises an element to a real power, such as 0.5 for a square root."
+  },
+  {
+    "function": "right_mul_matrix",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/right_mul_matrix.html",
+    "summary": "Gives the matrix that multiplies by a on the right."
+  },
+  {
+    "function": "sin",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/sin.html",
+    "summary": "Computes element sin using the quadratic relation and scaled norm."
+  },
+  {
+    "function": "sinh",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/sinh.html",
+    "summary": "Computes element sinh using the quadratic relation and scaled norm."
+  },
+  {
+    "function": "split_cos",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_cos.html",
+    "summary": "Returns the split-complex cosine."
+  },
+  {
+    "function": "split_from_polar",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_from_polar.html",
+    "summary": "Builds a split-complex number from a radius and a rapidity."
+  },
+  {
+    "function": "split_polar",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_polar.html",
+    "summary": "Turns a split-complex number into a radius and a boost size (rapidity)."
+  },
+  {
+    "function": "split_quaternion_from_matrix",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_quaternion_from_matrix.html",
+    "summary": "Reads a 2 by 2 matrix back as a split quaternion."
+  },
+  {
+    "function": "split_quaternion_kind",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_quaternion_kind.html",
+    "summary": "Tells you what kind the vector part of a split quaternion is: 1 for elliptic, 0 for parabolic (also when the vector part is zero) and -1 for hyperbolic."
+  },
+  {
+    "function": "split_quaternion_to_matrix",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_quaternion_to_matrix.html",
+    "summary": "Writes a split quaternion as a 2 by 2 matrix."
+  },
+  {
+    "function": "split_sin",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_sin.html",
+    "summary": "Returns the split-complex sine."
+  },
+  {
+    "function": "split_sqrt",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/split_sqrt.html",
+    "summary": "Returns the principal split-complex square root, including the null lines."
+  },
+  {
+    "function": "to_null_basis",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/to_null_basis.html",
+    "summary": "Rewrites a split-complex number with two independent parts, one for each light-like direction."
+  },
+  {
+    "function": "two_term_zero_divisors",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/two_term_zero_divisors.html",
+    "summary": "Enumerates ordered two-term zero-divisor pairs in basis order."
+  },
+  {
+    "function": "zero_divisor_planes",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/zero_divisor_planes.html",
+    "summary": "The 42 coordinate planes (i, j) that hold the 84 two-term zero divisors ei + ej and ei - ej, in the order of [crate::matrix::twotermzerodivisors]."
+  },
+  {
+    "function": "zero_divisor_quartic",
+    "group": "Math",
+    "library": "algebras",
+    "page": "algebras/fn/zero_divisor_quartic.html",
+    "summary": "The quartic D2 = N^2 - 4 (|a|^2 |b|^2 - (a.b)^2) of a sedenion v."
+  }
+]

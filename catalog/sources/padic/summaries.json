@@ -1,0 +1,324 @@
+[
+  {
+    "function": "add",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/add.html",
+    "summary": "Adds two p-adic numbers."
+  },
+  {
+    "function": "binomial_padic",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/binomial_padic.html",
+    "summary": "Gives \"n choose k\" as a p-adic number."
+  },
+  {
+    "function": "binomial_valuation",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/binomial_valuation.html",
+    "summary": "Tells you how many times your prime divides \"n choose k\", the number of ways to pick k items from n."
+  },
+  {
+    "function": "digits",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/digits.html",
+    "summary": "Writes the digits of a p-adic number into your list, lowest digit first."
+  },
+  {
+    "function": "div",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/div.html",
+    "summary": "Divides one p-adic number by another."
+  },
+  {
+    "function": "exp",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/exp.html",
+    "summary": "Gives the p-adic exponential of a number that is small enough to converge."
+  },
+  {
+    "function": "factorial_padic",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/factorial_padic.html",
+    "summary": "Gives n! as a p-adic number, with both the power of p and the digits."
+  },
+  {
+    "function": "factorial_unit",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/factorial_unit.html",
+    "summary": "Gives n! with all factors of p removed."
+  },
+  {
+    "function": "factorial_valuation",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/factorial_valuation.html",
+    "summary": "Tells you how many times your prime divides n! (1 x 2 x ..."
+  },
+  {
+    "function": "form_discriminant",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/form_discriminant.html",
+    "summary": "Gives the square class of the product of the numbers on the diagonal of a quadratic form."
+  },
+  {
+    "function": "from_digits",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/from_digits.html",
+    "summary": "Builds a p-adic number from its digits, lowest digit first."
+  },
+  {
+    "function": "from_integer",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/from_integer.html",
+    "summary": "Turns a whole number into a p-adic number."
+  },
+  {
+    "function": "from_rational",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/from_rational.html",
+    "summary": "Turns a fraction into a p-adic number."
+  },
+  {
+    "function": "hasse_invariant",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/hasse_invariant.html",
+    "summary": "Gives a sign that, with the discriminant, tells quadratic forms apart."
+  },
+  {
+    "function": "hensel_lift",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/hensel_lift.html",
+    "summary": "Improves one known root modulo p to many digits."
+  },
+  {
+    "function": "hensel_lift_general",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/hensel_lift_general.html",
+    "summary": "General Hensel lifting of one certified root with a possibly nonunit derivative"
+  },
+  {
+    "function": "hilbert_symbol",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/hilbert_symbol.html",
+    "summary": "Gives the Hilbert symbol of two numbers: 1 if a x^2 + b y^2 = 1 can be solved, -1 if not."
+  },
+  {
+    "function": "inverse",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/inverse.html",
+    "summary": "Gives 1 / x."
+  },
+  {
+    "function": "is_isotropic",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/is_isotropic.html",
+    "summary": "Tells you whether a quadratic form can be zero for some input that is not all zeros."
+  },
+  {
+    "function": "is_nth_power",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/is_nth_power.html",
+    "summary": "Tells you whether a number is an n-th power."
+  },
+  {
+    "function": "is_square",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/is_square.html",
+    "summary": "Tells you whether a p-adic number has a square root."
+  },
+  {
+    "function": "log",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/log.html",
+    "summary": "Gives the p-adic logarithm of a number."
+  },
+  {
+    "function": "mahler_coefficients",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/mahler_coefficients.html",
+    "summary": "Turns a list of sample values f(0), f(1), ... into the Mahler coefficients, which describe a function on whole numbers."
+  },
+  {
+    "function": "mahler_values",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/mahler_values.html",
+    "summary": "Does the reverse of mahlercoefficients: it turns the coefficients back into the sample values."
+  },
+  {
+    "function": "morita_gamma",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/morita_gamma.html",
+    "summary": "Morita's p-adic gamma function on Zp"
+  },
+  {
+    "function": "mul",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/mul.html",
+    "summary": "Multiplies two p-adic numbers."
+  },
+  {
+    "function": "neg",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/neg.html",
+    "summary": "Flips the sign of a p-adic number."
+  },
+  {
+    "function": "newton_polygon",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/newton_polygon.html",
+    "summary": "Draws the \"Newton polygon\" of a polynomial: a lower outline that shows how big the roots are."
+  },
+  {
+    "function": "nth_root",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/nth_root.html",
+    "summary": "Finds an n-th root of a number, when one exists."
+  },
+  {
+    "function": "nth_root_count",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/nth_root_count.html",
+    "summary": "Counts how many n-th roots of 1 exist in the p-adic numbers."
+  },
+  {
+    "function": "padic_abs",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/padic_abs.html",
+    "summary": "Tells you how \"big\" a fraction is when you look at it through your prime."
+  },
+  {
+    "function": "pow",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/pow.html",
+    "summary": "Raises a p-adic number to a whole power."
+  },
+  {
+    "function": "principal_root",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/principal_root.html",
+    "summary": "Finds the n-th root of a number that is close to 1."
+  },
+  {
+    "function": "principal_unit",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/principal_unit.html",
+    "summary": "Strips the power of p and the root-of-1 factor from a number, and leaves the part that is close to 1."
+  },
+  {
+    "function": "rational_valuation",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/rational_valuation.html",
+    "summary": "Tells you how many times your prime divides a fraction."
+  },
+  {
+    "function": "root_valuations",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/root_valuations.html",
+    "summary": "Tells you the sizes of the roots of a polynomial without finding them."
+  },
+  {
+    "function": "roots_in_zp",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/roots_in_zp.html",
+    "summary": "Every integral polynomial root, isolated by residue refinement"
+  },
+  {
+    "function": "roots_mod_p",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/roots_mod_p.html",
+    "summary": "Finds every whole number from 0 to p - 1 that makes the polynomial divisible by p."
+  },
+  {
+    "function": "simple_roots",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/simple_roots.html",
+    "summary": "Finds every simple root in the p-adic whole numbers, with many digits."
+  },
+  {
+    "function": "sqrt",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/sqrt.html",
+    "summary": "Finds a square root of a p-adic number, if one exists."
+  },
+  {
+    "function": "square_class",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/square_class.html",
+    "summary": "Sorts a number into its \"square class\": two numbers share a class when one is the other times a square."
+  },
+  {
+    "function": "sub",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/sub.html",
+    "summary": "Subtracts one p-adic number from another."
+  },
+  {
+    "function": "teichmuller",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/teichmuller.html",
+    "summary": "Gives the \"cleanest\" p-adic number that has the same last digit as a."
+  },
+  {
+    "function": "to_rational",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/to_rational.html",
+    "summary": "Finds the small fraction that a p-adic number stands for."
+  },
+  {
+    "function": "unit_power",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/unit_power.html",
+    "summary": "Raises a number that is close to 1 to a p-adic power, not just a whole power."
+  },
+  {
+    "function": "valuation",
+    "group": "Math",
+    "library": "padic",
+    "page": "padic/fn/valuation.html",
+    "summary": "Reads the power of p that stands in front of the digits."
+  }
+]

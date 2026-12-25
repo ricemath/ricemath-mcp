@@ -1,0 +1,135 @@
+[
+  {
+    "function": "arguments",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/arguments.html",
+    "summary": "Lists the arguments of one function of another ricemath library, with the unit that its spec states for each."
+  },
+  {
+    "function": "check_argument",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/check_argument.html",
+    "summary": "Tells you if the unit of your value fits an argument, and how to convert it."
+  },
+  {
+    "function": "conversion",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/conversion.html",
+    "summary": "Tells you the exact rule to change one unit to another."
+  },
+  {
+    "function": "convert",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/convert.html",
+    "summary": "Changes a number from one unit to another unit of the same kind."
+  },
+  {
+    "function": "convert_exact",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/convert_exact.html",
+    "summary": "Changes a number from one unit to another with no rounding error."
+  },
+  {
+    "function": "convert_slice",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/convert_slice.html",
+    "summary": "Converts a whole list of numbers in place."
+  },
+  {
+    "function": "convert_text",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/convert_text.html",
+    "summary": "Changes a number from one unit text to another."
+  },
+  {
+    "function": "converter",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/converter.html",
+    "summary": "Prepares one conversion that you use many times."
+  },
+  {
+    "function": "factor_value",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/factor_value.html",
+    "summary": "Gives you the number that you multiply by to change a unit to its SI unit."
+  },
+  {
+    "function": "find_argument",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/find_argument.html",
+    "summary": "Finds one argument of a function of another ricemath library by its name."
+  },
+  {
+    "function": "find_prefix",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/find_prefix.html",
+    "summary": "Finds an SI prefix by its symbol, for example k or m."
+  },
+  {
+    "function": "find_unit",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/find_unit.html",
+    "summary": "Finds the unit for one symbol, for example km or psi."
+  },
+  {
+    "function": "format_base",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/format_base.html",
+    "summary": "Writes a dimension as text in SI base units, for example kgm^-1s^-2 for pressure."
+  },
+  {
+    "function": "parse_unit",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/parse_unit.html",
+    "summary": "Reads a unit written as text, for example kgm/s^2 or lbf/in^2, and gives you the unit."
+  },
+  {
+    "function": "power",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/power.html",
+    "summary": "Tells you the unit that you get when you multiply a unit by itself several times."
+  },
+  {
+    "function": "product",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/product.html",
+    "summary": "Tells you the unit that you get when you multiply two units."
+  },
+  {
+    "function": "quotient",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/quotient.html",
+    "summary": "Tells you the unit that you get when you divide one unit by another."
+  },
+  {
+    "function": "root",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/root.html",
+    "summary": "Tells you the unit whose power is the unit that you give."
+  },
+  {
+    "function": "symbol_of",
+    "group": "Misc",
+    "library": "units-glue",
+    "page": "unitsglue/fn/symbol_of.html",
+    "summary": "Gives you the symbol of a unit from the table."
+  }
+]

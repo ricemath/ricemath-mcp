@@ -1,0 +1,317 @@
+[
+  {
+    "function": "annulus_to_coaxial_annulus",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/annulus_to_coaxial_annulus.html",
+    "summary": "View factor between coaxial parallel annuli, using disk superposition and reciprocity."
+  },
+  {
+    "function": "annulus_to_coaxial_disk",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/annulus_to_coaxial_disk.html",
+    "summary": "View factor from a coaxial parallel annulus to a disk."
+  },
+  {
+    "function": "coaxial_cylinders_inner_to_outer",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/coaxial_cylinders_inner_to_outer.html",
+    "summary": "The view factor from the convex inner side to the concave outer side of equal-length coaxial cylinders."
+  },
+  {
+    "function": "coaxial_cylinders_outer_to_end",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/coaxial_cylinders_outer_to_end.html",
+    "summary": "The view factor from the concave outer side to one end annulus of equal-length coaxial cylinders."
+  },
+  {
+    "function": "coaxial_cylinders_outer_to_inner",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/coaxial_cylinders_outer_to_inner.html",
+    "summary": "The view factor from the concave outer side to the convex inner side of equal-length coaxial cylinders."
+  },
+  {
+    "function": "coaxial_cylinders_outer_to_self",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/coaxial_cylinders_outer_to_self.html",
+    "summary": "The view factor from the concave outer side to itself of equal-length coaxial cylinders."
+  },
+  {
+    "function": "coaxial_disks",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/coaxial_disks.html",
+    "summary": "How much of the radiation that leaves one round plate lands on a second round plate that faces it, with the same centre line?"
+  },
+  {
+    "function": "concentric_cylinders",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/concentric_cylinders.html",
+    "summary": "How much of the radiation that leaves the inside of a long outer pipe lands on a long inner pipe that has the same axis?"
+  },
+  {
+    "function": "concentric_spheres",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/concentric_spheres.html",
+    "summary": "How much of the radiation that leaves the inside of a large ball lands on a smaller ball at its centre?"
+  },
+  {
+    "function": "crossed_strings",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/crossed_strings.html",
+    "summary": "How much of the radiation that leaves one strip lands on another strip, when you can measure the crossed and the uncrossed string lengths between the strip e..."
+  },
+  {
+    "function": "cylinder_end_to_end",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/cylinder_end_to_end.html",
+    "summary": "How much of the radiation that leaves one flat end of a can lands on the other flat end?"
+  },
+  {
+    "function": "cylinder_end_to_side",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/cylinder_end_to_side.html",
+    "summary": "How much of the radiation that leaves one flat end of a can lands on the curved side wall?"
+  },
+  {
+    "function": "cylinder_side_to_end",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/cylinder_side_to_end.html",
+    "summary": "How much of the radiation that leaves the curved side wall lands on one flat end?"
+  },
+  {
+    "function": "cylinder_side_to_self",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/cylinder_side_to_self.html",
+    "summary": "How much of the radiation that leaves the curved side wall lands on the side wall itself?"
+  },
+  {
+    "function": "disk_to_coaxial_annulus",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/disk_to_coaxial_annulus.html",
+    "summary": "How much of the radiation that leaves a round plate lands on a ring that faces it, with the same centre line?"
+  },
+  {
+    "function": "element_to_coaxial_disk",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_coaxial_disk.html",
+    "summary": "How much of the radiation that leaves a small patch lands on a round plate that faces it, with the plate centre straight above the patch?"
+  },
+  {
+    "function": "element_to_parallel_annulus_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_parallel_annulus_offset.html",
+    "summary": "View factor to a parallel annulus with radii rinner < router and offset e."
+  },
+  {
+    "function": "element_to_parallel_disk_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_parallel_disk_offset.html",
+    "summary": "View factor to a parallel disk of radius r, height h, and axis offset e."
+  },
+  {
+    "function": "element_to_parallel_rectangle",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_parallel_rectangle.html",
+    "summary": "How much of the radiation that leaves a small patch lands on a rectangle that is parallel to the patch?"
+  },
+  {
+    "function": "element_to_parallel_rectangle_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_parallel_rectangle_offset.html",
+    "summary": "View factor from the origin, normal +z, to a rectangle in the plane z = c."
+  },
+  {
+    "function": "element_to_perpendicular_rectangle",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_perpendicular_rectangle.html",
+    "summary": "How much of the radiation that leaves a small patch lands on a rectangle that stands at a right angle to the patch?"
+  },
+  {
+    "function": "element_to_perpendicular_rectangle_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_perpendicular_rectangle_offset.html",
+    "summary": "View factor from the origin, normal +z, to a rectangle facing it in x = d > 0."
+  },
+  {
+    "function": "element_to_sphere",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/element_to_sphere.html",
+    "summary": "How much of the radiation that leaves a small patch lands on a ball in front of it?"
+  },
+  {
+    "function": "gray_enclosure_heat_flows",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/gray_enclosure_heat_flows.html",
+    "summary": "Caller-workspace gray diffuse enclosure radiosity solve and net outward heat flows"
+  },
+  {
+    "function": "parallel_cylinders",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_cylinders.html",
+    "summary": "How much of the radiation that leaves one long round pipe lands on an equal pipe next to it?"
+  },
+  {
+    "function": "parallel_cylinders_unequal",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_cylinders_unequal.html",
+    "summary": "two infinitely long parallel cylinders of unequal radii, crossed strings with belts"
+  },
+  {
+    "function": "parallel_rectangles",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_rectangles.html",
+    "summary": "How much of the radiation that leaves one rectangle lands on an equal rectangle that faces it straight on?"
+  },
+  {
+    "function": "parallel_rectangles_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_rectangles_offset.html",
+    "summary": "two parallel rectangles in any position with parallel edges (the corner-function sum)"
+  },
+  {
+    "function": "parallel_strips",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_strips.html",
+    "summary": "How much of the radiation that leaves one long strip lands on an equal strip that faces it straight on?"
+  },
+  {
+    "function": "parallel_strips_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/parallel_strips_offset.html",
+    "summary": "How much of the radiation that leaves one long strip lands on a parallel strip that can be shifted sideways and can have another width?"
+  },
+  {
+    "function": "perpendicular_rectangles",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/perpendicular_rectangles.html",
+    "summary": "How much of the radiation that leaves one rectangle lands on a second rectangle that meets it at a right angle along a shared edge?"
+  },
+  {
+    "function": "perpendicular_rectangles_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/perpendicular_rectangles_offset.html",
+    "summary": "perpendicular rectangles with parallel edges"
+  },
+  {
+    "function": "plane_to_tube_row",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/plane_to_tube_row.html",
+    "summary": "How much of the radiation that leaves a large flat wall lands on a row of equal tubes in front of it?"
+  },
+  {
+    "function": "reciprocity",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/reciprocity.html",
+    "summary": "You know how much surface 1 sends to surface 2, and you need the reverse: how much surface 2 sends to surface 1."
+  },
+  {
+    "function": "reradiating_exchange",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/reradiating_exchange.html",
+    "summary": "Exchange between two gray diffuse surfaces with a third, adiabatic surface."
+  },
+  {
+    "function": "shielded_plates_exchange",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/shielded_plates_exchange.html",
+    "summary": "Exchange factor for infinite parallel gray plates with shields identical shields."
+  },
+  {
+    "function": "sphere_to_coaxial_annulus",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/sphere_to_coaxial_annulus.html",
+    "summary": "Sphere to a coaxial annulus, without subtracting nearly equal disk factors."
+  },
+  {
+    "function": "sphere_to_coaxial_disk",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/sphere_to_coaxial_disk.html",
+    "summary": "How much of the radiation that leaves a ball lands on a round plate that faces it, with the plate centre on the line through the ball centre?"
+  },
+  {
+    "function": "sphere_to_parallel_rectangle_offset",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/sphere_to_parallel_rectangle_offset.html",
+    "summary": "Sphere at the origin to a rectangle in the plane z = h."
+  },
+  {
+    "function": "sphere_to_rectangle_corner",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/sphere_to_rectangle_corner.html",
+    "summary": "How much of the radiation that leaves a ball lands on a rectangle, when the ball is straight above one corner of the rectangle?"
+  },
+  {
+    "function": "sphere_to_triangle",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/sphere_to_triangle.html",
+    "summary": "Sphere at the origin to a triangle, using its unsigned solid angle and nested hypot norms."
+  },
+  {
+    "function": "strip_to_cylinder",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/strip_to_cylinder.html",
+    "summary": "How much of the radiation that leaves a strip of a flat wall lands on a long pipe that runs parallel to the wall?"
+  },
+  {
+    "function": "strips_common_edge",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/strips_common_edge.html",
+    "summary": "How much of the radiation that leaves one long strip lands on a second long strip that shares one edge with it and meets it at an angle?"
+  },
+  {
+    "function": "summation_remainder",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/summation_remainder.html",
+    "summary": "You know the view factors from one surface to some other surfaces of a closed space, and you need the last one."
+  },
+  {
+    "function": "two_surface_exchange",
+    "group": "Engineering",
+    "library": "viewfactor",
+    "page": "viewfactor/fn/two_surface_exchange.html",
+    "summary": "Gray diffuse two-surface enclosure exchange factor, normalized to area a1."
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "function": "absolute_air_mass",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/absolute_air_mass.html",
+    "summary": "Adjusts the sunlight path through air for local pressure."
+  },
+  {
+    "function": "analytic_sun_position",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/analytic_sun_position.html",
+    "summary": "Finds a simple Sun direction from its seasonal position and time of day."
+  },
+  {
+    "function": "ashrae_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/ashrae_iam.html",
+    "summary": "Estimates how much light enters a panel when sunlight strikes at an angle."
+  },
+  {
+    "function": "beam_component",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/beam_component.html",
+    "summary": "Finds direct sunlight power on a panel with a given slope and direction."
+  },
+  {
+    "function": "boland",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/boland.html",
+    "summary": "Splits measured sunlight on level ground into direct and scattered parts."
+  },
+  {
+    "function": "boland_diffuse_fraction",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/boland_diffuse_fraction.html",
+    "summary": "Estimates the share of sunlight that comes from the sky rather than straight from the Sun."
+  },
+  {
+    "function": "clearness_index",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/clearness_index.html",
+    "summary": "Compares sunlight on level ground with sunlight before it enters the air."
+  },
+  {
+    "function": "clearsky_index",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/clearsky_index.html",
+    "summary": "Compares measured sunlight with a clear-sky estimate."
+  },
+  {
+    "function": "closure_dhi",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/closure_dhi.html",
+    "summary": "Finds scattered sunlight when total and direct sunlight are known."
+  },
+  {
+    "function": "closure_dni",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/closure_dni.html",
+    "summary": "Finds direct sunlight when total and scattered sunlight are known."
+  },
+  {
+    "function": "closure_ghi",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/closure_ghi.html",
+    "summary": "Finds total sunlight on level ground from direct and scattered light."
+  },
+  {
+    "function": "cos_angle_of_incidence",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/cos_angle_of_incidence.html",
+    "summary": "Tells you how directly sunlight strikes a surface."
+  },
+  {
+    "function": "daily_extraterrestrial_horizontal",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/daily_extraterrestrial_horizontal.html",
+    "summary": "Estimates the sunlight energy for a whole day before air weakens it."
+  },
+  {
+    "function": "delta_t",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/delta_t.html",
+    "summary": "Delta-T (TT minus UT, seconds) for a decimal year, by the polynomial expressions of Espenak and Meeus; future years are predictions"
+  },
+  {
+    "function": "erbs",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/erbs.html",
+    "summary": "Splits measured sunlight on level ground into direct and scattered parts."
+  },
+  {
+    "function": "erbs_diffuse_fraction",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/erbs_diffuse_fraction.html",
+    "summary": "Estimates the share of sunlight that comes from the sky rather than straight from the Sun."
+  },
+  {
+    "function": "extraterrestrial_irradiance",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/extraterrestrial_irradiance.html",
+    "summary": "Estimates sunlight power outside the air around Earth for a day of the year."
+  },
+  {
+    "function": "faiman_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/faiman_temperature.html",
+    "summary": "Estimates how hot the panel will get in sunlight."
+  },
+  {
+    "function": "generic_linear_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/generic_linear_temperature.html",
+    "summary": "Estimates how hot the cells inside a panel will get in sunlight."
+  },
+  {
+    "function": "ground_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/ground_diffuse.html",
+    "summary": "Estimates light that reflects from the ground onto a panel."
+  },
+  {
+    "function": "haurwitz_ghi",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/haurwitz_ghi.html",
+    "summary": "Estimates sunlight on level ground when the sky is clear."
+  },
+  {
+    "function": "hay_davies_sky_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/hay_davies_sky_diffuse.html",
+    "summary": "Estimates scattered sky light on a sloped panel with extra brightness around the Sun."
+  },
+  {
+    "function": "hour_angle",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/hour_angle.html",
+    "summary": "Tells you how far the Sun is from local solar noon."
+  },
+  {
+    "function": "ineichen_perez",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/ineichen_perez.html",
+    "summary": "Estimates direct and scattered sunlight under a clear sky."
+  },
+  {
+    "function": "isotropic_sky_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/isotropic_sky_diffuse.html",
+    "summary": "Estimates scattered sky light on a sloped panel."
+  },
+  {
+    "function": "julian_day",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/julian_day.html",
+    "summary": "Turns a calendar date into a continuous day count."
+  },
+  {
+    "function": "king_sky_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/king_sky_diffuse.html",
+    "summary": "Estimates scattered sky light on a sloped panel with a correction based on Sun height."
+  },
+  {
+    "function": "klucher_sky_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/klucher_sky_diffuse.html",
+    "summary": "Estimates scattered sky light on a sloped panel with uneven sky brightness."
+  },
+  {
+    "function": "martin_ruiz_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/martin_ruiz_iam.html",
+    "summary": "Estimates how much light enters a panel when sunlight strikes at an angle."
+  },
+  {
+    "function": "masked_sky_view_factor",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/masked_sky_view_factor.html",
+    "summary": "Estimates how much sky light remains after another row blocks part of the view."
+  },
+  {
+    "function": "masking_angle",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/masking_angle.html",
+    "summary": "Finds how high the next row blocks the sky from a point on a panel."
+  },
+  {
+    "function": "noct_simple_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/noct_simple_temperature.html",
+    "summary": "Estimates how hot the cells inside a panel will get in sunlight."
+  },
+  {
+    "function": "orgill_hollands",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/orgill_hollands.html",
+    "summary": "Splits measured sunlight on level ground into direct and scattered parts."
+  },
+  {
+    "function": "orgill_hollands_diffuse_fraction",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/orgill_hollands_diffuse_fraction.html",
+    "summary": "Estimates the share of sunlight that comes from the sky rather than straight from the Sun."
+  },
+  {
+    "function": "physical_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/physical_iam.html",
+    "summary": "Estimates how much light enters a panel when sunlight strikes at an angle."
+  },
+  {
+    "function": "profile_angle",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/profile_angle.html",
+    "summary": "Finds the Sun height in a vertical slice across a panel row."
+  },
+  {
+    "function": "pvsyst_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/pvsyst_temperature.html",
+    "summary": "Estimates how hot the cells inside a panel will get in sunlight."
+  },
+  {
+    "function": "reindl_sky_diffuse",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/reindl_sky_diffuse.html",
+    "summary": "Estimates scattered sky light on a sloped panel with extra brightness near the Sun and horizon."
+  },
+  {
+    "function": "relative_air_mass",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/relative_air_mass.html",
+    "summary": "Estimates how much air sunlight passes through."
+  },
+  {
+    "function": "ross_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/ross_temperature.html",
+    "summary": "Estimates how hot the cells inside a panel will get in sunlight."
+  },
+  {
+    "function": "row_shaded_fraction",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/row_shaded_fraction.html",
+    "summary": "Estimates what part of a panel row is shaded by the row in front."
+  },
+  {
+    "function": "sandia_cell_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/sandia_cell_temperature.html",
+    "summary": "Estimates how hot the cells inside a panel will get in sunlight."
+  },
+  {
+    "function": "sandia_module_temperature",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/sandia_module_temperature.html",
+    "summary": "Estimates how hot the panel back will get in sunlight."
+  },
+  {
+    "function": "sapm_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/sapm_iam.html",
+    "summary": "Estimates how much light enters a panel when sunlight strikes at an angle."
+  },
+  {
+    "function": "schlick_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/schlick_iam.html",
+    "summary": "Estimates how much light enters a panel when sunlight strikes at an angle."
+  },
+  {
+    "function": "solar_position",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/solar_position.html",
+    "summary": "the topocentric position of the Sun for a site at an instant (the two parts of the solar position algorithm in one call)"
+  },
+  {
+    "function": "spa_geocentric",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/spa_geocentric.html",
+    "summary": "the geocentric quantities of the solar position algorithm (heliocentric coordinates, nutation, obliquity, apparent longitude, sidereal time, right ascension,..."
+  },
+  {
+    "function": "spa_topocentric",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/spa_topocentric.html",
+    "summary": "the topocentric position of the Sun for a site: parallax, hour angle, elevation with and without refraction, zenith and azimuth"
+  },
+  {
+    "function": "sun_rise_transit_set",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/sun_rise_transit_set.html",
+    "summary": "Sunrise, transit and sunset as UT day fractions by SPA three-day interpolation"
+  },
+  {
+    "function": "sunset_hour_angle",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/sunset_hour_angle.html",
+    "summary": "Finds how far after solar noon sunset occurs."
+  },
+  {
+    "function": "table_iam",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/table_iam.html",
+    "summary": "Finds an angle loss factor from your own measurements."
+  },
+  {
+    "function": "tracker_ideal_rotation",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/tracker_ideal_rotation.html",
+    "summary": "Finds the turn that points a panel toward the Sun around one axis."
+  },
+  {
+    "function": "tracker_rotation",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/tracker_rotation.html",
+    "summary": "Finds a panel turn within its movement limits."
+  },
+  {
+    "function": "tracker_surface",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/tracker_surface.html",
+    "summary": "Tells you the slope and direction of a panel after a tracker turns it."
+  },
+  {
+    "function": "unix_to_julian_day",
+    "group": "Engineering",
+    "library": "solar",
+    "page": "solar/fn/unix_to_julian_day.html",
+    "summary": "Turns a computer time stamp into a continuous day count."
+  }
+]

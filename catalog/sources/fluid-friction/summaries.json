@@ -1,0 +1,492 @@
+[
+  {
+    "function": "alshul_1952",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/alshul_1952.html",
+    "summary": "Calculates Darcy friction factor using the method in Alshul (1952) as shown in [1]."
+  },
+  {
+    "function": "alshul_1952_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/alshul_1952_propagate.html",
+    "summary": "First-order uncertainty for alshul1952; includes the full gradient."
+  },
+  {
+    "function": "alshul_1952_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/alshul_1952_u.html",
+    "summary": "First-order uncertainty for alshul1952."
+  },
+  {
+    "function": "annular_hydraulic_diameter",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_hydraulic_diameter.html",
+    "summary": "Hydraulic diameter in the input length unit; finite 0 <= inner < outer."
+  },
+  {
+    "function": "annular_hydraulic_diameter_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_hydraulic_diameter_propagate.html",
+    "summary": "Annular hydraulic diameter with first-order standard uncertainty and the full gradient."
+  },
+  {
+    "function": "annular_hydraulic_diameter_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_hydraulic_diameter_u.html",
+    "summary": "Annular hydraulic diameter with first-order standard uncertainty."
+  },
+  {
+    "function": "annular_laminar_product",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_laminar_product.html",
+    "summary": "Dimensionless Darcy factor times Reynolds number for an annulus; radius ratio in [0, 1)."
+  },
+  {
+    "function": "annular_laminar_product_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_laminar_product_propagate.html",
+    "summary": "First-order uncertainty for annularlaminarproduct; includes the full gradient."
+  },
+  {
+    "function": "annular_laminar_product_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/annular_laminar_product_u.html",
+    "summary": "First-order uncertainty for annularlaminarproduct."
+  },
+  {
+    "function": "avci_karagoz_2009",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/avci_karagoz_2009.html",
+    "summary": "Calculates Darcy friction factor using the method in Avci and Karagoz (2009) [2] as shown in [1]."
+  },
+  {
+    "function": "barr_1981",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/barr_1981.html",
+    "summary": "Calculates Darcy friction factor using the method in Barr (1981) [2] as shown in [1]."
+  },
+  {
+    "function": "blasius",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/blasius.html",
+    "summary": "Calculates Darcy friction factor according to the Blasius formulation, originally presented in [1] and described more recently in [2]."
+  },
+  {
+    "function": "brkic_2011_1",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/brkic_2011_1.html",
+    "summary": "Calculates Darcy friction factor using the method in Brkic (2011) [2] as shown in [1]."
+  },
+  {
+    "function": "brkic_2011_2",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/brkic_2011_2.html",
+    "summary": "Calculates Darcy friction factor using the method in Brkic (2011) [2] as shown in [1]."
+  },
+  {
+    "function": "buzzelli_2008",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/buzzelli_2008.html",
+    "summary": "Calculates Darcy friction factor using the method in Buzzelli (2008) [2] as shown in [1]."
+  },
+  {
+    "function": "chen_1979",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/chen_1979.html",
+    "summary": "Calculates Darcy friction factor using the method in Chen (1979) [2] as shown in [1]."
+  },
+  {
+    "function": "chen_1979_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/chen_1979_propagate.html",
+    "summary": "First-order uncertainty for chen1979; includes the full gradient."
+  },
+  {
+    "function": "chen_1979_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/chen_1979_u.html",
+    "summary": "First-order uncertainty for chen1979."
+  },
+  {
+    "function": "churchill_1973",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1973.html",
+    "summary": "Calculates Darcy friction factor using the method in Churchill (1973) [2] as shown in [1]"
+  },
+  {
+    "function": "churchill_1973_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1973_propagate.html",
+    "summary": "First-order uncertainty for churchill1973; includes the full gradient."
+  },
+  {
+    "function": "churchill_1973_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1973_u.html",
+    "summary": "First-order uncertainty for churchill1973."
+  },
+  {
+    "function": "churchill_1977",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1977.html",
+    "summary": "Calculates Darcy friction factor using the method of Churchill (1977) [2] as shown in [1]."
+  },
+  {
+    "function": "churchill_1977_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1977_propagate.html",
+    "summary": "First-order uncertainty for churchill1977; includes the full gradient."
+  },
+  {
+    "function": "churchill_1977_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/churchill_1977_u.html",
+    "summary": "First-order uncertainty for churchill1977."
+  },
+  {
+    "function": "clamond",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/clamond.html",
+    "summary": "Calculates Darcy friction factor using a solution accurate to almost machine precision. Recommended very strongly. For details of the algorithm, see [1]."
+  },
+  {
+    "function": "colebrook",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/colebrook.html",
+    "summary": "Calculates Darcy friction factor using the Colebrook equation originally published in [1]. Normally, this function uses an exact solution to the Colebrook eq..."
+  },
+  {
+    "function": "colebrook_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/colebrook_propagate.html",
+    "summary": "First-order uncertainty for colebrook; includes the full gradient."
+  },
+  {
+    "function": "colebrook_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/colebrook_u.html",
+    "summary": "First-order uncertainty for colebrook."
+  },
+  {
+    "function": "darcy_weisbach",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/darcy_weisbach.html",
+    "summary": "Calculates single-phase pressure drop. This is a wrapper around other methods."
+  },
+  {
+    "function": "eck_1973",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/eck_1973.html",
+    "summary": "Calculates Darcy friction factor using the method in Eck (1973) [2] as shown in [1]."
+  },
+  {
+    "function": "eck_1973_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/eck_1973_propagate.html",
+    "summary": "First-order uncertainty for eck1973; includes the full gradient."
+  },
+  {
+    "function": "eck_1973_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/eck_1973_u.html",
+    "summary": "First-order uncertainty for eck1973."
+  },
+  {
+    "function": "fang_2011",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/fang_2011.html",
+    "summary": "Calculates Darcy friction factor using the method in Fang (2011) [2] as shown in [1]."
+  },
+  {
+    "function": "friction_factor",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/friction_factor.html",
+    "summary": "Calculates friction factor. Uses a specified method, or automatically picks one from the dictionary of available methods. 29 approximations are available as..."
+  },
+  {
+    "function": "friction_factor_with",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/friction_factor_with.html",
+    "summary": "Calculates friction factor. Uses a specified method, or automatically picks one from the dictionary of available methods. 29 approximations are available as..."
+  },
+  {
+    "function": "haaland",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/haaland.html",
+    "summary": "Calculates Darcy friction factor using the method in Haaland (1983) [2] as shown in [1]."
+  },
+  {
+    "function": "jain_1976",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/jain_1976.html",
+    "summary": "Calculates Darcy friction factor using the method in Jain (1976) [2] as shown in [1]."
+  },
+  {
+    "function": "jain_1976_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/jain_1976_propagate.html",
+    "summary": "First-order uncertainty for jain1976; includes the full gradient."
+  },
+  {
+    "function": "jain_1976_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/jain_1976_u.html",
+    "summary": "First-order uncertainty for jain1976."
+  },
+  {
+    "function": "laminar",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/laminar.html",
+    "summary": "Calculates Darcy friction factor for laminar flow, as shown in [1] or anywhere else."
+  },
+  {
+    "function": "manadilli_1997",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/manadilli_1997.html",
+    "summary": "Calculates Darcy friction factor using the method in Manadilli (1997) [2] as shown in [1]."
+  },
+  {
+    "function": "moody",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/moody.html",
+    "summary": "Calculates Darcy friction factor using the method in Moody (1947) as shown in [1] and originally in [2]."
+  },
+  {
+    "function": "moody_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/moody_propagate.html",
+    "summary": "First-order uncertainty for moody; includes the full gradient."
+  },
+  {
+    "function": "moody_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/moody_u.html",
+    "summary": "First-order uncertainty for moody."
+  },
+  {
+    "function": "one_phase_dp",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/one_phase_dp.html",
+    "summary": "Calculates single-phase pressure drop. This is a wrapper around other methods."
+  },
+  {
+    "function": "papaevangelo_2010",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/papaevangelo_2010.html",
+    "summary": "Calculates Darcy friction factor using the method in Papaevangelo (2010) [2] as shown in [1]."
+  },
+  {
+    "function": "prandtl_von_karman_nikuradse",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/prandtl_von_karman_nikuradse.html",
+    "summary": "Calculates Darcy friction factor for smooth pipes as a function of Reynolds number from the Prandtl-von Karman Nikuradse equation as given in [1] and [2]:"
+  },
+  {
+    "function": "rao_kumar_2007",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rao_kumar_2007.html",
+    "summary": "Calculates Darcy friction factor using the method in Rao and Kumar (2007) [2] as shown in [1]."
+  },
+  {
+    "function": "rectangular_hydraulic_diameter",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_hydraulic_diameter.html",
+    "summary": "Hydraulic diameter in the input length unit; finite positive sides."
+  },
+  {
+    "function": "rectangular_hydraulic_diameter_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_hydraulic_diameter_propagate.html",
+    "summary": "Rectangular hydraulic diameter with first-order standard uncertainty and the full gradient."
+  },
+  {
+    "function": "rectangular_hydraulic_diameter_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_hydraulic_diameter_u.html",
+    "summary": "Rectangular hydraulic diameter with first-order standard uncertainty."
+  },
+  {
+    "function": "rectangular_laminar_product",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_laminar_product.html",
+    "summary": "Dimensionless Darcy factor times Reynolds number for a rectangle; aspect ratio in [0, 1]."
+  },
+  {
+    "function": "rectangular_laminar_product_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_laminar_product_propagate.html",
+    "summary": "First-order uncertainty for rectangularlaminarproduct; includes the full gradient."
+  },
+  {
+    "function": "rectangular_laminar_product_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/rectangular_laminar_product_u.html",
+    "summary": "First-order uncertainty for rectangularlaminarproduct."
+  },
+  {
+    "function": "romeo_2002",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/romeo_2002.html",
+    "summary": "Calculates Darcy friction factor using the method in Romeo (2002) [2] as shown in [1]."
+  },
+  {
+    "function": "round_1980",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/round_1980.html",
+    "summary": "Calculates Darcy friction factor using the method in Round (1980) [2] as shown in [1]."
+  },
+  {
+    "function": "serghides_1",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/serghides_1.html",
+    "summary": "Calculates Darcy friction factor using the method in Serghides (1984) [2] as shown in [1]."
+  },
+  {
+    "function": "serghides_2",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/serghides_2.html",
+    "summary": "Calculates Darcy friction factor using the method in Serghides (1984) [2] as shown in [1]."
+  },
+  {
+    "function": "shacham_1980",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/shacham_1980.html",
+    "summary": "Calculates Darcy friction factor using the method in Shacham (1980) [2] as shown in [1]."
+  },
+  {
+    "function": "sonnad_goudar_2006",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/sonnad_goudar_2006.html",
+    "summary": "Calculates Darcy friction factor using the method in Sonnad and Goudar (2006) [2] as shown in [1]."
+  },
+  {
+    "function": "swamee_jain_1976",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/swamee_jain_1976.html",
+    "summary": "Calculates Darcy friction factor using the method in Swamee and Jain (1976) [2] as shown in [1]."
+  },
+  {
+    "function": "swamee_jain_1976_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/swamee_jain_1976_propagate.html",
+    "summary": "First-order uncertainty for swameejain1976; includes the full gradient."
+  },
+  {
+    "function": "swamee_jain_1976_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/swamee_jain_1976_u.html",
+    "summary": "First-order uncertainty for swameejain1976."
+  },
+  {
+    "function": "tsal_1989",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/tsal_1989.html",
+    "summary": "Calculates Darcy friction factor using the method in Tsal (1989) [2] as shown in [1]."
+  },
+  {
+    "function": "von_karman",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/von_karman.html",
+    "summary": "Calculates Darcy friction factor for rough pipes at infinite Reynolds number from the von Karman equation (as given in [1] and [2]):"
+  },
+  {
+    "function": "wood_1966",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/wood_1966.html",
+    "summary": "Calculates Darcy friction factor using the method in Wood (1966) [2] as shown in [1]."
+  },
+  {
+    "function": "wood_1966_propagate",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/wood_1966_propagate.html",
+    "summary": "First-order uncertainty for wood1966; includes the full gradient."
+  },
+  {
+    "function": "wood_1966_u",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/wood_1966_u.html",
+    "summary": "First-order uncertainty for wood1966."
+  },
+  {
+    "function": "zigrang_sylvester_1",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/zigrang_sylvester_1.html",
+    "summary": "Calculates Darcy friction factor using the method in Zigrang and Sylvester (1982) [2] as shown in [1]."
+  },
+  {
+    "function": "zigrang_sylvester_2",
+    "group": "Engineering",
+    "library": "fluid-friction",
+    "page": "fluidfriction/fn/zigrang_sylvester_2.html",
+    "summary": "Calculates Darcy friction factor using the second method in Zigrang and Sylvester (1982) [2] as shown in [1]."
+  }
+]

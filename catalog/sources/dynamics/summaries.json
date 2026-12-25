@@ -1,0 +1,149 @@
+[
+  {
+    "function": "batch",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/batch.html",
+    "summary": "Batch forms of rayleighratio and cqccorrelation: each lane has the bits or the error of the scalar function"
+  },
+  {
+    "function": "central",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/central.html",
+    "summary": "the central difference method (explicit, stable for omega dt < 2) for a sampled load"
+  },
+  {
+    "function": "damping",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/damping.html",
+    "summary": "Rayleigh damping coefficients and ratios, and the damping ratio from a free decay or the half-power frequencies"
+  },
+  {
+    "function": "damping_matrix",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/damping_matrix.html",
+    "summary": "Rayleigh and modal damping matrices and projected modal damping ratios"
+  },
+  {
+    "function": "ductility",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/ductility.html",
+    "summary": "Ductility demand, target-ductility strength, and inelastic spectrum from bilinear Newmark"
+  },
+  {
+    "function": "elastoplastic",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/elastoplastic.html",
+    "summary": "bilinear kinematic SDOF response from rest by average-acceleration Newmark"
+  },
+  {
+    "function": "energy",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/energy.html",
+    "summary": "the relative energy balance history of a system under a ground record, and the peak input energy of a record per period"
+  },
+  {
+    "function": "free",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/free.html",
+    "summary": "the free vibration of a damped SDOF system from an initial state (closed form, every zeta)"
+  },
+  {
+    "function": "harmonic",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/harmonic.html",
+    "summary": "the steady-state amplification factors, phase, transmissibility and resonance peak"
+  },
+  {
+    "function": "modal",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/modal.html",
+    "summary": "participation factors, effective modal masses, and the SRSS and CQC combinations"
+  },
+  {
+    "function": "modal_frf",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/modal_frf.html",
+    "summary": "Complex steady-state displacement for classically damped mass-normalized modes."
+  },
+  {
+    "function": "modal_history",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/modal_history.html",
+    "summary": "modal time-history superposition of a classically damped system under a ground record"
+  },
+  {
+    "function": "modes",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/modes.html",
+    "summary": "natural frequencies squared and mass-normalized modes of K phi = omega^2 M phi (Cholesky and cyclic Jacobi)"
+  },
+  {
+    "function": "newmark",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/newmark.html",
+    "summary": "the Newmark-beta method (average and linear acceleration) for a sampled load"
+  },
+  {
+    "function": "newmark_mdof",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/newmark_mdof.html",
+    "summary": "MDOF average-acceleration Newmark; O: Cholesky 60 digits, k eps scale; X: solveivp .001 scale; P: scalar equivalence, energy, modal history, errors"
+  },
+  {
+    "function": "piecewise",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/piecewise.html",
+    "summary": "the exact response for a load linear between samples, and the peak displacement from rest"
+  },
+  {
+    "function": "pulse",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/pulse.html",
+    "summary": "the response from rest to a unit step, a rectangular pulse and a ramp to a constant (per unit static deflection)"
+  },
+  {
+    "function": "pulse_shapes",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/pulse_shapes.html",
+    "summary": "the response from rest to a half-sine pulse and a symmetric triangular pulse (per unit static deflection)"
+  },
+  {
+    "function": "spectrum",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/spectrum.html",
+    "summary": "the elastic response spectrum (SD, PSV, PSA) of a ground acceleration record"
+  },
+  {
+    "function": "spectrum_total",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/spectrum_total.html",
+    "summary": "relative velocity and total acceleration response spectra"
+  },
+  {
+    "function": "system",
+    "group": "Engineering",
+    "library": "dynamics",
+    "page": "dynamics/fn/system.html",
+    "summary": "the linear SDOF system (omega, zeta) and its constructors"
+  }
+]

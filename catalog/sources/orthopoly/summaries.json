@@ -1,0 +1,394 @@
+[
+  {
+    "function": "assoc_legendre_p",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p.html",
+    "summary": "Tells you the associated Legendre function Pl^m(x) in the plain normalisation."
+  },
+  {
+    "function": "assoc_legendre_p_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_all.html",
+    "summary": "Fills a list with the plain associated Legendre functions for every degree up to lmax and every order up to the degree."
+  },
+  {
+    "function": "assoc_legendre_p_orthonormal",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_orthonormal.html",
+    "summary": "Tells you the orthonormal associated Legendre function sqrt((2l + 1) / (4 pi) (l - m)!"
+  },
+  {
+    "function": "assoc_legendre_p_orthonormal_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_orthonormal_all.html",
+    "summary": "Fills a list with the orthonormal associated Legendre functions for every degree up to lmax and every order up to the degree."
+  },
+  {
+    "function": "assoc_legendre_p_orthonormal_with_dtheta",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_orthonormal_with_dtheta.html",
+    "summary": "Tells you the orthonormal associated Legendre function and its derivative with respect to the angle theta."
+  },
+  {
+    "function": "assoc_legendre_p_schmidt",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_schmidt.html",
+    "summary": "Tells you the Schmidt semi-normalised associated Legendre function sqrt((2 - deltam0) (l - m)!"
+  },
+  {
+    "function": "assoc_legendre_p_schmidt_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_schmidt_all.html",
+    "summary": "Fills a list with the Schmidt semi-normalised associated Legendre functions for every degree up to lmax and every order up to the degree."
+  },
+  {
+    "function": "assoc_legendre_p_schmidt_with_dtheta",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_schmidt_with_dtheta.html",
+    "summary": "Tells you the Schmidt semi-normalised associated Legendre function and its derivative with respect to the angle theta."
+  },
+  {
+    "function": "assoc_legendre_p_with_dtheta",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/assoc_legendre_p_with_dtheta.html",
+    "summary": "Tells you the plain associated Legendre function and its derivative with respect to the angle theta."
+  },
+  {
+    "function": "chebyshev_series",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_series.html",
+    "summary": "sum{k < N} ck Tk(x), N = coeffs.len()"
+  },
+  {
+    "function": "chebyshev_t",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_t.html",
+    "summary": "Tells you the value of the Chebyshev polynomial of the first kind of order n at the point x."
+  },
+  {
+    "function": "chebyshev_t_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_t_all.html",
+    "summary": "Fills a list with the values of the Chebyshev polynomial of the first kind for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "chebyshev_t_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_t_with_derivative.html",
+    "summary": "Tells you the value of the Chebyshev polynomial of the first kind and its slope at the point x."
+  },
+  {
+    "function": "chebyshev_u",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_u.html",
+    "summary": "Tells you the value of the Chebyshev polynomial of the second kind of order n at the point x."
+  },
+  {
+    "function": "chebyshev_u_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_u_all.html",
+    "summary": "Fills a list with the values of the Chebyshev polynomial of the second kind for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "chebyshev_u_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/chebyshev_u_with_derivative.html",
+    "summary": "Tells you the value of the Chebyshev polynomial of the second kind and its slope at the point x."
+  },
+  {
+    "function": "complex_spherical_harmonic",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/complex_spherical_harmonic.html",
+    "summary": "Tells you the complex spherical harmonic Yl^m(theta, phi) at one point."
+  },
+  {
+    "function": "gauss_chebyshev_t",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_chebyshev_t.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the range -1 to 1, with the weight that is large near both ends."
+  },
+  {
+    "function": "gauss_chebyshev_u",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_chebyshev_u.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the range -1 to 1, with the weight that is small near both ends."
+  },
+  {
+    "function": "gauss_from_recurrence",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_from_recurrence.html",
+    "summary": "nodes = the eigenvalues of the symmetric tridiagonal Jacobi matrix Jn (diagonal alpha0..alpha{n-1}, off-diagonal sqrt(beta1)..sqrt(beta{n-1})), rising order;..."
+  },
+  {
+    "function": "gauss_gegenbauer",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_gegenbauer.html",
+    "summary": "weight (1 - x^2)^(lambda - 1/2) on [-1, 1]"
+  },
+  {
+    "function": "gauss_gen_laguerre",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_gen_laguerre.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the range from 0 to infinity, with a weight that you tune with alpha."
+  },
+  {
+    "function": "gauss_hermite",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_hermite.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the whole number line, with a bell-shaped weight (physicists' form)."
+  },
+  {
+    "function": "gauss_hermite_e",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_hermite_e.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the whole number line, with the bell curve of statistics as the weight (probabilists' form)."
+  },
+  {
+    "function": "gauss_jacobi",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_jacobi.html",
+    "summary": "weight (1 - x)^alpha (1 + x)^beta on [-1, 1]"
+  },
+  {
+    "function": "gauss_laguerre",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_laguerre.html",
+    "summary": "Gives you the points and factors for a Gauss rule on the range from 0 to infinity, with a weight that falls fast."
+  },
+  {
+    "function": "gauss_legendre",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_legendre.html",
+    "summary": "n = nodes.len() points, nodes = the zeros of Pn in rising order, wi = 2 / ((1 - xi^2) Pn'(xi)^2)"
+  },
+  {
+    "function": "gauss_lobatto_legendre",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_lobatto_legendre.html",
+    "summary": "Gives you a Gauss rule on the range -1 to 1 that uses both ends of the range as nodes."
+  },
+  {
+    "function": "gauss_radau_legendre",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gauss_radau_legendre.html",
+    "summary": "Gives you a Gauss rule on the range -1 to 1 that uses the left end, -1, as a node."
+  },
+  {
+    "function": "gegenbauer_c",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gegenbauer_c.html",
+    "summary": "Tells you the value of the Gegenbauer polynomial of order n at the point x."
+  },
+  {
+    "function": "gegenbauer_c_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gegenbauer_c_all.html",
+    "summary": "Fills a list with the values of the Gegenbauer polynomial for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "gegenbauer_c_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gegenbauer_c_with_derivative.html",
+    "summary": "Tells you the value of the Gegenbauer polynomial and its slope at the point x."
+  },
+  {
+    "function": "gen_laguerre_l",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gen_laguerre_l.html",
+    "summary": "Tells you the value of the generalized Laguerre polynomial of order n at the point x."
+  },
+  {
+    "function": "gen_laguerre_l_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gen_laguerre_l_all.html",
+    "summary": "Fills a list with the values of the generalized Laguerre polynomial for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "gen_laguerre_l_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/gen_laguerre_l_with_derivative.html",
+    "summary": "Tells you the value of the generalized Laguerre polynomial and its slope at the point x."
+  },
+  {
+    "function": "hermite_h",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_h.html",
+    "summary": "Tells you the value of the Hermite polynomial in the physicists' form of order n at the point x."
+  },
+  {
+    "function": "hermite_h_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_h_all.html",
+    "summary": "Fills a list with the values of the Hermite polynomial in the physicists' form for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "hermite_h_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_h_with_derivative.html",
+    "summary": "Tells you the value of the Hermite polynomial in the physicists' form and its slope at the point x."
+  },
+  {
+    "function": "hermite_he",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_he.html",
+    "summary": "Tells you the value of the Hermite polynomial in the probabilists' form of order n at the point x."
+  },
+  {
+    "function": "hermite_he_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_he_all.html",
+    "summary": "Fills a list with the values of the Hermite polynomial in the probabilists' form for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "hermite_he_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/hermite_he_with_derivative.html",
+    "summary": "Tells you the value of the Hermite polynomial in the probabilists' form and its slope at the point x."
+  },
+  {
+    "function": "jacobi_p",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/jacobi_p.html",
+    "summary": "Tells you the value of the Jacobi polynomial of order n at the point x."
+  },
+  {
+    "function": "jacobi_p_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/jacobi_p_all.html",
+    "summary": "Fills a list with the values of the Jacobi polynomial for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "jacobi_p_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/jacobi_p_with_derivative.html",
+    "summary": "Tells you the value of the Jacobi polynomial and its slope at the point x."
+  },
+  {
+    "function": "laguerre_l",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/laguerre_l.html",
+    "summary": "Tells you the value of the Laguerre polynomial of order n at the point x."
+  },
+  {
+    "function": "laguerre_l_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/laguerre_l_all.html",
+    "summary": "Fills a list with the values of the Laguerre polynomial for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "laguerre_l_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/laguerre_l_with_derivative.html",
+    "summary": "Tells you the value of the Laguerre polynomial and its slope at the point x."
+  },
+  {
+    "function": "lanczos",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/lanczos.html",
+    "summary": "the same coefficients, from the Jacobi matrix that has the nodes as eigenvalues and sqrt(wi / beta0) as first eigenvector components"
+  },
+  {
+    "function": "legendre_p",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/legendre_p.html",
+    "summary": "Tells you the value of the Legendre polynomial of order n at the point x."
+  },
+  {
+    "function": "legendre_p_all",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/legendre_p_all.html",
+    "summary": "Fills a list with the values of the Legendre polynomial for every order from 0 up to the length of the list minus one."
+  },
+  {
+    "function": "legendre_p_with_derivative",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/legendre_p_with_derivative.html",
+    "summary": "Tells you the value of the Legendre polynomial and its slope at the point x."
+  },
+  {
+    "function": "legendre_series",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/legendre_series.html",
+    "summary": "sum{k < N} ck Pk(x)"
+  },
+  {
+    "function": "real_spherical_harmonic",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/real_spherical_harmonic.html",
+    "summary": "Tells you the real spherical harmonic Ylm(theta, phi) at one point."
+  },
+  {
+    "function": "recurrence_coefficients",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/recurrence_coefficients.html",
+    "summary": "Tells you the two numbers that link order k of a family to the next order, in the monic form."
+  },
+  {
+    "function": "recurrence_table",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/recurrence_table.html",
+    "summary": "Fills two lists with the recurrence coefficients of a family for many steps at once."
+  },
+  {
+    "function": "stieltjes",
+    "group": "Math",
+    "library": "orthopoly",
+    "page": "orthopoly/fn/stieltjes.html",
+    "summary": "alphak = (x pk, pk) / (pk, pk), betak = (pk, pk) / (p{k-1}, p{k-1}), beta0 = sum wi, with (f, g) = sumi wi f(xi) g(xi) and the monic pk of the recurrence"
+  }
+]

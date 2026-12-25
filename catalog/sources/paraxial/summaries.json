@@ -1,0 +1,345 @@
+[
+  {
+    "function": "abbe_number",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/abbe_number.html",
+    "summary": "Tells you how much the colour of the light changes the index of a glass."
+  },
+  {
+    "function": "achromat_powers",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/achromat_powers.html",
+    "summary": "Splits the power of a lens pair so that two colours focus at the same point."
+  },
+  {
+    "function": "axial_colour",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/axial_colour.html",
+    "summary": "Tells you how far the focus of a single lens moves between colours."
+  },
+  {
+    "function": "beam_radius",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/beam_radius.html",
+    "summary": "Tells you how wide a laser beam is at a given distance from its waist."
+  },
+  {
+    "function": "best_form_shape",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/best_form_shape.html",
+    "summary": "Tells you the lens shape that gives the least spherical error."
+  },
+  {
+    "function": "cardinal_points",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/cardinal_points.html",
+    "summary": "the power and the focal, principal and nodal points of a system from its ray transfer matrix"
+  },
+  {
+    "function": "cavity_waist",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/cavity_waist.html",
+    "summary": "Tells you the narrowest point of the beam in a two-mirror cavity and how wide it is."
+  },
+  {
+    "function": "compose",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/compose.html",
+    "summary": "Joins two matrices into one."
+  },
+  {
+    "function": "curved_interface",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/curved_interface.html",
+    "summary": "Gives the matrix for one curved surface between two materials."
+  },
+  {
+    "function": "curved_mirror",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/curved_mirror.html",
+    "summary": "Gives the matrix for a curved mirror, drawn as if the light goes straight on."
+  },
+  {
+    "function": "determinant",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/determinant.html",
+    "summary": "Gives a check number for a matrix."
+  },
+  {
+    "function": "divergence_half_angle",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/divergence_half_angle.html",
+    "summary": "Tells you how fast a laser beam spreads out far from its waist."
+  },
+  {
+    "function": "divergence_half_angle_m2",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/divergence_half_angle_m2.html",
+    "summary": "Works like divergencehalfangle for a real laser beam that is not perfect."
+  },
+  {
+    "function": "g_parameter",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/g_parameter.html",
+    "summary": "Gives the g number of one mirror of a cavity."
+  },
+  {
+    "function": "gouy_phase",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/gouy_phase.html",
+    "summary": "Tells you the extra phase that a beam gets on its way through the waist."
+  },
+  {
+    "function": "gouy_phase_hermite_gauss",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/gouy_phase_hermite_gauss.html",
+    "summary": "Tells you the Gouy phase of a beam that has a pattern of bright spots in a grid."
+  },
+  {
+    "function": "gouy_phase_laguerre_gauss",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/gouy_phase_laguerre_gauss.html",
+    "summary": "Tells you the Gouy phase of a beam that has a pattern of bright rings."
+  },
+  {
+    "function": "gouy_phase_one_pass",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/gouy_phase_one_pass.html",
+    "summary": "Tells you the extra phase of the beam on one trip from one mirror to the other."
+  },
+  {
+    "function": "grin_medium",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/grin_medium.html",
+    "summary": "Gives the matrix for a glass whose index changes with the distance from the axis, such as a graded-index rod."
+  },
+  {
+    "function": "matrix_from_cardinal",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/matrix_from_cardinal.html",
+    "summary": "Builds the matrix of a system from its power and principal points."
+  },
+  {
+    "function": "matrix_power",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/matrix_power.html",
+    "summary": "Repeats the same system many times."
+  },
+  {
+    "function": "mirror_spot_radii",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/mirror_spot_radii.html",
+    "summary": "Tells you how wide the beam is on each mirror of a cavity."
+  },
+  {
+    "function": "mode_matching_distances",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/mode_matching_distances.html",
+    "summary": "Tells you where to put a lens so that one beam waist is turned into another."
+  },
+  {
+    "function": "mode_overlap",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/mode_overlap.html",
+    "summary": "Tells you how well two beams fit each other."
+  },
+  {
+    "function": "partial_dispersion",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/partial_dispersion.html",
+    "summary": "Tells you how a glass changes the index between two chosen colours, compared with the whole spread."
+  },
+  {
+    "function": "propagation",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/propagation.html",
+    "summary": "Gives the matrix for light that travels through free space."
+  },
+  {
+    "function": "rayleigh_range",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/rayleigh_range.html",
+    "summary": "Tells you how far a laser beam stays narrow after its waist."
+  },
+  {
+    "function": "rayleigh_range_m2",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/rayleigh_range_m2.html",
+    "summary": "Works like rayleighrange for a real laser beam that is not perfect."
+  },
+  {
+    "function": "real_refract",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/real_refract.html",
+    "summary": "Bends one ray at a curved surface with the exact law of refraction."
+  },
+  {
+    "function": "real_transfer",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/real_transfer.html",
+    "summary": "Moves one ray straight through free space with no small-angle rule."
+  },
+  {
+    "function": "round_trip_gouy",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/round_trip_gouy.html",
+    "summary": "Tells you the Gouy phase of one full round trip."
+  },
+  {
+    "function": "round_trip_q",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/round_trip_q.html",
+    "summary": "Finds the beam that repeats itself after one round trip."
+  },
+  {
+    "function": "round_trip_stability",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/round_trip_stability.html",
+    "summary": "Tells you if a cavity is stable when you know the matrix of one round trip."
+  },
+  {
+    "function": "secondary_spectrum",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/secondary_spectrum.html",
+    "summary": "Tells you the colour error that stays in a doublet after two colours are joined."
+  },
+  {
+    "function": "stop_shift_seidel",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/stop_shift_seidel.html",
+    "summary": "Tells you how the five image errors change when you move the aperture stop."
+  },
+  {
+    "function": "surface_seidel",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/surface_seidel.html",
+    "summary": "the five Seidel sums (spherical aberration, coma, astigmatism, Petzval curvature, distortion) of one spherical refracting surface from the paraxial marginal..."
+  },
+  {
+    "function": "system_image",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/system_image.html",
+    "summary": "Tells you where a whole system makes the image of an object."
+  },
+  {
+    "function": "system_matrix",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/system_matrix.html",
+    "summary": "Joins a list of parts into one matrix."
+  },
+  {
+    "function": "system_seidel",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/system_seidel.html",
+    "summary": "Tells you the five main image errors of a whole system of surfaces."
+  },
+  {
+    "function": "thick_lens_focal_length",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/thick_lens_focal_length.html",
+    "summary": "Tells you the focal length of a lens that has a real thickness."
+  },
+  {
+    "function": "thick_lens_matrix",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/thick_lens_matrix.html",
+    "summary": "Gives the matrix for a lens that has a real thickness."
+  },
+  {
+    "function": "thin_lens",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/thin_lens.html",
+    "summary": "Gives the matrix for a thin lens."
+  },
+  {
+    "function": "thin_lens_image",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/thin_lens_image.html",
+    "summary": "Tells you where a thin lens makes the image of an object and how much it enlarges it."
+  },
+  {
+    "function": "thin_lens_seidel",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/thin_lens_seidel.html",
+    "summary": "Tells you the five main image errors of one thin lens."
+  },
+  {
+    "function": "trace_ray",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/trace_ray.html",
+    "summary": "Follows one ray through a system."
+  },
+  {
+    "function": "transform_q",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/transform_q.html",
+    "summary": "Tells you how a lens system changes a laser beam."
+  },
+  {
+    "function": "waist_after_system",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/waist_after_system.html",
+    "summary": "Tells you where a beam focuses and how wide the new waist is after a lens system."
+  },
+  {
+    "function": "waist_from_beam",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/waist_from_beam.html",
+    "summary": "Finds the waist of a beam when you know its radius and wave front curvature at one place."
+  },
+  {
+    "function": "wavefront_curvature",
+    "group": "Science",
+    "library": "paraxial",
+    "page": "paraxial/fn/wavefront_curvature.html",
+    "summary": "Tells you how much the wave front of a beam bends at a given distance from the waist."
+  }
+]

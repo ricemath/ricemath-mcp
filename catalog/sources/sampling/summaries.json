@@ -1,0 +1,338 @@
+[
+  {
+    "function": "alias_build",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/alias_build.html",
+    "summary": "Prepares a table so that you can pick items with unequal chances very fast."
+  },
+  {
+    "function": "alias_build_float",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/alias_build_float.html",
+    "summary": "Converts float weights and builds their alias table in caller-provided slices."
+  },
+  {
+    "function": "alias_sample",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/alias_sample.html",
+    "summary": "Picks one item from a prepared table."
+  },
+  {
+    "function": "alias_weights_from_float",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/alias_weights_from_float.html",
+    "summary": "Converts finite nonnegative float weights to exact integer weights with a shared binary shift."
+  },
+  {
+    "function": "bernoulli",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/bernoulli.html",
+    "summary": "Gives you true or false, where true has the chance that you set."
+  },
+  {
+    "function": "bernoulli_ratio",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/bernoulli_ratio.html",
+    "summary": "Gives you true or false, where the chance is a fraction of two whole numbers."
+  },
+  {
+    "function": "beta",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/beta.html",
+    "summary": "Gives you a random fraction between 0 and 1."
+  },
+  {
+    "function": "binomial",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/binomial.html",
+    "summary": "Binomial count of n < 2^MANTISSADIGITS trials with finite p in [0, 1]."
+  },
+  {
+    "function": "cauchy",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/cauchy.html",
+    "summary": "Gives you random values that are often near the centre but sometimes very far from it."
+  },
+  {
+    "function": "chi_squared",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/chi_squared.html",
+    "summary": "Gives you a random number that behaves like a sum of squared bell-curve numbers."
+  },
+  {
+    "function": "cholesky_lower",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/cholesky_lower.html",
+    "summary": "The lower Cholesky factor L of a symmetric positive definite matrix, so that L L^T equals covariance."
+  },
+  {
+    "function": "choose_sorted",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/choose_sorted.html",
+    "summary": "Picks k different numbers from 0 up to n minus 1, in increasing order."
+  },
+  {
+    "function": "dirichlet",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/dirichlet.html",
+    "summary": "Dirichlet sample: draw gi = gamma(alpha[i], 1) in index order and divide by their sum."
+  },
+  {
+    "function": "exponential",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/exponential.html",
+    "summary": "Gives you a random waiting time between events that arrive at a steady average rate."
+  },
+  {
+    "function": "fisher_f",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/fisher_f.html",
+    "summary": "Fisher F sample: (chisquared(d1) / d1) / (chisquared(d2) / d2)."
+  },
+  {
+    "function": "gamma",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/gamma.html",
+    "summary": "Gives you a random waiting time until several events have happened."
+  },
+  {
+    "function": "geometric",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/geometric.html",
+    "summary": "Gives you the number of failures before the first success."
+  },
+  {
+    "function": "gumbel",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/gumbel.html",
+    "summary": "Gives you a random value for the largest of many things, such as the highest flood in a year."
+  },
+  {
+    "function": "hypergeometric",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/hypergeometric.html",
+    "summary": "Exact hypergeometric counts by integer trials without replacement"
+  },
+  {
+    "function": "jittered_grid",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/jittered_grid.html",
+    "summary": "Fills out with a jittered grid in [0, 1)^d, in lexicographic cell order."
+  },
+  {
+    "function": "latin_hypercube",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/latin_hypercube.html",
+    "summary": "Makes random points in several dimensions so that each dimension is covered evenly."
+  },
+  {
+    "function": "latin_hypercube_centered",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/latin_hypercube_centered.html",
+    "summary": "Fills a point-major output with a centered Latin hypercube sample of [0, 1)^d."
+  },
+  {
+    "function": "latin_hypercube_centered_f32",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/latin_hypercube_centered_f32.html",
+    "summary": "Single-precision form of [latinhypercubecentered]."
+  },
+  {
+    "function": "latin_hypercube_centred",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/latin_hypercube_centred.html",
+    "summary": "Deprecated spelling of [latinhypercubecentered]."
+  },
+  {
+    "function": "latin_hypercube_centred_f32",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/latin_hypercube_centred_f32.html",
+    "summary": "Deprecated spelling of [latinhypercubecenteredf32]."
+  },
+  {
+    "function": "logistic",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/logistic.html",
+    "summary": "Gives you a random value with a bell shape that has longer tails than the normal bell."
+  },
+  {
+    "function": "multinomial",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/multinomial.html",
+    "summary": "Multinomial counts into a caller slice by conditional binomial samples"
+  },
+  {
+    "function": "multivariate_normal",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/multivariate_normal.html",
+    "summary": "A multivariate normal sample mean + L z from a lower Cholesky factor L."
+  },
+  {
+    "function": "normal",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/normal.html",
+    "summary": "Gives you a random number from a bell curve with the centre and spread that you choose."
+  },
+  {
+    "function": "normal_between",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/normal_between.html",
+    "summary": "A normal sample with the given mean and standard deviation, conditioned on lower <= x <= upper."
+  },
+  {
+    "function": "normal_tail",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/normal_tail.html",
+    "summary": "Gives you a random number from the bell curve that is known to be above a limit."
+  },
+  {
+    "function": "normal_truncated",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/normal_truncated.html",
+    "summary": "A standard normal sample conditioned on lower <= x <= upper, by rejection."
+  },
+  {
+    "function": "pareto",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/pareto.html",
+    "summary": "Gives you a random size where small sizes are common and huge sizes are rare."
+  },
+  {
+    "function": "poisson",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/poisson.html",
+    "summary": "Poisson count with finite mean in [0, 2^MANTISSADIGITS)."
+  },
+  {
+    "function": "reservoir_offer",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/reservoir_offer.html",
+    "summary": "Keeps a fair random sample of a stream when you do not know how long the stream is."
+  },
+  {
+    "function": "reservoir_skip_next",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/reservoir_skip_next.html",
+    "summary": "Advance Algorithm L: draw a geometric skip, a slot below k, then update W."
+  },
+  {
+    "function": "reservoir_skip_start",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/reservoir_skip_start.html",
+    "summary": "Start Li's Algorithm L with W = exp(ln(uniformfine) / k)."
+  },
+  {
+    "function": "shuffle",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/shuffle.html",
+    "summary": "Puts the items of a list in a random order."
+  },
+  {
+    "function": "standard_normal",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/standard_normal.html",
+    "summary": "Gives you a random number from the bell curve with centre 0 and spread 1."
+  },
+  {
+    "function": "stratified",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/stratified.html",
+    "summary": "Splits the range 0 to 1 into equal parts and puts one random point in each part."
+  },
+  {
+    "function": "student_t",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/student_t.html",
+    "summary": "Gives you a random number from the t shape, a bell curve with heavy tails."
+  },
+  {
+    "function": "uniform_below",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/uniform_below.html",
+    "summary": "Gives you a random whole number from 0 up to, but not including, n."
+  },
+  {
+    "function": "uniform_fine",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/uniform_fine.html",
+    "summary": "Gives you one random number between 0 and 1, with fine detail near 0."
+  },
+  {
+    "function": "uniform_open",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/uniform_open.html",
+    "summary": "Gives you one random number between 0 and 1, never 0 and never 1."
+  },
+  {
+    "function": "unit_ball",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/unit_ball.html",
+    "summary": "A uniform point in the unit ball in out.len() dimensions."
+  },
+  {
+    "function": "unit_sphere",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/unit_sphere.html",
+    "summary": "A uniform direction on the unit sphere in out.len() dimensions."
+  },
+  {
+    "function": "weibull",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/weibull.html",
+    "summary": "Gives you a random lifetime of a part that wears out or fails early."
+  },
+  {
+    "function": "weighted_reservoir_offer",
+    "group": "Math",
+    "library": "sampling",
+    "page": "sampling/fn/weighted_reservoir_offer.html",
+    "summary": "one step of a weighted reservoir (a sample without replacement proportional to the weights) with the keys ln(U) / w in caller slices"
+  }
+]

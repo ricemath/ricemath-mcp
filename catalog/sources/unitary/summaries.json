@@ -1,0 +1,394 @@
+[
+  {
+    "function": "average_gate_fidelity",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/average_gate_fidelity.html",
+    "summary": "Gives the average score of a real gate over all input states."
+  },
+  {
+    "function": "average_gate_infidelity",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/average_gate_infidelity.html",
+    "summary": "Gives the size of the error of a real gate, as a number near 0 when the gate is good."
+  },
+  {
+    "function": "canonical_average_gate_infidelity",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/canonical_average_gate_infidelity.html",
+    "summary": "Average gate infidelity of canonical gates, evaluated without subtracting from one."
+  },
+  {
+    "function": "canonical_gate",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/canonical_gate.html",
+    "summary": "Builds the core part of a two-qubit gate from three numbers."
+  },
+  {
+    "function": "canonical_overlap",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/canonical_overlap.html",
+    "summary": "Trace overlap Tr(Can(c)^dagger Can(e)) from canonical coordinates."
+  },
+  {
+    "function": "canonical_process_fidelity",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/canonical_process_fidelity.html",
+    "summary": "Process fidelity of two canonical gates, |Tr(Can(c)^dagger Can(e))|^2 / 16."
+  },
+  {
+    "function": "cnot_count",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/cnot_count.html",
+    "summary": "[cnotcountfromweyl] of the [weylcoordinates] of the two-qubit operator u."
+  },
+  {
+    "function": "cnot_count_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/cnot_count_from_weyl.html",
+    "summary": "The minimal number of CNOT gates (with any one-qubit gates) of the class c."
+  },
+  {
+    "function": "controlled",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/controlled.html",
+    "summary": "The controlled gate diag(I, u) of a one-qubit operator: qubit 0 is the control."
+  },
+  {
+    "function": "cphase",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/cphase.html",
+    "summary": "The controlled phase CPhase(phi) = diag(1, 1, 1, e^(i phi))."
+  },
+  {
+    "function": "diamond_distance_from_phases",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/diamond_distance_from_phases.html",
+    "summary": "The diamond-norm distance of two unitary channels from the eigenphases of W = U^dagger V."
+  },
+  {
+    "function": "diamond_distance_one_qubit",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/diamond_distance_one_qubit.html",
+    "summary": "The diamond-norm distance of two one-qubit unitary channels."
+  },
+  {
+    "function": "entangling_power",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/entangling_power.html",
+    "summary": "Returns (2/9)(1 - |G1|) from the Makhlin invariants of the supplied entries."
+  },
+  {
+    "function": "entangling_power_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/entangling_power_from_weyl.html",
+    "summary": "Returns the entangling power from finite Weyl coordinates, without cancellation near zero."
+  },
+  {
+    "function": "frobenius_distance",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/frobenius_distance.html",
+    "summary": "Tells you how far apart two gates are, as a plain distance."
+  },
+  {
+    "function": "from_magic_basis",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/from_magic_basis.html",
+    "summary": "Takes a gate that is written in the magic basis and gives it back in the usual basis."
+  },
+  {
+    "function": "fsim",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/fsim.html",
+    "summary": "The gate fSim(theta, phi) with the rows [1, 0, 0, 0], [0, cos t, -i sin t, 0], [0, -i sin t, cos t, 0], [0, 0, 0, e^(-i phi)] (t = theta, no halving)."
+  },
+  {
+    "function": "is_perfect_entangler",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/is_perfect_entangler.html",
+    "summary": "Whether the class c is a perfect entangler: 0 is in the convex hull of the eigenvalues e^(2 i lk) of UB^T UB of Can(c), l = (c0 - c1 + c2, c0 + c1 - c2, -c0..."
+  },
+  {
+    "function": "kak_decompose",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/kak_decompose.html",
+    "summary": "the KAK (Cartan) decomposition u = e^(i phase) kron(a0, a1) Can(c) kron(b0, b1) of a two-qubit operator"
+  },
+  {
+    "function": "kron",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/kron.html",
+    "summary": "Puts two one-qubit gates side by side and gives one two-qubit gate."
+  },
+  {
+    "function": "kron_factor",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/kron_factor.html",
+    "summary": "the factors u = e^(i phase) kron(a, b), a and b in SU(2), of a two-qubit operator that is a product of one-qubit operators"
+  },
+  {
+    "function": "locally_equivalent",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/locally_equivalent.html",
+    "summary": "Tests whether the maximum absolute difference of the three Makhlin invariants is at most tol."
+  },
+  {
+    "function": "magic_basis",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/magic_basis.html",
+    "summary": "Writes a two-qubit gate in the magic basis."
+  },
+  {
+    "function": "makhlin_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/makhlin_from_weyl.html",
+    "summary": "Turns the three Weyl coordinates of a gate into its three Makhlin numbers."
+  },
+  {
+    "function": "makhlin_invariants",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/makhlin_invariants.html",
+    "summary": "Gives three numbers that are the same for two gates when one-qubit gates around them are the only difference."
+  },
+  {
+    "function": "mirror_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/mirror_from_weyl.html",
+    "summary": "Coordinates of the mirror gate Can(c) SWAP."
+  },
+  {
+    "function": "mirror_weyl_coordinates",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/mirror_weyl_coordinates.html",
+    "summary": "Weyl coordinates of u SWAP, the mirror of u under qubit relabeling."
+  },
+  {
+    "function": "operator_entanglement",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/operator_entanglement.html",
+    "summary": "Returns operator linear entropy of the unitary polar factor of u."
+  },
+  {
+    "function": "operator_entanglement_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/operator_entanglement_from_weyl.html",
+    "summary": "Returns operator linear entropy 1 - sum sk^4 from canonical angles."
+  },
+  {
+    "function": "operator_schmidt_from_weyl",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/operator_schmidt_from_weyl.html",
+    "summary": "Returns normalized operator Schmidt coefficients in descending order."
+  },
+  {
+    "function": "phase_invariant_distance",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/phase_invariant_distance.html",
+    "summary": "Tells you how far apart two gates are, and it ignores the global phase."
+  },
+  {
+    "function": "process_fidelity",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/process_fidelity.html",
+    "summary": "Answers the question \"how well does the real gate match the wanted gate?\" with a score from 0 to 1."
+  },
+  {
+    "function": "psx_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/psx_angles.html",
+    "summary": "Extracts [a2, a1, a0, phase] for u = e^(i phase) P(a2) SX P(a1) SX P(a0)."
+  },
+  {
+    "function": "rx",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/rx.html",
+    "summary": "Builds the gate that turns one qubit about the X axis by an angle that you give."
+  },
+  {
+    "function": "rxx",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/rxx.html",
+    "summary": "The gate Rxx(theta) = exp(-i theta XX / 2) = cos(theta/2) I - i sin(theta/2) kron(X, X)."
+  },
+  {
+    "function": "ry",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/ry.html",
+    "summary": "Builds the gate that turns one qubit about the Y axis by an angle that you give."
+  },
+  {
+    "function": "ryy",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/ryy.html",
+    "summary": "The gate Ryy(theta) = exp(-i theta YY / 2) = cos(theta/2) I - i sin(theta/2) kron(Y, Y)."
+  },
+  {
+    "function": "rz",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/rz.html",
+    "summary": "Builds the gate that turns one qubit about the Z axis by an angle that you give."
+  },
+  {
+    "function": "rzz",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/rzz.html",
+    "summary": "The gate Rzz(theta) = exp(-i theta ZZ / 2) = cos(theta/2) I - i sin(theta/2) kron(Z, Z), the diagonal (c - i s, c + i s, c + i s, c - i s)."
+  },
+  {
+    "function": "special_unitary",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/special_unitary.html",
+    "summary": "Removes the global phase of a two-qubit gate, so that its determinant is 1."
+  },
+  {
+    "function": "symmetric_unitary_eigen",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/symmetric_unitary_eigen.html",
+    "summary": "the eigen decomposition m = O diag(e^(i phi)) O^T of a symmetric unitary 4 x 4 matrix by a joint Jacobi method"
+  },
+  {
+    "function": "synthesize",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/synthesize.html",
+    "summary": "Synthesize a two-qubit operator from its KAK factors and three CNOTs."
+  },
+  {
+    "function": "three_cnot_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/three_cnot_angles.html",
+    "summary": "Rotation angles for a three-CNOT realization of Can(c)."
+  },
+  {
+    "function": "three_cnot_circuit",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/three_cnot_circuit.html",
+    "summary": "Evaluate the three-CNOT circuit as a row-major matrix."
+  },
+  {
+    "function": "trace_overlap",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/trace_overlap.html",
+    "summary": "Gives one complex number that tells how much two gates agree."
+  },
+  {
+    "function": "u3",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/u3.html",
+    "summary": "Builds any one-qubit gate from three angles."
+  },
+  {
+    "function": "u3_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/u3_angles.html",
+    "summary": "Gives the three angles that you need for the u3 gate to make the same gate."
+  },
+  {
+    "function": "unitarity_defect",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/unitarity_defect.html",
+    "summary": "Tells you how far a matrix is from a valid gate."
+  },
+  {
+    "function": "weyl_chamber",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/weyl_chamber.html",
+    "summary": "the reduction of the phases of UB^T UB to the Weyl chamber pi/4 >= c0 >= c1 >= |c2|, with the list of steps"
+  },
+  {
+    "function": "weyl_coordinates",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/weyl_coordinates.html",
+    "summary": "the Weyl chamber coordinates of a two-qubit operator"
+  },
+  {
+    "function": "xyx_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/xyx_angles.html",
+    "summary": "Extracts u = e^(i phase) Rx(phi) Ry(theta) Rx(lambda)."
+  },
+  {
+    "function": "xzx_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/xzx_angles.html",
+    "summary": "Extracts u = e^(i phase) Rx(phi) Rz(theta) Rx(lambda)."
+  },
+  {
+    "function": "yzy_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/yzy_angles.html",
+    "summary": "Extracts u = e^(i phase) Ry(phi) Rz(theta) Ry(lambda)."
+  },
+  {
+    "function": "zsx_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/zsx_angles.html",
+    "summary": "Extracts [a2, a1, a0, phase] for u = e^(i phase) Rz(a2) SX Rz(a1) SX Rz(a0)."
+  },
+  {
+    "function": "zxz_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/zxz_angles.html",
+    "summary": "the ZXZ Euler angles of a one-qubit operator"
+  },
+  {
+    "function": "zyz_angles",
+    "group": "Science",
+    "library": "unitary",
+    "page": "unitary/fn/zyz_angles.html",
+    "summary": "Splits a one-qubit gate into a turn about Z, a turn about Y and a second turn about Z."
+  }
+]

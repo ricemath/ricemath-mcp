@@ -1,0 +1,373 @@
+[
+  {
+    "function": "batch_kernel",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/batch_kernel.html",
+    "summary": "Tells you which implementation the batch functions use."
+  },
+  {
+    "function": "expansion_fan_mach",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/expansion_fan_mach.html",
+    "summary": "Tells you the Mach number after a flow turns around a convex corner."
+  },
+  {
+    "function": "fanno_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_density_ratio.html",
+    "summary": "Tells you how the density compares with its value at Mach 1 in a duct with friction."
+  },
+  {
+    "function": "fanno_friction_parameter",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_friction_parameter.html",
+    "summary": "Tells you how much duct (friction length over diameter) the flow needs to reach Mach 1 from a given Mach number."
+  },
+  {
+    "function": "fanno_mach_from_friction_parameter",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_mach_from_friction_parameter.html",
+    "summary": "Tells you the Mach number at a place in a duct when you know how much friction length is left before Mach 1."
+  },
+  {
+    "function": "fanno_mach_from_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_mach_from_pressure_ratio.html",
+    "summary": "Tells you the Mach number when you know the pressure compared with its value at Mach 1."
+  },
+  {
+    "function": "fanno_mach_from_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_mach_from_temperature_ratio.html",
+    "summary": "Tells you the Mach number when you know the temperature compared with its value at Mach 1."
+  },
+  {
+    "function": "fanno_mach_from_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_mach_from_total_pressure_ratio.html",
+    "summary": "Tells you the Mach number when you know the stagnation pressure compared with its value at Mach 1."
+  },
+  {
+    "function": "fanno_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_pressure_ratio.html",
+    "summary": "Tells you how the pressure compares with its value at Mach 1 in a duct with friction."
+  },
+  {
+    "function": "fanno_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_temperature_ratio.html",
+    "summary": "Tells you how the gas temperature compares with its value at Mach 1 in a duct with friction."
+  },
+  {
+    "function": "fanno_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_total_pressure_ratio.html",
+    "summary": "Tells you how the stagnation pressure compares with its value at Mach 1 in a duct with friction."
+  },
+  {
+    "function": "fanno_velocity_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/fanno_velocity_ratio.html",
+    "summary": "Tells you how the gas speed compares with its value at Mach 1 in a duct with friction."
+  },
+  {
+    "function": "isentropic_area_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_area_ratio.html",
+    "summary": "Tells you how large the flow area must be at a given Mach number, compared with the narrowest area (the throat, where the Mach number is 1)."
+  },
+  {
+    "function": "isentropic_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_density_ratio.html",
+    "summary": "Tells you how much less dense the moving gas is than the same gas at rest."
+  },
+  {
+    "function": "isentropic_mach_from_area_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_mach_from_area_ratio.html",
+    "summary": "Tells you the Mach number at a place in a nozzle when you know its area compared with the throat."
+  },
+  {
+    "function": "isentropic_mach_from_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_mach_from_density_ratio.html",
+    "summary": "Tells you the Mach number when you know the ratio of tank density to local density."
+  },
+  {
+    "function": "isentropic_mach_from_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_mach_from_pressure_ratio.html",
+    "summary": "Tells you the Mach number when you know the ratio of tank pressure to local pressure."
+  },
+  {
+    "function": "isentropic_mach_from_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_mach_from_temperature_ratio.html",
+    "summary": "Tells you the Mach number when you know the ratio of tank temperature to local temperature."
+  },
+  {
+    "function": "isentropic_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_pressure_ratio.html",
+    "summary": "Tells you how much lower the pressure is in the moving gas than in the same gas at rest."
+  },
+  {
+    "function": "isentropic_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_temperature_ratio.html",
+    "summary": "Tells you how much colder the moving gas is than the same gas at rest."
+  },
+  {
+    "function": "isentropic_temperature_ratio_batch",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/isentropic_temperature_ratio_batch.html",
+    "summary": "Calculates the temperature ratio for many flow states in one call."
+  },
+  {
+    "function": "mach_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/mach_angle.html",
+    "summary": "Tells you the angle of the faint wave that a supersonic flow makes."
+  },
+  {
+    "function": "normal_shock_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_density_ratio.html",
+    "summary": "Tells you how much denser the gas gets across a straight shock."
+  },
+  {
+    "function": "normal_shock_mach",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach.html",
+    "summary": "Tells you how fast the gas moves after a straight shock, as a Mach number."
+  },
+  {
+    "function": "normal_shock_mach_from_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach_from_density_ratio.html",
+    "summary": "Tells you how fast the flow was before a straight shock, when you know the density jump."
+  },
+  {
+    "function": "normal_shock_mach_from_downstream_mach",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach_from_downstream_mach.html",
+    "summary": "Tells you how fast the flow was before a straight shock, when you know its Mach number after the shock."
+  },
+  {
+    "function": "normal_shock_mach_from_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach_from_pressure_ratio.html",
+    "summary": "Tells you how fast the flow was before a straight shock, when you know the pressure jump."
+  },
+  {
+    "function": "normal_shock_mach_from_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach_from_temperature_ratio.html",
+    "summary": "Tells you how fast the flow was before a straight shock, when you know the temperature jump."
+  },
+  {
+    "function": "normal_shock_mach_from_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_mach_from_total_pressure_ratio.html",
+    "summary": "Tells you how fast the flow was before a straight shock, when you know how much stagnation pressure it lost."
+  },
+  {
+    "function": "normal_shock_pitot_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_pitot_ratio.html",
+    "summary": "Tells you what a Pitot tube (a probe that faces the flow) reads behind a shock, compared with the pressure before the shock."
+  },
+  {
+    "function": "normal_shock_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_pressure_ratio.html",
+    "summary": "Tells you how much the pressure rises across a straight shock."
+  },
+  {
+    "function": "normal_shock_pressure_ratio_batch",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_pressure_ratio_batch.html",
+    "summary": "Calculates the pressure ratio for many normal shocks in one call."
+  },
+  {
+    "function": "normal_shock_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_temperature_ratio.html",
+    "summary": "Tells you how much hotter the gas gets across a straight shock."
+  },
+  {
+    "function": "normal_shock_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/normal_shock_total_pressure_ratio.html",
+    "summary": "Tells you how much of the stagnation pressure a straight shock destroys."
+  },
+  {
+    "function": "oblique_shock_deflection",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_deflection.html",
+    "summary": "Tells you how far a slanted shock turns the flow, when you know the angle of the shock."
+  },
+  {
+    "function": "oblique_shock_downstream_mach",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_downstream_mach.html",
+    "summary": "Tells you how fast the gas moves behind a slanted shock, when you know the angle of the shock."
+  },
+  {
+    "function": "oblique_shock_max_deflection",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_max_deflection.html",
+    "summary": "Tells you the largest turn that an attached slanted shock can make at a given Mach number."
+  },
+  {
+    "function": "oblique_shock_max_deflection_wave_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_max_deflection_wave_angle.html",
+    "summary": "Tells you the angle of the shock when the turn is the largest one possible."
+  },
+  {
+    "function": "oblique_shock_sonic_deflection",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_sonic_deflection.html",
+    "summary": "Tells you the turn at which the flow behind a slanted shock is exactly at Mach 1."
+  },
+  {
+    "function": "oblique_shock_sonic_wave_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_sonic_wave_angle.html",
+    "summary": "Tells you the shock angle at which the flow behind the shock is exactly at Mach 1."
+  },
+  {
+    "function": "oblique_shock_wave_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/oblique_shock_wave_angle.html",
+    "summary": "the wave angle beta of an attached oblique shock from the deflection theta, on the weak or the strong branch, in radians"
+  },
+  {
+    "function": "prandtl_meyer_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/prandtl_meyer_angle.html",
+    "summary": "Tells you how far a flow has turned from Mach 1 to reach a given Mach number in an expansion."
+  },
+  {
+    "function": "prandtl_meyer_mach",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/prandtl_meyer_mach.html",
+    "summary": "Tells you the Mach number that goes with a given Prandtl-Meyer angle."
+  },
+  {
+    "function": "prandtl_meyer_max_angle",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/prandtl_meyer_max_angle.html",
+    "summary": "Tells you the largest angle that an expansion can turn a flow from Mach 1, for the gas that you give."
+  },
+  {
+    "function": "rayleigh_density_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_density_ratio.html",
+    "summary": "Tells you how the density compares with its value at Mach 1 in a duct with heating."
+  },
+  {
+    "function": "rayleigh_mach_from_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_mach_from_pressure_ratio.html",
+    "summary": "Tells you the Mach number when you know the pressure compared with its value at Mach 1."
+  },
+  {
+    "function": "rayleigh_mach_from_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_mach_from_total_pressure_ratio.html",
+    "summary": "Tells you the Mach number when you know the stagnation pressure compared with its value at Mach 1."
+  },
+  {
+    "function": "rayleigh_mach_from_total_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_mach_from_total_temperature_ratio.html",
+    "summary": "Tells you the Mach number when you know how close the stagnation temperature is to its value at Mach 1."
+  },
+  {
+    "function": "rayleigh_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_pressure_ratio.html",
+    "summary": "Tells you how the pressure compares with its value at Mach 1 in a duct with heating."
+  },
+  {
+    "function": "rayleigh_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_temperature_ratio.html",
+    "summary": "Tells you how the temperature compares with its value at Mach 1 in a duct with heating."
+  },
+  {
+    "function": "rayleigh_total_pressure_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_total_pressure_ratio.html",
+    "summary": "Tells you how the stagnation pressure compares with its value at Mach 1 in a duct with heating."
+  },
+  {
+    "function": "rayleigh_total_temperature_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_total_temperature_ratio.html",
+    "summary": "Tells you how much heat the flow can still take before it reaches Mach 1."
+  },
+  {
+    "function": "rayleigh_velocity_ratio",
+    "group": "Engineering",
+    "library": "fluid-compressible",
+    "page": "compressible/fn/rayleigh_velocity_ratio.html",
+    "summary": "Tells you how the gas speed compares with its value at Mach 1 in a duct with heating."
+  }
+]

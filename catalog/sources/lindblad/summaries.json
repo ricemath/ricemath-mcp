@@ -1,0 +1,289 @@
+[
+  {
+    "function": "apply_jump",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/apply_jump.html",
+    "summary": "Gives the state right after one loss channel fired."
+  },
+  {
+    "function": "bloch_state",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/bloch_state.html",
+    "summary": "Turns three ball coordinates into a qubit state."
+  },
+  {
+    "function": "bloch_vector",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/bloch_vector.html",
+    "summary": "Turns a qubit state into three coordinates on a ball."
+  },
+  {
+    "function": "coherent_ket",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/coherent_ket.html",
+    "summary": "Builds the state of a mode that acts most like a classical wave."
+  },
+  {
+    "function": "complex_expm",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/complex_expm.html",
+    "summary": "the exponential exp(t A) of a general complex matrix by scaling and squaring with a Taylor polynomial"
+  },
+  {
+    "function": "correlation_series",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/correlation_series.html",
+    "summary": "Does the same for many equally spaced delays."
+  },
+  {
+    "function": "create",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/create.html",
+    "summary": "Builds the matrix that adds one quantum to a mode."
+  },
+  {
+    "function": "destroy",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/destroy.html",
+    "summary": "Builds the matrix that removes one quantum from a mode."
+  },
+  {
+    "function": "driven_qubit_steady_state",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/driven_qubit_steady_state.html",
+    "summary": "Tells you the state that a qubit reaches under a steady drive with loss."
+  },
+  {
+    "function": "effective_hamiltonian",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/effective_hamiltonian.html",
+    "summary": "Gives the energy matrix with the losses added as a decay."
+  },
+  {
+    "function": "evolve_adaptive",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/evolve_adaptive.html",
+    "summary": "rho(t) by the embedded Dormand-Prince 5(4) pair with step-size control; the value is the number of accepted steps"
+  },
+  {
+    "function": "evolve_exact",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/evolve_exact.html",
+    "summary": "Gives the state after a time t, with no step error."
+  },
+  {
+    "function": "evolve_rk4",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/evolve_rk4.html",
+    "summary": "the classical Runge-Kutta 4 approximation of rho(t) after a given number of equal steps"
+  },
+  {
+    "function": "evolve_rk4_driven",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/evolve_rk4_driven.html",
+    "summary": "fixed-step classical RK4 with H(s) = H + cos(omega s) H1"
+  },
+  {
+    "function": "expectation",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/expectation.html",
+    "summary": "Tells you the average value that a measurement gives on a state."
+  },
+  {
+    "function": "hermitian_eigensystem",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/hermitian_eigensystem.html",
+    "summary": "Gives the eigenvalues and the matching eigenvectors of a Hermitian matrix."
+  },
+  {
+    "function": "hermitian_eigenvalues",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/hermitian_eigenvalues.html",
+    "summary": "Gives the basic energy-like numbers of a Hermitian matrix, smallest first."
+  },
+  {
+    "function": "hermiticity_defect",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/hermiticity_defect.html",
+    "summary": "Tells you how far a matrix is from being Hermitian."
+  },
+  {
+    "function": "jump_probabilities",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/jump_probabilities.html",
+    "summary": "Tells you how likely each loss channel is to fire now."
+  },
+  {
+    "function": "jump_trajectory",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/jump_trajectory.html",
+    "summary": "Follows one random history of the system up to time t."
+  },
+  {
+    "function": "lindblad_rhs",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/lindblad_rhs.html",
+    "summary": "Tells you how fast each entry of a state changes right now."
+  },
+  {
+    "function": "liouvillian",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/liouvillian.html",
+    "summary": "Builds one big matrix that does the same job as the rule above."
+  },
+  {
+    "function": "no_jump_evolve",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/no_jump_evolve.html",
+    "summary": "Tells you how a state evolves while no jump happens, and how likely that is."
+  },
+  {
+    "function": "normalize_ket",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/normalize_ket.html",
+    "summary": "Scales a state vector so its length is 1."
+  },
+  {
+    "function": "number_operator",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/number_operator.html",
+    "summary": "Builds the matrix that counts the quanta."
+  },
+  {
+    "function": "propagator",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/propagator.html",
+    "summary": "Builds the matrix that moves any state forward by a time t."
+  },
+  {
+    "function": "purity_of",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/purity_of.html",
+    "summary": "Tells you if a state is pure or mixed."
+  },
+  {
+    "function": "qubit_relaxation",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/qubit_relaxation.html",
+    "summary": "Tells you how a free qubit decays and loses its phase over time."
+  },
+  {
+    "function": "qubit_thermal_relaxation",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/qubit_thermal_relaxation.html",
+    "summary": "Tells you how a qubit in a warm bath moves to heat balance."
+  },
+  {
+    "function": "spin_lower",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/spin_lower.html",
+    "summary": "Builds the spin matrix that lowers the spin value by one step."
+  },
+  {
+    "function": "spin_raise",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/spin_raise.html",
+    "summary": "Builds the spin matrix that raises the spin value by one step."
+  },
+  {
+    "function": "spin_x",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/spin_x.html",
+    "summary": "Builds the spin matrix for the x direction."
+  },
+  {
+    "function": "spin_y",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/spin_y.html",
+    "summary": "Builds the spin matrix for the y direction."
+  },
+  {
+    "function": "spin_z",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/spin_z.html",
+    "summary": "Builds the spin matrix for the z direction, for spin j = (d-1)/2."
+  },
+  {
+    "function": "state_fidelity",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/state_fidelity.html",
+    "summary": "Tells you how close two states are."
+  },
+  {
+    "function": "steady_state",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/steady_state.html",
+    "summary": "the unique steady state of a Lindblad model by Gaussian elimination of the Liouvillian with the trace row"
+  },
+  {
+    "function": "thermal_state",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/thermal_state.html",
+    "summary": "Builds the state of a mode in heat balance."
+  },
+  {
+    "function": "trace_distance",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/trace_distance.html",
+    "summary": "Tells you how well you can tell two states apart."
+  },
+  {
+    "function": "trace_of",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/trace_of.html",
+    "summary": "Tells you the total of the diagonal."
+  },
+  {
+    "function": "two_time_correlation",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/two_time_correlation.html",
+    "summary": "Tells you how a measurement now relates to a measurement after a delay."
+  },
+  {
+    "function": "von_neumann_entropy",
+    "group": "Science",
+    "library": "lindblad",
+    "page": "lindblad/fn/von_neumann_entropy.html",
+    "summary": "Tells you how mixed a state is, in one number."
+  }
+]

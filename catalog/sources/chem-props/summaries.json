@@ -1,0 +1,695 @@
+[
+  {
+    "function": "acentric_factor",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/acentric_factor.html",
+    "summary": "Tells you the acentric factor of a chemical."
+  },
+  {
+    "function": "ambrose_walton_pressure",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/ambrose_walton_pressure.html",
+    "summary": "Gives a rough vapor pressure from the critical point and the acentric factor."
+  },
+  {
+    "function": "antoine_pressure",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/antoine_pressure.html",
+    "summary": "Tells you the vapor pressure of a liquid at a given temperature."
+  },
+  {
+    "function": "antoine_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/antoine_temperature.html",
+    "summary": "Tells you at which temperature a liquid has a given vapor pressure."
+  },
+  {
+    "function": "berthelot_epsilon",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/berthelot_epsilon.html",
+    "summary": "The energy parameter of an unlike pair, with an interaction parameter that you choose."
+  },
+  {
+    "function": "cg_omega",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_omega.html",
+    "summary": "Estimates the acentric factor of a chemical from its groups, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_omega_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_omega_propagate.html",
+    "summary": "The lower-level form of cgomegau."
+  },
+  {
+    "function": "cg_omega_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_omega_u.html",
+    "summary": "The same calculation as cgomega, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "cg_pc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_pc.html",
+    "summary": "Estimates the critical pressure of a chemical from its groups, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_pc_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_pc_propagate.html",
+    "summary": "The lower-level form of cgpcu."
+  },
+  {
+    "function": "cg_pc_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_pc_u.html",
+    "summary": "The same calculation as cgpc, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "cg_tb",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tb.html",
+    "summary": "Estimates the normal boiling point of a chemical from its groups, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_tb_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tb_propagate.html",
+    "summary": "The lower-level form of cgtbu."
+  },
+  {
+    "function": "cg_tb_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tb_u.html",
+    "summary": "The same calculation as cgtb, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "cg_tc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tc.html",
+    "summary": "Estimates the critical temperature of a chemical from its groups, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_tc_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tc_propagate.html",
+    "summary": "The lower-level form of cgtcu."
+  },
+  {
+    "function": "cg_tc_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tc_u.html",
+    "summary": "The same calculation as cgtc, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "cg_tm",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tm.html",
+    "summary": "Estimates the melting point of a chemical from its groups, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_tm_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tm_propagate.html",
+    "summary": "The lower-level form of cgtmu."
+  },
+  {
+    "function": "cg_tm_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_tm_u.html",
+    "summary": "The same calculation as cgtm, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "cg_vc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_vc.html",
+    "summary": "Estimates the volume of one mole of a chemical at its critical point, by the Constantinou-Gani method."
+  },
+  {
+    "function": "cg_vc_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_vc_propagate.html",
+    "summary": "The lower-level form of cgvcu."
+  },
+  {
+    "function": "cg_vc_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/cg_vc_u.html",
+    "summary": "The same calculation as cgvc, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "chapman_enskog_viscosity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/chapman_enskog_viscosity.html",
+    "summary": "Estimates the viscosity of a dilute gas at a given temperature."
+  },
+  {
+    "function": "chen_enthalpy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/chen_enthalpy.html",
+    "summary": "Tells you the heat that turns one mole of liquid into gas at the normal boiling point."
+  },
+  {
+    "function": "costald_volume",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/costald_volume.html",
+    "summary": "Tells you the volume of one mole of a liquid at a given temperature."
+  },
+  {
+    "function": "costald_volume_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/costald_volume_propagate.html",
+    "summary": "The lower-level form of costaldvolumeu."
+  },
+  {
+    "function": "costald_volume_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/costald_volume_u.html",
+    "summary": "The same calculation as costaldvolume, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "dippr_100",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_100.html",
+    "summary": "Works out a property at a temperature from a polynomial."
+  },
+  {
+    "function": "dippr_100_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_100_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 100 has the value y."
+  },
+  {
+    "function": "dippr_101",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_101.html",
+    "summary": "Works out a property that changes by a large factor with temperature, such as vapor pressure or viscosity of a liquid."
+  },
+  {
+    "function": "dippr_101_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_101_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 101 has the value y."
+  },
+  {
+    "function": "dippr_102",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_102.html",
+    "summary": "Works out a property of a gas, such as viscosity or thermal conductivity, at a given temperature."
+  },
+  {
+    "function": "dippr_102_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_102_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 102 has the value y."
+  },
+  {
+    "function": "dippr_104",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_104.html",
+    "summary": "Works out a property that has terms in inverse powers of the temperature, such as the second virial coefficient of a gas."
+  },
+  {
+    "function": "dippr_104_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_104_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 104 has the value y."
+  },
+  {
+    "function": "dippr_105",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_105.html",
+    "summary": "Works out the density of a liquid at a given temperature."
+  },
+  {
+    "function": "dippr_105_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_105_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 105 has the value y."
+  },
+  {
+    "function": "dippr_106",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_106.html",
+    "summary": "Works out a property that falls to zero at the critical temperature, such as the enthalpy of vaporization or the surface tension."
+  },
+  {
+    "function": "dippr_106_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_106_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 106 has the value y."
+  },
+  {
+    "function": "dippr_107",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_107.html",
+    "summary": "Works out the heat capacity of an ideal gas at a given temperature."
+  },
+  {
+    "function": "dippr_107_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/dippr_107_temperature.html",
+    "summary": "Gives the temperature at which DIPPR form 107 has the value y."
+  },
+  {
+    "function": "eucken_conductivity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/eucken_conductivity.html",
+    "summary": "Estimates how well a dilute gas carries heat."
+  },
+  {
+    "function": "eucken_modified_conductivity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/eucken_modified_conductivity.html",
+    "summary": "Estimates how well a dilute gas carries heat."
+  },
+  {
+    "function": "group_sum",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/group_sum.html",
+    "summary": "the sum of group contributions sumk nk vk in index order"
+  },
+  {
+    "function": "joback_cp",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_cp.html",
+    "summary": "Estimates the heat capacity of an ideal gas at a given temperature from the groups in its molecule."
+  },
+  {
+    "function": "joback_gf",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_gf.html",
+    "summary": "Estimates the Gibbs energy of formation of an ideal gas."
+  },
+  {
+    "function": "joback_hf",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_hf.html",
+    "summary": "Estimates the heat that is set free or taken in when one mole of an ideal gas forms from its elements."
+  },
+  {
+    "function": "joback_hfus",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_hfus.html",
+    "summary": "Estimates the heat that melts one mole of a solid at its melting point."
+  },
+  {
+    "function": "joback_hvap",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_hvap.html",
+    "summary": "Estimates the heat that turns one mole of liquid into gas at the normal boiling point."
+  },
+  {
+    "function": "joback_pc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_pc.html",
+    "summary": "Estimates the critical pressure of a chemical."
+  },
+  {
+    "function": "joback_pc_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_pc_propagate.html",
+    "summary": "The lower-level form of jobackpcu."
+  },
+  {
+    "function": "joback_pc_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_pc_u.html",
+    "summary": "The same calculation as jobackpc, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "joback_tb",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tb.html",
+    "summary": "Estimates the normal boiling point of a chemical from the groups in its molecule."
+  },
+  {
+    "function": "joback_tb_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tb_propagate.html",
+    "summary": "The lower-level form of jobacktbu."
+  },
+  {
+    "function": "joback_tb_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tb_u.html",
+    "summary": "The same calculation as jobacktb, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "joback_tc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tc.html",
+    "summary": "Estimates the critical temperature of a chemical."
+  },
+  {
+    "function": "joback_tc_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tc_propagate.html",
+    "summary": "The lower-level form of jobacktcu."
+  },
+  {
+    "function": "joback_tc_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tc_u.html",
+    "summary": "The same calculation as jobacktc, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "joback_tm",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tm.html",
+    "summary": "Estimates the melting point of a chemical from the groups in its molecule."
+  },
+  {
+    "function": "joback_tm_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tm_propagate.html",
+    "summary": "The lower-level form of jobacktmu."
+  },
+  {
+    "function": "joback_tm_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_tm_u.html",
+    "summary": "The same calculation as jobacktm, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "joback_vc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_vc.html",
+    "summary": "Estimates the volume of one mole of a chemical at its critical point."
+  },
+  {
+    "function": "joback_viscosity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/joback_viscosity.html",
+    "summary": "Estimates the viscosity of a liquid at a given temperature from the groups in its molecule."
+  },
+  {
+    "function": "kay_omega",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/kay_omega.html",
+    "summary": "The Kay mixture acentric factor, the mole-fraction average of omega."
+  },
+  {
+    "function": "kay_pc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/kay_pc.html",
+    "summary": "The Kay mixture critical pressure, the mole-fraction average of pc."
+  },
+  {
+    "function": "kay_tc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/kay_tc.html",
+    "summary": "The Kay mixture critical temperature, the mole-fraction average of tc."
+  },
+  {
+    "function": "lee_kesler_acentric",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lee_kesler_acentric.html",
+    "summary": "Estimates the acentric factor when you know the critical point and the normal boiling point."
+  },
+  {
+    "function": "lee_kesler_pressure",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lee_kesler_pressure.html",
+    "summary": "Gives a rough vapor pressure when you know only the critical point and the acentric factor."
+  },
+  {
+    "function": "letsou_stiel_viscosity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/letsou_stiel_viscosity.html",
+    "summary": "Estimates the viscosity of a liquid at a high temperature."
+  },
+  {
+    "function": "lorentz_sigma",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lorentz_sigma.html",
+    "summary": "The collision diameter of an unlike pair: the mean of the two diameters."
+  },
+  {
+    "function": "lydersen_pc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lydersen_pc.html",
+    "summary": "Estimates the critical pressure of a chemical."
+  },
+  {
+    "function": "lydersen_tc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lydersen_tc.html",
+    "summary": "Estimates the critical temperature of a chemical."
+  },
+  {
+    "function": "lydersen_vc",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/lydersen_vc.html",
+    "summary": "Estimates the volume of one mole of a chemical at its critical point."
+  },
+  {
+    "function": "nasa7_cp_r",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa7_cp_r.html",
+    "summary": "Tells you how much heat an ideal gas needs to warm up by 1 K, as a ratio to the gas constant."
+  },
+  {
+    "function": "nasa7_h_rt",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa7_h_rt.html",
+    "summary": "Tells you the enthalpy of an ideal gas, as a ratio to R t."
+  },
+  {
+    "function": "nasa7_s_r",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa7_s_r.html",
+    "summary": "Tells you the entropy of an ideal gas, as a ratio to the gas constant."
+  },
+  {
+    "function": "nasa9_cp_r",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa9_cp_r.html",
+    "summary": "Tells you how much heat an ideal gas needs to warm up by 1 K, as a ratio to the gas constant."
+  },
+  {
+    "function": "nasa9_h_rt",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa9_h_rt.html",
+    "summary": "Tells you the enthalpy of an ideal gas, as a ratio to R t."
+  },
+  {
+    "function": "nasa9_s_r",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/nasa9_s_r.html",
+    "summary": "Tells you the entropy of an ideal gas, as a ratio to the gas constant."
+  },
+  {
+    "function": "parse_record",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/parse_record.html",
+    "summary": "Reads one line of text with the coefficients of one chemical and one property."
+  },
+  {
+    "function": "pitzer_enthalpy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/pitzer_enthalpy.html",
+    "summary": "Tells you the heat that turns one mole of liquid into gas at a given temperature."
+  },
+  {
+    "function": "rackett_volume",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume.html",
+    "summary": "Tells you the volume of one mole of a liquid at a given temperature."
+  },
+  {
+    "function": "rackett_volume_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume_propagate.html",
+    "summary": "The lower-level form of rackettvolumeu."
+  },
+  {
+    "function": "rackett_volume_ref",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume_ref.html",
+    "summary": "Tells you the volume of one mole of a liquid at a new temperature."
+  },
+  {
+    "function": "rackett_volume_ref_propagate",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume_ref_propagate.html",
+    "summary": "The lower-level form of rackettvolumerefu."
+  },
+  {
+    "function": "rackett_volume_ref_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume_ref_u.html",
+    "summary": "The same calculation as rackettvolumeref, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "rackett_volume_u",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/rackett_volume_u.html",
+    "summary": "The same calculation as rackettvolume, for numbers that come with an uncertainty."
+  },
+  {
+    "function": "record_eval",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/record_eval.html",
+    "summary": "Works out the property of a record at a temperature."
+  },
+  {
+    "function": "riedel_enthalpy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/riedel_enthalpy.html",
+    "summary": "Tells you the heat that turns one mole of liquid into gas at the normal boiling point."
+  },
+  {
+    "function": "sato_riedel_conductivity",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/sato_riedel_conductivity.html",
+    "summary": "Estimates how well a liquid carries heat."
+  },
+  {
+    "function": "shomate_cp",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/shomate_cp.html",
+    "summary": "Tells you how much heat one mole of an ideal gas needs to warm up by 1 K."
+  },
+  {
+    "function": "shomate_enthalpy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/shomate_enthalpy.html",
+    "summary": "Tells you how much heat one mole of an ideal gas gains when it warms from 298.15 K to the temperature t."
+  },
+  {
+    "function": "shomate_entropy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/shomate_entropy.html",
+    "summary": "Tells you the entropy of one mole of an ideal gas at the temperature t."
+  },
+  {
+    "function": "wagner36_pressure",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/wagner36_pressure.html",
+    "summary": "Tells you the vapor pressure from the critical point and four Wagner numbers of the second form."
+  },
+  {
+    "function": "wagner36_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/wagner36_temperature.html",
+    "summary": "Gives the temperature at which the Wagner 3-6 vapor pressure equals p."
+  },
+  {
+    "function": "wagner_pressure",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/wagner_pressure.html",
+    "summary": "Tells you the vapor pressure of a liquid from its critical point and four Wagner numbers."
+  },
+  {
+    "function": "wagner_temperature",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/wagner_temperature.html",
+    "summary": "Gives the temperature at which the Wagner 2.5-5 vapor pressure equals p."
+  },
+  {
+    "function": "watson_enthalpy",
+    "group": "Science",
+    "library": "chem-props",
+    "page": "chemprops/fn/watson_enthalpy.html",
+    "summary": "Tells you the heat that turns one mole of liquid into gas at a new temperature."
+  }
+]
