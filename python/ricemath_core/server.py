@@ -288,9 +288,7 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
         limit: Annotated[int, Field(description="Most rows to use, from 1 to 1000. Default 100.")] = 100,
     ) -> Any:
         """Call a library function for each row. A bad row has its own error. Answer has table, rows_used, truncated."""
-        return _wrap(
-            table_compute.compute_from_table, source, table, library, function, inputs, where, order_by, limit
-        )
+        return _wrap(table_compute.compute_from_table, source, table, library, function, inputs, where, order_by, limit)
 
     @app.tool(title="Uncertainty of a table column", annotations=READ_ONLY)
     def table_uncertainty(

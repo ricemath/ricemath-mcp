@@ -12,11 +12,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from make_sample_db import PIPE_ROWS, READINGS, make_sample_db  # noqa: E402
-from ricemath_core import calls  # noqa: E402  # pyright: ignore[reportMissingImports]
-from ricemath_core import sqlite_source as ss  # noqa: E402  # pyright: ignore[reportMissingImports]
-from ricemath_core import table_compute as tc  # noqa: E402  # pyright: ignore[reportMissingImports]
-from ricemath_core.errors import ToolError  # noqa: E402  # pyright: ignore[reportMissingImports]
+from make_sample_db import PIPE_ROWS, READINGS, make_sample_db
+from ricemath_core import calls  # pyright: ignore[reportMissingImports]
+from ricemath_core import sqlite_source as ss  # pyright: ignore[reportMissingImports]
+from ricemath_core import table_compute as tc  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 REYNOLDS = {
     "rho": {"column": "density"},
@@ -173,5 +173,25 @@ def test_convert_column_limit_and_null(db):
 
 
 def test_convert_column_unknown_unit_and_mismatch(db):
-    assert error_of(tc.convert_table_column, "s", "pipe", "diameter_mm", "mm", "florp").field in ("to_unit", "from_unit")
+    assert error_of(tc.convert_table_column, "s", "pipe", "diameter_mm", "mm", "florp").field in (
+        "to_unit",
+        "from_unit",
+    )
     assert error_of(tc.convert_table_column, "s", "pipe", "diameter_mm", "mm", "s").field == "to_unit"
+
+
+def test_docs_example_matches_answers(db):
+    import json
+    import re
+
+    text = (ROOT / "docs" / "data-sources.md").read_text(encoding="utf-8")
+    first, second = (json.loads(b) for b in re.findall(r"```json\n(.*?)\n```", text, re.DOTALL))
+    got = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", REYNOLDS, None, [{"column": "id"}])
+    assert [r["value"] for r in got["results"]] == pytest.approx([r["value"] for r in first["results"]], rel=1e-9)
+    assert {k: got[k] for k in ("table", "rows_used", "truncated")} == {
+        k: first[k] for k in ("table", "rows_used", "truncated")
+    }
+    stat = tc.table_uncertainty("s", "thermometer", "reading", None, "degC")
+    assert stat.keys() == second.keys()
+    for key, want in second.items():
+        assert stat[key] == pytest.approx(want, rel=1e-5) if isinstance(want, float) else stat[key] == want
