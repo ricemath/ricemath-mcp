@@ -10,8 +10,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from ricemath_core import measure
-from ricemath_core.errors import ToolError
+from ricemath_core import measure  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 PAGE = (ROOT / "docs" / "ai-assistants.md").read_text(encoding="utf-8")
 

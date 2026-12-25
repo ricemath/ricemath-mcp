@@ -7,11 +7,11 @@ import sys
 from pathlib import Path
 
 import pytest
-from pytest_bdd import given, parsers, scenarios, then, when
+from pytest_bdd import given, parsers, scenarios, then, when  # pyright: ignore[reportMissingImports]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import cli, install
+from ricemath_core import cli, install  # pyright: ignore[reportMissingImports]
 
 scenarios("features/cli.feature")
 

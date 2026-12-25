@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import cli
+from ricemath_core import cli  # pyright: ignore[reportMissingImports]
 
 
 def run(capsys, *argv):
@@ -20,14 +20,10 @@ def test_convert_text(capsys):
     assert run(capsys, "convert", "30", "psi", "Pa") == (0, "206842.71879505084 Pa\n")
 
 
-def test_convert_json(capsys):
-    """--json prints one object."""
-    code, out = run(capsys, "convert", "30", "psi", "Pa", "--json")
-    assert code == 0 and json.loads(out)["unit"] == "Pa"
-
-
 def test_mismatch_json(capsys):
     """A mismatch gives exit 1 and the error object."""
+    code, out = run(capsys, "convert", "30", "psi", "Pa", "--json")
+    assert code == 0 and json.loads(out)["unit"] == "Pa"
     code, out = run(capsys, "convert", "1", "m", "s", "--json")
     assert code == 1 and json.loads(out)["error"] == "DimensionMismatchError"
 

@@ -106,10 +106,9 @@ def _text(command: str, data: Any) -> str:
         return "\n".join(f"{r['library']}.{r['function']}: {r['summary']}" for r in data)
     if command == "describe":
         lines = [f"{data['library']}.{data['function']}: {data['summary']}"]
-        lines.append(f"signature: {data['signature']}")
-        lines.append(f"inputs: {', '.join(data['inputs'])}")
+        lines.extend((f"signature: {data['signature']}", f"inputs: {', '.join(data['inputs'])}"))
         return "\n".join(lines)
-    return f"{data['outputs']['result']['value']}"
+    return str(data["outputs"]["result"]["value"])
 
 
 def main(argv: list[str] | None = None) -> int:
