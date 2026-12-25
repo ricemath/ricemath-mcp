@@ -34,11 +34,26 @@ Find a function:
 
 ```
 $ ricemath search reynolds number
+fluid-particles.packed_bed_reynolds_number: Tells you if the flow between the grains of a packed bed is smooth or turbulent.
+fluid-particles.particle_reynolds_number: Tells you if the flow around a moving particle is smooth or turbulent.
+fluid-particles.terminal_reynolds_number: Finds the Reynolds number of a particle that falls at its steady speed.
 dimensional.reynolds: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers
 dimensional.reynolds_kinematic: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers
-dimensional.mach: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers
-dimensional.froude: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers
-dimensional.euler: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers
+fluid-network.reynolds: Tells you if the flow in a full pipe is smooth or turbulent.
+fluid-particles.chitester_minimum_fluidization_reynolds: Tells you at which flow the bed starts to float, with the fit of Chitester and others.
+fluid-particles.ergun_minimum_fluidization_reynolds: Tells you at which flow the bed starts to float, when you know the grain shape and the bed voidage.
+fluid-particles.grace_minimum_fluidization_reynolds: Tells you at which flow the bed starts to float, with the fit of Grace.
+fluid-particles.wen_yu_minimum_fluidization_reynolds: Tells you at which flow the bed starts to float, with the fit of Wen and Yu.
+dimensional.stokes_number: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers
+cgt.thermograph_of_number: Builds the thermograph of a surreal number.
+fluid-channel.froude_number: Tells you how fast the water moves compared with a small surface wave, when you know the depth and the discharge.
+fluid-particles.archimedes_number: Tells you how strongly gravity drives a particle through a fluid, compared with the drag of the fluid.
+fluid-twophase.two_phase_froude_number: Tells you how strong the push of the flow is compared to gravity, for the mixture.
+fluid-twophase.two_phase_weber_number: Tells you how strong the push of the flow is compared to surface tension, for the mixture.
+graph-invariants.chromatic_number: Tells you the fewest colours that colour the graph properly.
+graph-invariants.clique_number: Tells you the size of the largest clique.
+graph-invariants.independence_number: Tells you the size of the largest independent set.
+knots.linking_number: Tells you how many times two loops of a link wind around each other.
 ```
 
 Read the inputs:
