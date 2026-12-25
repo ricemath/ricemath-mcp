@@ -5,3 +5,5 @@
 - Add CLI `batch` subcommand in cli.py that reads a named CSV and writes CSV to stdout; exit 1 on row error.
 - Tests: tests/test_batch.py plus tests/features/batch.feature and tests/test_bdd_batch.py.
 - Run tools/gate.sh at the end.
+- Done: batch.py, CLI batch, MCP batch_call, tests (pytest + feature), docs, changelog. Focused tests pass; gate GREEN with 170 tests.
+- Last: commit the work, then stop.
