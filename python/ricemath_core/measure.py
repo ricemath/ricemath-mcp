@@ -169,12 +169,13 @@ def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None
                 "got": len(components) if isinstance(components, list) else None,
             },
         )
-    result = _parse(_text("unit", unit), "unit") if unit is not None else None
-    if result is None:
+    result_text = _text("unit", unit) if unit is not None else None
+    if result_text is None:
         first = next((item for item in components if isinstance(item, dict) and "unit" in item), None)
         if first is not None:
-            result = _parse(_text("unit", first["unit"]), "components")
-    rows = [_budget_row(i, item, result) for i, item in enumerate(components)]
+            result_text = _text("unit", first["unit"])
+    result = _parse(result_text, "unit") if result_text is not None else None
+    rows = [_budget_row(i, item, result, result_text) for i, item in enumerate(components)]
     c_list = [row["c"] for row in rows]
     u_list = [row["u"] for row in rows]
     gum = load_library("gum")
@@ -197,7 +198,7 @@ def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None
         "combined_standard_uncertainty": combined,
         "coverage_factor": factor,
         "expanded_uncertainty": expanded,
-        "unit": glue_symbol(result),
+        "unit": result_text,
         "components": out_rows,
     }
 
@@ -226,7 +227,7 @@ def _factor(parsed: Any) -> float:
         return float(Fraction(parsed.factor_num, parsed.factor_den))
 
 
-def _budget_row(index: int, item: Any, result: Any) -> dict[str, Any]:
+def _budget_row(index: int, item: Any, result: Any, result_text: str | None) -> dict[str, Any]:
     """Turn one component into c (sensitivity in SI) and u (std_dev in the result unit), with its unit."""
     if not isinstance(item, dict) or "std_dev" not in item:
         raise ToolError("InputError", "each component needs std_dev", field="components")
@@ -253,12 +254,12 @@ def _budget_row(index: int, item: Any, result: Any) -> dict[str, Any]:
     dim_result = _exponents(result)
     if sens_unit is None:
         if unit is not None and _exponents(unit) != dim_result:
-            raise _dimension_error(name, unit, result)
+            raise _dimension_error(name, item["unit"], result_text, _exponents(unit))
         ratio = _ratio(unit, result)
         return {"name": name, "unit": unit, "c": sens, "u": std * ratio}
     product = tuple(a + b for a, b in zip(_exponents(unit), _exponents(sens_unit), strict=True))
     if product != dim_result:
-        raise _dimension_error(name, unit, result, sens_unit)
+        raise _dimension_error(name, item["unit"], result_text, product, item["sensitivity_unit"])
     c = sens * _factor(sens_unit)
     u = std * _factor(unit) / _factor(result)
     return {"name": name, "unit": unit, "c": c, "u": u}
@@ -271,14 +272,16 @@ def _ratio(unit: Any, result: Any) -> float:
     return _factor(unit) / _factor(result)
 
 
-def _dimension_error(name: str, unit: Any, result: Any, sens_unit: Any = None) -> ToolError:
+def _dimension_error(
+    name: str, unit_text: str, result_text: str | None, dims: tuple[int, ...], sens_text: str | None = None
+) -> ToolError:
     """Name the component whose unit has another dimension than the result unit."""
-    what = f"{glue_symbol(unit) or 'no unit'}" + (f" times {glue_symbol(sens_unit)}" if sens_unit else "")
+    what = unit_text + (f" times {sens_text}" if sens_text else "")
     return ToolError(
         "DimensionMismatchError",
-        f"component {name} has {what}, which does not match the result unit {glue_symbol(result)}",
+        f"component {name} has {what}, which does not match the result unit {result_text}",
         field="components",
-        unit=glue_symbol(result),
+        unit=result_text,
     )
 
 
