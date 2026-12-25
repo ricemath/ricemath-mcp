@@ -24,3 +24,6 @@ ricemath-mcp = "ricemath_core.server:main"
 
 [tool.setuptools]
 packages = ["ricemath_core"]
+
+[tool.setuptools.package-data]
+ricemath_core = ["*.json", "py.typed"]
