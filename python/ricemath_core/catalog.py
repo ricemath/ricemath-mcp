@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .errors import ToolError
+from .install import load_library
 from .typeform import analyse, user_name
 
 QUERY_MAX = 200
@@ -116,11 +117,21 @@ def find_function(library: str, function: str) -> dict[str, Any]:
     raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
 
 
+def _installed_has(library: str, function: str) -> bool:
+    """Return False only when the package is installed and has no such function."""
+    try:
+        return hasattr(load_library(library), function)
+    except ToolError:
+        return True
+
+
 def describe_function(library: str, function: str) -> dict[str, Any]:
     """Return the entry of a function: the Python inputs, the Rust signature, and whether it can be called."""
     row = find_function(library, function)
     python = row["python"]
     can_call, reason = analyse(python)
+    if can_call and not _installed_has(library, function):
+        can_call, reason = False, "the function is not in the installed Python package"
     inputs = []
     if python:
         for param in python["params"]:

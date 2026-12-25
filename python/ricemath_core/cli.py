@@ -106,7 +106,10 @@ def _text(command: str, data: Any) -> str:
         return "\n".join(f"{r['library']}.{r['function']}: {r['summary']}" for r in data)
     if command == "describe":
         lines = [f"{data['library']}.{data['function']}: {data['summary']}"]
-        lines.extend((f"signature: {data['signature']}", f"inputs: {', '.join(data['inputs'])}"))
+        names = ", ".join(f"{i['name']}: {i['type']}" for i in data["inputs"])
+        lines.extend((f"rust signature: {data['rust_signature']}", f"inputs: {names}"))
+        if not data["callable"]:
+            lines.append(f"callable: false ({data['reason']})")
         return "\n".join(lines)
     return str(data["outputs"]["result"]["value"])
 
