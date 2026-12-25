@@ -206,11 +206,6 @@ def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None
 _COMPONENT_KEYS = ("name", "std_dev", "sensitivity", "unit", "sensitivity_unit")
 
 
-def glue_symbol(parsed: Any) -> str | None:
-    """Return the symbol of a parsed unit, or None when there is no unit."""
-    return None if parsed is None else load_library("units-glue").symbol_of(parsed)
-
-
 def _exponents(parsed: Any) -> tuple[int, ...]:
     """Return the exponents of a parsed unit; no unit is dimensionless."""
     return (0,) * 7 if parsed is None else tuple(parsed.exponents)
