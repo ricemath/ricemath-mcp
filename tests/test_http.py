@@ -2,6 +2,7 @@
 
 import http.client
 import json
+import importlib
 import os
 import signal
 import socket
@@ -131,7 +132,7 @@ def test_public_host_refused():
 
 def test_token_has_32_characters_when_made():
     """A made token is at least 32 characters and the guard compares it."""
-    from ricemath_core import http as h
+    h = importlib.import_module("ricemath_core.http")
 
     os.environ.pop(h.TOKEN_ENV, None)
     assert len(h.load_token(None)) >= 32

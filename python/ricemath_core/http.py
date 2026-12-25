@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hmac
+import importlib
 import ipaddress
 import os
 import secrets
@@ -79,48 +80,57 @@ class Guard:
         await send({"type": "http.response.start", "status": status, "headers": headers})
         await send({"type": "http.response.body", "body": body})
 
+    def _denied(self, headers: dict[str, str]) -> tuple[int, list[tuple[bytes, bytes]]] | None:
+        """Return the status and headers of a refusal, or None when the request may pass."""
+        origin = headers.get("origin")
+        if headers.get("host", "").lower() not in self.hosts:
+            return 403, []
+        if origin is not None and origin.split("://", 1)[-1].lower() not in self.hosts:
+            return 403, []
+        scheme, _, given = headers.get("authorization", "").partition(" ")
+        if scheme.lower() != "bearer" or not hmac.compare_digest(given.strip().encode(), self.token):
+            return 401, [(b"www-authenticate", b"Bearer")]
+        length = headers.get("content-length", "")
+        if length.isdigit() and int(length) > MAX_BODY:
+            return 413, []
+        return None
+
+    async def _read_body(self, receive: Any) -> list[dict[str, Any]] | None:
+        """Read the body; return None when it is over the limit."""
+        chunks: list[dict[str, Any]] = []
+        size = 0
+        while True:
+            message = await receive()
+            chunks.append(message)
+            size += len(message.get("body", b""))
+            if size > MAX_BODY:
+                return None
+            if message["type"] != "http.request" or not message.get("more_body"):
+                return chunks
+
     async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
         """Check the request, then pass it on."""
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
         headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
-        origin = headers.get("origin")
-        if headers.get("host", "").lower() not in self.hosts:
-            return await self._reply(send, 403)
-        if origin is not None:
-            netloc = origin.split("://", 1)[-1].lower()
-            if netloc not in self.hosts:
-                return await self._reply(send, 403)
-        auth = headers.get("authorization", "")
-        scheme, _, given = auth.partition(" ")
-        if scheme.lower() != "bearer" or not hmac.compare_digest(given.strip().encode(), self.token):
-            return await self._reply(send, 401, [(b"www-authenticate", b"Bearer")])
-        length = headers.get("content-length")
-        if length is not None and length.isdigit() and int(length) > MAX_BODY:
-            return await self._reply(send, 413)
-        chunks: list[dict[str, Any]] = []
-        size = 0
-        if scope["method"] in ("POST", "PUT", "PATCH"):
-            while True:
-                message = await receive()
-                chunks.append(message)
-                if message["type"] != "http.request":
-                    break
-                size += len(message.get("body", b""))
-                if size > MAX_BODY:
-                    return await self._reply(send, 413)
-                if not message.get("more_body"):
-                    break
-            queue = list(chunks)
-
-            async def replay() -> Any:
-                """Give the stored body, then the live receive."""
-                return queue.pop(0) if queue else await receive()
-
-            await self.app(scope, replay, send)
+        denied = self._denied(headers)
+        if denied:
+            await self._reply(send, denied[0], denied[1])
             return
-        await self.app(scope, receive, send)
+        if scope["method"] not in ("POST", "PUT", "PATCH"):
+            await self.app(scope, receive, send)
+            return
+        queue = await self._read_body(receive)
+        if queue is None:
+            await self._reply(send, 413)
+            return
+
+        async def replay() -> Any:
+            """Give the stored body, then the live receive."""
+            return queue.pop(0) if queue else await receive()
+
+        await self.app(scope, replay, send)
 
 
 def run(argv: list[str]) -> int:
@@ -137,8 +147,8 @@ def run(argv: list[str]) -> int:
         )
         return 2
     try:
-        import starlette  # noqa: F401
-        import uvicorn
+        importlib.import_module("starlette")
+        uvicorn = importlib.import_module("uvicorn")
     except ImportError:
         print("The HTTP mode needs uvicorn and starlette. Install them: " + INSTALL_LINE, file=sys.stderr)
         return EXIT_MISSING
