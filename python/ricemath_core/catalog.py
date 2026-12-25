@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -14,6 +16,8 @@ from .typeform import analyse, user_name
 QUERY_MAX = 200
 NAME_MAX = 100
 LIMIT_MIN, LIMIT_MAX = 1, 50
+RESULT_MAX = 20
+VARIANT_ENDINGS = ("_f32", "_u", "_propagate")
 
 
 def catalog_path() -> Path:
@@ -31,10 +35,32 @@ def entries() -> tuple[dict[str, Any], ...]:
     return tuple(json.loads(catalog_path().read_text(encoding="utf-8")))
 
 
-def _flat() -> list[dict[str, Any]]:
-    """Return one row for each function name, with its signature."""
+def library_dir() -> Path:
+    """Return the folder of the library files and the index."""
+    return Path(__file__).resolve().parent / "catalog"
+
+
+@lru_cache(maxsize=1)
+def index() -> tuple[dict[str, Any], ...]:
+    """Return the index rows {library, title, package, version, functions}. Only this file is read at the start."""
+    path = library_dir() / "index.json"
+    if not path.is_file():
+        raise ToolError("InputError", "the catalog index is missing")
+    return tuple(json.loads(path.read_text(encoding="utf-8")))
+
+
+@lru_cache(maxsize=None)
+def library_entries(library: str) -> tuple[dict[str, Any], ...]:
+    """Return the entries of one library. The file is read at the first use."""
+    if library not in {row["library"] for row in index()}:
+        raise ToolError("InputError", f"unknown library: {library}", field="library")
+    return tuple(json.loads((library_dir() / f"{library}.json").read_text(encoding="utf-8")))
+
+
+def _rows(library: str) -> list[dict[str, Any]]:
+    """Return one row for each function name of one library, with its signature."""
     rows = []
-    for entry in entries():
+    for entry in library_entries(library):
         sigs = {signature_name(s): s for s in entry["signatures"]}
         for name in entry["functions"]:
             rows.append(
@@ -50,14 +76,59 @@ def _flat() -> list[dict[str, Any]]:
     return rows
 
 
+def _flat() -> list[dict[str, Any]]:
+    """Return one row for each function name of every library."""
+    return [row for item in index() for row in _rows(item["library"])]
+
+
 def signature_name(signature: str) -> str:
     """Return the function name of a signature line."""
     head = signature.split("(", 1)[0].replace("pub fn", "").replace("def", "")
     return head.split("<", 1)[0].strip()
 
 
-def search_functions(query: str, limit: int = 10) -> list[dict[str, Any]]:
-    """Return at most `limit` rows {library, function, summary} whose text has every query word."""
+STOP_WORDS = frozenset("a an the of for to in on and or is are how what do does i my me with from by at as it".split())
+FIELD_WEIGHTS = (("name", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
+
+
+def _words(text: str | None) -> set[str]:
+    """Return the lower-case words of a text; an underscore is a space."""
+    return set(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+@lru_cache(maxsize=1)
+def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, set[str]]], ...]:
+    """Return (row, words by field) for each main function; `_f32`, `_u` and `_propagate` forms are under it."""
+    titles = {item["library"]: item["title"] for item in index()}
+    out = []
+    for item in index():
+        library = item["library"]
+        rows = _rows(library)
+        names = {r["function"] for r in rows}
+        for row in rows:
+            name = row["function"]
+            if any(name.endswith(e) and name[: -len(e)] in names for e in VARIANT_ENDINGS):
+                continue
+            entry = row["entry"]
+            group = entry.get("group") or entry.get("name")
+            shown = {"library": library, "function": name, "summary": row["summary"], "group": group}
+            fields = {
+                "name": _words(name),
+                "summary": _words(row["summary"]),
+                "group": _words(group),
+                "title": _words(titles[library]),
+            }
+            out.append((shown, fields))
+    return tuple(out)
+
+
+def _matches(word: str, words: set[str]) -> bool:
+    """Return True when a query word is a word of the field, or the start of one (4 letters or more)."""
+    return word in words or (len(word) >= 4 and any(w.startswith(word) for w in words))
+
+
+def search_functions(query: str, limit: int = 10, library: str | None = None) -> list[dict[str, Any]]:
+    """Return at most 20 rows {library, function, summary, group}: a full name match first, then the best word score."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
         raise ToolError(
             "LimitError",
@@ -72,15 +143,27 @@ def search_functions(query: str, limit: int = 10) -> list[dict[str, Any]]:
             field="limit",
             limit={"name": "limit", "min": LIMIT_MIN, "max": LIMIT_MAX, "got": limit},
         )
-    words = query.lower().split()
-    out = []
-    for row in _flat():
-        text = f"{row['function']} {row['summary'] or ''} {row['entry']['name']}".lower().replace("_", " ")
-        if all(w in text or w in row["function"].lower() for w in words):
-            out.append({"library": row["library"], "function": row["function"], "summary": row["summary"]})
-            if len(out) == limit:
-                break
-    return out
+    if library is not None and library not in {item["library"] for item in index()}:
+        raise ToolError("InputError", f"unknown library: {library}", field="library")
+    full = "_".join(re.findall(r"[a-z0-9]+", query.lower()))
+    words = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in STOP_WORDS] or _words(query)
+    rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
+    total = len(rows)
+    scored = []
+    for shown, fields in rows:
+        if shown["function"].lower() == full:
+            scored.append((1e6, shown))
+            continue
+        score = 0.0
+        for word in words:
+            hits = [weight for field, weight in FIELD_WEIGHTS if _matches(word, fields[field])]
+            if hits:
+                df = sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
+                score += max(hits) * (1 + math.log(1 + total / (1 + df)))
+        if score:
+            scored.append((score, shown))
+    scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
+    return [shown for _, shown in scored[: min(limit, RESULT_MAX)]]
 
 
 def find_function(library: str, function: str) -> dict[str, Any]:
@@ -89,7 +172,7 @@ def find_function(library: str, function: str) -> dict[str, Any]:
         raise ToolError("InputError", "library must be a text of 1 to 100 characters", field="library")
     if not isinstance(function, str) or not function or len(function) > NAME_MAX:
         raise ToolError("InputError", "function must be a text of 1 to 100 characters", field="function")
-    rows = [r for r in _flat() if r["library"] == library]
+    rows = _rows(library) if library in {i["library"] for i in index()} else []
     if not rows:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
     for row in rows:
