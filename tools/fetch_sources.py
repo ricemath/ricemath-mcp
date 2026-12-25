@@ -93,9 +93,7 @@ def stub_text(source: bytes, name: str) -> str:
                 if isinstance(target, ast.Name) and target.id == "__all__":
                     if isinstance(node.value, ast.List | ast.Tuple):
                         exported = [
-                            e.value
-                            for e in node.value.elts
-                            if isinstance(e, ast.Constant) and isinstance(e.value, str)
+                            e.value for e in node.value.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)
                         ]
                 elif isinstance(target, ast.Name):
                     assigns[target.id] = node
