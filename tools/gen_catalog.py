@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PILOT = ROOT / "tests" / "fixtures" / "pilot"
 CATALOG = ROOT / "catalog" / "pilot.json"
+PACKAGE_CATALOG = ROOT / "python" / "ricemath_core" / "pilot.json"
 LIBRARIES = ["dimensional", "gum", "uncertain", "units-glue"]
 CATALOG_VERSION = 1
 DRIFT_MESSAGE = "regenerate catalog"
@@ -131,11 +132,13 @@ def render(pilot: Path = PILOT) -> str:
     return json.dumps(build_entries(pilot), indent=2, ensure_ascii=False) + "\n"
 
 
-def check(pilot: Path = PILOT, catalog: Path = CATALOG) -> str | None:
-    """Return None when the file matches, or the failure message."""
-    if catalog.is_file() and catalog.read_text(encoding="utf-8") == render(pilot):
-        return None
-    return DRIFT_MESSAGE
+def check(pilot: Path = PILOT, catalog: Path = CATALOG, package: Path = PACKAGE_CATALOG) -> str | None:
+    """Return None when both catalog files match the sources, or the failure message."""
+    text = render(pilot)
+    for path in (catalog, package):
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            return DRIFT_MESSAGE
+    return None
 
 
 def main(argv: list[str]) -> int:
@@ -146,8 +149,10 @@ def main(argv: list[str]) -> int:
             print(message)
             return 1
         return 0
-    CATALOG.parent.mkdir(parents=True, exist_ok=True)
-    CATALOG.write_text(render(), encoding="utf-8")
+    text = render()
+    for path in (CATALOG, PACKAGE_CATALOG):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
     return 0
 
 
