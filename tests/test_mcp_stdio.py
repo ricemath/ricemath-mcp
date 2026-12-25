@@ -168,6 +168,7 @@ EXPECTED_TOOLS = {
     "propagate_uncertainty",
     "uncertainty_propagate",
     "dimensionless_number",
+    "batch_call",
 }
 
 
