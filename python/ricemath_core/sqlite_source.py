@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import os
 import re
 import sqlite3
 import time
 import urllib.parse
+from pathlib import Path
 from typing import Any
 
 from .errors import ToolError
@@ -48,7 +48,7 @@ def _bad(message: str, field: str | None = None) -> ToolError:
 
 def parse_specs(options: list[str], env: str | None) -> dict[str, str]:
     """Read NAME=PATH items from the option list and the RICEMATH_SQLITE text."""
-    items = list(options)
+    items = options.copy()
     if env:
         items.extend(part for part in env.split(";") if part.strip())
     found: dict[str, str] = {}
@@ -89,7 +89,7 @@ def _connect(source: str) -> sqlite3.Connection:
     if not isinstance(source, str) or source not in SOURCES:
         raise _bad("unknown source: use a source name, not a path", "source")
     path = SOURCES[source]
-    if not os.path.isfile(path):
+    if not Path(path).is_file():
         raise _bad(f"the file of source {source} is missing", "source")
     try:
         con = sqlite3.connect("file:" + urllib.parse.quote(path) + "?mode=ro", uri=True)

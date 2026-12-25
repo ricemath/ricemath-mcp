@@ -14,9 +14,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from ricemath_core import server
-from ricemath_core import sqlite_source as ss
-from ricemath_core.errors import ToolError
+from ricemath_core import server  # pyright: ignore[reportMissingImports]
+from ricemath_core import sqlite_source as ss  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 TOOLS = {"list_tables", "describe_table", "read_rows"}
 
@@ -100,7 +100,7 @@ def test_quotes_spaces_unicode(db):
 
 
 def test_sql_text_names_refused(db):
-    for table in ["t; DROP TABLE t", 't" --', "nope"]:
+    for table in ("t; DROP TABLE t", 't" --', "nope"):
         assert error_of(ss.read_rows, "m", table).error == "InputError"
     assert error_of(ss.read_rows, "m", "t", ["id FROM t; --"]).error == "InputError"
     bad = [{"column": "id) OR (1", "op": "=", "value": 1}]
@@ -110,7 +110,7 @@ def test_sql_text_names_refused(db):
 
 
 def test_path_in_place_of_name(db):
-    for fn, args in [(ss.list_tables, ()), (ss.describe_table, ("t",)), (ss.read_rows, ("t",))]:
+    for fn, args in ((ss.list_tables, ()), (ss.describe_table, ("t",)), (ss.read_rows, ("t",))):
         e = error_of(fn, str(db), *args)
         assert e.error == "InputError" and e.field == "source"
     assert error_of(ss.list_tables, "../m.db").error == "InputError"
@@ -205,6 +205,6 @@ def test_stdio_lists_tools_only_with_option(db):
         "import asyncio,sys;from ricemath_core import server;"
         "sys.argv=['x'];print(sorted(t.name for t in asyncio.run(server.mcp.list_tools())))"
     )
-    env = {**os.environ, "PYTHONPATH": str(ROOT / "python")}
+    env = os.environ | {"PYTHONPATH": str(ROOT / "python")}
     out = subprocess.run([sys.executable, "-c", code], check=False, env=env, capture_output=True, text=True, timeout=30)
     assert "list_tables" not in out.stdout
