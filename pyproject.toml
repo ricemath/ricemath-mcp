@@ -6,3 +6,13 @@ addopts = "-q"
 [tool.ruff]
 line-length = 120
 extend-exclude = ["tests/fixtures"]
+
+[tool.pyright]
+include = ["python", "tests", "tools"]
+extraPaths = ["python"]
+venvPath = "~/.local/share"
+venv = "ricemath-mcp-env"
+
+[tool.vulture]
+ignore_decorators = ["@given", "@when", "@then", "@pytest.fixture"]
+paths = ["python", "tests", "tools"]
