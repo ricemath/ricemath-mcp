@@ -17,7 +17,7 @@ PILOT = ROOT / "tests" / "fixtures" / "pilot"
 CATALOG = ROOT / "catalog" / "pilot.json"
 PACKAGE_CATALOG = ROOT / "python" / "ricemath_core" / "pilot.json"
 LIBRARIES = ["dimensional", "gum", "uncertain", "units-glue"]
-CATALOG_VERSION = 1
+CATALOG_VERSION = 2
 DRIFT_MESSAGE = "regenerate catalog"
 
 
@@ -53,9 +53,10 @@ def parse_spec(text: str) -> dict:
     return out
 
 
-def spec_entry(library: str, path: Path) -> dict:
+def spec_entry(library: str, path: Path, stub: dict[str, dict] | None = None) -> dict:
     """Build the entry of one specification file."""
     spec = parse_spec(path.read_text(encoding="utf-8"))
+    stub = stub or {}
     return {
         "catalog_version": CATALOG_VERSION,
         "library": library,
@@ -69,37 +70,105 @@ def spec_entry(library: str, path: Path) -> dict:
         "types": spec.get("types", []),
         "unit": spec.get("unit"),
         "errors": [],
+        "python": {name: stub.get(name) for name in spec.get("functions", [])},
         "spec_path": f"spec/{library}/{path.name}",
     }
 
 
-def stub_entries(library: str, stub: Path) -> list[dict]:
-    """Build one entry for each public module-level function of a `.pyi` file."""
+def stub_file(library: str, pilot: Path = PILOT) -> Path:
+    """Return the stub file of a library: `__init__.pyi` when it exists, else `_native_pyo3.pyi`."""
+    folder = pilot / library / "stubs"
+    return folder / "__init__.pyi" if (folder / "__init__.pyi").is_file() else folder / "_native_pyo3.pyi"
+
+
+def alias_map(tree: ast.Module) -> dict[str, ast.expr]:
+    """Return the type aliases of a stub: `V = Sequence[float]` and `V: TypeAlias = ...`."""
+    aliases: dict[str, ast.expr] = {}
+    for node in tree.body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
+            ann = ast.unparse(node.annotation)
+            if ann in ("TypeAlias", "typing.TypeAlias"):
+                aliases[node.target.id] = node.value
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            aliases[node.targets[0].id] = node.value
+    return aliases
+
+
+def resolve(node: ast.expr, aliases: dict[str, ast.expr], depth: int = 0) -> str:
+    """Return the text of a type with each alias replaced by its definition."""
+
+    class Replace(ast.NodeTransformer):
+        """Replace alias names."""
+
+        def visit_Name(self, name: ast.Name) -> ast.expr:  # noqa: N802
+            """Replace one name when it is an alias."""
+            if name.id in aliases and depth < 10:
+                return ast.parse(resolve(aliases[name.id], aliases, depth + 1), mode="eval").body
+            return name
+
+    return ast.unparse(Replace().visit(ast.parse(ast.unparse(node), mode="eval").body))
+
+
+def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr]) -> dict:
+    """Return {params: [{name, type, default}], returns} of one stub function."""
+    args = node.args
+    plain = [*args.posonlyargs, *args.args]
+    defaults: list[ast.expr | None] = [None] * (len(plain) - len(args.defaults)) + list(args.defaults)
+    pairs = list(zip(plain, defaults)) + list(zip(args.kwonlyargs, args.kw_defaults))
+    params = [
+        {
+            "name": arg.arg,
+            "type": resolve(arg.annotation, aliases) if arg.annotation else None,
+            "default": ast.unparse(default) if default is not None else None,
+        }
+        for arg, default in pairs
+    ]
+    return {"params": params, "returns": resolve(node.returns, aliases) if node.returns else None}
+
+
+def stub_functions(library: str, pilot: Path = PILOT) -> dict[str, dict]:
+    """Return the public module-level functions of the stub of a library; `_f32` forms are left out."""
+    tree = ast.parse(stub_file(library, pilot).read_text(encoding="utf-8"))
+    aliases = alias_map(tree)
+    out: dict[str, dict] = {}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and not node.name.startswith("_") and not node.name.endswith("_f32"):
+            out.setdefault(node.name, python_function(node, aliases))
+    return out
+
+
+def stub_entries(library: str, stub: Path, only: set[str] | None = None) -> list[dict]:
+    """Build one entry for each public module-level function of a `.pyi` file (not `_f32`)."""
     tree = ast.parse(stub.read_text(encoding="utf-8"))
+    aliases = alias_map(tree)
     errors = sorted(node.name for node in tree.body if isinstance(node, ast.ClassDef) and node.name.endswith("Error"))
     entries = []
+    seen: set[str] = set()
     for node in tree.body:
-        if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
-            args = ast.unparse(node.args)
-            entries.append(
-                {
-                    "catalog_version": CATALOG_VERSION,
-                    "library": library,
-                    "kind": "stub",
-                    "name": node.name,
-                    "module": None,
-                    "status": None,
-                    "functions": [node.name],
-                    "summary": None,
-                    "signatures": [
-                        f"def {node.name}({args}) -> {ast.unparse(node.returns) if node.returns else 'None'}"
-                    ],
-                    "types": [],
-                    "unit": None,
-                    "errors": errors,
-                    "spec_path": None,
-                }
-            )
+        if not isinstance(node, ast.FunctionDef) or node.name.startswith("_") or node.name.endswith("_f32"):
+            continue
+        if node.name in seen or (only is not None and node.name not in only):
+            continue
+        seen.add(node.name)
+        args = ast.unparse(node.args)
+        entries.append(
+            {
+                "catalog_version": CATALOG_VERSION,
+                "library": library,
+                "kind": "stub",
+                "name": node.name,
+                "module": None,
+                "status": None,
+                "functions": [node.name],
+                "summary": None,
+                "signatures": [f"def {node.name}({args}) -> {ast.unparse(node.returns) if node.returns else 'None'}"],
+                "types": [],
+                "unit": None,
+                "errors": errors,
+                "python": {node.name: python_function(node, aliases)},
+                "spec_path": None,
+            }
+        )
     return entries
 
 
@@ -108,28 +177,39 @@ def build_entries(pilot: Path = PILOT) -> list[dict]:
     entries: list[dict] = []
     for library in LIBRARIES:
         spec_dir = pilot / library / "spec"
+        stub = stub_file(library, pilot)
         if spec_dir.is_dir():
-            entries += [spec_entry(library, p) for p in sorted(spec_dir.glob("*.yaml"))]
+            funcs = stub_functions(library, pilot)
+            specs = [spec_entry(library, p, funcs) for p in sorted(spec_dir.glob("*.yaml"))]
+            listed = {name for e in specs for name in e["functions"]}
+            entries += specs
+            entries += stub_entries(library, stub, set(funcs) - listed)
         else:
-            entries += stub_entries(library, pilot / library / "stubs" / "__init__.pyi")
+            entries += stub_entries(library, stub)
     return sorted(entries, key=itemgetter("library", "name"))
 
 
 def count_sources(pilot: Path = PILOT) -> int:
-    """Count the spec files plus the public functions of the stub-only libraries."""
-    total = 0
-    for library in LIBRARIES:
-        spec_dir = pilot / library / "spec"
-        if spec_dir.is_dir():
-            total += len(list(spec_dir.glob("*.yaml")))
-        else:
-            total += len(stub_entries(library, pilot / library / "stubs" / "__init__.pyi"))
-    return total
+    """Count the entries that the sources give: spec files plus stub-only functions."""
+    return len(build_entries(pilot))
 
 
 def render(pilot: Path = PILOT) -> str:
-    """Return the text of the catalog file."""
-    return json.dumps(build_entries(pilot), indent=2, ensure_ascii=False) + "\n"
+    """Return the text of the catalog file; each Python signature is on one line."""
+    entries = build_entries(pilot)
+    marks: dict[str, str] = {}
+    shown = []
+    for entry in entries:
+        python = {}
+        for name, value in entry["python"].items():
+            mark = f"@@{len(marks)}@@"
+            marks[mark] = json.dumps(value, ensure_ascii=False)
+            python[name] = mark
+        shown.append({**entry, "python": python})
+    text = json.dumps(shown, indent=2, ensure_ascii=False)
+    for mark, compact in marks.items():
+        text = text.replace(json.dumps(mark), compact)
+    return text + "\n"
 
 
 def check(pilot: Path = PILOT, catalog: Path = CATALOG, package: Path = PACKAGE_CATALOG) -> str | None:

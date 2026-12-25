@@ -1,6 +1,6 @@
 [
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "catalog",
@@ -20,10 +20,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "catalog": {"params": [], "returns": "tuple[Number, ...]"},
+      "find": {"params": [{"name": "symbol", "type": "str", "default": null}], "returns": "Number"}
+    },
     "spec_path": "spec/dimensional/catalog.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "convection",
@@ -48,10 +52,16 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "grashof": {"params": [{"name": "g", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "rayleigh": {"params": [{"name": "g", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}, {"name": "alpha", "type": "float", "default": null}], "returns": "float"},
+      "richardson": {"params": [{"name": "g", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}], "returns": "float"},
+      "eckert": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "cp", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/convection.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "flow",
@@ -78,10 +88,17 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "reynolds": {"params": [{"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}], "returns": "float"},
+      "reynolds_kinematic": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "mach": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "c", "type": "float", "default": null}], "returns": "float"},
+      "froude": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "g", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "euler": {"params": [{"name": "dp", "type": "float", "default": null}, {"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/flow.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "forces",
@@ -108,10 +125,17 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "strouhal": {"params": [{"name": "f", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}], "returns": "float"},
+      "knudsen": {"params": [{"name": "lambda_", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "weber": {"params": [{"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "sigma", "type": "float", "default": null}], "returns": "float"},
+      "capillary": {"params": [{"name": "mu", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "sigma", "type": "float", "default": null}], "returns": "float"},
+      "bond": {"params": [{"name": "drho", "type": "float", "default": null}, {"name": "g", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "sigma", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/forces.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "forces2",
@@ -132,10 +156,17 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "archimedes": {"params": [{"name": "rho", "type": "float", "default": null}, {"name": "drho", "type": "float", "default": null}, {"name": "g", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}], "returns": "float"},
+      "galilei": {"params": [{"name": "g", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "morton": {"params": [{"name": "g", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}, {"name": "drho", "type": "float", "default": null}, {"name": "rho", "type": "float", "default": null}, {"name": "sigma", "type": "float", "default": null}], "returns": "float"},
+      "ohnesorge": {"params": [{"name": "mu", "type": "float", "default": null}, {"name": "rho", "type": "float", "default": null}, {"name": "sigma", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "dean": {"params": [{"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}, {"name": "dc", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/forces2.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "forces3",
@@ -156,10 +187,17 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "rossby": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "f", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "ekman": {"params": [{"name": "nu", "type": "float", "default": null}, {"name": "f", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "cauchy": {"params": [{"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "k_bulk", "type": "float", "default": null}], "returns": "float"},
+      "stokes_number": {"params": [{"name": "tau", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"},
+      "hartmann": {"params": [{"name": "b", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "sigma_e", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/forces3.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "heat",
@@ -188,10 +226,18 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "prandtl": {"params": [{"name": "cp", "type": "float", "default": null}, {"name": "mu", "type": "float", "default": null}, {"name": "k", "type": "float", "default": null}], "returns": "float"},
+      "nusselt": {"params": [{"name": "h", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "k", "type": "float", "default": null}], "returns": "float"},
+      "biot": {"params": [{"name": "h", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "k", "type": "float", "default": null}], "returns": "float"},
+      "peclet": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "alpha", "type": "float", "default": null}], "returns": "float"},
+      "stanton": {"params": [{"name": "h", "type": "float", "default": null}, {"name": "rho", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}, {"name": "cp", "type": "float", "default": null}], "returns": "float"},
+      "fourier": {"params": [{"name": "alpha", "type": "float", "default": null}, {"name": "t", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/heat.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "heat2",
@@ -216,10 +262,16 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "jakob": {"params": [{"name": "cp", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}, {"name": "h_fg", "type": "float", "default": null}], "returns": "float"},
+      "stefan": {"params": [{"name": "cp", "type": "float", "default": null}, {"name": "dt", "type": "float", "default": null}, {"name": "l_f", "type": "float", "default": null}], "returns": "float"},
+      "graetz": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}, {"name": "x", "type": "float", "default": null}, {"name": "alpha", "type": "float", "default": null}], "returns": "float"},
+      "boiling": {"params": [{"name": "q", "type": "float", "default": null}, {"name": "mass_flux", "type": "float", "default": null}, {"name": "h_fg", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/heat2.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "mass",
@@ -244,10 +296,16 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "schmidt": {"params": [{"name": "nu", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"},
+      "sherwood": {"params": [{"name": "hm", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"},
+      "lewis": {"params": [{"name": "alpha", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"},
+      "mass_peclet": {"params": [{"name": "v", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/mass.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "mass2",
@@ -267,10 +325,16 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "damkohler": {"params": [{"name": "k", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}], "returns": "float"},
+      "thiele_modulus": {"params": [{"name": "l", "type": "float", "default": null}, {"name": "k", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"},
+      "mass_stanton": {"params": [{"name": "hm", "type": "float", "default": null}, {"name": "v", "type": "float", "default": null}], "returns": "float"},
+      "mass_biot": {"params": [{"name": "hm", "type": "float", "default": null}, {"name": "l", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/mass2.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "matrix",
@@ -290,10 +354,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "rank": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}], "returns": "int"},
+      "product_dimension": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "exponents", "type": "Sequence[int]", "default": null}], "returns": "tuple[int, ...]"}
+    },
     "spec_path": "spec/dimensional/matrix.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "notation",
@@ -313,10 +381,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "format_dimension": {"params": [{"name": "d", "type": "Sequence[int]", "default": null}, {"name": "buf", "type": "int", "default": null}], "returns": "str"},
+      "parse_dimension": {"params": [{"name": "text", "type": "str", "default": null}], "returns": "tuple[int, ...]"}
+    },
     "spec_path": "spec/dimensional/notation.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "nullspace",
@@ -334,10 +406,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "nullspace_basis": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "out", "type": "int", "default": null}], "returns": "tuple[tuple[int, ...], ...]"}
+    },
     "spec_path": "spec/dimensional/nullspace.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "pi",
@@ -357,10 +432,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "default_repeating": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "out", "type": "int", "default": null}], "returns": "tuple[int, ...]"},
+      "pi_groups": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "repeating", "type": "Sequence[int]", "default": null}, {"name": "out", "type": "int", "default": null}], "returns": "tuple[tuple[Fraction, ...], ...]"}
+    },
     "spec_path": "spec/dimensional/pi.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "repeating",
@@ -380,10 +459,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "repeating_by_preference": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "order", "type": "Sequence[int]", "default": null}, {"name": "out", "type": "int", "default": null}], "returns": "tuple[int, ...]"},
+      "is_repeating_set": {"params": [{"name": "vars_", "type": "Sequence[Sequence[int]]", "default": null}, {"name": "repeating", "type": "Sequence[int]", "default": null}], "returns": "bool"}
+    },
     "spec_path": "spec/dimensional/repeating.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "dimensional",
     "kind": "spec",
     "name": "similarity",
@@ -401,10 +484,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "pi_value": {"params": [{"name": "group", "type": "Sequence[Fraction | int]", "default": null}, {"name": "values", "type": "Sequence[float]", "default": null}], "returns": "float"},
+      "prototype_value": {"params": [{"name": "group", "type": "Sequence[Fraction | int]", "default": null}, {"name": "model", "type": "Sequence[float]", "default": null}, {"name": "prototype", "type": "Sequence[float]", "default": null}, {"name": "unknown", "type": "int", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/dimensional/similarity.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "budget",
@@ -423,10 +510,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "uncertainty_budget": {"params": [{"name": "model", "type": "Callable[[list[float]], tuple[float, Sequence[float]]]", "default": null}, {"name": "x", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}, {"name": "nu", "type": "Sequence[float]", "default": null}, {"name": "r", "type": "Sequence[float]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "work", "type": "MutableSequence[float]", "default": null}, {"name": "c", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/budget.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "combine",
@@ -449,10 +539,15 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "combined_standard_uncertainty": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}], "returns": "float"},
+      "combined_standard_uncertainty_correlated": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}, {"name": "r", "type": "Sequence[float]", "default": null}], "returns": "float"},
+      "combined_standard_uncertainty_covariance": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "v", "type": "Sequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/combine.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "contributions",
@@ -475,10 +570,15 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "uncertainty_contributions": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}, {"name": "out", "type": "MutableSequence[float]", "default": null}], "returns": "float"},
+      "contribution_shares": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}, {"name": "out", "type": "MutableSequence[float]", "default": null}], "returns": "float"},
+      "relative_uncertainty_power_model": {"params": [{"name": "p", "type": "Sequence[float]", "default": null}, {"name": "x", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/contributions.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "coverage",
@@ -501,10 +601,15 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "coverage_factor": {"params": [{"name": "p", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "expanded_uncertainty": {"params": [{"name": "u_c", "type": "float", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "coverage_probability": {"params": [{"name": "k", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/coverage.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "coverage_region",
@@ -525,10 +630,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "coverage_region_factor": {"params": [{"name": "p", "type": "float", "default": null}, {"name": "m", "type": "int", "default": null}], "returns": "float"},
+      "coverage_region_probability": {"params": [{"name": "k", "type": "float", "default": null}, {"name": "m", "type": "int", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/coverage_region.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "coverage_shapes",
@@ -551,10 +660,15 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "coverage_factor_trapezoidal": {"params": [{"name": "p", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}], "returns": "float"},
+      "coverage_probability_trapezoidal": {"params": [{"name": "k", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}], "returns": "float"},
+      "coverage_factor_arcsine": {"params": [{"name": "p", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/coverage_shapes.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "dual",
@@ -573,10 +687,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "sensitivity_coefficients": {"params": [{"name": "model", "type": "Callable[[list[float]], tuple[float, Sequence[float]]]", "default": null}, {"name": "x", "type": "Sequence[float]", "default": null}, {"name": "c", "type": "Sequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/dual.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "gum_validation",
@@ -593,10 +710,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "gum_validation": {"params": [{"name": "y", "type": "float", "default": null}, {"name": "u_expanded", "type": "float", "default": null}, {"name": "low", "type": "float", "default": null}, {"name": "high", "type": "float", "default": null}, {"name": "u_mc", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/gum_validation.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "jet",
@@ -615,10 +735,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "mixed_derivatives": {"params": [{"name": "model", "type": "Callable[[list[float]], tuple[float, Sequence[float]]]", "default": null}, {"name": "x", "type": "Sequence[float]", "default": null}, {"name": "i", "type": "int", "default": null}, {"name": "j", "type": "int", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/jet.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "mc_correlated",
@@ -637,10 +760,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "monte_carlo_fixed_correlated": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "mean", "type": "Sequence[float]", "default": null}, {"name": "v", "type": "Sequence[float]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "work", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/mc_correlated.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "mc_multivariate",
@@ -661,10 +787,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "mc_multivariate_summary": {"params": [{"name": "values", "type": "Sequence[float]", "default": null}, {"name": "m", "type": "int", "default": null}, {"name": "estimate", "type": "MutableSequence[float]", "default": null}, {"name": "covariance", "type": "MutableSequence[float]", "default": null}], "returns": "int"},
+      "mc_coverage_region_factor": {"params": [{"name": "values", "type": "Sequence[float]", "default": null}, {"name": "m", "type": "int", "default": null}, {"name": "estimate", "type": "Sequence[float]", "default": null}, {"name": "covariance", "type": "Sequence[float]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "work", "type": "MutableSequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/mc_multivariate.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "monte_carlo",
@@ -685,10 +815,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "monte_carlo_fixed": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"},
+      "monte_carlo_adaptive": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/monte_carlo.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "multivariate",
@@ -709,10 +843,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "output_covariance": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "m", "type": "int", "default": null}, {"name": "v", "type": "Sequence[float]", "default": null}, {"name": "out", "type": "MutableSequence[float]", "default": null}], "returns": "int"},
+      "output_correlation": {"params": [{"name": "u_y", "type": "Sequence[float]", "default": null}, {"name": "m", "type": "int", "default": null}, {"name": "out", "type": "MutableSequence[float]", "default": null}], "returns": "int"}
+    },
     "spec_path": "spec/gum/multivariate.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "normal",
@@ -733,10 +871,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "normal_cdf": {"params": [{"name": "z", "type": "float", "default": null}], "returns": "float"},
+      "normal_quantile": {"params": [{"name": "p", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/normal.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "sampling",
@@ -757,10 +899,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "uniform_open": {"params": [{"name": "bits", "type": "int", "default": null}], "returns": "float"},
+      "sample": {"params": [{"name": "distribution", "type": "Distribution", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/sampling.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "second_order",
@@ -779,10 +925,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "second_order_standard_uncertainty": {"params": [{"name": "model", "type": "Callable[[list[float]], tuple[float, Sequence[float]]]", "default": null}, {"name": "x", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/second_order.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "student_t",
@@ -803,10 +952,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "student_t_cdf": {"params": [{"name": "t", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"},
+      "student_t_quantile": {"params": [{"name": "p", "type": "float", "default": null}, {"name": "nu", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/student_t.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "summary",
@@ -825,10 +978,13 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "mc_summary": {"params": [{"name": "values", "type": "MutableSequence[float]", "default": null}, {"name": "p", "type": "float", "default": null}], "returns": "tuple[float, ...]"}
+    },
     "spec_path": "spec/gum/summary.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "type_a",
@@ -851,10 +1007,15 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "type_a_evaluation": {"params": [{"name": "values", "type": "Sequence[float]", "default": null}], "returns": "tuple[float, ...]"},
+      "type_a_covariance_of_means": {"params": [{"name": "x", "type": "Sequence[float]", "default": null}, {"name": "y", "type": "Sequence[float]", "default": null}], "returns": "float"},
+      "type_a_correlation": {"params": [{"name": "x", "type": "Sequence[float]", "default": null}, {"name": "y", "type": "Sequence[float]", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/type_a.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "type_b",
@@ -881,10 +1042,17 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "type_b_rectangular": {"params": [{"name": "half_width", "type": "float", "default": null}], "returns": "float"},
+      "type_b_triangular": {"params": [{"name": "half_width", "type": "float", "default": null}], "returns": "float"},
+      "type_b_arcsine": {"params": [{"name": "half_width", "type": "float", "default": null}], "returns": "float"},
+      "type_b_trapezoidal": {"params": [{"name": "half_width", "type": "float", "default": null}, {"name": "beta", "type": "float", "default": null}], "returns": "float"},
+      "type_b_curvilinear_trapezoidal": {"params": [{"name": "half_width", "type": "float", "default": null}, {"name": "d", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/type_b.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "gum",
     "kind": "spec",
     "name": "welch",
@@ -905,10 +1073,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "effective_degrees_of_freedom": {"params": [{"name": "c", "type": "Sequence[float]", "default": null}, {"name": "u", "type": "Sequence[float]", "default": null}, {"name": "nu", "type": "Sequence[float]", "default": null}], "returns": "float"},
+      "type_b_degrees_of_freedom": {"params": [{"name": "relative_uncertainty", "type": "float", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/gum/welch.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "correlated_values",
@@ -934,10 +1106,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "correlated_values": {"params": [{"name": "nominals", "type": "Sequence[float]", "default": null}, {"name": "cov", "type": "Sequence[Sequence[float]]", "default": null}], "returns": "list[Uncertain]"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "correlation",
@@ -963,10 +1138,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "correlation": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "covariance",
@@ -992,10 +1170,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "covariance": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "covariance_matrix",
@@ -1021,10 +1202,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "covariance_matrix": {"params": [{"name": "values", "type": "Sequence[Uncertain]", "default": null}], "returns": "list[list[float]]"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "erf",
@@ -1050,10 +1234,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "erf": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "erfc",
@@ -1079,10 +1266,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "erfc": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "gamma",
@@ -1108,10 +1298,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "gamma": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "uncertain",
     "kind": "stub",
     "name": "monte_carlo",
@@ -1137,10 +1330,13 @@
       "UncertainError",
       "VarIdExhaustedError"
     ],
+    "python": {
+      "monte_carlo": {"params": [{"name": "inputs", "type": "Sequence[Uncertain]", "default": null}, {"name": "f", "type": "Callable[[tuple[float, ...]], float]", "default": null}, {"name": "samples", "type": "int", "default": null}, {"name": "seed", "type": "int", "default": null}], "returns": "McResult"}
+    },
     "spec_path": null
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "algebra",
@@ -1170,10 +1366,18 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "product": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit"},
+      "quotient": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit"},
+      "power": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "k", "type": "int", "default": null}], "returns": "Unit"},
+      "root": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "n", "type": "int", "default": null}], "returns": "Unit"},
+      "factor_value": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "float"},
+      "conversion": {"params": [{"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Conversion"}
+    },
     "spec_path": "spec/units-glue/algebra.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "batch",
@@ -1194,10 +1398,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "converter": null,
+      "convert_slice": null
+    },
     "spec_path": "spec/units-glue/batch.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "convert",
@@ -1219,10 +1427,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "convert": {"params": [{"name": "value", "type": "float", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "float"},
+      "convert_exact": {"params": [{"name": "value", "type": "Rational", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Rational"}
+    },
     "spec_path": "spec/units-glue/convert.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "format",
@@ -1242,10 +1454,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "format_base": {"params": [{"name": "d", "type": "Sequence[int] | Buffer", "default": null}, {"name": "buf", "type": "Buffer", "default": null}], "returns": "str"},
+      "symbol_of": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "str"}
+    },
     "spec_path": "spec/units-glue/format.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "lookup",
@@ -1265,10 +1481,14 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "find_unit": {"params": [{"name": "symbol", "type": "str", "default": null}], "returns": "Unit"},
+      "find_prefix": {"params": [{"name": "symbol", "type": "str", "default": null}], "returns": "Prefix"}
+    },
     "spec_path": "spec/units-glue/lookup.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "parse",
@@ -1290,10 +1510,49 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "parse_unit": {"params": [{"name": "text", "type": "str", "default": null}], "returns": "Unit"},
+      "convert_text": {"params": [{"name": "value", "type": "float", "default": null}, {"name": "from_", "type": "str", "default": null}, {"name": "to", "type": "str", "default": null}], "returns": "float"}
+    },
     "spec_path": "spec/units-glue/parse.yaml"
   },
   {
-    "catalog_version": 1,
+    "catalog_version": 2,
+    "library": "units-glue",
+    "kind": "stub",
+    "name": "raise_sample",
+    "module": null,
+    "status": null,
+    "functions": [
+      "raise_sample"
+    ],
+    "summary": null,
+    "signatures": [
+      "def raise_sample(kind: int, position: int | None=None, index: int=0) -> None"
+    ],
+    "types": [],
+    "unit": null,
+    "errors": [
+      "AffineInCompoundError",
+      "DimensionMismatchError",
+      "InvalidInputError",
+      "LibraryNotFoundError",
+      "NoValueError",
+      "NullPointerError",
+      "PanicError",
+      "PrefixNotAllowedError",
+      "UnitSyntaxError",
+      "UnitsGlueError",
+      "UnknownErrorError",
+      "UnknownUnitError"
+    ],
+    "python": {
+      "raise_sample": {"params": [{"name": "kind", "type": "int", "default": null}, {"name": "position", "type": "int | None", "default": "None"}, {"name": "index", "type": "int", "default": "0"}], "returns": "None"}
+    },
+    "spec_path": null
+  },
+  {
+    "catalog_version": 2,
     "library": "units-glue",
     "kind": "spec",
     "name": "signature",
@@ -1315,6 +1574,11 @@
     ],
     "unit": null,
     "errors": [],
+    "python": {
+      "arguments": {"params": [{"name": "krate", "type": "str", "default": null}, {"name": "function", "type": "str", "default": null}, {"name": "variant", "type": "str", "default": null}], "returns": "tuple[Argument, ...]"},
+      "find_argument": {"params": [{"name": "krate", "type": "str", "default": null}, {"name": "function", "type": "str", "default": null}, {"name": "variant", "type": "str", "default": null}, {"name": "name", "type": "str", "default": null}], "returns": "Argument"},
+      "check_argument": {"params": [{"name": "argument", "type": "Argument", "default": null}, {"name": "unit", "type": "Unit", "default": null}], "returns": "Conversion"}
+    },
     "spec_path": "spec/units-glue/signature.yaml"
   }
 ]
