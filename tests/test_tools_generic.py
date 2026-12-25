@@ -118,7 +118,7 @@ def test_replay_gum_scalar_rows():
     """The scalar rows of gum (no slice argument) give the same values."""
     seen: dict[str, int] = {}
     for row in rows("gum", "values.tsv"):
-        if row["n"] == "-" and row["variant"] == "-" and row["args"] != "-" and seen.get(row["function"], 0) < 2:
+        if row["n"] == row["variant"] == "-" and row["args"] != "-" and seen.get(row["function"], 0) < 2:
             seen[row["function"]] = seen.get(row["function"], 0) + 1
             replay("gum", row, [float(a) for a in row["args"].split(",")])
     assert len(seen) >= 3

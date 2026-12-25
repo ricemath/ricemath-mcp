@@ -50,7 +50,7 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
     names = catalog.parameter_names(row["signature"]) if row["signature"] else []
     for key in inputs:
         if key not in names and f"{key}_" not in names:
-            raise ToolError("InputError", f"unknown input {key}", field=str(key)[:100])
+            raise ToolError("InputError", f"unknown input {key}", field=key[:100])
     args = []
     for name in names:
         key = name
