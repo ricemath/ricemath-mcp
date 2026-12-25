@@ -28,7 +28,7 @@ def render(catalog: Path = CATALOG) -> dict[str, str]:
         lines = [f"# {library}", "", "Made by tools/gen_skill.py. Do not edit.", ""]
         for name in sorted(libraries[library]):
             summary, inputs = libraries[library][name]
-            lines.append(f"- `{library}.{name}`: {summary.rstrip(".")}. Inputs: {inputs}.")
+            lines.append(f"- `{library}.{name}`: {summary.rstrip('.')}. Inputs: {inputs}.")
         files[f"{library}.md"] = "\n".join(lines) + "\n"
     return files
 

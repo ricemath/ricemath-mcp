@@ -10,3 +10,7 @@ The first version covers units, dimensions and measurement uncertainty. It runs 
 Licence: MIT OR Apache-2.0, at your choice.
 
 Questions or a function that you need: requests@ricemath.com
+
+## Skill file
+
+Assistants with a shell can use the folder `skills/ricemath/` instead of the server. See `docs/skill.md`.
