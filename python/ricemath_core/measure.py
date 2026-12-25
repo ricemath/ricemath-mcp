@@ -169,27 +169,125 @@ def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None
                 "got": len(components) if isinstance(components, list) else None,
             },
         )
-    sens, std = [], []
-    for item in components:
-        if not isinstance(item, dict) or "std_dev" not in item:
-            raise ToolError("InputError", "each component needs std_dev", field="components")
-        sens.append(_number("sensitivity", item.get("sensitivity", 1.0)))
-        std.append(_number("std_dev", item["std_dev"]))
-    if unit is not None:
-        _text("unit", unit)
+    result = _parse(_text("unit", unit), "unit") if unit is not None else None
+    if result is None:
+        first = next((item for item in components if isinstance(item, dict) and "unit" in item), None)
+        if first is not None:
+            result = _parse(_text("unit", first["unit"]), "components")
+    rows = [_budget_row(i, item, result) for i, item in enumerate(components)]
+    c_list = [row["c"] for row in rows]
+    u_list = [row["u"] for row in rows]
     gum = load_library("gum")
     try:
-        combined = gum.combined_standard_uncertainty(sens, std)
+        combined = gum.combined_standard_uncertainty(c_list, u_list)
         factor = gum.coverage_factor(DEFAULT_PROBABILITY, math.inf)
         expanded = gum.expanded_uncertainty(combined, DEFAULT_PROBABILITY, math.inf)
+        shares = [None] * len(rows) if combined == 0 else _shares(c_list, u_list)
     except Exception as exc:
         raise ToolError(type(exc).__name__, "the budget could not be computed", field="components") from exc
+    out_rows = [
+        {
+            "name": row["name"],
+            "contribution": abs(row["c"]) * row["u"],
+            "share": share,
+        }
+        for row, share in zip(rows, shares, strict=True)
+    ]
     return {
         "combined_standard_uncertainty": combined,
         "coverage_factor": factor,
         "expanded_uncertainty": expanded,
-        "unit": unit,
+        "unit": glue_symbol(result),
+        "components": out_rows,
     }
+
+
+_COMPONENT_KEYS = ("name", "std_dev", "sensitivity", "unit", "sensitivity_unit")
+
+
+def glue_symbol(parsed: Any) -> str | None:
+    """Return the symbol of a parsed unit, or None when there is no unit."""
+    return None if parsed is None else load_library("units-glue").symbol_of(parsed)
+
+
+def _exponents(parsed: Any) -> tuple[int, ...]:
+    """Return the exponents of a parsed unit; no unit is dimensionless."""
+    return (0,) * 7 if parsed is None else tuple(parsed.exponents)
+
+
+def _factor(parsed: Any) -> float:
+    """Return the factor of a unit to SI; an affine unit uses its scale only, never its offset."""
+    if parsed is None:
+        return 1.0
+    glue = load_library("units-glue")
+    try:
+        return float(glue.factor_value(parsed))
+    except Exception:
+        return float(Fraction(parsed.factor_num, parsed.factor_den))
+
+
+def _budget_row(index: int, item: Any, result: Any) -> dict[str, Any]:
+    """Turn one component into c (sensitivity in SI) and u (std_dev in the result unit), with its unit."""
+    if not isinstance(item, dict) or "std_dev" not in item:
+        raise ToolError("InputError", "each component needs std_dev", field="components")
+    for key in item:
+        if key not in _COMPONENT_KEYS:
+            raise ToolError("InputError", f"unknown key in a component: {key}", field="components")
+    name = item.get("name", f"component {index + 1}")
+    if not isinstance(name, str):
+        raise ToolError("InputError", "name must be a text", field="components")
+    sens = _number("sensitivity", item.get("sensitivity", 1.0))
+    std = _number("std_dev", item["std_dev"])
+    unit = _parse(_text("unit", item["unit"]), "components") if "unit" in item else None
+    if "sensitivity" in item and "unit" in item and "sensitivity_unit" not in item:
+        raise ToolError(
+            "InputError",
+            f"component {name} has a sensitivity and a unit: sensitivity_unit is missing",
+            field="components",
+        )
+    sens_unit = (
+        _parse(_text("sensitivity_unit", item["sensitivity_unit"]), "components")
+        if "sensitivity_unit" in item
+        else None
+    )
+    dim_result = _exponents(result)
+    if sens_unit is None:
+        if unit is not None and _exponents(unit) != dim_result:
+            raise _dimension_error(name, unit, result)
+        ratio = _ratio(unit, result)
+        return {"name": name, "unit": unit, "c": sens, "u": std * ratio}
+    product = tuple(a + b for a, b in zip(_exponents(unit), _exponents(sens_unit), strict=True))
+    if product != dim_result:
+        raise _dimension_error(name, unit, result, sens_unit)
+    c = sens * _factor(sens_unit)
+    u = std * _factor(unit) / _factor(result)
+    return {"name": name, "unit": unit, "c": c, "u": u}
+
+
+def _ratio(unit: Any, result: Any) -> float:
+    """Return the factor from unit to result; with no unit the value is already in the result unit."""
+    if unit is None:
+        return 1.0
+    return _factor(unit) / _factor(result)
+
+
+def _dimension_error(name: str, unit: Any, result: Any, sens_unit: Any = None) -> ToolError:
+    """Name the component whose unit has another dimension than the result unit."""
+    what = f"{glue_symbol(unit) or 'no unit'}" + (f" times {glue_symbol(sens_unit)}" if sens_unit else "")
+    return ToolError(
+        "DimensionMismatchError",
+        f"component {name} has {what}, which does not match the result unit {glue_symbol(result)}",
+        field="components",
+        unit=glue_symbol(result),
+    )
+
+
+def _shares(c_list: list[float], u_list: list[float]) -> list[float]:
+    """Return the variance share of each component (contribution_shares of gum)."""
+    gum = load_library("gum")
+    out = [0.0] * len(c_list)
+    gum.contribution_shares(c_list, u_list, out)
+    return out
 
 
 def propagate_uncertainty(nominal: float, std_dev: float, function: str) -> dict[str, Any]:
