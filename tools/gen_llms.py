@@ -3,7 +3,6 @@
 Usage: gen_llms.py [--check]. With --check the text is built in memory and compared with llms.txt.
 """
 
-import json
 import sys
 from pathlib import Path
 
@@ -15,15 +14,12 @@ DRIFT_MESSAGE = "regenerate llms.txt"
 
 
 def render(catalog: Path = CATALOG) -> str:
-    """Return the text of llms.txt for a catalog file."""
-    entries = json.loads(catalog.read_text(encoding="utf-8"))
-    libraries: dict[str, list[str]] = {}
-    for entry in entries:
-        libraries.setdefault(entry["library"], []).extend(entry["functions"])
+    """Return the text of llms.txt: one line for each library of the index, with its page."""
+    from ricemath_core import catalog as core
+
     lines = ["# ricemath-mcp", "", "> Exact math libraries for AI assistants. Install: uvx ricemath-mcp", ""]
-    for library in sorted(libraries):
-        names = sorted(libraries[library])
-        lines.append(f"- [{library}](https://ricemath.com/{library}/): {len(names)} functions: {', '.join(names)}")
+    for row in core.index():
+        lines.append(f"- [{row['library']}](https://ricemath.com/{row['library']}/): {row['functions']} functions")
     return "\n".join(lines) + "\n"
 
 

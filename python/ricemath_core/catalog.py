@@ -178,6 +178,9 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
     total = len(rows)
     scored = []
+    doc_freq: dict[str, int] = {}
+    for word in set(words):
+        doc_freq[word] = sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
     for shown, fields in rows:
         if shown["function"].lower() == full:
             scored.append((1e6, shown))
@@ -186,7 +189,7 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
         for word in words:
             hits = [weight for field, weight in FIELD_WEIGHTS if _matches(word, fields[field])]
             if hits:
-                df = sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
+                df = doc_freq[word]
                 score += max(hits) * (1 + math.log(1 + total / (1 + df)))
         if score:
             scored.append((score, shown))
