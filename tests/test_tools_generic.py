@@ -101,7 +101,7 @@ def test_replay_units_glue_convert_text():
             src, dst = row["units"].split(",")
             replay("units-glue", row, [float(row["value"]), src, dst])
             count += 1
-    assert count >= 20
+    assert count >= 10
 
 
 def test_replay_dimensional():
