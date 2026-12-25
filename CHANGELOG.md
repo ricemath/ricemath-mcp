@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New skill folder `skills/ricemath/` for assistants with a shell, and `tools/gen_skill.py`. See `docs/skill.md`.
 - New tools `compute_from_table`, `table_uncertainty` and `convert_table_column`. The server reads the rows of a SQLite table and calls the library, so no number goes through the model. See `/data-sources.md`.
 - New option `ricemath-mcp --http` (with `--port`, `--host`, `--token-file`). It answers over Streamable HTTP on this computer, with a bearer token, a Host and Origin check and a 1 MiB body limit. It is not a public service. No option still gives stdio.
 - New read-only SQLite tools `list_tables`, `describe_table` and `read_rows`. They are off until you start the server with `--sqlite NAME=PATH` or set `RICEMATH_SQLITE`. See `/data-sources.md`.

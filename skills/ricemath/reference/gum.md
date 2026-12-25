@@ -1,0 +1,47 @@
+# gum
+
+Made by tools/gen_skill.py. Do not edit.
+
+- `gum.combined_standard_uncertainty`: the combined standard uncertainty of first order: uncorrelated inputs, a correlation matrix, or a covariance matrix. Inputs: c, u.
+- `gum.combined_standard_uncertainty_correlated`: the combined standard uncertainty of first order: uncorrelated inputs, a correlation matrix, or a covariance matrix. Inputs: c, u, r.
+- `gum.combined_standard_uncertainty_covariance`: the combined standard uncertainty of first order: uncorrelated inputs, a correlation matrix, or a covariance matrix. Inputs: c, v.
+- `gum.contribution_shares`: independent uncertainty contributions, variance shares, and relative power-law uncertainty. Inputs: c, u, out.
+- `gum.coverage_factor`: the coverage factor from the t distribution (normal for infinite nu), the expanded uncertainty, and the coverage probability of a factor. Inputs: p, nu.
+- `gum.coverage_factor_arcsine`: central coverage factors and probabilities of symmetric trapezoidal and arcsine outputs. Inputs: p.
+- `gum.coverage_factor_trapezoidal`: central coverage factors and probabilities of symmetric trapezoidal and arcsine outputs. Inputs: p, beta.
+- `gum.coverage_probability`: the coverage factor from the t distribution (normal for infinite nu), the expanded uncertainty, and the coverage probability of a factor. Inputs: k, nu.
+- `gum.coverage_probability_trapezoidal`: central coverage factors and probabilities of symmetric trapezoidal and arcsine outputs. Inputs: k, beta.
+- `gum.coverage_region_factor`: the coverage factor of a hyperellipsoidal region for m outputs (chi-square, m degrees of freedom) and its inverse. Inputs: p, m.
+- `gum.coverage_region_probability`: the coverage factor of a hyperellipsoidal region for m outputs (chi-square, m degrees of freedom) and its inverse. Inputs: k, m.
+- `gum.effective_degrees_of_freedom`: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation. Inputs: c, u, nu.
+- `gum.expanded_uncertainty`: the coverage factor from the t distribution (normal for infinite nu), the expanded uncertainty, and the coverage probability of a factor. Inputs: u_c, p, nu.
+- `gum.gum_validation`: Validate GUM coverage against Monte Carlo with a numerical tolerance. Inputs: y, u_expanded, low, high, u_mc, significant_digits.
+- `gum.mc_coverage_region_factor`: Multivariate Monte Carlo estimates, sample covariance and empirical hyperellipsoidal coverage factor. Inputs: values, m, estimate, covariance, p, work.
+- `gum.mc_multivariate_summary`: Multivariate Monte Carlo estimates, sample covariance and empirical hyperellipsoidal coverage factor. Inputs: values, m, estimate, covariance.
+- `gum.mc_summary`: the estimate, standard uncertainty, probabilistically symmetric and shortest coverage intervals of Monte Carlo model values. Inputs: values, p.
+- `gum.mixed_derivatives`: the partial derivatives of a measurement model up to the third order in two inputs, by jets (truncated Taylor polynomials). Inputs: model, x, i, j.
+- `gum.monte_carlo_adaptive`: the propagation of distributions by the Monte Carlo method with a fixed number of trials or the adaptive stopping rule. Inputs: model, inputs, rng, p, significant_digits, x, values.
+- `gum.monte_carlo_fixed`: the propagation of distributions by the Monte Carlo method with a fixed number of trials or the adaptive stopping rule. Inputs: model, inputs, rng, p, x, values.
+- `gum.monte_carlo_fixed_correlated`: the propagation of correlated normal inputs (multivariate normal by a lower Cholesky factor of the covariance matrix) with a fixed number of trials. Inputs: model, mean, v, rng, p, work, values.
+- `gum.normal_cdf`: the standard normal distribution function and its quantile. Inputs: z.
+- `gum.normal_quantile`: the standard normal distribution function and its quantile. Inputs: p.
+- `gum.output_correlation`: First-order multivariate covariance and correlation. Inputs: u_y, m, out.
+- `gum.output_covariance`: First-order multivariate covariance and correlation. Inputs: c, m, v, out.
+- `gum.relative_uncertainty_power_model`: independent uncertainty contributions, variance shares, and relative power-law uncertainty. Inputs: p, x, u.
+- `gum.sample`: a uniform value in (0, 1) from 64 random bits, and samples of the normal, rectangular, triangular, arcsine and t distributions from a caller's random source. Inputs: distribution, rng.
+- `gum.second_order_standard_uncertainty`: the combined standard uncertainty with the second-order terms of the GUM for uncorrelated normal inputs. Inputs: model, x, u.
+- `gum.sensitivity_coefficients`: the value of a measurement model and its sensitivity coefficients by dual numbers (exact first derivatives). Inputs: model, x, c.
+- `gum.student_t_cdf`: the distribution function and the quantile of the t distribution for a real number of degrees of freedom. Inputs: t, nu.
+- `gum.student_t_quantile`: the distribution function and the quantile of the t distribution for a real number of degrees of freedom. Inputs: p, nu.
+- `gum.type_a_correlation`: Type A mean, sample standard deviation, uncertainty and degrees of freedom; covariance and correlation of paired means. Inputs: x, y.
+- `gum.type_a_covariance_of_means`: Type A mean, sample standard deviation, uncertainty and degrees of freedom; covariance and correlation of paired means. Inputs: x, y.
+- `gum.type_a_evaluation`: Type A mean, sample standard deviation, uncertainty and degrees of freedom; covariance and correlation of paired means. Inputs: values.
+- `gum.type_b_arcsine`: Type B standard uncertainties from symmetric bounds with half-width a. Inputs: half_width.
+- `gum.type_b_curvilinear_trapezoidal`: Type B standard uncertainties from symmetric bounds with half-width a. Inputs: half_width, d.
+- `gum.type_b_degrees_of_freedom`: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation. Inputs: relative_uncertainty.
+- `gum.type_b_rectangular`: Type B standard uncertainties from symmetric bounds with half-width a. Inputs: half_width.
+- `gum.type_b_trapezoidal`: Type B standard uncertainties from symmetric bounds with half-width a. Inputs: half_width, beta.
+- `gum.type_b_triangular`: Type B standard uncertainties from symmetric bounds with half-width a. Inputs: half_width.
+- `gum.uncertainty_budget`: the complete GUM budget of a model: estimate, sensitivity coefficients, combined standard uncertainty, effective degrees of freedom, coverage factor, expanded uncertainty. Inputs: model, x, u, nu, r, p, work, c.
+- `gum.uncertainty_contributions`: independent uncertainty contributions, variance shares, and relative power-law uncertainty. Inputs: c, u, out.
+- `gum.uniform_open`: a uniform value in (0, 1) from 64 random bits, and samples of the normal, rectangular, triangular, arcsine and t distributions from a caller's random source. Inputs: bits.
