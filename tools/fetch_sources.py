@@ -57,9 +57,120 @@ def safe_name(name: str) -> bool:
     return ".." not in PurePosixPath(name).parts
 
 
-def extract_stubs(wheel: bytes) -> dict[str, bytes]:
-    """Return the .pyi files and py.typed of the wheel, keyed by relative path."""
+def read_member(zf: zipfile.ZipFile, info: zipfile.ZipInfo) -> bytes:
+    """Read one zip member and refuse a file above the size limit."""
+    if info.file_size > MAX_FILE:
+        raise FetchError(f"file above 2 MB: {info.filename}")
+    data = zf.read(info)
+    if len(data) > MAX_FILE:
+        raise FetchError(f"file above 2 MB: {info.filename}")
+    return data
+
+
+def _all_names(node: ast.Assign) -> list[str] | None:
+    """Return the string names of `__all__ = [...]`, or None for any other assignment."""
+    if not any(isinstance(t, ast.Name) and t.id == "__all__" for t in node.targets):
+        return None
+    if not isinstance(node.value, ast.List | ast.Tuple):
+        return None
+    return [e.value for e in node.value.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+
+
+def _collect_module(tree: ast.Module) -> tuple[dict, dict, list[str], list[str] | None]:
+    """Return the definitions, the assignments, the names in order and `__all__` (or None)."""
+    defs: dict[str, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef] = {}
+    assigns: dict[str, ast.stmt] = {}
+    order: list[str] = []
+    exported: list[str] | None = None
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+            defs[node.name] = node
+            order.append(node.name)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            assigns[node.target.id] = node
+            order.append(node.target.id)
+        elif isinstance(node, ast.Assign):
+            listed = _all_names(node)
+            if listed is not None:
+                exported = listed
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id != "__all__":
+                    assigns[target.id] = node
+                    order.append(target.id)
+    return defs, assigns, order, exported
+
+
+def _name_lines(name: str, defs: dict, assigns: dict[str, ast.stmt]) -> list[str]:
+    """Return the stub lines of one public name."""
+    node = defs.get(name)
+    if isinstance(node, ast.ClassDef):
+        return class_lines(node)
+    if node is not None:
+        return func_lines(node, "")
+    ann = assigns.get(name)
+    if isinstance(ann, ast.AnnAssign):
+        return [f"{name}: {ast.unparse(ann.annotation)}"]
+    if ann is not None:
+        return [f"{name} = ..."]
+    return [f"# {name}: not defined in this module"]
+
+
+def stub_text(source: bytes, name: str) -> str:
+    """Write a stub for one .py module with ast only. The code is never run or imported.
+
+    Each public name gets its signature with defaults, the first docstring line and `...`.
+    A function with no return annotation gets no return type.
+    """
+    try:
+        tree = ast.parse(source.decode("utf-8"), filename=name)
+    except (SyntaxError, UnicodeDecodeError) as exc:
+        raise FetchError(f"source does not parse: {name}: {exc}") from exc
+    defs, assigns, order, exported = _collect_module(tree)
+    if exported is not None:
+        names = exported
+    else:
+        names = [n for n in dict.fromkeys(order) if not n.startswith("_")]
+    lines: list[str] = []
+    for public in names:
+        lines += _name_lines(public, defs, assigns)
+    return "\n".join(lines) + "\n"
+
+
+def doc_line(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef, indent: str) -> list[str]:
+    """Return the first line of the docstring as a string statement, or nothing."""
+    doc = ast.get_docstring(node, clean=True)
+    if not doc or not doc.strip():
+        return []
+    return [f"{indent}{doc.strip().splitlines()[0]!r}"]
+
+
+def func_lines(node: ast.FunctionDef | ast.AsyncFunctionDef, indent: str) -> list[str]:
+    """Return the stub lines of one function."""
+    kw = "async def" if isinstance(node, ast.AsyncFunctionDef) else "def"
+    ret = f" -> {ast.unparse(node.returns)}" if node.returns is not None else ""
+    head = f"{indent}{kw} {node.name}({ast.unparse(node.args)}){ret}:"
+    body = doc_line(node, indent + "    ") + [f"{indent}    ..."]
+    return [head, *body]
+
+
+def class_lines(node: ast.ClassDef) -> list[str]:
+    """Return the stub lines of one class with its public methods and __init__."""
+    bases = ", ".join(ast.unparse(b) for b in node.bases)
+    head = f"class {node.name}({bases}):" if bases else f"class {node.name}:"
+    body = doc_line(node, "    ")
+    for child in node.body:
+        if isinstance(child, ast.FunctionDef | ast.AsyncFunctionDef) and (
+            not child.name.startswith("_") or child.name == "__init__"
+        ):
+            body += func_lines(child, "    ")
+    return [head, *(body or ["    ..."])]
+
+
+def _scan_wheel(wheel: bytes) -> tuple[dict[str, bytes], dict[str, bytes], list[str]]:
+    """Return the .pyi and py.typed members, the public .py sources and the typed directories."""
     found: dict[str, bytes] = {}
+    sources: dict[str, bytes] = {}
+    typed_dirs: list[str] = []
     with zipfile.ZipFile(io.BytesIO(wheel)) as zf:
         for info in sorted(zf.infolist(), key=lambda i: i.filename):
             name = info.filename
@@ -68,17 +179,33 @@ def extract_stubs(wheel: bytes) -> dict[str, bytes]:
             if not safe_name(name):
                 raise FetchError(f"unsafe path in wheel: {name}")
             base = name.rsplit("/", 1)[-1]
-            if not (name.endswith(".pyi") or base == "py.typed"):
-                continue
-            if info.file_size > MAX_FILE:
-                raise FetchError(f"file above 2 MB: {name}")
-            data = zf.read(info)
-            if len(data) > MAX_FILE:
-                raise FetchError(f"file above 2 MB: {name}")
-            found[name] = data
-    if not any(n.endswith(".pyi") for n in found):
+            if base == "py.typed":
+                typed_dirs.append(name[: -len(base)])
+            if name.endswith(".pyi") or base == "py.typed":
+                found[name] = read_member(zf, info)
+            elif name.endswith(".py") and (base == "__init__.py" or not base.startswith("_")):
+                sources[name] = read_member(zf, info)
+    return found, sources, typed_dirs
+
+
+def extract_stubs(wheel: bytes) -> tuple[dict[str, bytes], str]:
+    """Return the stub files of the wheel and where they came from.
+
+    A wheel with .pyi files gives them with source "pyi". A wheel with py.typed and
+    no .pyi file gives one stub per public .py module with source "source".
+    """
+    found, sources, typed_dirs = _scan_wheel(wheel)
+    if any(n.endswith(".pyi") for n in found):
+        return found, "pyi"
+    if not typed_dirs:
         raise FetchError("no .pyi file in the wheel")
-    return found
+    stubs: dict[str, bytes] = {}
+    for name, data in sorted(sources.items()):
+        if any(name.startswith(d) for d in typed_dirs):
+            stubs[name[:-3] + ".pyi"] = stub_text(data, name).encode("utf-8")
+    if not stubs:
+        raise FetchError("no typed .py module in the wheel")
+    return stubs, "source"
 
 
 def count_functions(files: dict[str, bytes]) -> int:
@@ -138,7 +265,7 @@ def fetch_library(name: str, spec: dict, out: Path, base: str) -> dict:
     digest = hashlib.sha256(wheel).hexdigest()
     if digest != wheel_info.get("digests", {}).get("sha256"):
         raise FetchError("sha256 of the wheel does not match")
-    files = extract_stubs(wheel)
+    files, stub_source = extract_stubs(wheel)
     count = count_functions(files)
     target = out / name / "stubs"
     if target.exists():
@@ -153,6 +280,7 @@ def fetch_library(name: str, spec: dict, out: Path, base: str) -> dict:
         "wheel": wheel_info["filename"],
         "sha256": digest,
         "functions": count,
+        "stub_source": stub_source,
         "summaries": 0,
         "title": spec.get("title", ""),
     }

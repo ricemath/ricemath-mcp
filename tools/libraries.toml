@@ -1,7 +1,6 @@
 # Libraries whose stubs and summaries the fetch tool collects.
 # Each table: package (PyPI name, rule pyrmath<name>), version, title.
 # The versions are the newest releases on PyPI on 2026-12-25. Set the new version before a new run.
-# Not here, because their wheels have no .pyi file: combinatorics, czt, fftlog, numconv, rounding, spectral-core, xprec-fft.
 
 [acoustics]
 package = "pyrmathacoustics"
@@ -367,3 +366,38 @@ title = "Check how close a computed number is to the right answer, with the erro
 package = "pyrmathviewfactor"
 version = "0.1.2"
 title = "Find how much heat radiation travels between plates, pipes, balls and other shapes"
+
+[combinatorics]
+package = "pyrmathcombinatorics"
+version = "0.1.0"
+title = "Count and list combinations, permutations and partitions in Python"
+
+[czt]
+package = "pyrmathczt"
+version = "0.1.0"
+title = "Chirp z-transform in Python: evaluate a z-transform on a spiral of points"
+
+[fftlog]
+package = "pyrmathfftlog"
+version = "0.1.0"
+title = "Hankel and Fourier transforms of log-spaced data in Python with FFTLog"
+
+[numconv]
+package = "pyrmathnumconv"
+version = "0.1.0"
+title = "Convert numbers between bases, formats and precisions in Python"
+
+[rounding]
+package = "pyrmathrounding"
+version = "0.1.0"
+title = "Round numbers in Python with the rules of significant figures and decimal places"
+
+[spectral-core]
+package = "pyrmathspectralcore"
+version = "0.1.0"
+title = "Core spectral functions in Python: windows, periodograms and spectral estimates"
+
+[xprec-fft]
+package = "pyrmathxprecfft"
+version = "0.1.0"
+title = "Extended precision fast Fourier transform in Python"
