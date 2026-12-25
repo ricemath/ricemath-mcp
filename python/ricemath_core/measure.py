@@ -220,11 +220,9 @@ def _factor(parsed: Any) -> float:
     """Return the factor of a unit to SI; an affine unit uses its scale only, never its offset."""
     if parsed is None:
         return 1.0
-    glue = load_library("units-glue")
-    try:
-        return float(glue.factor_value(parsed))
-    except Exception:
+    if parsed.offset_num != 0:
         return float(Fraction(parsed.factor_num, parsed.factor_den))
+    return float(load_library("units-glue").factor_value(parsed))
 
 
 def _budget_row(index: int, item: Any, result: Any, result_text: str | None) -> dict[str, Any]:

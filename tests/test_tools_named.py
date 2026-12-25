@@ -154,7 +154,9 @@ def test_uncertainty_budget_limits():
 
 def test_uncertainty_budget_converts_mm_and_m_to_m():
     """1 mm and 1 m with the result unit m give sqrt(1 + 1e-6) m."""
-    out = measure.uncertainty_budget([{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m")
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m"
+    )
     assert out["combined_standard_uncertainty"] == pytest.approx(math.sqrt(1 + 1e-6), rel=1e-15)
     assert out["unit"] == "m"
 
@@ -181,7 +183,9 @@ def test_uncertainty_budget_no_unit_is_in_result_unit():
 
 def test_uncertainty_budget_result_unit_from_first_component():
     """With no result unit, the unit of the first component with one is the result unit and is named."""
-    out = measure.uncertainty_budget([{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}])
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}]
+    )
     assert out["unit"] == "mm"
     assert out["combined_standard_uncertainty"] == pytest.approx(math.sqrt(1 + 1e6), rel=1e-15)
 
@@ -198,7 +202,9 @@ def test_uncertainty_budget_sensitivity_units_and_missing_key():
 
 def test_uncertainty_budget_components_list_and_shares():
     """The answer lists each contribution in the result unit and the variance shares, which add to one."""
-    out = measure.uncertainty_budget([{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m")
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m"
+    )
     parts = out["components"]
     assert [p["name"] for p in parts] == ["a", "b"]
     assert parts[0]["contribution"] == pytest.approx(0.001, rel=1e-12)
