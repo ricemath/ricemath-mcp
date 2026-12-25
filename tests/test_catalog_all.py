@@ -114,7 +114,7 @@ def test_pilot_entries_are_kept():
 
 def test_function_without_summary_gets_its_name_in_words():
     """Given a function with no summary, when the entry is built, then the summary is the name and the mark is set."""
-    marked = [e for e in catalog.library_entries("acoustics") if e.get("summary_from_name")]
+    marked = [e for e in catalog.library_entries("aero-basic") if e.get("summary_from_name")]
     assert marked
     for entry in marked:
         assert entry["summary"] == entry["name"].replace("_", " ")
