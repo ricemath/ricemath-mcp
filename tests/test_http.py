@@ -1,8 +1,8 @@
 """HTTP mode: start the server on a free loopback port as a process and talk to it."""
 
 import http.client
-import json
 import importlib
+import json
 import os
 import signal
 import socket
