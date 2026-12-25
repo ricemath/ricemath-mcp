@@ -135,3 +135,10 @@ def test_token_has_32_characters_when_made():
 
     os.environ.pop(h.TOKEN_ENV, None)
     assert len(h.load_token(None)) >= 32
+
+
+def test_missing_module_exits_4():
+    """Without uvicorn, --http ends with exit code 4 and the install line."""
+    code = "import sys; sys.modules['uvicorn'] = None; from ricemath_core import http; sys.exit(http.run(['--http']))"
+    r = subprocess.run([sys.executable, "-c", code], check=False, env=ENV, capture_output=True, text=True, timeout=30)
+    assert r.returncode == 4 and "pip install uvicorn starlette" in r.stderr
