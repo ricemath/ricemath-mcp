@@ -7,7 +7,7 @@ import json
 import sys
 from typing import Any
 
-from . import calls, catalog, measure
+from . import batch, calls, catalog, measure
 from .errors import ToolError
 from .install import NotInstalledError
 
@@ -44,6 +44,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("call", "call LIB.FUNCTION with name=value inputs")
     p.add_argument("target", metavar="LIB.FUNCTION")
     p.add_argument("inputs", nargs="*", metavar="name=value")
+    p.add_argument("--variant")
+    p = add("batch", "call LIB.FUNCTION for each row of a CSV file")
+    p.add_argument("target", metavar="LIB.FUNCTION")
+    p.add_argument("inputs", nargs="*", metavar="name=value", help="inputs shared by all rows")
+    p.add_argument("--csv", required=True, metavar="FILE", help="CSV file with the input names in its first line")
     p.add_argument("--variant")
     p = add("convert", "convert a value between units")
     p.add_argument("value", type=float)
@@ -98,6 +103,18 @@ def _run(args: argparse.Namespace) -> Any:
     return measure.convert_units(args.value, args.from_unit, args.to_unit)
 
 
+def _batch(args: argparse.Namespace) -> int:
+    """Run the batch command: read the CSV file, print CSV (or JSON) and return 1 when a row has an error."""
+    library, function = _split(args.target)
+    columns, input_rows = batch.read_csv(args.csv)
+    answer = batch.batch_call(library, function, input_rows, args.variant, _inputs(args.inputs))
+    if args.json:
+        print(json.dumps(answer))
+    else:
+        sys.stdout.write(batch.csv_text(columns, input_rows, answer))
+    return EXIT_LIBRARY if batch.has_error(answer) else EXIT_OK
+
+
 def _text(command: str, data: Any) -> str:
     """Return the plain-text form of a result."""
     if command == "convert":
@@ -121,6 +138,8 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else EXIT_OK
     try:
+        if args.command == "batch":
+            return _batch(args)
         data = _run(args)
     except ToolError as exc:
         print(json.dumps(exc.to_dict()) if args.json else f"{exc.error}: {exc.message}")

@@ -8,7 +8,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, calls, catalog, measure
+from . import __version__, batch, calls, catalog, measure
 from .errors import ToolError
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -71,6 +71,26 @@ def call_function(
 ) -> Any:
     """Call a function of a pilot library with named inputs."""
     return _wrap(calls.call_function, library, function, inputs, variant)
+
+
+@mcp.tool(title="Call function for many rows", annotations=READ_ONLY)
+def batch_call(
+    library: Annotated[str, Field(description="Name of a pilot library, as the search answer gives it.")],
+    function: Annotated[str, Field(description="Name of a function of that library.")],
+    rows: Annotated[
+        list[dict[str, Any]],
+        Field(description="From 1 to 1000 rows. Each row is an object of named inputs, as call_function takes them."),
+    ],
+    variant: Annotated[
+        str | None, Field(description="Variant of the function, or null for the default variant.")
+    ] = None,
+    shared: Annotated[
+        dict[str, Any] | None,
+        Field(description="Inputs that are the same for all rows. A name must not also be in a row."),
+    ] = None,
+) -> Any:
+    """Call a function once for each row. Returns one result or one structured error per row, in order."""
+    return _wrap(batch.batch_call, library, function, rows, variant, shared)
 
 
 @mcp.tool(title="Convert units", annotations=READ_ONLY)
