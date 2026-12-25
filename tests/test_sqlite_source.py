@@ -14,7 +14,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from ricemath_core import server, sqlite_source as ss
+from ricemath_core import server
+from ricemath_core import sqlite_source as ss
 from ricemath_core.errors import ToolError
 
 TOOLS = {"list_tables", "describe_table", "read_rows"}
@@ -205,5 +206,5 @@ def test_stdio_lists_tools_only_with_option(db):
         "sys.argv=['x'];print(sorted(t.name for t in asyncio.run(server.mcp.list_tools())))"
     )
     env = {**os.environ, "PYTHONPATH": str(ROOT / "python")}
-    out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=30)
+    out = subprocess.run([sys.executable, "-c", code], check=False, env=env, capture_output=True, text=True, timeout=30)
     assert "list_tables" not in out.stdout

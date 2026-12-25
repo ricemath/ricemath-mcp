@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
+import argparse
+import os
 from typing import Annotated, Any
 
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
-
-import argparse
-import os
 
 from . import __version__, batch, calls, catalog, measure, sqlite_source
 from .errors import ToolError
