@@ -11,3 +11,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: tools/make_env.sh
       - run: tools/gate.sh
+      - name: wheel smoke test (runner only)
+        run: |
+          set -euo pipefail
+          python -m pip install build
+          python -m build --wheel --outdir "$RUNNER_TEMP/dist" python
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          "$RUNNER_TEMP/wheel-env/bin/pip" install "$RUNNER_TEMP"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-env/bin/ricemath" list --json
+          "$RUNNER_TEMP/wheel-env/bin/ricemath" convert 30 psi Pa
