@@ -10,7 +10,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, batch, calls, catalog, measure, sqlite_source
+from . import __version__, batch, calls, catalog, measure, sqlite_source, table_compute
 from .errors import ToolError
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -267,6 +267,52 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
     ) -> Any:
         """Read rows of a table. No SQL text is taken. Answer has rows, columns and truncated."""
         return _wrap(sqlite_source.read_rows, source, table, columns, where, order_by, limit)
+
+    @app.tool(title="Compute from table rows", annotations=READ_ONLY)
+    def compute_from_table(
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
+        table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
+        library: Annotated[str, Field(description="Library of the function, for example dimensional.")],
+        function: Annotated[str, Field(description="Function to call for each row, for example reynolds.")],
+        inputs: Annotated[
+            dict[str, Any],
+            Field(
+                description=(
+                    "Each input of the function maps to {column: NAME}, {value: NUMBER} or "
+                    "{column: NAME, unit: U, to_unit: V}. The last form converts the column first."
+                )
+            ),
+        ],
+        where: Annotated[list[dict[str, Any]] | None, Field(description="Terms as in read_rows, or null.")] = None,
+        order_by: Annotated[list[dict[str, Any]] | None, Field(description="Order as in read_rows, or null.")] = None,
+        limit: Annotated[int, Field(description="Most rows to use, from 1 to 1000. Default 100.")] = 100,
+    ) -> Any:
+        """Call a library function for each row. A bad row has its own error. Answer has table, rows_used, truncated."""
+        return _wrap(table_compute.compute_from_table, source, table, library, function, inputs, where, order_by, limit)
+
+    @app.tool(title="Uncertainty of a table column", annotations=READ_ONLY)
+    def table_uncertainty(
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
+        table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
+        column: Annotated[str, Field(description="Column of repeated readings.")],
+        where: Annotated[list[dict[str, Any]] | None, Field(description="Terms as in read_rows, or null.")] = None,
+        unit: Annotated[str | None, Field(description="Unit of the column, only named in the answer, or null.")] = None,
+    ) -> Any:
+        """Give the mean, the standard uncertainty of the mean and the 95 % expanded uncertainty of a column."""
+        return _wrap(table_compute.table_uncertainty, source, table, column, where, unit)
+
+    @app.tool(title="Convert a table column", annotations=READ_ONLY)
+    def convert_table_column(
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
+        table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
+        column: Annotated[str, Field(description="Column to convert.")],
+        from_unit: Annotated[str, Field(description="Unit of the column, for example mm.")],
+        to_unit: Annotated[str, Field(description="Unit of the result, for example m.")],
+        where: Annotated[list[dict[str, Any]] | None, Field(description="Terms as in read_rows, or null.")] = None,
+        limit: Annotated[int, Field(description="Most rows to use, from 1 to 1000. Default 100.")] = 100,
+    ) -> Any:
+        """Convert a column with units-glue. A bad cell has its own error."""
+        return _wrap(table_compute.convert_table_column, source, table, column, from_unit, to_unit, where, limit)
 
 
 def main(argv: list[str] | None = None) -> None:
