@@ -1,0 +1,62 @@
+# ricemath in Claude Desktop
+
+Facts read on the pages of the makers on 2026-12-25.
+Tried in the client: no. No person did it yet. The config text was parsed and the server answered in a test.
+
+## What you need
+
+- Python 3.10 or newer (the version of `python/pyproject.toml`).
+- `uvx` (it comes with [uv](https://docs.astral.sh/uv/)).
+- Claude Desktop.
+
+The commands work when the package is on PyPI. The package is not there yet. From a source folder, use
+`uvx --from <folder>/python ricemath-mcp` in place of `uvx --from ricemath-mcp ricemath-mcp`.
+
+## The config
+
+Open Settings > Developer > Edit Config. This opens the file `claude_desktop_config.json`:
+
+- macOS: `~/Library/Application Support/Claude/`
+- Windows: `%APPDATA%\Claude\`
+- Linux: `~/.config/Claude/`
+
+Put this text in the file:
+
+```json
+{
+  "mcpServers": {
+    "ricemath": {
+      "command": "uvx",
+      "args": ["--from", "ricemath-mcp", "ricemath-mcp"]
+    }
+  }
+}
+```
+
+Quit the app and start it again.
+
+## Check that it works
+
+After the restart, open Settings > Developer. The server `ricemath` must be in the list and must be running.
+
+## Example question
+
+Ask: "What is 30 psi in pascal?" The assistant calls `convert_units` with value 30, from_unit `psi` and to_unit `Pa`.
+The true answer of the tool is:
+
+```json answer
+{"value": 206842.71879505084, "unit": "Pa", "text": "30.0 psi = 206842.71879505084 Pa"}
+```
+
+## Remove it
+
+Delete the `ricemath` entry from `claude_desktop_config.json`. Quit the app and start it again.
+
+## What goes wrong often
+
+- `command not found: uvx`. Give the full path of `uvx` (find it with `which uvx`) in `command`.
+- The client was not restarted. Quit the app fully and start it again.
+
+## What the server does
+
+The server runs on your machine. It reads no file by itself and sends no data anywhere.
