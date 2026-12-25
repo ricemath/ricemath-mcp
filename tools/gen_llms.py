@@ -50,11 +50,15 @@ def main(argv: list[str]) -> int:
     """Write llms.txt, or check it with --check."""
     if "--check" in argv:
         message = check()
+        full = LLMS_FULL.read_text(encoding="utf-8") if LLMS_FULL.is_file() else None
+        if full != render_full():
+            message = message or DRIFT_MESSAGE
         if message:
             print(message)
             return 1
         return 0
     LLMS.write_text(render(), encoding="utf-8")
+    LLMS_FULL.write_text(render_full(), encoding="utf-8")
     return 0
 
 

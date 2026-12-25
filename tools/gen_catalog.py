@@ -281,7 +281,9 @@ def source_entries(library: str, folder: Path) -> list[dict]:
             "summary": row.get("summary") or name_in_words(name),
             "group": row.get("group"),
             "page": row.get("page"),
-            "signatures": [f"def {name}({ast.unparse(node.args)}) -> {ast.unparse(node.returns) if node.returns else 'None'}"],
+            "signatures": [
+                f"def {name}({ast.unparse(node.args)}) -> {ast.unparse(node.returns) if node.returns else 'None'}"
+            ],
             "types": [],
             "unit": None,
             "errors": [],

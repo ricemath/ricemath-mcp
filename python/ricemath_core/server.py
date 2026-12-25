@@ -45,7 +45,9 @@ def search_functions(
     query: Annotated[
         str, Field(description="Words of your question. They are matched with names, summaries and groups.")
     ],
-    limit: Annotated[int, Field(description="Most rows to return, an integer from 1 to 50. At most 20 come back.")] = 10,
+    limit: Annotated[
+        int, Field(description="Most rows to return, an integer from 1 to 50. At most 20 come back.")
+    ] = 10,
     library: Annotated[str | None, Field(description="Only search this library. Default: all libraries.")] = None,
 ) -> Any:
     """Search all libraries by words. Returns at most 20 rows with library, function, summary and group."""

@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-import gen_catalog  # noqa: E402
-import gen_llms  # noqa: E402
-from ricemath_core import calls, catalog  # noqa: E402
-from ricemath_core.errors import ToolError  # noqa: E402
+import gen_catalog
+import gen_llms
+from ricemath_core import calls, catalog
+from ricemath_core.errors import ToolError
 
 LIBRARY_DIR = ROOT / "python" / "ricemath_core" / "catalog"
 
@@ -122,7 +122,9 @@ def test_function_without_summary_gets_its_name_in_words():
 
 def test_variant_forms_are_under_main_function():
     """Given a library with `_f32` forms, when it is listed, then no entry has an `_f32` name."""
-    names = {n for lib in ("acoustics", "beams", "special") for e in catalog.library_entries(lib) for n in e["functions"]}
+    names = {
+        n for lib in ("acoustics", "beams", "special") for e in catalog.library_entries(lib) for n in e["functions"]
+    }
     assert not any(n.endswith("_f32") for n in names)
 
 

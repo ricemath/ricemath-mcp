@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +49,7 @@ def index() -> tuple[dict[str, Any], ...]:
     return tuple(json.loads(path.read_text(encoding="utf-8")))
 
 
-@lru_cache(maxsize=None)
+@cache
 def library_entries(library: str) -> tuple[dict[str, Any], ...]:
     """Return the entries of one library. The file is read at the first use."""
     if library not in {row["library"] for row in index()}:
@@ -87,7 +87,35 @@ def signature_name(signature: str) -> str:
     return head.split("<", 1)[0].strip()
 
 
-STOP_WORDS = frozenset("a an the of for to in on and or is are how what do does i my me with from by at as it".split())
+STOP_WORDS = frozenset(
+    [
+        "a",
+        "an",
+        "the",
+        "of",
+        "for",
+        "to",
+        "in",
+        "on",
+        "and",
+        "or",
+        "is",
+        "are",
+        "how",
+        "what",
+        "do",
+        "does",
+        "i",
+        "my",
+        "me",
+        "with",
+        "from",
+        "by",
+        "at",
+        "as",
+        "it",
+    ]
+)
 FIELD_WEIGHTS = (("name", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
 
 
