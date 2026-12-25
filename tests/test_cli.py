@@ -56,3 +56,14 @@ def test_call_unknown_function_and_range(capsys):
     """An unknown function is exit 1; a number over the limit is exit 3."""
     assert run(capsys, "call", "gum.nope", "x=1")[0] == 1
     assert run(capsys, "convert", "1e301", "m", "ft")[0] == 3
+
+
+def test_pyproject_scripts():
+    """pyproject.toml names both console scripts and exact dependencies."""
+    import tomllib
+
+    data = tomllib.loads((Path(__file__).resolve().parent.parent / "python" / "pyproject.toml").read_text())
+    project = data["project"]
+    assert project["scripts"] == {"ricemath": "ricemath_core.cli:entry", "ricemath-mcp": "ricemath_core.server:main"}
+    assert project["version"] == "0.1.0" and project["license"] == "MIT OR Apache-2.0"
+    assert all("==" in d for d in project["dependencies"])
