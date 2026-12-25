@@ -100,7 +100,7 @@ def resolve(node: ast.expr, aliases: dict[str, ast.expr], depth: int = 0) -> str
     class Replace(ast.NodeTransformer):
         """Replace alias names."""
 
-        def visit_Name(self, name: ast.Name) -> ast.expr:  # noqa: N802
+        def visit_Name(self, name: ast.Name) -> ast.expr:
             """Replace one name when it is an alias."""
             if name.id in aliases and depth < 10:
                 return ast.parse(resolve(aliases[name.id], aliases, depth + 1), mode="eval").body

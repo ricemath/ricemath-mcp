@@ -44,10 +44,7 @@ def _public_attributes(obj: Any) -> dict[str, Any]:
             names.append(name)
     out: dict[str, Any] = {}
     for name in names:
-        try:
-            item = getattr(obj, name)
-        except Exception:  # an attribute that cannot be read is left out
-            continue
+        item = getattr(obj, name, None)  # an attribute that cannot be read gives None
         if not callable(item):
             out[name] = item
     return out

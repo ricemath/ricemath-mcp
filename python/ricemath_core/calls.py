@@ -49,7 +49,7 @@ def _type_error(name: str, expected: str) -> ToolError:
 def check_typed(name: str, value: Any, kind: str, counter: list[int]) -> Any:
     """Check one input against its kind. Numbers in lists are counted in `counter`."""
     if kind in ("float", "int"):
-        if isinstance(value, str) or isinstance(value, (bool, list, dict)) or value is None:
+        if isinstance(value, (str, bool, list, dict)) or value is None:
             raise _type_error(name, "a number")
         value = check_value(name, value)
         counter[0] += 1
