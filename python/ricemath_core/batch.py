@@ -56,7 +56,7 @@ def _check_shared(shared: Any, rows: list[Any]) -> dict[str, Any]:
 
 def _check_numbers(rows: list[Any], shared: dict[str, Any]) -> None:
     """Count the numbers of all rows together. More than 100000 is a LimitError."""
-    total = calls.count_numbers(shared) * len(rows)
+    total = sum(calls.count_numbers(value) for value in shared.values()) * len(rows)
     total += sum(calls.count_numbers(row) for row in rows if isinstance(row, dict))
     if total > NUMBERS_MAX:
         raise ToolError(

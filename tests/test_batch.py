@@ -106,7 +106,7 @@ def test_csv_quotes_and_commas_survive(tmp_path):
     text = 'm, "x"'
     answer = {"results": [{"error": "InputError", "message": "bad", "field": "from"}]}
     line = batch.csv_text(["from"], [{"from": text}], answer)
-    assert next(csv.reader(io.StringIO(line)))[0] == text
+    assert list(csv.reader(io.StringIO(line)))[1][0] == text
 
 
 def test_cli_writes_all_rows_and_exit_one_for_bad_row(tmp_path, capsys):
