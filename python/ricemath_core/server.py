@@ -171,11 +171,7 @@ def uncertainty_propagate(
     ],
     inputs: Annotated[
         list[dict[str, Any]],
-        Field(
-            description=(
-                "From 1 to 30 inputs. Each has name, value and std_dev. A std_dev of 0 is an exact input."
-            )
-        ),
+        Field(description=("From 1 to 30 inputs. Each has name, value and std_dev. A std_dev of 0 is an exact input.")),
     ],
     correlations: Annotated[
         list[dict[str, Any]] | None,

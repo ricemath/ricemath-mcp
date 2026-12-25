@@ -410,9 +410,7 @@ def uncertainty_propagate(
         if live:
             cov = [
                 [
-                    a[2] * a[2]
-                    if a[0] == b[0]
-                    else pairs.get((min(a[0], b[0]), max(a[0], b[0])), 0.0) * a[2] * b[2]
+                    a[2] * a[2] if a[0] == b[0] else pairs.get((min(a[0], b[0]), max(a[0], b[0])), 0.0) * a[2] * b[2]
                     for b in live
                 ]
                 for a in live
@@ -447,7 +445,7 @@ def _sensitivity(result: Any, var: Any, live: bool) -> float:
         return 0.0
     try:
         return float(result.derivative(var))
-    except Exception:
+    except load_library("uncertain").UncertainError:
         return 0.0
 
 
@@ -459,9 +457,7 @@ def dimensionless_number(symbol: str, inputs: dict[str, Any] | None = None) -> d
         entry = dim.find(text)
     except Exception as exc:
         raise ToolError("InputError", f"unknown dimensionless number: {text}", field="symbol") from exc
-    needs = [
-        {"name": f.name, "dimension": _dimension_text(f.dimension), "exponent": f.exponent} for f in entry.factors
-    ]
+    needs = [{"name": f.name, "dimension": _dimension_text(f.dimension), "exponent": f.exponent} for f in entry.factors]
     if not inputs:
         return {
             "name": entry.name,
