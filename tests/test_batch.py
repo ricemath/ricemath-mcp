@@ -117,7 +117,7 @@ def test_cli_writes_all_rows_and_exit_one_for_bad_row(tmp_path, capsys):
     lines = capsys.readouterr().out.splitlines()
     assert code == 1
     assert len(lines) == 4 and lines[0].startswith("p,nu,result,result_unit,error")
-    assert lines[2].endswith(",") is False and "InputError" in lines[2]
+    assert "InputError" in lines[2] and lines[1].startswith("0.95,5,")
 
 
 def test_cli_good_file_exit_zero(tmp_path, capsys):
