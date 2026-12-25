@@ -272,7 +272,7 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
     def compute_from_table(
         source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
         table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
-        library: Annotated[str, Field(description="Library of the function, for example flow.")],
+        library: Annotated[str, Field(description="Library of the function, for example dimensional.")],
         function: Annotated[str, Field(description="Function to call for each row, for example reynolds.")],
         inputs: Annotated[
             dict[str, Any],

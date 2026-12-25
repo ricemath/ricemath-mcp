@@ -43,11 +43,11 @@ def error_of(fn, *args, **kwargs) -> ToolError:
 
 
 def test_reynolds_equals_direct_calls(db):
-    answer = tc.compute_from_table("s", "pipe", "flow", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
+    answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
     assert answer["table"] == "pipe" and answer["rows_used"] == 3 and answer["truncated"] is False
     for row, got in zip(PIPE_ROWS, answer["results"]):
         want = calls.call_function(
-            "flow", "reynolds", {"rho": row[3], "v": row[2], "l": row[1] / 1000, "mu": row[4]}
+            "dimensional", "reynolds", {"rho": row[3], "v": row[2], "l": row[1] / 1000, "mu": row[4]}
         )["outputs"]["result"]["value"]
         assert got["value"] == pytest.approx(want, rel=1e-12)
         assert got["unit"] is None
@@ -55,9 +55,9 @@ def test_reynolds_equals_direct_calls(db):
 
 def test_constant_value_input(db):
     inputs = {**REYNOLDS, "rho": {"value": 1000.0}}
-    answer = tc.compute_from_table("s", "pipe", "flow", "reynolds", inputs, limit=1, order_by=[{"column": "id"}])
+    answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", inputs, limit=1, order_by=[{"column": "id"}])
     assert answer["rows_used"] == 1 and answer["truncated"] is True
-    want = calls.call_function("flow", "reynolds", {"rho": 1000.0, "v": 2.0, "l": 0.05, "mu": 0.001})
+    want = calls.call_function("dimensional", "reynolds", {"rho": 1000.0, "v": 2.0, "l": 0.05, "mu": 0.001})
     assert answer["results"][0]["value"] == pytest.approx(want["outputs"]["result"]["value"], rel=1e-12)
 
 
@@ -66,7 +66,7 @@ def test_null_gives_error_for_that_row_only(db):
     con.execute("UPDATE pipe SET velocity = NULL WHERE id = 2")
     con.commit()
     con.close()
-    answer = tc.compute_from_table("s", "pipe", "flow", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
+    answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
     first, second, third = answer["results"]
     assert "value" in first and "value" in third
     assert second["error"] == "InputError" and second["field"] == "v" and "NULL" in second["message"]
@@ -77,25 +77,25 @@ def test_text_in_number_column(db):
     con.execute("UPDATE pipe SET density = 'heavy' WHERE id = 1")
     con.commit()
     con.close()
-    answer = tc.compute_from_table("s", "pipe", "flow", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
+    answer = tc.compute_from_table("s", "pipe", "dimensional", "reynolds", REYNOLDS, order_by=[{"column": "id"}])
     assert answer["results"][0]["error"] == "InputError" and answer["results"][0]["field"] == "rho"
     assert "value" in answer["results"][1]
 
 
 def test_unknown_unit_is_one_error(db):
     inputs = {**REYNOLDS, "l": {"column": "diameter_mm", "unit": "mm", "to_unit": "florp"}}
-    err = error_of(tc.compute_from_table, "s", "pipe", "flow", "reynolds", inputs)
+    err = error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", inputs)
     assert err.field == "l"
 
 
 def test_dimension_mismatch_is_one_error(db):
     inputs = {**REYNOLDS, "l": {"column": "diameter_mm", "unit": "mm", "to_unit": "s"}}
-    assert error_of(tc.compute_from_table, "s", "pipe", "flow", "reynolds", inputs).field == "l"
+    assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", inputs).field == "l"
 
 
 def test_no_rows(db):
     where = [{"column": "id", "op": ">", "value": 99}]
-    err = error_of(tc.compute_from_table, "s", "pipe", "flow", "reynolds", REYNOLDS, where)
+    err = error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", REYNOLDS, where)
     assert err.error == "InputError" and err.field == "where"
 
 
@@ -104,13 +104,13 @@ def test_no_rows(db):
     [{}, {"rho": 1}, {"rho": {"value": "x"}}, {"rho": {"column": "id", "unit": "mm"}}, {"rho": {"value": 1}}],
 )
 def test_bad_inputs(db, inputs):
-    assert error_of(tc.compute_from_table, "s", "pipe", "flow", "reynolds", inputs).error == "InputError"
+    assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", inputs).error == "InputError"
 
 
 def test_unknown_column_and_function(db):
     bad = {**REYNOLDS, "mu": {"column": "nope"}}
-    assert error_of(tc.compute_from_table, "s", "pipe", "flow", "reynolds", bad).field == "columns"
-    assert error_of(tc.compute_from_table, "s", "pipe", "flow", "nope", REYNOLDS).field == "function"
+    assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "reynolds", bad).field == "columns"
+    assert error_of(tc.compute_from_table, "s", "pipe", "dimensional", "nope", REYNOLDS).field == "function"
 
 
 def test_uncertainty_equals_hand_calculation(db):
@@ -135,7 +135,7 @@ def test_uncertainty_unit_null_and_where(db):
 
 
 def test_uncertainty_needs_two_values(db):
-    where = [{"column": "id", "op": "<=", "value": 2}]
+    where = [{"column": "id", "op": "<=", "value": 1}]
     assert error_of(tc.table_uncertainty, "s", "thermometer", "reading", where).field == "column"
     where = [{"column": "id", "op": "=", "value": 3}]
     assert error_of(tc.table_uncertainty, "s", "thermometer", "reading", where).field == "column"
@@ -166,10 +166,10 @@ def test_convert_column(db):
 
 
 def test_convert_column_limit_and_null(db):
-    answer = tc.convert_table_column("s", "thermometer", "reading", "degC", "K", None, 3)
+    answer = tc.convert_table_column("s", "thermometer", "reading", "mm", "m", None, 3)
     assert answer["truncated"] is True and answer["rows_used"] == 3
     assert answer["results"][2]["error"] == "InputError" and "NULL" in answer["results"][2]["message"]
-    assert answer["results"][0]["value"] == pytest.approx(293.25, rel=1e-12)
+    assert answer["results"][0]["value"] == pytest.approx(0.0201, rel=1e-12)
 
 
 def test_convert_column_unknown_unit_and_mismatch(db):
