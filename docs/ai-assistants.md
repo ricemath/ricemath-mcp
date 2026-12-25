@@ -37,7 +37,13 @@ Tool: `check_dimensions` with `m` and `s`.
 Tool: `uncertainty_budget` with standard deviations 0.1, 0.2 and 0.2, unit `m`.
 
 ```json answer-3
-{"combined_standard_uncertainty": 0.30000000000000004, "coverage_factor": 1.9599639845400538, "expanded_uncertainty": 0.5879891953620162, "unit": "m"}
+{"combined_standard_uncertainty": 0.30000000000000004, "coverage_factor": 1.9599639845400538, "expanded_uncertainty": 0.5879891953620162, "unit": "m", "components": [{"name": "component 1", "contribution": 0.1, "share": 0.1111111111111111}, {"name": "component 2", "contribution": 0.2, "share": 0.4444444444444444}, {"name": "component 3", "contribution": 0.2, "share": 0.4444444444444444}]}
+```
+
+Each component may have a `unit`. The tool converts every value to the result unit. Here a ruler has 1 mm and a tape has 1 m, and the answer is in `mm`:
+
+```json answer-3b
+{"combined_standard_uncertainty": 1000.000499999875, "coverage_factor": 1.9599639845400538, "expanded_uncertainty": 1959.9649645218012, "unit": "mm", "components": [{"name": "ruler", "contribution": 1.0, "share": 9.99999000001e-07}, {"name": "tape", "contribution": 1000.0, "share": 0.9999990000010001}]}
 ```
 
 ### 4. What dimensionless groups come from these variables?

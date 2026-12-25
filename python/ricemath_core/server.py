@@ -64,7 +64,13 @@ def pi_groups(variables: list[dict[str, Any]], repeating: list[str]) -> Any:
 
 @mcp.tool()
 def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None) -> Any:
-    """Combine standard uncertainties into a combined and an expanded uncertainty."""
+    """Combine standard uncertainties into a combined and an expanded uncertainty.
+
+    Each component may have std_dev, sensitivity (default 1), unit and sensitivity_unit. Every
+    value is converted to the result unit, which is `unit` or else the unit of the first component
+    with one. The answer lists each component's contribution and variance share. An unknown key
+    is an InputError.
+    """
     return _wrap(measure.uncertainty_budget, components, unit)
 
 
