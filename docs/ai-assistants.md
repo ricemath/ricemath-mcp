@@ -96,9 +96,13 @@ Tool: `dimensionless_number` with the symbol `Re`, a density of 1 g/cm^3, a spee
     ricemath describe LIB.FUNCTION
     ricemath call LIB.FUNCTION name=value ... [--variant V]
     ricemath convert 30 psi Pa
+    ricemath batch LIB.FUNCTION --csv FILE [name=value ...]
     ricemath ... --json
 
-Exit codes: 0 success. 1 a library error. 2 bad usage. 3 a value out of range. 4 a library is not installed.
+The batch command reads the CSV file named by `--csv`. Its first line has the input names. It writes CSV with the
+inputs, the result and an `error` column. Use `batch_call` in an assistant for the same work on many rows.
+
+Exit codes: 0 success. 1 a library error, or a batch row with an error. 2 bad usage. 3 a value out of range. 4 a library is not installed.
 
 ## Tool marks
 

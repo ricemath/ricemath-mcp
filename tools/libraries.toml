@@ -1,0 +1,23 @@
+# Libraries whose stubs and summaries the fetch tool collects.
+# Each table: package (PyPI name, rule pyrmath<name>), version, title.
+# Versions here are examples. Set the real released version before a run.
+
+[units-glue]
+package = "pyrmathunitsglue"
+version = "0.1.0"
+title = "Units glue"
+
+[dimensional]
+package = "pyrmathdimensional"
+version = "0.1.0"
+title = "Dimensional analysis"
+
+[gum]
+package = "pyrmathgum"
+version = "0.1.0"
+title = "GUM uncertainty"
+
+[uncertain]
+package = "pyrmathuncertain"
+version = "0.1.0"
+title = "Uncertain numbers"
