@@ -150,8 +150,63 @@ def propagate_uncertainty(
     std_dev: Annotated[float, Field(description="Standard deviation of the input. Must be a number.")],
     function: Annotated[str, Field(description="One of: x_times_x, x_minus_x, x_over_x, cos_x, sqrt_x.")],
 ) -> Any:
-    """Propagate a standard deviation through one of: x_times_x, x_minus_x, x_over_x, cos_x, sqrt_x."""
+    """Propagate a standard deviation through one of: x_times_x, x_minus_x, x_over_x, cos_x, sqrt_x.
+
+    These five are fixed test cases. For your own formula, use uncertainty_propagate.
+    """
     return _wrap(measure.propagate_uncertainty, nominal, std_dev, function)
+
+
+@mcp.tool(title="Propagate uncertainty through a formula", annotations=READ_ONLY)
+def uncertainty_propagate(
+    formula: Annotated[
+        str,
+        Field(
+            description=(
+                "A formula of 1 to 500 characters. It may use numbers, the input names, pi, + - * / **, "
+                "and sqrt, exp, ln, log10, sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, abs. "
+                "An exponent must be a number or an input."
+            )
+        ),
+    ],
+    inputs: Annotated[
+        list[dict[str, Any]],
+        Field(
+            description=(
+                "From 1 to 30 inputs. Each has name, value and std_dev. A std_dev of 0 is an exact input."
+            )
+        ),
+    ],
+    correlations: Annotated[
+        list[dict[str, Any]] | None,
+        Field(description="Correlations between inputs. Each has a, b (input names) and r from -1 to 1."),
+    ] = None,
+    unit: Annotated[str | None, Field(description="Unit text of the result, or null. It is only a label.")] = None,
+) -> Any:
+    """Propagate uncertainty through a formula of several inputs, with correlations.
+
+    The rule is first order. All inputs must be in one consistent set of units: the tool does not
+    check units inside the formula. The answer has nominal, std_dev, unit and, for each input, its
+    sensitivity and contribution.
+    """
+    return _wrap(measure.uncertainty_propagate, formula, inputs, correlations, unit)
+
+
+@mcp.tool(title="Dimensionless number", annotations=READ_ONLY)
+def dimensionless_number(
+    symbol: Annotated[str, Field(description="Symbol of the number, for example Re. From 1 to 64 characters.")],
+    inputs: Annotated[
+        dict[str, Any] | None,
+        Field(
+            description=(
+                "Map from input name to a number in SI units, or to {value, unit}. "
+                "Leave it out to get the definition and the inputs that are needed."
+            )
+        ),
+    ] = None,
+) -> Any:
+    """Compute a named dimensionless number such as Re. Without inputs, give its definition and needs."""
+    return _wrap(measure.dimensionless_number, symbol, inputs)
 
 
 def main() -> None:

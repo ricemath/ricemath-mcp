@@ -312,3 +312,192 @@ def propagate_uncertainty(nominal: float, std_dev: float, function: str) -> dict
         return {"nominal": result.nominal, "std_dev": result.std_dev, "unit": None}
     except Exception as exc:
         raise ToolError(type(exc).__name__, f"{function} could not be computed", field="nominal") from exc
+
+
+FORMULA_INPUTS_MAX = 30
+NAME_MAX = 64
+_INPUT_KEYS = ("name", "value", "std_dev")
+_CORRELATION_KEYS = ("a", "b", "r")
+
+
+def _limit_error(name: str, low: int, high: int, got: Any) -> ToolError:
+    """Return the LimitError for a list that has too few or too many items."""
+    return ToolError(
+        "LimitError",
+        f"{name} must have {low} to {high} items",
+        field=name,
+        limit={"name": name, "min": low, "max": high, "got": got},
+    )
+
+
+def _formula_inputs(inputs: Any) -> list[tuple[str, float, float]]:
+    """Check the input list of uncertainty_propagate: (name, value, std_dev) rows."""
+    if not isinstance(inputs, list) or not 1 <= len(inputs) <= FORMULA_INPUTS_MAX:
+        raise _limit_error("inputs", 1, FORMULA_INPUTS_MAX, len(inputs) if isinstance(inputs, list) else None)
+    rows: list[tuple[str, float, float]] = []
+    for item in inputs:
+        if not isinstance(item, dict) or set(item) != set(_INPUT_KEYS):
+            raise ToolError("InputError", "each input needs exactly name, value and std_dev", field="inputs")
+        name = item["name"]
+        if not isinstance(name, str) or not name.isidentifier() or not name.isascii() or len(name) > NAME_MAX:
+            raise ToolError("InputError", "an input name must be a short plain identifier", field="inputs")
+        if name in rows_names(rows):
+            raise ToolError("InputError", f"input name used twice: {name}", field="inputs")
+        value = _number(f"inputs.{name}.value", item["value"])
+        sd = _number(f"inputs.{name}.std_dev", item["std_dev"])
+        if sd < 0:
+            raise ToolError(
+                "LimitError",
+                f"std_dev of {name} must be at least 0",
+                field="inputs",
+                limit={"name": f"{name}.std_dev", "min": 0, "got": sd},
+            )
+        rows.append((name, value, sd))
+    return rows
+
+
+def rows_names(rows: list[tuple[str, float, float]]) -> list[str]:
+    """Return the names of the input rows."""
+    return [row[0] for row in rows]
+
+
+def _correlation_pairs(correlations: Any, names: list[str]) -> dict[tuple[str, str], float]:
+    """Check the correlation list; return r by sorted pair of names."""
+    if correlations is None:
+        return {}
+    if not isinstance(correlations, list) or len(correlations) > FORMULA_INPUTS_MAX * FORMULA_INPUTS_MAX:
+        raise ToolError("InputError", "correlations must be a list or null", field="correlations")
+    pairs: dict[tuple[str, str], float] = {}
+    for item in correlations:
+        if not isinstance(item, dict) or set(item) != set(_CORRELATION_KEYS):
+            raise ToolError("InputError", "each correlation needs exactly a, b and r", field="correlations")
+        a, b = item["a"], item["b"]
+        if a not in names or b not in names or a == b:
+            raise ToolError("InputError", "a and b must be two different input names", field="correlations")
+        r = _number("correlations.r", item["r"])
+        if not -1.0 <= r <= 1.0:
+            raise ToolError(
+                "LimitError",
+                "r must be from -1 to 1",
+                field="correlations",
+                limit={"name": "r", "min": -1, "max": 1, "got": r},
+            )
+        key = (a, b) if a < b else (b, a)
+        if key in pairs:
+            raise ToolError("InputError", f"correlation given twice for {a} and {b}", field="correlations")
+        pairs[key] = r
+    return pairs
+
+
+def uncertainty_propagate(
+    formula: str,
+    inputs: list[dict[str, Any]],
+    correlations: list[dict[str, Any]] | None = None,
+    unit: str | None = None,
+) -> dict[str, Any]:
+    """Propagate uncertainty through a formula: {nominal, std_dev, unit, contributions}."""
+    from .formula import evaluate, parse_formula
+
+    rows = _formula_inputs(inputs)
+    names = rows_names(rows)
+    pairs = _correlation_pairs(correlations, names)
+    unit_text = _text("unit", unit) if unit is not None else None
+    tree = parse_formula(formula, names)
+    lib = load_library("uncertain")
+    live = [row for row in rows if row[2] > 0]
+    try:
+        values: dict[str, Any] = {name: lib.Uncertain(value, 0.0) for name, value, _ in rows}
+        if live:
+            cov = [
+                [
+                    a[2] * a[2]
+                    if a[0] == b[0]
+                    else pairs.get((min(a[0], b[0]), max(a[0], b[0])), 0.0) * a[2] * b[2]
+                    for b in live
+                ]
+                for a in live
+            ]
+            try:
+                made = lib.correlated_values([row[1] for row in live], cov)
+            except lib.UncertainError as exc:
+                raise ToolError(
+                    type(exc).__name__, f"the correlations are not valid: {exc}", field="correlations"
+                ) from exc
+            for row, var in zip(live, made, strict=True):
+                values[row[0]] = var
+        result = evaluate(tree, values, lambda x: lib.Uncertain(x, 0.0))
+        contributions = []
+        for name, _, sd in rows:
+            sens = _sensitivity(result, values[name], sd > 0)
+            contributions.append({"name": name, "sensitivity": sens, "contribution": sens * sd})
+        nominal, spread = result.nominal, result.std_dev
+    except ToolError:
+        raise
+    except (ArithmeticError, ValueError, TypeError, lib.UncertainError) as exc:
+        raise ToolError(type(exc).__name__, f"the formula could not be computed: {exc}", field="formula") from exc
+    return {"nominal": nominal, "std_dev": spread, "unit": unit_text, "contributions": contributions}
+
+
+def _sensitivity(result: Any, var: Any, live: bool) -> float:
+    """Return d result / d input; an input that the formula does not use has 0."""
+    if not live:
+        return 0.0
+    try:
+        return float(result.derivative(var))
+    except Exception:
+        return 0.0
+
+
+def dimensionless_number(symbol: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Compute a named dimensionless number, or describe it when there are no inputs."""
+    dim = load_library("dimensional")
+    text = _text("symbol", symbol)
+    try:
+        entry = dim.find(text)
+    except Exception as exc:
+        raise ToolError("InputError", f"unknown dimensionless number: {text}", field="symbol") from exc
+    needs = [
+        {"name": f.name, "dimension": _dimension_text(f.dimension), "exponent": f.exponent} for f in entry.factors
+    ]
+    if not inputs:
+        return {
+            "name": entry.name,
+            "symbol": entry.symbol,
+            "definition": entry.definition,
+            "inputs": needs,
+        }
+    if not isinstance(inputs, dict):
+        raise ToolError("InputError", "inputs must be an object that maps names to values", field="inputs")
+    wanted = [f.name for f in entry.factors]
+    for key in inputs:
+        if key not in wanted:
+            raise ToolError("InputError", f"unknown input {key}; needs: {', '.join(wanted)}", field=f"inputs.{key}")
+    missing = [n for n in wanted if n not in inputs]
+    if missing:
+        raise ToolError("InputError", f"missing input: {', '.join(missing)}", field=f"inputs.{missing[0]}")
+    si = [_si_value(f, inputs[f.name]) for f in entry.factors]
+    try:
+        value = getattr(dim, entry.function)(*si)
+    except Exception as exc:
+        raise ToolError(type(exc).__name__, f"{entry.name} could not be computed", field="inputs") from exc
+    return {"value": value, "unit": "1", "name": entry.name, "definition": entry.definition}
+
+
+def _si_value(factor: Any, given: Any) -> float:
+    """Return an input in SI units; a {value, unit} input is converted and its dimension is checked."""
+    field = f"inputs.{factor.name}"
+    if not isinstance(given, dict):
+        return _number(field, given)
+    if set(given) != {"value", "unit"}:
+        raise ToolError("InputError", f"{factor.name} needs exactly value and unit", field=field)
+    number = _number(field, given["value"])
+    parsed = _parse(_text(field, given["unit"]), field)
+    if tuple(parsed.exponents) != tuple(factor.dimension):
+        raise ToolError(
+            "DimensionMismatchError",
+            f"{factor.name} has unit {given['unit']} with dimension {_dimension_text(parsed.exponents)}; "
+            f"it needs {_dimension_text(factor.dimension)}",
+            field=field,
+            unit=given["unit"],
+        )
+    return number * _factor(parsed)
