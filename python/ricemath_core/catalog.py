@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from .errors import ToolError
+from .install import load_library
+from .typeform import analyse, user_name
 
 QUERY_MAX = 200
 NAME_MAX = 100
@@ -42,6 +44,7 @@ def _flat() -> list[dict[str, Any]]:
                     "summary": entry["summary"],
                     "entry": entry,
                     "signature": sigs.get(name),
+                    "python": entry.get("python", {}).get(name),
                 }
             )
     return rows
@@ -51,25 +54,6 @@ def signature_name(signature: str) -> str:
     """Return the function name of a signature line."""
     head = signature.split("(", 1)[0].replace("pub fn", "").replace("def", "")
     return head.split("<", 1)[0].strip()
-
-
-def parameter_names(signature: str) -> list[str]:
-    """Return the parameter names of a signature line, in order."""
-    inner = signature.split("(", 1)[1].rsplit(")", 1)[0]
-    names, depth, cur = [], 0, ""
-    for ch in inner + ",":
-        if ch in "<[(":
-            depth += 1
-        elif ch in ">])":
-            depth -= 1
-        if ch == "," and depth == 0:
-            name = cur.split(":", 1)[0].strip()
-            if name:
-                names.append(name)
-            cur = ""
-        else:
-            cur += ch
-    return names
 
 
 def search_functions(query: str, limit: int = 10) -> list[dict[str, Any]]:
@@ -114,8 +98,33 @@ def find_function(library: str, function: str) -> dict[str, Any]:
     raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
 
 
+def _installed_has(library: str, function: str) -> bool:
+    """Return False only when the package is installed and has no such function."""
+    try:
+        return hasattr(load_library(library), function)
+    except ToolError:
+        return True
+
+
 def describe_function(library: str, function: str) -> dict[str, Any]:
-    """Return the catalog entry of a function, with its signature and input names."""
+    """Return the entry of a function: the Python inputs, the Rust signature, and whether it can be called."""
     row = find_function(library, function)
-    names = parameter_names(row["signature"]) if row["signature"] else []
-    return {**row["entry"], "function": function, "signature": row["signature"], "inputs": names}
+    python = row["python"]
+    can_call, reason = analyse(python)
+    if can_call and not _installed_has(library, function):
+        can_call, reason = False, "the function is not in the installed Python package"
+    inputs = []
+    if python:
+        for param in python["params"]:
+            inputs.append(
+                {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
+            )
+    entry = {k: v for k, v in row["entry"].items() if k != "python"}
+    return entry | {
+        "function": function,
+        "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
+        "returns": python["returns"] if python else None,
+        "inputs": inputs,
+        "callable": can_call,
+        "reason": reason,
+    }

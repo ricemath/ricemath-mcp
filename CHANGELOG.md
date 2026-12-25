@@ -6,3 +6,7 @@
 - The installed package now has its catalog file (`pilot.json`) and a `py.typed` marker.
 - `__version__` matches the version in `python/pyproject.toml`.
 - CI builds the wheel and runs `ricemath list --json` and `ricemath convert 30 psi Pa` from outside the checkout.
+
+- The catalog has the Python signature of each function (catalog version 2). `describe_function` lists the inputs with
+  their types and keeps the Rust signature as `rust_signature`. `call_function` takes lists, texts and booleans, and
+  gives only JSON.

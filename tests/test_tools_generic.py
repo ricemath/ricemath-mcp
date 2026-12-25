@@ -47,7 +47,11 @@ def test_search_row_form():
 
 def test_describe_known_and_unknown():
     """A known function gives its inputs; an unknown one names the field."""
-    assert catalog.describe_function("units-glue", "convert_text")["inputs"] == ["value", "from", "to"]
+    assert catalog.describe_function("units-glue", "convert_text")["inputs"] == [
+        {"name": "value", "type": "float", "required": True},
+        {"name": "from", "type": "str", "required": True},
+        {"name": "to", "type": "str", "required": True},
+    ]
     assert error_of(catalog.describe_function, "gum", "nope")["field"] == "function"
     assert error_of(catalog.describe_function, "nolib", "x")["field"] == "library"
     err = error_of(catalog.describe_function, "gum", "x" * 101)
@@ -83,7 +87,7 @@ def rows(library: str, name: str):
 def replay(library: str, row: dict, args: list) -> None:
     """Call through call_function and compare with the oracle value of the row."""
     function = row["function"]
-    names = catalog.describe_function(library, function)["inputs"]
+    names = [i["name"] for i in catalog.describe_function(library, function)["inputs"]]
     if len(names) != len(args):
         return
     if row["error"] != "-":
