@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ricemath-mcp"
+version = "0.1.0"
+description = "MCP server and command for the ricemath measurement libraries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+authors = [{ name = "Kevin J. Rice", email = "info@ricemath.com" }]
+dependencies = [
+  "mcp==2.4.1",
+  "pyrmathunitsglue==0.1.2",
+  "pyrmathdimensional==0.1.2",
+  "pyrmathgum==0.1.2",
+  "pyrmathuncertain==0.1.2",
+]
+
+[project.scripts]
+ricemath = "ricemath_core.cli:entry"
+ricemath-mcp = "ricemath_core.server:main"
+
+[tool.setuptools]
+packages = ["ricemath_core"]

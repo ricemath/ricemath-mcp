@@ -1,0 +1,80 @@
+# ricemath for AI assistants
+
+ricemath-mcp lets an AI assistant call the ricemath measurement libraries. The server runs on your machine.
+It sends no data anywhere. It never computes a result by itself: each answer comes from a ricemath library.
+
+## How to get it
+
+The package `ricemath-mcp` is not published yet. When it is, install it with `pip install ricemath-mcp`.
+The package has two commands: `ricemath-mcp` (the server) and `ricemath` (the command line).
+
+## Install for each client
+
+The client sections come later (tickets AI-20 to AI-28). Each one will have a tested config text.
+
+## Five example questions
+
+Each answer below is the output of the tool. A test checks it (`tests/test_page_answers.py`).
+
+### 1. What is 30 psi in pascal?
+
+Tool: `convert_units` with value 30, from_unit `psi`, to_unit `Pa`.
+
+```json answer-1
+{"value": 206842.71879505084, "unit": "Pa", "text": "30.0 psi = 206842.71879505084 Pa"}
+```
+
+### 2. Are metres and seconds the same dimension?
+
+Tool: `check_dimensions` with `m` and `s`.
+
+```json answer-2
+{"same": false, "dimension_a": "L", "dimension_b": "T"}
+```
+
+### 3. What is the combined standard uncertainty of three components?
+
+Tool: `uncertainty_budget` with standard deviations 0.1, 0.2 and 0.2, unit `m`.
+
+```json answer-3
+{"combined_standard_uncertainty": 0.30000000000000004, "coverage_factor": 1.9599639845400538, "expanded_uncertainty": 0.5879891953620162, "unit": "m"}
+```
+
+### 4. What dimensionless groups come from these variables?
+
+Tool: `pi_groups` with F (`M L T^-2`), rho (`M L^-3`), v (`L T^-1`) and d (`L`). The repeating variables are rho, v and d.
+
+```json answer-4
+{"groups": [{"name": "pi_1", "exponents": {"F": 1, "rho": -1, "v": -2, "d": -2}}]}
+```
+
+### 5. What is a unit that does not exist?
+
+Tool: `parse_unit` with `furlongs_per_fortnightly`. The error names the field.
+
+```json answer-5
+{"error": "UnknownUnitError", "message": "text is not a known unit: furlongs_per_fortnightly", "limit": null, "field": "text", "unit": null}
+```
+
+## The command `ricemath`
+
+    ricemath list [--library LIB]
+    ricemath search WORDS...
+    ricemath describe LIB.FUNCTION
+    ricemath call LIB.FUNCTION name=value ... [--variant V]
+    ricemath convert 30 psi Pa
+    ricemath ... --json
+
+Exit codes: 0 success. 1 a library error. 2 bad usage. 3 a value out of range. 4 a library is not installed.
+
+## Errors
+
+Each error has five keys: `error`, `message`, `limit`, `field` and `unit`.
+
+## Limits
+
+A number must be finite and at most 1e300 in size. A text has at most 200 characters. A unit text has at most 64.
+
+## Licence
+
+MIT OR Apache-2.0.
