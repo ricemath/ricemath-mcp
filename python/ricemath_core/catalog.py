@@ -35,8 +35,15 @@ def _flat() -> list[dict[str, Any]]:
     for entry in entries():
         sigs = {signature_name(s): s for s in entry["signatures"]}
         for name in entry["functions"]:
-            rows.append({"library": entry["library"], "function": name, "summary": entry["summary"], "entry": entry,
-                         "signature": sigs.get(name)})
+            rows.append(
+                {
+                    "library": entry["library"],
+                    "function": name,
+                    "summary": entry["summary"],
+                    "entry": entry,
+                    "signature": sigs.get(name),
+                }
+            )
     return rows
 
 
@@ -68,11 +75,19 @@ def parameter_names(signature: str) -> list[str]:
 def search_functions(query: str, limit: int = 10) -> list[dict[str, Any]]:
     """Return at most `limit` rows {library, function, summary} whose text has every query word."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
-        raise ToolError("LimitError", "query must have 1 to 200 characters", field="query",
-                        limit={"name": "query", "min": 1, "max": QUERY_MAX, "got": len(query) if isinstance(query, str) else None})
+        raise ToolError(
+            "LimitError",
+            "query must have 1 to 200 characters",
+            field="query",
+            limit={"name": "query", "min": 1, "max": QUERY_MAX, "got": len(query) if isinstance(query, str) else None},
+        )
     if isinstance(limit, bool) or not isinstance(limit, int) or not LIMIT_MIN <= limit <= LIMIT_MAX:
-        raise ToolError("LimitError", "limit must be an integer from 1 to 50", field="limit",
-                        limit={"name": "limit", "min": LIMIT_MIN, "max": LIMIT_MAX, "got": limit})
+        raise ToolError(
+            "LimitError",
+            "limit must be an integer from 1 to 50",
+            field="limit",
+            limit={"name": "limit", "min": LIMIT_MIN, "max": LIMIT_MAX, "got": limit},
+        )
     words = query.lower().split()
     out = []
     for row in _flat():

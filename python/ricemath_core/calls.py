@@ -19,14 +19,22 @@ def check_value(name: str, value: Any) -> Any:
         raise ToolError("InputError", f"{name} must be a number or a short text", field=name)
     if isinstance(value, str):
         if len(value) > STRING_MAX:
-            raise ToolError("LimitError", f"{name} is longer than {STRING_MAX} characters", field=name,
-                            limit={"name": name, "max": STRING_MAX, "got": len(value)})
+            raise ToolError(
+                "LimitError",
+                f"{name} is longer than {STRING_MAX} characters",
+                field=name,
+                limit={"name": name, "max": STRING_MAX, "got": len(value)},
+            )
         return value
     if not math.isfinite(value):
         raise ToolError("InputError", f"{name} must be finite", field=name)
     if abs(value) > NUMBER_MAX:
-        raise ToolError("LimitError", f"{name} is out of range", field=name,
-                        limit={"name": name, "min": -NUMBER_MAX, "max": NUMBER_MAX, "got": value})
+        raise ToolError(
+            "LimitError",
+            f"{name} is out of range",
+            field=name,
+            limit={"name": name, "min": -NUMBER_MAX, "max": NUMBER_MAX, "got": value},
+        )
     return value
 
 
@@ -57,6 +65,9 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
         result = func(*args)
     except Exception as exc:  # the library error becomes a structured answer
         raise ToolError(type(exc).__name__, str(exc).splitlines()[0][:200] if str(exc) else type(exc).__name__) from exc
-    return {"outputs": {"result": {"value": result, "unit": None}}, "library": library, "function": function,
-            "variant": variant}
-
+    return {
+        "outputs": {"result": {"value": result, "unit": None}},
+        "library": library,
+        "function": function,
+        "variant": variant,
+    }
