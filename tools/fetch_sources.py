@@ -171,9 +171,8 @@ def extract_stubs(wheel: bytes) -> tuple[dict[str, bytes], str]:
                 typed_dirs.append(name[: -len(base)])
             if name.endswith(".pyi") or base == "py.typed":
                 found[name] = read_member(zf, info)
-            elif name.endswith(".py"):
-                if base == "__init__.py" or not base.startswith("_"):
-                    sources[name] = read_member(zf, info)
+            elif name.endswith(".py") and (base == "__init__.py" or not base.startswith("_")):
+                sources[name] = read_member(zf, info)
     if any(n.endswith(".pyi") for n in found):
         return found, "pyi"
     if not typed_dirs:
