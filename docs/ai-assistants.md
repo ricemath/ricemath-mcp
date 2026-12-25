@@ -10,7 +10,18 @@ The package has two commands: `ricemath-mcp` (the server) and `ricemath` (the co
 
 ## Install for each client
 
-The client sections come later (tickets AI-20 to AI-28). Each one will have a tested config text.
+Each client has a page. `tested here` means that a test parsed the config text and the server answered.
+`tried in the client` means that a person did it in the client. No person did it yet.
+
+| Client | Page | tested here | tried in the client |
+| --- | --- | --- | --- |
+| Claude Code | [claude-code.md](clients/claude-code.md) | yes | no |
+| Claude Desktop | [claude-desktop.md](clients/claude-desktop.md) | yes | no |
+| OpenAI Codex and the ChatGPT desktop app | [openai-codex.md](clients/openai-codex.md) | yes | no |
+| VS Code | [vs-code.md](clients/vs-code.md) | yes | no |
+| Gemini CLI | [gemini-cli.md](clients/gemini-cli.md) | yes | no |
+| LM Studio | [lm-studio.md](clients/lm-studio.md) | yes | no |
+| Cursor | [cursor.md](clients/cursor.md) | yes | no |
 
 ## Five example questions
 

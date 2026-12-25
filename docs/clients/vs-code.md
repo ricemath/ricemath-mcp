@@ -1,0 +1,58 @@
+# ricemath in VS Code
+
+Facts read on the pages of the makers on 2026-12-25.
+Tried in the client: no. No person did it yet. The config text was parsed and the server answered in a test.
+
+## What you need
+
+- Python 3.10 or newer (the version of `python/pyproject.toml`).
+- `uvx` (it comes with [uv](https://docs.astral.sh/uv/)).
+- VS Code with its AI chat.
+
+The commands work when the package is on PyPI. The package is not there yet. From a source folder, use
+`uvx --from <folder>/python ricemath-mcp` in place of `uvx --from ricemath-mcp ricemath-mcp`.
+
+## The config
+
+Put this text in the file `.mcp.json` in the workspace, or in `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ricemath": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "ricemath-mcp", "ricemath-mcp"],
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+The key `servers` in `.vscode/mcp.json` is the old form. Use the key `mcpServers`.
+
+## Check that it works
+
+Start VS Code again. Open the chat and look at its list of tools. The tools of `ricemath` must be there.
+
+## Example question
+
+Ask: "What is 30 psi in pascal?" The assistant calls `convert_units` with value 30, from_unit `psi` and to_unit `Pa`.
+The true answer of the tool is:
+
+```json answer
+{"value": 206842.71879505084, "unit": "Pa", "text": "30.0 psi = 206842.71879505084 Pa"}
+```
+
+## Remove it
+
+Delete the `ricemath` entry from the config file. Start VS Code again.
+
+## What goes wrong often
+
+- `command not found: uvx`. Give the full path of `uvx` (find it with `which uvx`) in `command`.
+- The client was not restarted. Start VS Code again after a change.
+
+## What the server does
+
+The server runs on your machine. It reads no file by itself and sends no data anywhere.
