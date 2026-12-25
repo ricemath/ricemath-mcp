@@ -1,6 +1,0 @@
-RMCP-FORMULA-UNCERTAINTY-WITH-CORRELATIONS: formula tool and dimensionless_number
-
-Add formula.py (safe tree walk, no eval), the tools uncertainty_propagate and
-dimensionless_number, tests, two docs examples and a changelog entry.
-
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
