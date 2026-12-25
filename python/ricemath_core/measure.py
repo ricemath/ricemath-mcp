@@ -426,9 +426,12 @@ def uncertainty_propagate(
             for row, var in zip(live, made, strict=True):
                 values[row[0]] = var
         result = evaluate(tree, values, lambda x: lib.Uncertain(x, 0.0))
+        # The partial derivatives come from independent copies: derivative of a correlated value is mixed.
+        alone = {name: lib.Uncertain(value, sd) for name, value, sd in rows}
+        partial = evaluate(tree, alone, lambda x: lib.Uncertain(x, 0.0))
         contributions = []
         for name, _, sd in rows:
-            sens = _sensitivity(result, values[name], sd > 0)
+            sens = _sensitivity(partial, alone[name], sd > 0)
             contributions.append({"name": name, "sensitivity": sens, "contribution": sens * sd})
         nominal, spread = result.nominal, result.std_dev
     except ToolError:
