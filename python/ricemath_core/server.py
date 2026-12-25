@@ -40,7 +40,9 @@ def _wrap(fn: Any, *args: Any, **kwargs: Any) -> Any:
 
 @mcp.tool(title="Search functions", annotations=READ_ONLY)
 def search_functions(
-    query: Annotated[str, Field(description="Words that must all appear in the function summary. From 1 to 200 characters.")],
+    query: Annotated[
+        str, Field(description="Words that must all appear in the function summary. From 1 to 200 characters.")
+    ],
     limit: Annotated[int, Field(description="Most rows to return, an integer from 1 to 50. Default 10.")] = 10,
 ) -> Any:
     """Search the catalog by words of the summary. Returns at most `limit` rows."""
@@ -60,8 +62,12 @@ def describe_function(
 def call_function(
     library: Annotated[str, Field(description="Name of a pilot library, as the search answer gives it.")],
     function: Annotated[str, Field(description="Name of a function of that library.")],
-    inputs: Annotated[dict[str, Any], Field(description="Named inputs of the function, as the describe answer lists them.")],
-    variant: Annotated[str | None, Field(description="Variant of the function, or null for the default variant.")] = None,
+    inputs: Annotated[
+        dict[str, Any], Field(description="Named inputs of the function, as the describe answer lists them.")
+    ],
+    variant: Annotated[
+        str | None, Field(description="Variant of the function, or null for the default variant.")
+    ] = None,
 ) -> Any:
     """Call a function of a pilot library with named inputs."""
     return _wrap(calls.call_function, library, function, inputs, variant)
@@ -70,8 +76,12 @@ def call_function(
 @mcp.tool(title="Convert units", annotations=READ_ONLY)
 def convert_units(
     value: Annotated[float, Field(description="The number to convert.")],
-    from_unit: Annotated[str, Field(description="Unit text of the input, for example psi or m. Must have the same dimension as to_unit.")],
-    to_unit: Annotated[str, Field(description="Unit text of the result, for example Pa. Must have the same dimension as from_unit.")],
+    from_unit: Annotated[
+        str, Field(description="Unit text of the input, for example psi or m. Must have the same dimension as to_unit.")
+    ],
+    to_unit: Annotated[
+        str, Field(description="Unit text of the result, for example Pa. Must have the same dimension as from_unit.")
+    ],
 ) -> Any:
     """Convert a number from one unit to another. Returns value, unit and text."""
     return _wrap(measure.convert_units, value, from_unit, to_unit)
@@ -100,7 +110,9 @@ def pi_groups(
         list[dict[str, Any]],
         Field(description="Variables, each with a name and a dimension (a unit text or 7 integers)."),
     ],
-    repeating: Annotated[list[str], Field(description="Names of the repeating variables, taken from variables. Names must be distinct.")],
+    repeating: Annotated[
+        list[str], Field(description="Names of the repeating variables, taken from variables. Names must be distinct.")
+    ],
 ) -> Any:
     """Find the dimensionless groups (Buckingham pi) of variables with dimensions."""
     return _wrap(measure.pi_groups, variables, repeating)
@@ -117,7 +129,10 @@ def uncertainty_budget(
             )
         ),
     ],
-    unit: Annotated[str | None, Field(description="Unit of the result, or null to use the unit of the first component that has one.")] = None,
+    unit: Annotated[
+        str | None,
+        Field(description="Unit of the result, or null to use the unit of the first component that has one."),
+    ] = None,
 ) -> Any:
     """Combine standard uncertainties into a combined and an expanded uncertainty.
 
