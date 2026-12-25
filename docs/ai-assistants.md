@@ -62,6 +62,22 @@ Tool: `parse_unit` with `furlongs_per_fortnightly`. The error names the field.
 {"error": "UnknownUnitError", "message": "text is not a known unit: furlongs_per_fortnightly", "limit": null, "field": "text", "unit": null}
 ```
 
+### 6. What is the uncertainty of x times y when x and y are correlated?
+
+Tool: `uncertainty_propagate` with the formula `x*y`, x = 2 (std_dev 0.1), y = 3 (std_dev 0.2), a correlation r = 0.5 and the unit `m^2`. The rule is first order. All inputs must be in one consistent set of units.
+
+```json answer-6
+{"nominal": 6.0, "std_dev": 0.6082762530298221, "unit": "m^2", "contributions": [{"name": "x", "sensitivity": 3.0, "contribution": 0.30000000000000004}, {"name": "y", "sensitivity": 2.0, "contribution": 0.4}]}
+```
+
+### 7. What is the Reynolds number of this flow?
+
+Tool: `dimensionless_number` with the symbol `Re`, a density of 1 g/cm^3, a speed of 1 m/s, a length of 10 cm and a viscosity of 1 mPa*s. The tool converts each unit and checks each dimension.
+
+```json answer-7
+{"value": 100000.0, "unit": "1", "name": "Reynolds number", "definition": "rho v l / mu"}
+```
+
 ## The command `ricemath`
 
     ricemath list [--library LIB]
