@@ -1,6 +1,7 @@
 """Tests of the named measurement tools, with the fixture rows of the pilot libraries."""
 
 import json
+import math
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -149,3 +150,70 @@ def test_uncertainty_budget_limits():
     assert measure.uncertainty_budget(ok)["unit"] is None
     assert error_of(measure.uncertainty_budget, ok + ok[:1])["limit"]["got"] == 51
     assert error_of(measure.uncertainty_budget, [{"name": "a"}])["field"] == "components"
+
+
+def test_uncertainty_budget_converts_mm_and_m_to_m():
+    """1 mm and 1 m with the result unit m give sqrt(1 + 1e-6) m."""
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m"
+    )
+    assert out["combined_standard_uncertainty"] == pytest.approx(math.sqrt(1 + 1e-6), rel=1e-15)
+    assert out["unit"] == "m"
+
+
+def test_uncertainty_budget_dimension_mismatch_names_component():
+    """A component in s with the result unit m is a DimensionMismatchError naming the component."""
+    err = error_of(measure.uncertainty_budget, [{"name": "clock", "std_dev": 1, "unit": "s"}], "m")
+    assert err["error"] == "DimensionMismatchError"
+    assert err["field"] == "components"
+    assert "clock" in err["message"]
+
+
+def test_uncertainty_budget_degc_to_k_has_no_offset():
+    """An uncertainty of 2 degC in the result unit K is still 2 K."""
+    out = measure.uncertainty_budget([{"name": "t", "std_dev": 2, "unit": "degC"}], "K")
+    assert out["combined_standard_uncertainty"] == pytest.approx(2.0, rel=1e-15)
+
+
+def test_uncertainty_budget_no_unit_is_in_result_unit():
+    """A component without unit is already in the result unit."""
+    out = measure.uncertainty_budget([{"name": "a", "std_dev": 3}, {"name": "b", "std_dev": 4, "unit": "m"}], "m")
+    assert out["combined_standard_uncertainty"] == pytest.approx(5.0, rel=1e-15)
+
+
+def test_uncertainty_budget_result_unit_from_first_component():
+    """With no result unit, the unit of the first component with one is the result unit and is named."""
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}]
+    )
+    assert out["unit"] == "mm"
+    assert out["combined_standard_uncertainty"] == pytest.approx(math.sqrt(1 + 1e6), rel=1e-15)
+
+
+def test_uncertainty_budget_sensitivity_units_and_missing_key():
+    """The product of sensitivity_unit and unit must have the result dimension; without sensitivity_unit it is InputError."""
+    ok = {"name": "p", "std_dev": 2, "unit": "Pa", "sensitivity": 3, "sensitivity_unit": "m^2"}
+    out = measure.uncertainty_budget([ok], "N")
+    assert out["combined_standard_uncertainty"] == pytest.approx(6.0, rel=1e-15)
+    err = error_of(measure.uncertainty_budget, [{"name": "p", "std_dev": 2, "unit": "Pa", "sensitivity": 3}], "N")
+    assert err["error"] == "InputError" and err["field"] == "components"
+    assert "sensitivity_unit" in err["message"]
+
+
+def test_uncertainty_budget_components_list_and_shares():
+    """The answer lists each contribution in the result unit and the variance shares, which add to one."""
+    out = measure.uncertainty_budget(
+        [{"name": "a", "std_dev": 1, "unit": "mm"}, {"name": "b", "std_dev": 1, "unit": "m"}], "m"
+    )
+    parts = out["components"]
+    assert [p["name"] for p in parts] == ["a", "b"]
+    assert parts[0]["contribution"] == pytest.approx(0.001, rel=1e-12)
+    assert sum(p["share"] for p in parts) == pytest.approx(1.0, rel=1e-12)
+    assert parts[1]["share"] > 0.999
+
+
+def test_uncertainty_budget_unknown_key_is_input_error():
+    """A spelling mistake in a component key is an InputError that names the key."""
+    err = error_of(measure.uncertainty_budget, [{"name": "a", "std_dev": 1, "unts": "m"}], "m")
+    assert err["error"] == "InputError"
+    assert "unts" in err["message"]
