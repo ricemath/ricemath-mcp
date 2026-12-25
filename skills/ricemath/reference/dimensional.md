@@ -1,0 +1,59 @@
+# dimensional
+
+Made by tools/gen_skill.py. Do not edit.
+
+- `dimensional.archimedes`: Archimedes, Galilei, Morton, Ohnesorge and Dean numbers. Inputs: rho, drho, g, l, mu.
+- `dimensional.biot`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: h, l, k.
+- `dimensional.boiling`: Jakob, Stefan, Graetz and boiling numbers. Inputs: q, mass_flux, h_fg.
+- `dimensional.bond`: the Strouhal, Knudsen, Weber, capillary and Bond numbers. Inputs: drho, g, l, sigma.
+- `dimensional.capillary`: the Strouhal, Knudsen, Weber, capillary and Bond numbers. Inputs: mu, v, sigma.
+- `dimensional.catalog`: the catalog of the 23 named dimensionless numbers of the crate (symbol, name, function, definition, factors with dimensions and exponents), and the lookup by symbol. Inputs: none.
+- `dimensional.cauchy`: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers. Inputs: rho, v, k_bulk.
+- `dimensional.damkohler`: First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers. Inputs: k, l, v.
+- `dimensional.dean`: Archimedes, Galilei, Morton, Ohnesorge and Dean numbers. Inputs: rho, v, d, mu, dc.
+- `dimensional.default_repeating`: the default repeating variables (the pivot columns), and the Buckingham pi groups of a chosen set of repeating variables with exact rational exponents. Inputs: vars_, out.
+- `dimensional.eckert`: the Grashof, Rayleigh, Richardson and Eckert numbers. Inputs: v, cp, dt.
+- `dimensional.ekman`: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers. Inputs: nu, f, l.
+- `dimensional.euler`: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers. Inputs: dp, rho, v.
+- `dimensional.find`: the catalog of the 23 named dimensionless numbers of the crate (symbol, name, function, definition, factors with dimensions and exponents), and the lookup by symbol. Inputs: symbol.
+- `dimensional.format_dimension`: the text form of a dimension (M L^-1 T^-2) into a caller buffer, and the parser of that text form. Inputs: d, buf.
+- `dimensional.fourier`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: alpha, t, l.
+- `dimensional.froude`: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers. Inputs: v, g, l.
+- `dimensional.galilei`: Archimedes, Galilei, Morton, Ohnesorge and Dean numbers. Inputs: g, l, nu.
+- `dimensional.graetz`: Jakob, Stefan, Graetz and boiling numbers. Inputs: v, d, x, alpha.
+- `dimensional.grashof`: the Grashof, Rayleigh, Richardson and Eckert numbers. Inputs: g, beta, dt, l, nu.
+- `dimensional.hartmann`: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers. Inputs: b, l, sigma_e, mu.
+- `dimensional.is_repeating_set`: choose repeating variables by preference and validate a repeating set. Inputs: vars_, repeating.
+- `dimensional.jakob`: Jakob, Stefan, Graetz and boiling numbers. Inputs: cp, dt, h_fg.
+- `dimensional.knudsen`: the Strouhal, Knudsen, Weber, capillary and Bond numbers. Inputs: lambda_, l.
+- `dimensional.lewis`: the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number. Inputs: alpha, d.
+- `dimensional.mach`: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers. Inputs: v, c.
+- `dimensional.mass_biot`: First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers. Inputs: hm, l, d.
+- `dimensional.mass_peclet`: the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number. Inputs: v, l, d.
+- `dimensional.mass_stanton`: First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers. Inputs: hm, v.
+- `dimensional.morton`: Archimedes, Galilei, Morton, Ohnesorge and Dean numbers. Inputs: g, mu, drho, rho, sigma.
+- `dimensional.nullspace_basis`: a basis of the dimensionless groups: one primitive integer exponent vector for each free column of the reduced row echelon form. Inputs: vars_, out.
+- `dimensional.nusselt`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: h, l, k.
+- `dimensional.ohnesorge`: Archimedes, Galilei, Morton, Ohnesorge and Dean numbers. Inputs: mu, rho, sigma, l.
+- `dimensional.parse_dimension`: the text form of a dimension (M L^-1 T^-2) into a caller buffer, and the parser of that text form. Inputs: text.
+- `dimensional.peclet`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: v, l, alpha.
+- `dimensional.pi_groups`: the default repeating variables (the pivot columns), and the Buckingham pi groups of a chosen set of repeating variables with exact rational exponents. Inputs: vars_, repeating, out.
+- `dimensional.pi_value`: evaluate a pi group and preserve it in model-to-prototype scaling. Inputs: group, values.
+- `dimensional.prandtl`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: cp, mu, k.
+- `dimensional.product_dimension`: the rank of the dimension matrix of 1 to 16 variables (the number of independent dimensions), and the dimension of a product of powers of the variables. Inputs: vars_, exponents.
+- `dimensional.prototype_value`: evaluate a pi group and preserve it in model-to-prototype scaling. Inputs: group, model, prototype, unknown.
+- `dimensional.rank`: the rank of the dimension matrix of 1 to 16 variables (the number of independent dimensions), and the dimension of a product of powers of the variables. Inputs: vars_.
+- `dimensional.rayleigh`: the Grashof, Rayleigh, Richardson and Eckert numbers. Inputs: g, beta, dt, l, nu, alpha.
+- `dimensional.repeating_by_preference`: choose repeating variables by preference and validate a repeating set. Inputs: vars_, order, out.
+- `dimensional.reynolds`: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers. Inputs: rho, v, l, mu.
+- `dimensional.reynolds_kinematic`: the Reynolds (from dynamic or kinematic viscosity), Mach, Froude and Euler numbers. Inputs: v, l, nu.
+- `dimensional.richardson`: the Grashof, Rayleigh, Richardson and Eckert numbers. Inputs: g, beta, dt, l, v.
+- `dimensional.rossby`: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers. Inputs: v, f, l.
+- `dimensional.schmidt`: the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number. Inputs: nu, d.
+- `dimensional.sherwood`: the Schmidt, Sherwood and Lewis numbers and the mass transfer Peclet number. Inputs: hm, l, d.
+- `dimensional.stanton`: the Prandtl, Nusselt, Biot, heat transfer Peclet, Stanton and Fourier numbers. Inputs: h, rho, v, cp.
+- `dimensional.stefan`: Jakob, Stefan, Graetz and boiling numbers. Inputs: cp, dt, l_f.
+- `dimensional.stokes_number`: Rossby, Ekman, Cauchy, Stokes and Hartmann numbers. Inputs: tau, v, l.
+- `dimensional.strouhal`: the Strouhal, Knudsen, Weber, capillary and Bond numbers. Inputs: f, l, v.
+- `dimensional.thiele_modulus`: First-order Damkohler number and Thiele modulus; mass transfer Stanton and Biot numbers. Inputs: l, k, d.
+- `dimensional.weber`: the Strouhal, Knudsen, Weber, capillary and Bond numbers. Inputs: rho, v, l, sigma.
