@@ -9,6 +9,7 @@ import ast
 import json
 import re
 import sys
+from operator import itemgetter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,7 +111,7 @@ def build_entries(pilot: Path = PILOT) -> list[dict]:
             entries += [spec_entry(library, p) for p in sorted(spec_dir.glob("*.yaml"))]
         else:
             entries += stub_entries(library, pilot / library / "stubs" / "__init__.pyi")
-    return sorted(entries, key=lambda e: (e["library"], e["name"]))
+    return sorted(entries, key=itemgetter("library", "name"))
 
 
 def count_sources(pilot: Path = PILOT) -> int:
@@ -132,9 +133,9 @@ def render(pilot: Path = PILOT) -> str:
 
 def check(pilot: Path = PILOT, catalog: Path = CATALOG) -> str | None:
     """Return None when the file matches, or the failure message."""
-    if not catalog.is_file() or catalog.read_text(encoding="utf-8") != render(pilot):
-        return DRIFT_MESSAGE
-    return None
+    if catalog.is_file() and catalog.read_text(encoding="utf-8") == render(pilot):
+        return None
+    return DRIFT_MESSAGE
 
 
 def main(argv: list[str]) -> int:

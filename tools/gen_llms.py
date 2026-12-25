@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog" / "pilot.json"
-LLMS = ROOT / "llms.txt"
+LLMS = ROOT / "docs" / "llms.txt"
 DRIFT_MESSAGE = "regenerate llms.txt"
 
 
@@ -28,9 +28,8 @@ def render(catalog: Path = CATALOG) -> str:
 
 def check(catalog: Path = CATALOG, llms: Path = LLMS) -> str | None:
     """Return None when llms.txt matches the catalog, or the failure message."""
-    if not llms.is_file() or llms.read_text(encoding="utf-8") != render(catalog):
-        return DRIFT_MESSAGE
-    return None
+    current = llms.read_text(encoding="utf-8") if llms.is_file() else None
+    return None if current == render(catalog) else DRIFT_MESSAGE
 
 
 def main(argv: list[str]) -> int:
