@@ -53,6 +53,7 @@ class Client:
 
     def send(self, message: dict) -> None:
         """Write one message."""
+        assert self.proc.stdin
         self.proc.stdin.write(json.dumps(message) + "\n")
         self.proc.stdin.flush()
 
@@ -62,6 +63,7 @@ class Client:
         self.next_id += 1
         self.send({"jsonrpc": "2.0", "id": ident, "method": method, "params": params or {}})
         while True:
+            assert self.proc.stdout
             line = self.proc.stdout.readline()
             assert line, "the server closed its output"
             answer = json.loads(line)
@@ -73,7 +75,7 @@ class Client:
 def client():
     """Start the server as a subprocess and stop it at the end of the test."""
     skip_without_wheels()
-    env = {**os.environ, "PYTHONPATH": str(ROOT / "python"), "PYTHONDONTWRITEBYTECODE": "1"}
+    env = os.environ | {"PYTHONPATH": str(ROOT / "python")} | {"PYTHONDONTWRITEBYTECODE": "1"}
     proc = subprocess.Popen(
         [sys.executable, "-m", "ricemath_core.server"],
         stdin=subprocess.PIPE,
@@ -85,7 +87,8 @@ def client():
     try:
         yield Client(proc)
     finally:
-        proc.stdin.close()
+        if proc.stdin:
+            proc.stdin.close()
         try:
             proc.wait(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:

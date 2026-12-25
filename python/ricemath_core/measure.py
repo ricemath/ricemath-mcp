@@ -51,8 +51,7 @@ def _parse(text: str, field: str) -> Any:
 
 def _dimension_text(exponents: Any) -> str:
     """Return the dimension of unit exponents as text, such as `M L^-1 T^-2`."""
-    dim = load_library("dimensional")
-    return dim.format_dimension(tuple(exponents), 64).strip()
+    return load_library("dimensional").format_dimension(tuple(exponents), 64).strip()
 
 
 def convert_units(value: float, from_unit: str, to_unit: str) -> dict[str, Any]:
@@ -213,8 +212,8 @@ def propagate_uncertainty(nominal: float, std_dev: float, function: str) -> dict
             "x_times_x": lambda: x * x,
             "x_minus_x": lambda: x - x,
             "x_over_x": lambda: x / x,
-            "cos_x": lambda: x.cos(),
-            "sqrt_x": lambda: x.sqrt(),
+            "cos_x": x.cos,
+            "sqrt_x": x.sqrt,
         }[function]()
         return {"nominal": result.nominal, "std_dev": result.std_dev, "unit": None}
     except Exception as exc:

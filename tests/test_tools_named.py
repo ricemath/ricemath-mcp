@@ -1,6 +1,5 @@
 """Tests of the named measurement tools, with the fixture rows of the pilot libraries."""
 
-import csv
 import json
 import sys
 from fractions import Fraction
@@ -11,24 +10,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
 from ricemath_core import measure
-from ricemath_core.errors import ToolError
+from test_tools_generic import error_of, rows
 
 PILOT = Path(__file__).parent / "fixtures" / "pilot"
 EPS = 2.0**-52
-
-
-def error_of(fn, *args, **kwargs) -> dict:
-    """Return the structured error that a call raises."""
-    with pytest.raises(ToolError) as info:
-        fn(*args, **kwargs)
-    return info.value.to_dict()
-
-
-def tsv_rows(library: str, name: str):
-    """Yield the fixture rows of a library as dicts."""
-    path = PILOT / library / "tests" / "fixtures" / name
-    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
-    yield from csv.DictReader(lines, delimiter="\t")
 
 
 def test_convert_30_psi_to_pa():
@@ -71,7 +56,7 @@ def test_parse_unit_and_check_dimensions():
 
 def pi_rows():
     """Yield (variables, repeating, expected groups) of the pi_groups fixture rows."""
-    for row in tsv_rows("dimensional", "exact.tsv"):
+    for row in rows("dimensional", "exact.tsv"):
         if row["function"] != "pi_groups" or row["error"] != "-":
             continue
         nums = row["args"].split(",")
@@ -141,7 +126,7 @@ def test_propagate_uncertainty_errors():
 def test_uncertainty_budget_equals_fixture():
     """The combined uncertainty equals the fixture rows; the expanded value is k times it."""
     count = 0
-    for row in tsv_rows("gum", "values.tsv"):
+    for row in rows("gum", "values.tsv"):
         if row["function"] != "combined_standard_uncertainty" or row["error"] != "-":
             continue
         nums = [float(x) for x in row["args"].split(",")]
