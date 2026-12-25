@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import keyword
 import math
 from typing import Any
 
@@ -61,7 +60,3 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
     return {"outputs": {"result": {"value": result, "unit": None}}, "library": library, "function": function,
             "variant": variant}
 
-
-def python_name(name: str) -> str:
-    """Return the Python keyword argument name of an input name."""
-    return f"{name}_" if keyword.iskeyword(name) else name

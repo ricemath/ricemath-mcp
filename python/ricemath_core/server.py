@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from . import calls, catalog
 from .errors import ToolError
 
-mcp = FastMCP("ricemath")
+mcp = MCPServer("ricemath")
 
 
 def _wrap(fn: Any, *args: Any, **kwargs: Any) -> Any:
