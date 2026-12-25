@@ -11,6 +11,7 @@ import ast
 import hashlib
 import io
 import json
+import operator
 import shutil
 import sys
 import tomllib
@@ -42,7 +43,7 @@ def pick_wheel(meta: dict) -> dict:
     """Take one wheel (any platform). The first file name in sorted order wins."""
     wheels = sorted(
         (u for u in meta.get("urls", []) if u.get("packagetype") == "bdist_wheel"),
-        key=lambda u: u["filename"],
+        key=operator.itemgetter("filename"),
     )
     if not wheels:
         raise FetchError("no wheel in the release")
@@ -117,11 +118,12 @@ def load_index(source: str) -> list[dict]:
 
 def summaries_for(entries: list[dict], library: str) -> list[dict]:
     """Keep the entries of one library, with the five text fields only."""
-    out = []
-    for entry in entries:
-        if isinstance(entry, dict) and entry.get("library") == library:
-            out.append({k: str(entry.get(k, "")) for k in FIELDS})
-    out.sort(key=lambda e: (e["function"], e["page"], e["group"], e["summary"]))
+    out = [
+        {k: str(entry.get(k, "")) for k in FIELDS}
+        for entry in entries
+        if isinstance(entry, dict) and entry.get("library") == library
+    ]
+    out.sort(key=operator.itemgetter("function", "page", "group", "summary"))
     return out
 
 
@@ -176,6 +178,11 @@ def main(argv: list[str] | None = None) -> int:
         for name, spec in sorted(libs.items()):
             print(f"{name}\t{spec['package']}\t{spec['version']}\t{spec.get('title', '')}")
         return 0
+    return run(libs, Path(args.out), args)
+
+
+def run(libs: dict, out: Path, args: argparse.Namespace) -> int:
+    """Fetch each library. Return 1 when one failed."""
     out = Path(args.out)
     index_path = out / "INDEX.json"
     try:

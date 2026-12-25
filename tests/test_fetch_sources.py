@@ -13,6 +13,8 @@ from pathlib import Path
 SPEC = importlib.util.spec_from_file_location(
     "fetch_sources", Path(__file__).resolve().parent.parent / "tools" / "fetch_sources.py"
 )
+assert SPEC is not None
+assert SPEC.loader is not None
 fetch = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(fetch)
 
@@ -35,14 +37,14 @@ class Handler(BaseHTTPRequestHandler):
         self.routes = routes
         super().__init__(*args)
 
-    def do_GET(self):
+    def do_GET(self):  # noqa: N802  # vulture: ignore
         """Answer one GET."""
         body = self.routes.get(self.path)
         self.send_response(200 if body is not None else 404)
         self.end_headers()
         self.wfile.write(body or b"")
 
-    def log_message(self, *args):
+    def log_message(self, format, *args):  # noqa: A002  # vulture: ignore
         """Keep the test output quiet."""
 
 
