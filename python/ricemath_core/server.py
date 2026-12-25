@@ -8,7 +8,10 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, batch, calls, catalog, measure
+import argparse
+import os
+
+from . import __version__, batch, calls, catalog, measure, sqlite_source
 from .errors import ToolError
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -225,8 +228,60 @@ def dimensionless_number(
     return _wrap(measure.dimensionless_number, symbol, inputs)
 
 
-def main() -> None:
-    """Run the server on stdio."""
+def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
+    """Turn on the read-only SQLite tools for the named sources."""
+    sqlite_source.configure(sources)
+    names = ", ".join(sorted(sources))
+
+    @app.tool(title="List tables", annotations=READ_ONLY)
+    def list_tables(
+        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+    ) -> Any:
+        """List the tables and views of a SQLite data source."""
+        return _wrap(sqlite_source.list_tables, source)
+
+    @app.tool(title="Describe table", annotations=READ_ONLY)
+    def describe_table(
+        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+        table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
+    ) -> Any:
+        """Give the columns, the row count and 3 sample rows of a table."""
+        return _wrap(sqlite_source.describe_table, source, table)
+
+    @app.tool(title="Read rows", annotations=READ_ONLY)
+    def read_rows(
+        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+        table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
+        columns: Annotated[list[str] | None, Field(description="Column names to read, or null for all.")] = None,
+        where: Annotated[
+            list[dict[str, Any]] | None,
+            Field(
+                description=(
+                    "Terms joined by AND. Each is {column, op, value}. op is one of: "
+                    "= != < <= > >= like in is_null not_null. For in, value is a list."
+                )
+            ),
+        ] = None,
+        order_by: Annotated[
+            list[dict[str, Any]] | None, Field(description="Each item is {column, direction}; direction asc or desc.")
+        ] = None,
+        limit: Annotated[int, Field(description="Most rows to return, from 1 to 1000. Default 100.")] = 100,
+    ) -> Any:
+        """Read rows of a table. No SQL text is taken. Answer has rows, columns and truncated."""
+        return _wrap(sqlite_source.read_rows, source, table, columns, where, order_by, limit)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Run the server on stdio. The SQLite tools are on only when a source is named."""
+    parser = argparse.ArgumentParser(prog="ricemath-mcp")
+    parser.add_argument("--sqlite", action="append", default=[], metavar="NAME=PATH", help="a SQLite file to read")
+    args = parser.parse_args(argv)
+    try:
+        sources = sqlite_source.parse_specs(args.sqlite, os.environ.get("RICEMATH_SQLITE"))
+    except ValueError as exc:
+        parser.error(str(exc))
+    if sources:
+        register_sqlite(mcp, sources)
     mcp.run()
 
 
