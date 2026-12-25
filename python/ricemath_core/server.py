@@ -226,7 +226,13 @@ def dimensionless_number(
 
 
 def main() -> None:
-    """Run the server on stdio."""
+    """Run the server on stdio, or over HTTP when --http is given."""
+    import sys
+
+    if len(sys.argv) > 1:
+        from . import http
+
+        raise SystemExit(http.run(sys.argv[1:]))
     mcp.run()
 
 
