@@ -10,5 +10,6 @@ export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/python"
 echo "== shell syntax"; for f in tools/*.sh; do bash -n "$f"; done
 echo "== packages"; "$PY" -c "import mcp, pytest_bdd, pyrmathunitsglue, pyrmathdimensional, pyrmathgum, pyrmathuncertain"
 echo "== ruff"; "$PY" -m ruff check --no-cache python tools tests; "$PY" -m ruff format --no-cache --check python tools tests
+echo "== catalog drift"; "$PY" tools/gen_catalog.py --check; "$PY" tools/gen_llms.py --check
 echo "== pytest"; "$PY" -m pytest -p no:cacheprovider tests
 echo "GATE GREEN"
