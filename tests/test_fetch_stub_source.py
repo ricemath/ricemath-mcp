@@ -2,8 +2,6 @@
 
 import ast
 import importlib.util
-import io
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -51,13 +49,14 @@ class Shape(object):
 '''
 
 
-def make_wheel(files: dict[str, bytes]) -> bytes:
-    """Build a wheel in memory."""
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as zf:
-        for name, data in files.items():
-            zf.writestr(name, data)
-    return buf.getvalue()
+_EXISTING = importlib.util.spec_from_file_location(
+    "test_fetch_sources", Path(__file__).resolve().parent / "test_fetch_sources.py"
+)
+assert _EXISTING is not None
+assert _EXISTING.loader is not None
+_existing = importlib.util.module_from_spec(_EXISTING)
+_EXISTING.loader.exec_module(_existing)
+make_wheel = _existing.make_wheel  # reuse the wheel builder of test_fetch_sources.py
 
 
 def test_typed_source_gives_parseable_stub_with_public_names():
@@ -122,22 +121,16 @@ def test_wheel_with_pyi_keeps_pyi_form():
     assert "pkg/__init__.pyi" in files
 
 
-def test_wheel_with_neither_form_fails_with_present_message():
-    """Given a wheel with no .pyi file and no py.typed, the tool fails with the present message."""
-    wheel = make_wheel({"pkg/__init__.py": b"def f(x: int) -> int:\n    return x\n"})
-    with pytest.raises(fetch.FetchError, match="no .pyi file in the wheel"):
-        fetch.extract_stubs(wheel)
-
-
-def test_py_typed_without_source_fails():
-    """Given py.typed but only private modules, the tool refuses with a clear message."""
-    wheel = make_wheel({"pkg/py.typed": b"", "pkg/_x.py": b"x = 1\n"})
-    with pytest.raises(fetch.FetchError, match="no typed .py module"):
-        fetch.extract_stubs(wheel)
-
-
-def test_bad_python_source_fails():
-    """Given typed source that does not parse, the tool fails and does not run it."""
-    wheel = make_wheel({"pkg/__init__.py": b"def f(:\n", "pkg/py.typed": b""})
-    with pytest.raises(fetch.FetchError, match="does not parse"):
-        fetch.extract_stubs(wheel)
+@pytest.mark.parametrize(
+    ("files", "message"),
+    [
+        ({"pkg/__init__.py": b"def f(x: int) -> int:\n    return x\n"}, "no .pyi file in the wheel"),
+        ({"pkg/py.typed": b"", "pkg/_x.py": b"x = 1\n"}, "no typed .py module"),
+        ({"pkg/__init__.py": b"def f(:\n", "pkg/py.typed": b""}, "does not parse"),
+    ],
+    ids=["neither-form", "only-private-modules", "unparsable-source"],
+)
+def test_unusable_wheel_fails_and_is_not_run(files, message):
+    """Given a wheel with no usable stub source, the tool fails with a clear message and runs nothing."""
+    with pytest.raises(fetch.FetchError, match=message):
+        fetch.extract_stubs(make_wheel(files))
