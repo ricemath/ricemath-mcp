@@ -6,7 +6,6 @@ import io
 import json
 import threading
 import zipfile
-from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -30,27 +29,30 @@ def make_wheel(files: dict[str, bytes]) -> bytes:
     return buf.getvalue()
 
 
-class Handler(BaseHTTPRequestHandler):
-    """Serve the made JSON and wheels from a dict of path to bytes."""
+def _answer(self):
+    """Answer one GET from the routes."""
+    body = self.routes.get(self.path)
+    self.send_response(200 if body is not None else 404)
+    self.end_headers()
+    self.wfile.write(body or b"")
 
-    def __init__(self, routes, *args):
-        self.routes = routes
-        super().__init__(*args)
 
-    def do_GET(self):  # noqa: N802  # vulture: ignore
-        """Answer one GET."""
-        body = self.routes.get(self.path)
-        self.send_response(200 if body is not None else 404)
-        self.end_headers()
-        self.wfile.write(body or b"")
+def _quiet(self, *_args):
+    """Keep the test output quiet."""
 
-    def log_message(self, format, *args):  # noqa: A002  # vulture: ignore
-        """Keep the test output quiet."""
+
+def make_handler(routes):
+    """Build a handler class that serves the routes."""
+    return type(
+        "Handler",
+        (BaseHTTPRequestHandler,),
+        {"routes": routes, "do_GET": _answer, "log_message": _quiet},
+    )
 
 
 def serve(routes):
     """Start the server on 127.0.0.1 and return it and its base address."""
-    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, routes))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(routes))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
