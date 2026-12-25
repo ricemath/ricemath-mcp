@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "python"))
 CATALOG = ROOT / "catalog" / "pilot.json"
 LLMS = ROOT / "docs" / "llms.txt"
 LLMS_FULL = ROOT / "docs" / "llms-full.txt"
@@ -15,7 +16,7 @@ DRIFT_MESSAGE = "regenerate llms.txt"
 
 def render(catalog: Path = CATALOG) -> str:
     """Return the text of llms.txt: one line for each library of the index, with its page."""
-    from ricemath_core import catalog as core
+    from ricemath_core import catalog as core  # pyright: ignore[reportMissingImports]
 
     lines = ["# ricemath-mcp", "", "> Exact math libraries for AI assistants. Install: uvx ricemath-mcp", ""]
     for row in core.index():
@@ -25,7 +26,7 @@ def render(catalog: Path = CATALOG) -> str:
 
 def render_full() -> str:
     """Return the text of llms-full.txt: one line for each function."""
-    from ricemath_core import catalog
+    from ricemath_core import catalog  # pyright: ignore[reportMissingImports]
 
     lines = ["# ricemath-mcp: all functions", ""]
     for row in catalog.index():

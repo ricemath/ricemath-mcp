@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from ricemath_core import catalog as core
+from ricemath_core import catalog as core  # pyright: ignore[reportMissingImports]
 from test_gen_catalog import ROOT, load_tool
 
 llms = load_tool("gen_llms")
