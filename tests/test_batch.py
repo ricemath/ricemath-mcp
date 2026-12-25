@@ -5,22 +5,13 @@ import io
 import sys
 from pathlib import Path
 
-import pytest
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import batch, calls, cli
-from ricemath_core.errors import ToolError
+from ricemath_core import batch, calls, cli  # pyright: ignore[reportMissingImports]
+from test_tools_generic import error_of  # pyright: ignore[reportMissingImports]
 
 PILOT = Path(__file__).parent / "fixtures" / "pilot"
 GOOD = {"p": 0.95, "nu": 5.0}
-
-
-def error_of(fn, *args, **kwargs) -> dict:
-    """Return the structured error that a call raises."""
-    with pytest.raises(ToolError) as info:
-        fn(*args, **kwargs)
-    return info.value.to_dict()
 
 
 def test_1000_rows_are_accepted():

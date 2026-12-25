@@ -6,12 +6,12 @@ import sys
 from pathlib import Path
 
 import pytest
-from pytest_bdd import given, parsers, scenarios, then, when
+from pytest_bdd import given, parsers, scenarios, then, when  # pyright: ignore[reportMissingImports]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import batch, calls, cli
-from ricemath_core.errors import ToolError
+from ricemath_core import batch, calls, cli  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 scenarios("features/batch.feature")
 
@@ -27,14 +27,14 @@ def ctx() -> dict:
 @given(parsers.parse("{n:d} rows of coverage_factor"))  # noqa: V103
 def _rows(ctx, n):
     """Step: n good rows; new because it is the only step that makes many rows."""
-    ctx["rows"] = [dict(GOOD) for _ in range(n)]
+    ctx["rows"] = [GOOD.copy() for _ in range(n)]
     ctx["lib"], ctx["fn"] = "gum", "coverage_factor"
 
 
 @given("one bad row among good rows")  # noqa: V103
 def _bad_row(ctx):
     """Step: good rows with one bad row in the middle; new because it is the only bad-row step."""
-    ctx["rows"] = [dict(GOOD), {"p": "x", "nu": 5.0}, dict(GOOD)]
+    ctx["rows"] = [GOOD.copy(), {"p": "x", "nu": 5.0}, GOOD.copy()]
     ctx["lib"], ctx["fn"] = "gum", "coverage_factor"
 
 
