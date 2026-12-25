@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from ricemath_core import catalog as core
 from test_gen_catalog import ROOT, load_tool
 
 llms = load_tool("gen_llms")
@@ -12,6 +13,8 @@ def test_one_line_per_library():
     text = llms.render()
     libraries = {e["library"] for e in json.loads((ROOT / "catalog" / "pilot.json").read_text(encoding="utf-8"))}
     assert libraries == {"dimensional", "gum", "uncertain", "units-glue"}
+    libraries = {row["library"] for row in core.index()}
+    assert len(libraries) == 73
     lines = [line for line in text.splitlines() if line.startswith("- [")]
     assert len(lines) == len(libraries)
     for library in libraries:
