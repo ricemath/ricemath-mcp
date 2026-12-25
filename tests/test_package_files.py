@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-ricemath_core = importlib.import_module("ricemath_core")  # loaded by path above; a static import is unresolved for pyright
+# Loaded by path above; a static import is unresolved for pyright.
+ricemath_core = importlib.import_module("ricemath_core")
 from test_gen_catalog import PILOT, gen
 from test_mcp_stdio import PROTOCOL, TIMEOUT, Client
 
