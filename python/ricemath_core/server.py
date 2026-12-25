@@ -270,16 +270,22 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Run the server on stdio. The SQLite tools are on only when a source is named."""
-    parser = argparse.ArgumentParser(prog="ricemath-mcp")
+    """Run the server on stdio, or over HTTP when --http is given. SQLite tools are on only when a source is named."""
+    import sys
+
+    parser = argparse.ArgumentParser(prog="ricemath-mcp", add_help=False)
     parser.add_argument("--sqlite", action="append", default=[], metavar="NAME=PATH", help="a SQLite file to read")
-    args = parser.parse_args(argv)
+    args, rest = parser.parse_known_args(sys.argv[1:] if argv is None else argv)
     try:
         sources = sqlite_source.parse_specs(args.sqlite, os.environ.get("RICEMATH_SQLITE"))
     except ValueError as exc:
         parser.error(str(exc))
     if sources:
         register_sqlite(mcp, sources)
+    if rest:
+        from . import http
+
+        raise SystemExit(http.run(rest))
     mcp.run()
 
 
