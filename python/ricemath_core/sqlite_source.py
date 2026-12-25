@@ -211,10 +211,11 @@ def read_rows(
     where: list[dict[str, Any]] | None = None,
     order_by: list[dict[str, Any]] | None = None,
     limit: int = DEFAULT_LIMIT,
+    max_limit: int = MAX_LIMIT,
 ) -> dict[str, Any]:
     """Read rows of a table. Names are checked against the schema; values are parameters."""
-    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= MAX_LIMIT:
-        raise ToolError("LimitError", f"limit must be an integer from 1 to {MAX_LIMIT}", field="limit")
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= max_limit:
+        raise ToolError("LimitError", f"limit must be an integer from 1 to {max_limit}", field="limit")
     con = _connect(source)
     try:
         known = [n for n, _ in _columns(con, table)]
