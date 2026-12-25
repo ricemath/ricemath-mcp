@@ -1,7 +1,10 @@
 """llms.txt is generated from the catalog and covered by the drift check."""
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
 from ricemath_core import catalog as core  # pyright: ignore[reportMissingImports]
 from test_gen_catalog import ROOT, load_tool
