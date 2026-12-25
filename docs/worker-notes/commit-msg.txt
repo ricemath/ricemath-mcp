@@ -1,0 +1,6 @@
+Put vulture noqa marker on the step decorator lines
+
+Vulture reports a decorated function at its decorator line, so the
+marker on the def line did not apply.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
