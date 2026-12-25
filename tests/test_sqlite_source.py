@@ -195,9 +195,7 @@ def test_slow_query_stopped(db, monkeypatch):
     con = ss._connect("m")
     start = time.monotonic()
     with pytest.raises(sqlite3.Error):
-        con.execute(
-            "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c) SELECT count(*) FROM c"
-        ).fetchall()
+        con.execute("WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c) SELECT count(*) FROM c").fetchall()
     assert time.monotonic() - start < 5
 
 

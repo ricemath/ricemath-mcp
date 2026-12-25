@@ -21,7 +21,20 @@ QUERY_SECONDS = 5.0
 OPS = {"=": "=", "!=": "!=", "<": "<", "<=": "<=", ">": ">", ">=": ">=", "like": "LIKE"}
 ALL_OPS = (*OPS, "in", "is_null", "not_null")
 FUNCTIONS = frozenset(
-    {"count", "pragma_table_info", "abs", "length", "lower", "upper", "typeof", "coalesce", "ifnull", "like", "min", "max"}
+    {
+        "count",
+        "pragma_table_info",
+        "abs",
+        "length",
+        "lower",
+        "upper",
+        "typeof",
+        "coalesce",
+        "ifnull",
+        "like",
+        "min",
+        "max",
+    }
 )
 NAME = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
@@ -62,6 +75,13 @@ def _authorizer(action: int, arg1: str | None, arg2: str | None, db: str | None,
     if action == sqlite3.SQLITE_FUNCTION and (arg2 or arg1 or "").lower() in FUNCTIONS:
         return sqlite3.SQLITE_OK
     return sqlite3.SQLITE_DENY
+
+
+def _schema_authorizer(action: int, arg1: str | None, arg2: str | None, db: str | None, trigger: str | None) -> int:
+    """Like the main authorizer, and also allow the table_info pragma. Only the module uses it."""
+    if action == sqlite3.SQLITE_PRAGMA and arg1 == "table_info":
+        return sqlite3.SQLITE_OK
+    return _authorizer(action, arg1, arg2, db, trigger)
 
 
 def _connect(source: str) -> sqlite3.Connection:
@@ -110,7 +130,12 @@ def _columns(con: sqlite3.Connection, table: Any) -> list[tuple[str, str]]:
     """Return (name, type) of each column. The table must be in the schema."""
     if not isinstance(table, str) or table not in _tables(con):
         raise _bad(f"unknown table: {table!r}", "table")
-    return [(r[0], r[1]) for r in _run(con, "SELECT name, type FROM pragma_table_info(?)", (table,))]
+    con.set_authorizer(_schema_authorizer)
+    try:
+        rows = _run(con, "SELECT name, type FROM pragma_table_info(?)", (table,))
+    finally:
+        con.set_authorizer(_authorizer)
+    return [(r[0], r[1]) for r in rows]
 
 
 def _value(v: Any) -> Any:

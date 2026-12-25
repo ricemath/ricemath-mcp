@@ -231,18 +231,17 @@ def dimensionless_number(
 def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
     """Turn on the read-only SQLite tools for the named sources."""
     sqlite_source.configure(sources)
-    names = ", ".join(sorted(sources))
 
     @app.tool(title="List tables", annotations=READ_ONLY)
     def list_tables(
-        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
     ) -> Any:
         """List the tables and views of a SQLite data source."""
         return _wrap(sqlite_source.list_tables, source)
 
     @app.tool(title="Describe table", annotations=READ_ONLY)
     def describe_table(
-        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
         table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
     ) -> Any:
         """Give the columns, the row count and 3 sample rows of a table."""
@@ -250,7 +249,7 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
 
     @app.tool(title="Read rows", annotations=READ_ONLY)
     def read_rows(
-        source: Annotated[str, Field(description=f"Name of a data source. One of: {names}. Never a path.")],
+        source: Annotated[str, Field(description="Name of a data source, as set at start. Never a path.")],
         table: Annotated[str, Field(description="Name of a table, as list_tables gives it.")],
         columns: Annotated[list[str] | None, Field(description="Column names to read, or null for all.")] = None,
         where: Annotated[
