@@ -214,3 +214,12 @@ def test_initialize_has_short_instructions_and_version(client):
     assert info.get("websiteUrl") == "https://ricemath.com"
     instructions = init["result"]["instructions"]
     assert instructions.strip() and len(instructions) <= 1200
+
+
+def test_every_input_property_has_a_description(client):
+    """Given the input schemas of tools/list, each property has a non-empty description."""
+    for tool in _tools(client):
+        properties = tool["inputSchema"].get("properties", {})
+        for name, schema in properties.items():
+            assert isinstance(schema.get("description"), str) and schema["description"].strip(), (tool["name"], name)
+
