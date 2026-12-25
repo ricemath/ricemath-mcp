@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New tool `tools/fetch_sources.py`. It collects the stubs and summaries of the ricemath libraries into `catalog/sources/`. See `docs/catalog-sources.md`.
 - New tool `uncertainty_propagate`. It takes a formula, inputs with std_dev and correlations, and answers the nominal value, the std_dev and the contribution of each input. The formula is read with a safe tree walk, never with `eval`. The rule is first order.
 - New tool `dimensionless_number`. It computes a named number such as `Re` from inputs in SI or with a unit, and checks each dimension.
 - `propagate_uncertainty` is unchanged; its text says to use `uncertainty_propagate` for your own formula.
