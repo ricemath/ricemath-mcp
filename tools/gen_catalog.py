@@ -100,11 +100,11 @@ def resolve(node: ast.expr, aliases: dict[str, ast.expr], depth: int = 0) -> str
     class Replace(ast.NodeTransformer):
         """Replace alias names."""
 
-        def visit_Name(self, name: ast.Name) -> ast.expr:
+        def visit_Name(self, node: ast.Name) -> ast.expr:
             """Replace one name when it is an alias."""
-            if name.id in aliases and depth < 10:
-                return ast.parse(resolve(aliases[name.id], aliases, depth + 1), mode="eval").body
-            return name
+            if node.id in aliases and depth < 10:
+                return ast.parse(resolve(aliases[node.id], aliases, depth + 1), mode="eval").body
+            return node
 
     return ast.unparse(Replace().visit(ast.parse(ast.unparse(node), mode="eval").body))
 
@@ -113,7 +113,7 @@ def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr]) -> dict
     """Return {params: [{name, type, default}], returns} of one stub function."""
     args = node.args
     plain = [*args.posonlyargs, *args.args]
-    defaults: list[ast.expr | None] = [None] * (len(plain) - len(args.defaults)) + list(args.defaults)
+    defaults: list[ast.expr | None] = [None] * (len(plain) - len(args.defaults)) + args.defaults.copy()
     pairs = list(zip(plain, defaults)) + list(zip(args.kwonlyargs, args.kw_defaults))
     params = [
         {
@@ -205,7 +205,7 @@ def render(pilot: Path = PILOT) -> str:
             mark = f"@@{len(marks)}@@"
             marks[mark] = json.dumps(value, ensure_ascii=False)
             python[name] = mark
-        shown.append({**entry, "python": python})
+        shown.append(entry | {"python": python})
     text = json.dumps(shown, indent=2, ensure_ascii=False)
     for mark, compact in marks.items():
         text = text.replace(json.dumps(mark), compact)

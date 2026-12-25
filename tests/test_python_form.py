@@ -11,9 +11,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import calls, catalog, jsonform
-from ricemath_core.errors import ToolError
-from ricemath_core.install import PACKAGES
+from ricemath_core import calls, catalog, jsonform  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
+from ricemath_core.install import PACKAGES  # pyright: ignore[reportMissingImports]
 
 
 def all_functions():

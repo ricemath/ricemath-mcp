@@ -56,25 +56,6 @@ def signature_name(signature: str) -> str:
     return head.split("<", 1)[0].strip()
 
 
-def parameter_names(signature: str) -> list[str]:
-    """Return the parameter names of a signature line, in order."""
-    inner = signature.split("(", 1)[1].rsplit(")", 1)[0]
-    names, depth, cur = [], 0, ""
-    for ch in inner + ",":
-        if ch in "<[(":
-            depth += 1
-        elif ch in ">])":
-            depth -= 1
-        if ch == "," and depth == 0:
-            name = cur.split(":", 1)[0].strip()
-            if name:
-                names.append(name)
-            cur = ""
-        else:
-            cur += ch
-    return names
-
-
 def search_functions(query: str, limit: int = 10) -> list[dict[str, Any]]:
     """Return at most `limit` rows {library, function, summary} whose text has every query word."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
@@ -139,8 +120,7 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
                 {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
             )
     entry = {k: v for k, v in row["entry"].items() if k != "python"}
-    return {
-        **entry,
+    return entry | {
         "function": function,
         "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
         "returns": python["returns"] if python else None,

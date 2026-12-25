@@ -46,18 +46,23 @@ def _type_error(name: str, expected: str) -> ToolError:
     return ToolError("InputError", f"{name} must be {expected}", field=name)
 
 
+def _check_number(name: str, value: Any, kind: str, counter: list[int]) -> Any:
+    """Check a number input of kind float or int."""
+    if isinstance(value, (str, bool, list, dict)) or value is None:
+        raise _type_error(name, "a number")
+    value = check_value(name, value)
+    counter[0] += 1
+    if kind == "int":
+        if isinstance(value, float) and not value.is_integer():
+            raise _type_error(name, "an integer")
+        return int(value)
+    return value
+
+
 def check_typed(name: str, value: Any, kind: str, counter: list[int]) -> Any:
     """Check one input against its kind. Numbers in lists are counted in `counter`."""
     if kind in ("float", "int"):
-        if isinstance(value, (str, bool, list, dict)) or value is None:
-            raise _type_error(name, "a number")
-        value = check_value(name, value)
-        counter[0] += 1
-        if kind == "int":
-            if isinstance(value, float) and not value.is_integer():
-                raise _type_error(name, "an integer")
-            return int(value)
-        return value
+        return _check_number(name, value, kind, counter)
     if kind == "str":
         if not isinstance(value, str):
             raise _type_error(name, "a text")
@@ -68,9 +73,8 @@ def check_typed(name: str, value: Any, kind: str, counter: list[int]) -> Any:
         return value
     if not isinstance(value, list):
         raise _type_error(name, "a list" if kind.startswith("list:") else "a list of lists")
-    if kind.startswith("list2:"):
-        return [check_typed(name, item, "list:" + kind[6:], counter) for item in value]
-    return [check_typed(name, item, kind[5:], counter) for item in value]
+    inner = "list:" + kind[6:] if kind.startswith("list2:") else kind[5:]
+    return [check_typed(name, item, inner, counter) for item in value]
 
 
 def count_numbers(value: Any) -> int:
@@ -80,18 +84,10 @@ def count_numbers(value: Any) -> int:
     return 1 if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
 
 
-def call_function(library: str, function: str, inputs: dict[str, Any], variant: str | None = None) -> dict[str, Any]:
-    """Call the Python function of a library and return {outputs, library, function, variant}."""
-    row = catalog.find_function(library, function)
-    variant = variant or "f64"
-    if variant not in ("f64", "f32"):
-        raise ToolError("InputError", f"unknown variant {variant}", field="variant")
+def _check_names(inputs: Any, params: list[dict[str, Any]]) -> None:
+    """Check the shape of inputs, the names, and the count of numbers."""
     if not isinstance(inputs, dict):
         raise ToolError("InputError", "inputs must be an object", field="inputs")
-    can_call, reason = analyse(row["python"])
-    if not can_call:
-        raise ToolError("InputError", f"{function} cannot be called: {reason}", field="function")
-    params = row["python"]["params"]
     known = {user_name(p["name"]) for p in params} | {p["name"] for p in params}
     for key in inputs:
         if key not in known:
@@ -104,13 +100,20 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
             field="inputs",
             limit={"name": "numbers", "max": LIST_MAX, "got": total},
         )
-    module = load_library(library)
-    target = f"{function}_f32" if variant == "f32" else function
-    func = getattr(module, target, None)
+
+
+def _find_target(library: str, function: str, variant: str) -> Any:
+    """Return the Python function for the variant, or raise."""
+    func = getattr(load_library(library), f"{function}_f32" if variant == "f32" else function, None)
     if func is None:
         if variant == "f32":
             raise ToolError("InputError", f"{function} has no f32 variant", field="variant")
         raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
+    return func
+
+
+def _bind(params: list[dict[str, Any]], inputs: dict[str, Any]) -> dict[str, Any]:
+    """Check each input and return the keyword arguments."""
     args: dict[str, Any] = {}
     counter = [0]
     for param in params:
@@ -121,6 +124,23 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
                 raise ToolError("InputError", f"missing input {name}", field=name)
             continue
         args[param["name"]] = check_typed(name, inputs[key], input_kind(param["type"]) or "float", counter)
+    return args
+
+
+def call_function(library: str, function: str, inputs: dict[str, Any], variant: str | None = None) -> dict[str, Any]:
+    """Call the Python function of a library and return {outputs, library, function, variant}."""
+    row = catalog.find_function(library, function)
+    variant = variant or "f64"
+    if variant not in ("f64", "f32"):
+        raise ToolError("InputError", f"unknown variant {variant}", field="variant")
+    params_all = row["python"]
+    can_call, reason = analyse(params_all)
+    if not can_call:
+        raise ToolError("InputError", f"{function} cannot be called: {reason}", field="function")
+    params = params_all["params"]
+    _check_names(inputs, params)
+    func = _find_target(library, function, variant)
+    args = _bind(params, inputs)
     try:
         result = func(**args)
     except Exception as exc:  # the library error becomes a structured answer

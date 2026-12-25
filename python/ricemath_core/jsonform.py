@@ -5,7 +5,6 @@ from __future__ import annotations
 import dataclasses
 import enum
 import math
-from fractions import Fraction
 from typing import Any
 
 DEPTH_MAX = 6
@@ -24,24 +23,23 @@ def with_note(value: Any) -> tuple[Any, str | None]:
     return out, (NOTE if notes else None)
 
 
-def _public_attributes(obj: Any) -> dict[str, Any]:
-    """Read the public, non-callable attributes of an object (slots, properties, fields)."""
+def _class_names(obj: Any) -> list[str]:
+    """List the public data names that the classes of an object define."""
     names: list[str] = []
     for klass in reversed(type(obj).__mro__):
         if klass is object:
             continue
         for name, attr in vars(klass).items():
-            if name.startswith("_"):
-                continue
-            if isinstance(attr, (property, classmethod, staticmethod)) and not isinstance(attr, property):
-                continue
-            if callable(attr) and not isinstance(attr, property):
-                continue
-            if name not in names:
+            keep = isinstance(attr, property) or not callable(attr)
+            if keep and not name.startswith("_") and name not in names:
                 names.append(name)
-    for name in getattr(obj, "__dict__", {}):
-        if not name.startswith("_") and name not in names:
-            names.append(name)
+    return names
+
+
+def _public_attributes(obj: Any) -> dict[str, Any]:
+    """Read the public, non-callable attributes of an object (slots, properties, fields)."""
+    names = _class_names(obj)
+    names += [n for n in getattr(obj, "__dict__", {}) if not n.startswith("_") and n not in names]
     out: dict[str, Any] = {}
     for name in names:
         item = getattr(obj, name, None)  # an attribute that cannot be read gives None
@@ -50,31 +48,34 @@ def _public_attributes(obj: Any) -> dict[str, Any]:
     return out
 
 
-def _convert(value: Any, depth: int, notes: list[str]) -> Any:
-    """Convert one value; a value below the depth limit becomes a short text."""
-    if value is None or isinstance(value, (bool, str)):
-        return value
-    if isinstance(value, enum.Enum):
-        return value.name
-    if isinstance(value, int):
-        return int(value)
+def _number(value: Any, notes: list[str]) -> Any:
+    """Convert an int, a float or a fraction."""
     if isinstance(value, float):
         if math.isfinite(value):
             return value
         notes.append(NOTE)
         return "nan" if math.isnan(value) else ("inf" if value > 0 else "-inf")
-    if isinstance(value, Fraction):
-        return f"{value.numerator}/{value.denominator}"
-    if depth >= DEPTH_MAX:
-        return "depth limit"
-    if hasattr(value, "numerator") and hasattr(value, "denominator") and not isinstance(value, type):
-        return f"{value.numerator}/{value.denominator}"
-    if isinstance(value, tuple) and hasattr(value, "_fields"):
-        return {k: _convert(getattr(value, k), depth + 1, notes) for k in value._fields}
+    if isinstance(value, int):
+        return int(value)
+    return f"{value.numerator}/{value.denominator}"
+
+
+def _is_number(value: Any) -> bool:
+    """Tell whether a value is a number or a fraction-like object."""
+    if isinstance(value, (int, float)):
+        return True
+    return hasattr(value, "numerator") and hasattr(value, "denominator") and not isinstance(value, type)
+
+
+def _container(value: Any, depth: int, notes: list[str]) -> Any:
+    """Convert a sequence, a mapping, a dataclass or an object."""
+    fields = getattr(value, "_fields", None) if isinstance(value, tuple) else None
+    if fields:
+        return {k: _convert(getattr(value, k), depth + 1, notes) for k in fields}
+    if isinstance(value, (bytes, bytearray)):
+        return list(value)
     if isinstance(value, (list, tuple, set, frozenset)):
         return [_convert(v, depth + 1, notes) for v in value]
-    if isinstance(value, (bytes, bytearray)):
-        return [int(b) for b in value]
     if isinstance(value, dict):
         return {str(k): _convert(v, depth + 1, notes) for k, v in value.items()}
     if dataclasses.is_dataclass(value) and not isinstance(value, type):
@@ -83,3 +84,16 @@ def _convert(value: Any, depth: int, notes: list[str]) -> Any:
     if attrs:
         return {k: _convert(v, depth + 1, notes) for k, v in attrs.items()}
     return {"type": type(value).__name__}
+
+
+def _convert(value: Any, depth: int, notes: list[str]) -> Any:
+    """Convert one value; a value below the depth limit becomes a short text."""
+    if value is None or isinstance(value, (bool, str)):
+        return value
+    if isinstance(value, enum.Enum):
+        return value.name
+    if _is_number(value):
+        return _number(value, notes)
+    if depth >= DEPTH_MAX:
+        return "depth limit"
+    return _container(value, depth, notes)
