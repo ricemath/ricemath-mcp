@@ -19,6 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mongodb = ["pymongo>=4.6"]
 measurement = ["pyrmathdimensional==0.1.2", "pyrmathgum==0.1.2", "pyrmathinterp==0.1.2", "pyrmathphysstats==0.1.2", "pyrmathsampling==0.1.2", "pyrmathuncertain==0.1.2", "pyrmathunitsglue==0.1.2", "pyrmathverify==0.1.2"]
 fluids = ["pyrmathcubiceos==0.1.2", "pyrmathfluidchannel==0.1.2", "pyrmathfluidcompressible==0.1.2", "pyrmathfluidfittings==0.1.2", "pyrmathfluidfriction==0.1.2", "pyrmathfluidnetwork==0.1.2", "pyrmathfluidparticles==0.1.2", "pyrmathfluidtwophase==0.1.2", "pyrmathhtconv==0.1.2", "pyrmathhthx==0.1.2", "pyrmathpsychro==0.1.2", "pyrmathsteam==0.1.2"]
 statistics = ["pyrmathstats==0.1.2", "pyrmathextreme==0.1.2", "pyrmathphysstats==0.1.2", "pyrmathqmc==0.1.2", "pyrmathsampling==0.1.2"]
