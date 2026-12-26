@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ricemath"
+version = "0.1.0"
+description = "The command ricemath: the measurement tools of the ricemath libraries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+authors = [{ name = "Kevin J. Rice", email = "info@ricemath.com" }]
+dependencies = ["ricemath-mcp==0.1.0"]
+
+[project.scripts]
+ricemath = "ricemath_core.cli:entry"
+
+[tool.setuptools]
+packages = []

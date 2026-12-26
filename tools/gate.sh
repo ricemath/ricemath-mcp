@@ -13,5 +13,6 @@ echo "== ruff"; "$PY" -m ruff check --no-cache python tools tests; "$PY" -m ruff
 echo "== catalog drift"; "$PY" tools/gen_catalog.py --check; "$PY" tools/gen_llms.py --check
 echo "== skill drift"; "$PY" tools/gen_skill.py --check
 echo "== release"; "$PY" tools/check_release.py
+echo "== name package"; "$PY" tools/check_name_package.py
 echo "== pytest";"$PY" -m pytest -p no:cacheprovider tests
 echo "GATE GREEN"
