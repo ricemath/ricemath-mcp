@@ -35,7 +35,7 @@ def prepare() -> None:
     """Do the start steps of the hosted mode. No SQLite and no MongoDB tool is ever registered."""
     withdrawn.set_hosted(True)
     catalog.clear_caches()
-    setattr(server.mcp._lowlevel_server, "instructions", hosted_instructions(server.INSTRUCTIONS))
+    server.mcp._lowlevel_server.instructions = hosted_instructions(server.INSTRUCTIONS)
     catalog.index()
     server.choose_tools(server.mcp, "default")
 
