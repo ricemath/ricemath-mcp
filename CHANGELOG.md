@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Hosted calculations use two spawned workers, a 20-second call limit (configurable from 1 to 120 seconds), at most eight waiting calls, 100000 request numbers and 1 MiB answers. Timed-out or failed workers are replaced. See `docs/hosted-limits.md`.
+
 - New hosted mode `python -m ricemath_core.apify_standby` for the Apify Standby platform: it listens on all addresses, answers the platform probe at `/`, serves `/mcp`, has no database tool and refuses the functions in `withdrawn.json`. The local start does not change. See `docs/data-sources.md`.
 - `tools/fetch_sources.py` keeps `assistant.json` of a wheel, and has the option `--folder NAME=PATH` for a library that is not released. `tools/gen_catalog.py` uses the file. See `docs/catalog-sources.md`.
 - The server reads `assistant.json` of each installed package `pyrmath<name>`. A new library is found, described and called with no change here. See `docs/catalog-sources.md`.
