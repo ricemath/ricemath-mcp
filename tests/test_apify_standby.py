@@ -198,3 +198,30 @@ def test_local_mode_unchanged():
             calls.call_function("acoustics", "decay_time", {})
     finally:
         withdrawn.set_hosted(False)
+
+
+def test_hosted_number_limit_and_smaller_tool_limit(port: int) -> None:
+    """Given hosted calls, when a request or tool limit is exceeded, then its named error is returned."""
+    answer = call(
+        port,
+        "call_function",
+        {
+            "library": "units-glue",
+            "function": "convert_text",
+            "inputs": {"values": [0] * 100001},
+        },
+    )
+    assert answer["field"] == "arguments"
+    assert answer["limit"] == {"name": "numbers", "max": 100000, "got": 100001}
+    answer = call(
+        port,
+        "batch_call",
+        {
+            "library": "units-glue",
+            "function": "convert_text",
+            "rows": [{}] * 1001,
+        },
+    )
+    assert answer["field"] == "rows"
+    assert answer["limit"]["max"] == 1000
+    assert "error" not in call(port, "convert_units", {"value": 1, "from_unit": "m", "to_unit": "m"})
