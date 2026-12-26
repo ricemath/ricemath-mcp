@@ -4,8 +4,8 @@ import csv
 from pathlib import Path
 
 import pytest
-from ricemath_core import catalog
-from ricemath_core.errors import ToolError
+from ricemath_core import catalog  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 QUESTIONS = list(
     csv.DictReader((Path(__file__).parent / "search_questions.tsv").open(encoding="utf-8"), delimiter="\t")
