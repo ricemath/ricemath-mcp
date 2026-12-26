@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def _builder() -> str:
     """Return a Python command that has setuptools and wheel."""
     for cand in (sys.executable, shutil.which("python3") or "", "/usr/bin/python3"):
-        if cand and subprocess.run([cand, "-c", "import setuptools, wheel"], capture_output=True).returncode == 0:
+        if (
+            cand
+            and subprocess.run([cand, "-c", "import setuptools, wheel"], capture_output=True, check=False).returncode
+            == 0
+        ):
             return cand
     raise SystemExit("FAILED: no Python with setuptools and wheel to build python-name/")
 
@@ -41,8 +45,19 @@ def problems(root: Path) -> list[str]:
         src = Path(tmp) / "src"
         shutil.copytree(root / "python-name", src)
         dist = Path(tmp) / "dist"
-        cmd = [_builder(), "-m", "pip", "wheel", "--no-build-isolation", "--no-deps", "--no-index", "-w", str(dist), str(src)]
-        run = subprocess.run(cmd, capture_output=True, text=True)
+        cmd = [
+            _builder(),
+            "-m",
+            "pip",
+            "wheel",
+            "--no-build-isolation",
+            "--no-deps",
+            "--no-index",
+            "-w",
+            str(dist),
+            str(src),
+        ]
+        run = subprocess.run(cmd, capture_output=True, text=True, check=False)
         wheels = list(dist.glob("*.whl"))
         if run.returncode or len(wheels) != 1:
             return out + ["the wheel does not build: " + run.stderr[-400:]]
