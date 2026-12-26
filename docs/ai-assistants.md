@@ -22,6 +22,9 @@ Each client has a page. `tested here` means that a test parsed the config text a
 | Gemini CLI | [gemini-cli.md](clients/gemini-cli.md) | yes | no |
 | LM Studio | [lm-studio.md](clients/lm-studio.md) | yes | no |
 | Cursor | [cursor.md](clients/cursor.md) | yes | no |
+| Grok Bot | [grok-bot.md](clients/grok-bot.md) | yes | no |
+| Hermes | [hermes.md](clients/hermes.md) | yes | no |
+| OpenClaw | [openclaw.md](clients/openclaw.md) | yes | no |
 
 ## Five example questions
 
