@@ -6,6 +6,7 @@ The run is offline. Nothing is guessed: a value the source does not give is null
 """
 
 import ast
+import importlib.util
 import json
 import re
 import sys
@@ -244,6 +245,39 @@ def main_name(name: str, names: set[str]) -> str | None:
     return None
 
 
+def assistant_rows(folder: Path) -> dict[str, dict]:
+    """Return {function: entry} of the assistant.json of a library folder, or {} when it has none."""
+    path = folder / "assistant.json"
+    if not path.is_file():
+        return {}
+    spec = importlib.util.spec_from_file_location(
+        "_assistant_data", ROOT / "python" / "ricemath_core" / "assistant_data.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _, entries = module.parse(json.loads(path.read_text(encoding="utf-8")))
+    return {e["name"]: e for e in entries}
+
+
+def add_assistant(entry: dict, row: dict | None) -> None:
+    """Put the assistant data into a stub entry. A function with no data keeps the present form."""
+    if row is None:
+        return
+    entry["summary"] = row["summary"]
+    entry["group"] = row["group"]
+    entry["other_names"] = row["other_names"]
+    entry["whole_task"] = row["whole_task"]
+    entry["assistant_inputs"] = row["assistant_inputs"]
+    entry["outputs"] = row["outputs"]
+    entry["forms"] = row["forms"]
+    entry["example"] = row["example"]
+    entry["source"] = row["source"]
+    entry["notice"] = row["notice"]
+    entry.pop("summary_from_name", None)
+
+
 def source_entries(library: str, folder: Path) -> list[dict]:
     """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
     functions: dict[str, ast.FunctionDef] = {}
@@ -258,6 +292,7 @@ def source_entries(library: str, folder: Path) -> list[dict]:
     path = folder / "summaries.json"
     if path.is_file():
         summaries = {row["function"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+    assistant = assistant_rows(folder)
     names = set(functions)
     variants: dict[str, list[str]] = {}
     for name in sorted(names):
@@ -293,6 +328,7 @@ def source_entries(library: str, folder: Path) -> list[dict]:
         }
         if not row.get("summary"):
             entry["summary_from_name"] = True
+        add_assistant(entry, assistant.get(name))
         entries.append(entry)
     return entries
 
@@ -310,15 +346,16 @@ def library_outputs(sources: Path = SOURCES, pilot_catalog: Path = CATALOG) -> d
             entries = source_entries(library, sources / library)
         row = index_rows[library]
         count = sum(len(e["functions"]) for e in entries)
-        index.append(
-            {
-                "library": library,
-                "title": row["title"],
-                "package": row["package"],
-                "version": row["version"],
-                "functions": count,
-            }
-        )
+        item = {
+            "library": library,
+            "title": row["title"],
+            "package": row["package"],
+            "version": row.get("version"),
+            "functions": count,
+        }
+        if row.get("released") is False:
+            item = {k: v for k, v in item.items() if k != "version"} | {"released": False}
+        index.append(item)
         out[f"{library}.json"] = "[\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n"
     out[INDEX_NAME] = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in index) + "\n]\n"
     return out
