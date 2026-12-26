@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import os
 from typing import Annotated, Any
 
@@ -10,7 +11,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, batch, calls, catalog, measure, mongo_source, sqlite_source, table_compute
+from . import __version__, batch, calls, catalog, measure, mongo_source, named_tools, sqlite_source, table_compute
 from .errors import ToolError
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -392,6 +393,36 @@ def register_mongodb(app: MCPServer, names: list[str]) -> None:
         return _wrap(mongo_source.collection_uncertainty, source, collection, field, filter, unit)
 
 
+GENERAL_TOOLS = ("search_functions", "list_groups", "describe_function", "call_function", "batch_call")
+PRESENT_NAMED_TOOLS = (
+    "convert_units",
+    "parse_unit",
+    "check_dimensions",
+    "pi_groups",
+    "uncertainty_budget",
+    "propagate_uncertainty",
+    "uncertainty_propagate",
+    "dimensionless_number",
+)
+
+
+def choose_tools(app: MCPServer, mode: str) -> list[str]:
+    """Apply the --tools option: drop the group that the mode leaves out, then add the whole-task tools.
+
+    Default: the general tools, the present named tools and the whole-task tools whose package is installed.
+    "general" has no whole-task tool. "named" drops the general tools. "all" adds each whole-task tool of the catalog.
+    """
+    if mode == "named":
+        for name in GENERAL_TOOLS:
+            app.remove_tool(name)
+    if mode == "general":
+        for name in PRESENT_NAMED_TOOLS:
+            app.remove_tool(name)
+        return []
+    present = len(asyncio.run(app.list_tools()))
+    return named_tools.register(app, READ_ONLY, mode, present)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Run the server on stdio, or over HTTP when --http is given. SQLite tools are on only when a source is named."""
     import sys
@@ -405,6 +436,7 @@ def main(argv: list[str] | None = None) -> None:
         metavar="NAME",
         help="a MongoDB source; text in RICEMATH_MONGODB_<NAME>",
     )
+    parser.add_argument("--tools", choices=(*named_tools.MODES, "default"), default="default")
     args, rest = parser.parse_known_args(sys.argv[1:] if argv is None else argv)
     try:
         sources = sqlite_source.parse_specs(args.sqlite, os.environ.get("RICEMATH_SQLITE"))
@@ -416,6 +448,7 @@ def main(argv: list[str] | None = None) -> None:
     if mongo_names:
         register_mongodb(mcp, mongo_names)
     catalog.index()  # the start reads the index only; a library file is read at its first use
+    choose_tools(mcp, args.tools)
     if rest:
         from . import http
 

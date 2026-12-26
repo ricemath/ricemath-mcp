@@ -1,0 +1,91 @@
+# Whole-task tools. A row becomes a tool only when its function is in the catalog.
+# Fields: name, library, function, title, text (first words: the quantity in the words of the user), example.
+# A name that no library has gives no tool and no error.
+
+[[tool]]
+name = "loan_summary"
+library = "finitemath"
+function = "loan_summary"
+title = "Loan summary"
+text = "Monthly payment and total interest of a loan, from the amount, the yearly rate and the term."
+example = { principal = 200000.0, annual_rate = 0.05, years = 30 }
+
+[[tool]]
+name = "loan_compare"
+library = "finitemath"
+function = "loan_compare"
+title = "Compare loans"
+text = "Which of two loans costs less, from the amount, the rate and the term of each."
+example = { principal = 200000.0, annual_rate = 0.05, years = 30 }
+
+[[tool]]
+name = "savings_goal"
+library = "finitemath"
+function = "savings_goal"
+title = "Savings goal"
+text = "Monthly saving that reaches a target sum, from the target, the yearly rate and the years."
+example = { target = 10000.0, annual_rate = 0.03, years = 5 }
+
+[[tool]]
+name = "compare_two_groups"
+library = "stats"
+function = "compare_two_groups"
+title = "Compare two groups"
+text = "Whether two groups of numbers differ, with the size of the difference and its p value."
+example = { a = [1.0, 2.0, 3.0], b = [2.0, 3.0, 4.0] }
+
+[[tool]]
+name = "convert_table"
+library = "unitsglue"
+function = "convert_table"
+title = "Convert a table"
+text = "A table of values in one unit converted to another unit, column by column."
+example = { values = [1.0, 2.0], from_unit = "m", to_unit = "ft" }
+
+[[tool]]
+name = "air_state"
+library = "psychro"
+function = "air_state"
+title = "Moist air state"
+text = "Humidity, dew point and enthalpy of moist air, from the temperature and the relative humidity."
+example = { temperature = 25.0, relative_humidity = 0.5 }
+
+[[tool]]
+name = "pipe_pressure_drop"
+library = "fluidfriction"
+function = "pipe_pressure_drop"
+title = "Pipe pressure drop"
+text = "Pressure drop in a pipe, from the flow, the diameter, the length and the fluid."
+example = { flow = 0.01, diameter = 0.1, length = 100.0 }
+
+[[tool]]
+name = "led_resistor"
+library = "circuits"
+function = "led_resistor"
+title = "LED resistor"
+text = "Resistor that an LED needs, from the supply voltage, the LED voltage and the current."
+example = { supply = 5.0, led_voltage = 2.0, current = 0.02 }
+
+[[tool]]
+name = "panel_energy_day"
+library = "solar"
+function = "panel_energy_day"
+title = "Solar panel energy per day"
+text = "Energy of a solar panel in one day, from the area, the efficiency and the place."
+example = { area = 1.6, efficiency = 0.2, latitude = 52.0 }
+
+[[tool]]
+name = "sun_times"
+library = "sky"
+function = "sun_times"
+title = "Sunrise and sunset"
+text = "Sunrise and sunset times of a day, from the latitude and the longitude."
+example = { latitude = 52.0, longitude = 5.0 }
+
+[[tool]]
+name = "buffer_recipe"
+library = "acidbase"
+function = "buffer_recipe"
+title = "Buffer recipe"
+text = "Amounts of acid and base that make a buffer of a given pH."
+example = { ph = 7.4, volume = 1.0 }
