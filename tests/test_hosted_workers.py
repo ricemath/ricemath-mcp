@@ -6,7 +6,6 @@ import time
 from typing import Any
 
 import pytest
-
 from ricemath_core.hosted_workers import WorkerPool, call_seconds
 
 
@@ -25,6 +24,7 @@ def worker_hook(name: str, arguments: dict[str, Any]) -> Any:
 
 def test_timeout_and_crash_recover() -> None:
     """Given two workers, when one times out or dies, then an error returns and later calls work."""
+
     async def exercise() -> None:
         async with WorkerPool(seconds=1, test_hook=worker_hook) as pool:
             for name, message in (("sleep", "more than 1 seconds; ask for less"), ("crash", "worker")):
@@ -35,11 +35,13 @@ def test_timeout_and_crash_recover() -> None:
             first = await pool.call("pid", {})
             await pool.call("pid", {})
             assert await pool.call("pid", {}) == first
+
     asyncio.run(exercise())
 
 
 def test_request_and_answer_limits() -> None:
     """Given size limits, when exceeded, then named errors return before execution and later calls work."""
+
     async def exercise() -> None:
         async with WorkerPool(seconds=2, test_hook=worker_hook) as pool:
             answer = await pool.call("crash", {"nested": [[0] * 100001]})
@@ -52,11 +54,13 @@ def test_request_and_answer_limits() -> None:
             assert answer["field"] == "answer"
             assert "1048576" in answer["message"]
             assert await pool.call("echo", {"ok": True}) == {"ok": True}
+
     asyncio.run(exercise())
 
 
 def test_queue_and_other_worker() -> None:
     """Given two busy workers and eight waiting calls, when another arrives, then it is refused."""
+
     async def exercise() -> None:
         async with WorkerPool(seconds=2, test_hook=worker_hook) as pool:
             slow = asyncio.create_task(pool.call("sleep", {"seconds": 0.4}))
@@ -70,6 +74,7 @@ def test_queue_and_other_worker() -> None:
             assert answer["limit"]["max"] == 8
             await asyncio.gather(*tasks)
             assert await pool.call("echo", {}) == {}
+
     asyncio.run(exercise())
 
 
@@ -91,11 +96,12 @@ def test_answer_byte_boundary() -> None:
     with pytest.raises(ToolError) as error:
         answer_bytes("a" * (MAX_ANSWER - 1))
     assert error.value.field == "answer"
-    assert len(answer_bytes("é" * ((MAX_ANSWER - 2) // 2)))) == MAX_ANSWER
+    assert len(answer_bytes("é" * ((MAX_ANSWER - 2) // 2))) == MAX_ANSWER
 
 
 def test_cancelled_call_replaces_worker() -> None:
     """Given an active calculation, when its caller cancels, then the worker is replaced and capacity recovers."""
+
     async def exercise() -> None:
         async with WorkerPool(seconds=2, test_hook=worker_hook) as pool:
             task = asyncio.create_task(pool.call("sleep", {}))
@@ -105,4 +111,5 @@ def test_cancelled_call_replaces_worker() -> None:
                 await task
             assert pool.pending == 0
             assert await pool.call("echo", {"ok": True}) == {"ok": True}
+
     asyncio.run(exercise())

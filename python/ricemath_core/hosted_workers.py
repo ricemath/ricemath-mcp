@@ -9,7 +9,7 @@ import multiprocessing
 import os
 from collections.abc import Callable
 from multiprocessing.connection import Connection
-from typing import Any
+from typing import Any, Self
 
 from .errors import ToolError
 
@@ -94,7 +94,7 @@ def _worker(connection: Connection, test_hook: TestHook | None) -> None:
                 data = answer_bytes(result)
             except ToolError as exc:
                 data = answer_bytes(exc.to_dict())
-            except Exception:
+            except Exception:  # noqa: BLE001 - library faults must not expose exception text.
                 data = answer_bytes(ToolError("WorkerError", "the calculation failed", field="call").to_dict())
             connection.send_bytes(data)
     except (EOFError, BrokenPipeError, OSError):
@@ -143,7 +143,7 @@ class WorkerPool:
         process.close()
         self.workers.remove(slot)
 
-    async def __aenter__(self) -> WorkerPool:
+    async def __aenter__(self) -> Self:
         """Start both workers before serving requests."""
         try:
             for _ in range(WORKERS):
@@ -153,7 +153,7 @@ class WorkerPool:
             raise
         return self
 
-    async def __aexit__(self, *args: Any) -> None:
+    async def __aexit__(self, *args: object) -> None:
         """Stop all workers when the hosted server shuts down."""
         self.closed = True
         for slot in list(self.workers):
@@ -173,7 +173,7 @@ class WorkerPool:
         replace = False
         try:
             slot = await self.available.get()
-            process, connection = slot
+            _process, connection = slot
             try:
                 async with asyncio.timeout(self.seconds):
                     await asyncio.to_thread(connection.send, (name, arguments))
