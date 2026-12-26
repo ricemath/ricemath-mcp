@@ -6,6 +6,7 @@ import decimal
 import os
 import sys
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
@@ -37,8 +38,8 @@ class FakeDecimal128:
 class Stand:
     """A stand-in for the driver class. It records each call."""
 
-    calls: list[tuple] = []
-    docs: list[dict] = []
+    calls: ClassVar[list[tuple]] = []
+    docs: ClassVar[list[dict]] = []
     error: Exception | None = None
 
     def __init__(self, uri: str) -> None:

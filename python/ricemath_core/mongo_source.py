@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime
 import decimal
+import math
 import os
 import re
 import uuid
@@ -32,7 +33,9 @@ NAME = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
 FILTER_OPS = frozenset(["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$in", "$nin", "$exists", "$and", "$or", "$not"])
 STAGES = frozenset(["$match", "$project", "$group", "$sort", "$limit", "$skip", "$unwind", "$count"])
-REFUSED = frozenset(["$where", "$function", "$accumulator", "$expr", "$out", "$merge", "$lookup", "$unionWith", "$graphLookup"])
+REFUSED = frozenset(
+    ["$where", "$function", "$accumulator", "$expr", "$out", "$merge", "$lookup", "$unionWith", "$graphLookup"]
+)
 EXPR_OPS = frozenset(["$avg", "$sum", "$min", "$max", "$stdDevSamp", "$first", "$last", "$push"])
 
 SOURCES: list[str] = []
@@ -137,7 +140,7 @@ class _Session:
             return fn()
         except ToolError:
             raise
-        except Exception as exc:  # the driver has many error types; all are turned into data
+        except Exception as exc:  # noqa: BLE001 - the driver has many error types; all are turned into data
             text = _clean(str(exc), self.secret)
             if "ExecutionTimeout" in type(exc).__name__ or "time limit" in text.lower():
                 raise ToolError("LimitError", f"the call took more than {MAX_TIME_MS} ms") from None
@@ -519,6 +522,6 @@ def _number(value: Any, field: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise _bad(f"field {field} has a value that is not a number", "field")
     number = float(value)
-    if number != number or number in (float("inf"), float("-inf")):
+    if not math.isfinite(number):
         raise _bad(f"field {field} has a value that is not finite", "field")
     return number

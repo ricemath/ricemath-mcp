@@ -322,7 +322,9 @@ MongoSource = Annotated[str, Field(description="Name of a data source, as set at
 MongoCollection = Annotated[str, Field(description="Name of a collection, as list_collections gives it.")]
 MongoFilter = Annotated[
     dict[str, Any] | None,
-    Field(description="A filter object. Only these operators: $eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not."),
+    Field(
+        description="A filter object. Only these operators: $eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not."
+    ),
 ]
 
 
