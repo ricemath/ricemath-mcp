@@ -1,0 +1,6 @@
+RMCP-HOSTED-MODE-ANSWERS-BEHIND-A-PLATFORM-DOOR: hosted mode apify_standby
+
+Add python -m ricemath_core.apify_standby: ASGI wrapper with probe, no database tools,
+hosted privacy text, and withdrawn functions refused (withdrawn.json).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
