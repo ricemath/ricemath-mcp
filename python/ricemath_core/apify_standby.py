@@ -125,7 +125,7 @@ async def charge(event: str, rpc_id: Any) -> None:
         LOG.warning("no X-Actor-Request-ID: the call is not charged")
         return
     try:
-        from apify import Actor
+        from apify import Actor  # pyright: ignore[reportMissingImports]
 
         outcome = await Actor.charge(event, count=1, idempotency_key=f"{ident}:{rpc_id}", request_id=ident)
         flag = (
@@ -145,8 +145,8 @@ def _rpc_body(rpc_id: Any, error: dict[str, Any]) -> bytes:
     return json.dumps({"jsonrpc": "2.0", "id": rpc_id, "result": result}, separators=(",", ":")).encode()
 
 
-async def _paid_call(inner: Any, scope: dict[str, Any], receive: Any, send: Any) -> None:
-    """Run /mcp. A paid tools/call is judged and charged before its answer goes out."""
+async def _read_body(receive: Any) -> tuple[list[dict[str, Any]], bytes]:
+    """Read the request messages up to the body limit; return them and the joined body."""
     chunks: list[dict[str, Any]] = []
     body = b""
     while True:
@@ -157,23 +157,35 @@ async def _paid_call(inner: Any, scope: dict[str, Any], receive: Any, send: Any)
         body += message.get("body", b"")
         if not message.get("more_body") or len(body) > MAX_BODY:
             break
-    queue = list(chunks)
+    return chunks, body
+
+
+def _paid_event(body: bytes) -> tuple[str | None, Any]:
+    """Return (event, JSON-RPC id) when the body is a paid tools/call, else (None, None)."""
+    try:
+        data = json.loads(body) if len(body) <= MAX_BODY else None
+    except ValueError:
+        return None, None
+    if not (isinstance(data, dict) and data.get("method") == "tools/call" and "id" in data):
+        return None, None
+    params = data.get("params")
+    name = params.get("name") if isinstance(params, dict) else None
+    klass = tool_class(name) if isinstance(name, str) else None
+    if klass is None or klass == SEARCH_CLASS:
+        return None, None
+    return klass, data["id"]
+
+
+async def _paid_call(inner: Any, scope: dict[str, Any], receive: Any, send: Any) -> None:
+    """Run /mcp. A paid tools/call is judged and charged before its answer goes out."""
+    queue, body = await _read_body(receive)
+    queue = queue.copy()
 
     async def replay() -> dict[str, Any]:
         """Give the read messages again, then the rest."""
         return queue.pop(0) if queue else await receive()
 
-    event, rpc_id = None, None
-    try:
-        data = json.loads(body) if len(body) <= MAX_BODY else None
-    except ValueError:
-        data = None
-    if isinstance(data, dict) and data.get("method") == "tools/call" and "id" in data:
-        params = data.get("params")
-        name = params.get("name") if isinstance(params, dict) else None
-        klass = tool_class(name) if isinstance(name, str) else None
-        if klass is not None and klass != SEARCH_CLASS:
-            event, rpc_id = klass, data["id"]
+    event, rpc_id = _paid_event(body)
     if event is None:
         await inner(scope, replay, send)
         return

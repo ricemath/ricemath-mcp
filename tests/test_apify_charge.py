@@ -35,7 +35,7 @@ class FakeActor:
 
 
 @pytest.fixture(autouse=True)
-def fake_apify(monkeypatch):
+def _fake_apify(monkeypatch):
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
     monkeypatch.setitem(sys.modules, "apify", types.SimpleNamespace(Actor=FakeActor))
@@ -126,14 +126,14 @@ def test_error_answers_not_charged():
     ):
         run(post(make_app(lambda n, a=answer: a), "call_function"))
     run(post(make_app(lambda n: GOOD), "no_such_tool"))
-    assert FakeActor.calls == []
+    assert not FakeActor.calls
 
 
 def test_search_not_charged():
     """Given a search tool, when called, then the platform is not called."""
     for name in ("search_functions", "list_groups", "describe_function"):
         run(post(make_app(lambda n: GOOD), name))
-    assert FakeActor.calls == []
+    assert not FakeActor.calls
 
 
 def test_limit_stops_next_paid_call_but_not_search():
@@ -165,7 +165,7 @@ def test_no_request_id_no_charge_one_warning(caplog):
     """Given no request id, then no charge and one warning."""
     with caplog.at_level(logging.WARNING):
         run(post(make_app(lambda n: GOOD), "call_function", ident=""))
-    assert FakeActor.calls == []
+    assert not FakeActor.calls
     assert len([r for r in caplog.records if r.levelno == logging.WARNING]) == 1
 
 
@@ -188,7 +188,7 @@ def test_charge_off_by_default(monkeypatch):
     monkeypatch.setenv("RICEMATH_CHARGE", "on")
     monkeypatch.delenv("APIFY_IS_AT_HOME")
     run(post(make_app(lambda n: GOOD), "call_function"))
-    assert FakeActor.calls == []
+    assert not FakeActor.calls
 
 
 def test_local_modes_never_import_apify():
