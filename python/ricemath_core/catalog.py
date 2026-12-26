@@ -358,12 +358,12 @@ def find_function(library: str, function: str) -> dict[str, Any]:
         raise ToolError("InputError", "library must be a text of 1 to 100 characters", field="library")
     if not isinstance(function, str) or not function or len(function) > NAME_MAX:
         raise ToolError("InputError", "function must be a text of 1 to 100 characters", field="function")
+    withdrawn.check(library, function)
     rows = _rows(library) if library in {i["library"] for i in index()} else []
     if not rows:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
     for row in rows:
         if row["function"] == function:
-            withdrawn.check(library, function)
             return row
     raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
 

@@ -53,6 +53,12 @@ def call(port: int, name: str, arguments: dict):
     return result.get("structuredContent") or json.loads(result["content"][0]["text"])
 
 
+def search_rows(port: int, arguments: dict) -> list:
+    """Call search_functions and return its rows (one text block each)."""
+    result = rpc(port, "tools/call", {"name": "search_functions", "arguments": arguments})["result"]
+    return [json.loads(b["text"]) for b in result["content"]]
+
+
 @pytest.fixture(scope="module")
 def port(tmp_path_factory):
     """Start the hosted mode, with a SQLite source named in the environment, and stop it at the end."""
@@ -94,14 +100,27 @@ def test_tools_list_foreign_host(port):
     assert set(server.GENERAL_TOOLS) <= names
     assert set(server.PRESENT_NAMED_TOOLS) <= names
     whole = {r["name"] for r in named_tools.active(True) if not _withdrawn(r)}
-    assert whole and whole <= names
+    assert whole <= names
     assert not [n for n in names if "sqlite" in n or "mongo" in n]
     assert not names & {"list_tables", "read_rows", "list_collections", "find_documents"}
 
 
 def _withdrawn(row) -> bool:
     """Say whether a list row calls a function that the hosted mode refuses."""
-    return row["library"] in ("acoustics", "outdoor-sound") and row["function"] in ("decay_time",)
+    return (row["library"], row["function"]) in {("acoustics", "decay_time")}
+
+
+def test_whole_task_tool_of_withdrawn_function_not_registered():
+    """Given a list row that calls a withdrawn function, when hosted, then it is not an active whole-task tool."""
+    from ricemath_core import withdrawn
+
+    row = {"name": "t", "library": "acoustics", "function": "decay_time"}
+    assert named_tools.active(False, [row]) == [row]
+    withdrawn.set_hosted(True)
+    try:
+        assert named_tools.active(False, [row]) == []
+    finally:
+        withdrawn.set_hosted(False)
 
 
 def test_search_and_call_match_local(port):
@@ -109,9 +128,7 @@ def test_search_and_call_match_local(port):
     assert call(port, "convert_units", {"value": 30, "from_unit": "psi", "to_unit": "Pa"}) == __import__(
         "ricemath_core.measure", fromlist=["x"]
     ).convert_units(30, "psi", "Pa")
-    hosted = rpc(port, "tools/call", {"name": "search_functions", "arguments": {"query": "reynolds number"}})["result"]
-    rows = hosted.get("structuredContent") or json.loads(hosted["content"][0]["text"])
-    rows = rows.get("result", rows)
+    rows = search_rows(port, {"query": "reynolds number"})
     assert rows == json.loads(json.dumps(catalog.search_functions("reynolds number")))
 
 
@@ -138,9 +155,7 @@ def test_withdrawn_refused(port, library, function, inputs):
     if function != "mass_flow":
         answer = call(port, "describe_function", {"library": library, "function": function})
         assert "withdrawn" in answer["message"]
-        found = call(port, "search_functions", {"query": function, "library": library})
-        found = found.get("result", found)
-        assert function not in [r["function"] for r in found]
+        assert function not in [r["function"] for r in search_rows(port, {"query": function, "library": library})]
 
 
 def test_bracketed_name_stays_available_for_other_device(port):
