@@ -34,14 +34,17 @@ class FakeActor:
         return types.SimpleNamespace(event_charge_limit_reached=cls.reached)
 
 
-@pytest.fixture(autouse=True)
-def _fake_apify(monkeypatch):
+@pytest.fixture
+def fake_apify(monkeypatch):
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
     monkeypatch.setitem(sys.modules, "apify", types.SimpleNamespace(Actor=FakeActor))
     monkeypatch.setenv("RICEMATH_CHARGE", "on")
     monkeypatch.setenv("APIFY_IS_AT_HOME", "1")
     monkeypatch.setattr(standby, "limit_reached", False)
+
+
+pytestmark = pytest.mark.usefixtures("fake_apify")
 
 
 def make_app(result_for):
