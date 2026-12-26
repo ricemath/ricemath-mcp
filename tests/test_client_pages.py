@@ -118,7 +118,7 @@ def page_section(page: str, heading: str) -> str:
 
 def server_tool_names() -> set[str]:
     """Return the names of the tools that the server offers by default."""
-    from ricemath_core import server
+    from ricemath_core import server  # pyright: ignore[reportMissingImports]
 
     return {tool.name for tool in asyncio.run(server.mcp.list_tools())}
 
