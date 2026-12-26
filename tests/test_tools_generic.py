@@ -47,6 +47,7 @@ def test_search_row_form():
         "function",
         "summary",
         "group",
+        "inputs",
         "python_package",
         "install",
         "npm_package",
