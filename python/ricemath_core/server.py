@@ -43,12 +43,15 @@ def _wrap(fn: Any, *args: Any, **kwargs: Any) -> Any:
 @mcp.tool(title="Search functions", annotations=READ_ONLY)
 def search_functions(
     query: Annotated[
-        str, Field(description="Words that must all appear in the function summary. From 1 to 200 characters.")
+        str, Field(description="Words of your question. They are matched with names, summaries and groups.")
     ],
-    limit: Annotated[int, Field(description="Most rows to return, an integer from 1 to 50. Default 10.")] = 10,
+    limit: Annotated[
+        int, Field(description="Most rows to return, an integer from 1 to 50. At most 20 come back.")
+    ] = 10,
+    library: Annotated[str | None, Field(description="Only search this library. Default: all libraries.")] = None,
 ) -> Any:
-    """Search the catalog by words of the summary. Returns at most `limit` rows."""
-    return _wrap(catalog.search_functions, query, limit)
+    """Search all libraries by words. Returns at most 20 rows with library, function, summary and group."""
+    return _wrap(catalog.search_functions, query, limit, library)
 
 
 @mcp.tool(title="Describe function", annotations=READ_ONLY)
@@ -328,6 +331,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.error(str(exc))
     if sources:
         register_sqlite(mcp, sources)
+    catalog.index()  # the start reads the index only; a library file is read at its first use
     if rest:
         from . import http
 
