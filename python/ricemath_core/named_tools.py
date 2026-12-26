@@ -107,6 +107,8 @@ def register(app: Any, annotations: Any, mode: str, present: int, only_installed
         crow = in_catalog(row)
         if crow is None or not crow["python"] or present + len(added) >= MAX_TOOLS:
             continue
-        app.add_tool(make_tool(row, crow), name=row["name"], title=row["title"], description=None, annotations=annotations)
+        app.add_tool(
+            make_tool(row, crow), name=row["name"], title=row["title"], description=None, annotations=annotations
+        )
         added.append(row["name"])
     return added
