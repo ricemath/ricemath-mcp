@@ -1,0 +1,11 @@
+{
+  "algebras/dual_tan": ["tangent of a dual number", "dual number tan"],
+  "fluid-friction/brkic_2011_1": ["brkic darcy friction factor", "brkic 2011 friction factor"],
+  "fluid-twophase/gronnerud_multiplier": ["gronnerud two phase multiplier", "two phase friction multiplier"],
+  "thinfilm/stack_reflectance": ["how much light a thin film stack reflects", "thin film reflectance"],
+  "acoustics/db_difference": ["difference of two sound levels", "level of a sound difference in decibels"],
+  "orthopoly/chebyshev_t_all": ["all chebyshev polynomials of the first kind", "list of chebyshev t values"],
+  "cgt/birthday": ["birthday of a surreal number", "day a surreal number is born"],
+  "activity/unifac_ln_gamma": ["unifac activity coefficient", "how far a liquid in a mixture is from ideal"],
+  "fluid-particles/chitester_minimum_fluidization_reynolds": ["minimum fluidization flow of a bed", "flow at which a bed fluidizes"]
+}
