@@ -3,7 +3,7 @@
   "name": "ricemath-mcp",
   "title": "RiceMath MCP Server",
   "version": "0.1",
-  "description": "MCP server for 86 libraries and 3267 mathematical functions. Each function is tested against published values.",
+  "description": "MCP server for 73 libraries and 2678 mathematical functions. Each function is tested against published values.",
   "usesStandbyMode": true,
   "webServerMcpPath": "/mcp",
   "dockerfile": "./Dockerfile",
