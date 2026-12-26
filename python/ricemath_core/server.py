@@ -318,31 +318,33 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
         return _wrap(table_compute.convert_table_column, source, table, column, from_unit, to_unit, where, limit)
 
 
+MongoSource = Annotated[str, Field(description="Name of a data source, as set at start. Never a connection text.")]
+MongoCollection = Annotated[str, Field(description="Name of a collection, as list_collections gives it.")]
+MongoFilter = Annotated[
+    dict[str, Any] | None,
+    Field(description="A filter object. Only these operators: $eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not."),
+]
+
+
 def register_mongodb(app: MCPServer, names: list[str]) -> None:
     """Turn on the read-only MongoDB tools for the named sources. The connection text is in the environment."""
     mongo_source.configure(names)
-    src = Annotated[str, Field(description="Name of a data source, as set at start. Never a connection text.")]
-    coll = Annotated[str, Field(description="Name of a collection, as list_collections gives it.")]
-    flt = Annotated[
-        dict[str, Any] | None,
-        Field(description="A filter object. Only these operators: $eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not."),
-    ]
 
     @app.tool(title="List collections", annotations=READ_ONLY)
-    def list_collections(source: src) -> Any:
+    def list_collections(source: MongoSource) -> Any:
         """List the collections of a MongoDB data source."""
         return _wrap(mongo_source.list_collections, source)
 
     @app.tool(title="Describe collection", annotations=READ_ONLY)
-    def describe_collection(source: src, collection: coll) -> Any:
+    def describe_collection(source: MongoSource, collection: MongoCollection) -> Any:
         """Give field names, types and counts from at most 100 documents."""
         return _wrap(mongo_source.describe_collection, source, collection)
 
     @app.tool(title="Find documents", annotations=READ_ONLY)
     def find_documents(
-        source: src,
-        collection: coll,
-        filter: flt = None,  # noqa: A002 - the name of the tool input
+        source: MongoSource,
+        collection: MongoCollection,
+        filter: MongoFilter = None,
         fields: Annotated[list[str] | None, Field(description="Field names to keep, or null for all.")] = None,
         sort: Annotated[
             list[dict[str, Any]] | None, Field(description="Each item is {field, direction}; direction asc or desc.")
@@ -354,8 +356,8 @@ def register_mongodb(app: MCPServer, names: list[str]) -> None:
 
     @app.tool(title="Aggregate documents", annotations=READ_ONLY)
     def aggregate_documents(
-        source: src,
-        collection: coll,
+        source: MongoSource,
+        collection: MongoCollection,
         pipeline: Annotated[
             list[dict[str, Any]],
             Field(description="Stages: $match $project $group $sort $limit $skip $unwind $count. No write stage."),
@@ -367,10 +369,10 @@ def register_mongodb(app: MCPServer, names: list[str]) -> None:
 
     @app.tool(title="Uncertainty of a collection field", annotations=READ_ONLY)
     def collection_uncertainty(
-        source: src,
-        collection: coll,
+        source: MongoSource,
+        collection: MongoCollection,
         field: Annotated[str, Field(description="Field of repeated readings. A dotted path is allowed.")],
-        filter: flt = None,  # noqa: A002 - the name of the tool input
+        filter: MongoFilter = None,
         unit: Annotated[str | None, Field(description="Unit of the field, only named in the answer, or null.")] = None,
     ) -> Any:
         """Give the mean, the standard uncertainty of the mean and the 95 % expanded uncertainty of a field."""
@@ -384,7 +386,11 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ricemath-mcp", add_help=False)
     parser.add_argument("--sqlite", action="append", default=[], metavar="NAME=PATH", help="a SQLite file to read")
     parser.add_argument(
-        "--mongodb", action="append", default=[], metavar="NAME", help="a MongoDB source; text in RICEMATH_MONGODB_<NAME>"
+        "--mongodb",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="a MongoDB source; text in RICEMATH_MONGODB_<NAME>",
     )
     args, rest = parser.parse_known_args(sys.argv[1:] if argv is None else argv)
     try:

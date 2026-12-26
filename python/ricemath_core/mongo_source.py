@@ -10,7 +10,8 @@ import decimal
 import os
 import re
 import uuid
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from . import calls
 from .errors import ToolError
@@ -29,10 +30,10 @@ MAX_DEPTH = 20
 ENV_PREFIX = "RICEMATH_MONGODB_"
 NAME = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
-FILTER_OPS = frozenset("$eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not".split())
-STAGES = frozenset("$match $project $group $sort $limit $skip $unwind $count".split())
-REFUSED = frozenset("$where $function $accumulator $expr $out $merge $lookup $unionWith $graphLookup".split())
-EXPR_OPS = frozenset("$avg $sum $min $max $stdDevSamp $first $last $push".split())
+FILTER_OPS = frozenset(["$eq", "$ne", "$gt", "$gte", "$lt", "$lte", "$in", "$nin", "$exists", "$and", "$or", "$not"])
+STAGES = frozenset(["$match", "$project", "$group", "$sort", "$limit", "$skip", "$unwind", "$count"])
+REFUSED = frozenset(["$where", "$function", "$accumulator", "$expr", "$out", "$merge", "$lookup", "$unionWith", "$graphLookup"])
+EXPR_OPS = frozenset(["$avg", "$sum", "$min", "$max", "$stdDevSamp", "$first", "$last", "$push"])
 
 SOURCES: list[str] = []
 
@@ -397,7 +398,7 @@ def describe_collection(source: str, collection: str) -> dict[str, Any]:
 def find_documents(
     source: str,
     collection: str,
-    filter: dict[str, Any] | None = None,  # noqa: A002 - the tool names it filter
+    filter: dict[str, Any] | None = None,
     fields: list[str] | None = None,
     sort: list[dict[str, Any]] | None = None,
     limit: int = DEFAULT_LIMIT,
@@ -407,7 +408,11 @@ def find_documents(
     flt = check_filter({} if filter is None else filter)
     projection: dict[str, int] | None = None
     if fields is not None:
-        ok = isinstance(fields, list) and fields and all(isinstance(f, str) and f and not f.startswith("$") for f in fields)
+        ok = (
+            isinstance(fields, list)
+            and fields
+            and all(isinstance(f, str) and f and not f.startswith("$") for f in fields)
+        )
         if not ok:
             raise _bad("fields is a list of field names", "fields")
         projection = dict.fromkeys(fields, 1)
@@ -458,7 +463,7 @@ def collection_uncertainty(
     source: str,
     collection: str,
     field: str,
-    filter: dict[str, Any] | None = None,  # noqa: A002 - the tool names it filter
+    filter: dict[str, Any] | None = None,
     unit: str | None = None,
 ) -> dict[str, Any]:
     """Give the mean, the standard uncertainty of the mean and the 95 % expanded uncertainty of repeated readings."""
