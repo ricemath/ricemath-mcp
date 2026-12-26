@@ -7,7 +7,7 @@
    and the plan differ, the task text is right. The name of the repository and of the package is `ricemath-mcp`.
 4. The server calls the published Python packages `pyrmath<name>`. It never computes a result by itself and never
    guesses a value. An error is a structured answer that names the field.
-5. The server sends no data anywhere. It has no telemetry.
+5. No telemetry. The server opens no network connection except to a database that the user names (`--mongodb`), no port except with `--http`, and reads no file except a SQLite file that the user names (`--sqlite`, or the variable RICEMATH_SQLITE).
 6. Tests: pytest and pytest-bdd under `tests/`. Start with a failing test. No test uses the network. A test writes only
    under `tmp_path`.
 7. `tests/fixtures/pilot/` has the specifications, stubs and fixtures of the four pilot libraries at the commits in

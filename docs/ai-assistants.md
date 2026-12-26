@@ -1,7 +1,7 @@
 # ricemath for AI assistants
 
 ricemath-mcp lets an AI assistant call the ricemath measurement libraries. The server runs on your machine.
-It sends no data anywhere. It never computes a result by itself: each answer comes from a ricemath library.
+With the normal start, the server reads no file of yours and opens no network connection. The options --sqlite, --mongodb and --http change this: see [data-sources.md](data-sources.md) and [ai-assistants.md](ai-assistants.md). Your assistant sees each question and answer; its maker has its own privacy rules. It never computes a result by itself: each answer comes from a ricemath library.
 
 ## How to get it
 

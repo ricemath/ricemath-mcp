@@ -49,7 +49,7 @@ Remove the `ricemath` connector in Connect apps.
 ## What the server does
 
 The command runs on the cloud computer of the bot and not on your machine. Your files are not there.
-The tools only compute. The server sends no data anywhere.
+The tools only compute. With the normal start, the server reads no file of yours and opens no network connection. The options --sqlite, --mongodb and --http change this: see [data-sources.md](../data-sources.md) and [ai-assistants.md](../ai-assistants.md). Your assistant sees each question and answer; its maker has its own privacy rules.
 
 ## Keep it small
 

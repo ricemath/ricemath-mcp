@@ -46,7 +46,7 @@ FORM = ["--from", "ricemath-mcp", "ricemath-mcp"]
 FIVE = ["convert_units", "parse_unit", "check_dimensions", "pi_groups", "uncertainty_budget"]
 CONFIG_INFO = ("json", "toml", "yaml", "connector")
 BLOCK = re.compile(r"```([^\n]*)\n(.*?)\n```", re.DOTALL)
-LOCAL_SENTENCE = "runs on your machine. It reads no file by itself"
+LOCAL_SENTENCE = "runs on your machine. With the normal start, the server reads no file of yours"
 CLOUD_SENTENCE = "runs on the cloud computer of the bot and not on your machine"
 
 
