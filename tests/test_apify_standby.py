@@ -14,8 +14,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
-from ricemath_core import calls, catalog, named_tools, server  # noqa: E402
-from ricemath_core.errors import ToolError  # noqa: E402
+from ricemath_core import calls, catalog, named_tools, server
+from ricemath_core.errors import ToolError
 
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 ENV = os.environ | {"PYTHONPATH": str(ROOT / "python"), "PYTHONDONTWRITEBYTECODE": "1"}

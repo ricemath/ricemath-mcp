@@ -14,7 +14,7 @@ from . import catalog, server, withdrawn
 
 PORT_VARIABLE = "ACTOR_WEB_SERVER_PORT"
 DEFAULT_PORT = 8080
-HOST = "0.0.0.0"  # noqa: S104  the platform sends its requests from outside the container
+HOST = "0.0.0.0"
 MAX_BODY = 1048576
 REQUEST_ID_HEADER = b"x-actor-request-id"
 REQUEST_ID_MAX = 200
