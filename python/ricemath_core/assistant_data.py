@@ -87,7 +87,7 @@ def parse(data: Any) -> tuple[str, list[dict[str, Any]]]:
 
 def _load(dist: metadata.Distribution) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
     """Return (index row, entries) of one distribution, or None when it has no file or the file is left out."""
-    name = dist.metadata["Name"] or ""
+    name = dist.metadata["Name"]
     if not name.lower().startswith(PREFIX):
         return None
     module = name.lower().replace("-", "_").replace(".", "_")

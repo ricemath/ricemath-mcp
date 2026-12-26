@@ -6,6 +6,7 @@ import json
 import math
 import re
 from functools import cache, lru_cache
+from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
@@ -51,7 +52,7 @@ def index() -> tuple[dict[str, Any], ...]:
     found = installed_assistant()
     rows = [r for r in rows if r["library"] not in found]  # the file of the installed package wins
     rows += [row for row, _ in found.values()]
-    return tuple(sorted(rows, key=lambda r: r["library"]))
+    return tuple(sorted(rows, key=itemgetter("library")))
 
 
 @cache

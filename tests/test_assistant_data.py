@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import batch, calls, catalog
+from ricemath_core import batch, calls, catalog  # type: ignore[import-not-found]  # noqa: E402  # pyright: ignore[reportMissingImports]
 
 GOOD = {
     "library": "demo",
@@ -94,7 +94,7 @@ def test_damaged_file_is_left_out(site, capsys, text):
 
 def test_file_of_the_package_wins_over_the_catalog(site):
     """Given a library of the catalog that has the file, then the entries of the file are used."""
-    data = dict(GOOD, library="gum")
+    data = GOOD | {"library": "gum"}
     make_package(site, "pyrmathgum", json.dumps(data), version="9.9.9")
     row = next(r for r in catalog.index() if r["library"] == "gum")
     assert row["version"] == "9.9.9"
