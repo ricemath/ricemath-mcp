@@ -416,9 +416,7 @@ def _load_entries(args: argparse.Namespace, failed: list[str]) -> list[dict] | N
 
 def _jobs(libs: dict, args: argparse.Namespace) -> dict[str, tuple[dict, Path | None]]:
     """Map each name to its spec and its folder (None for a wheel)."""
-    jobs: dict[str, tuple[dict, Path | None]] = {
-        n: (s, None) for n, s in libs.items() if n not in args.folders
-    }
+    jobs: dict[str, tuple[dict, Path | None]] = {n: (s, None) for n, s in libs.items() if n not in args.folders}
     for name, path in args.folders.items():
         jobs[name] = (libs.get(name, {}), Path(path))
     return jobs
