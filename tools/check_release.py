@@ -69,8 +69,10 @@ def check_readme(root: Path) -> list[str]:
 def package_rules(root: Path) -> list[str]:
     """Return the package-data patterns for ricemath_core from python/pyproject.toml."""
     data = tomllib.loads((root / "python" / "pyproject.toml").read_text(encoding="utf-8"))
-    rules = data.get("tool", {}).get("setuptools", {}).get("package-data", {})
-    return [str(p) for p in rules.get("ricemath_core", [])]
+    tool = data.get("tool", {})
+    setuptools = tool.get("setuptools", {})
+    package_data = setuptools.get("package-data", {})
+    return [str(p) for p in package_data.get("ricemath_core", [])]
 
 
 def check_wheel_files(root: Path) -> list[str]:
