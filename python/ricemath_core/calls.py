@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from . import catalog
+from . import catalog, withdrawn
 from .errors import ToolError
 from .install import load_library
 from .jsonform import with_note
@@ -130,6 +130,7 @@ def _bind(params: list[dict[str, Any]], inputs: dict[str, Any]) -> dict[str, Any
 def call_function(library: str, function: str, inputs: dict[str, Any], variant: str | None = None) -> dict[str, Any]:
     """Call the Python function of a library and return {outputs, library, function, variant}."""
     row = catalog.find_function(library, function)
+    withdrawn.check(library, function, inputs if isinstance(inputs, dict) else None)
     variant = variant or "f64"
     if variant not in ("f64", "f32"):
         raise ToolError("InputError", f"unknown variant {variant}", field="variant")

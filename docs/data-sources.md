@@ -111,3 +111,11 @@ Each call has a time limit of 5000 ms, a limit of 1 to 1000 documents, and no di
 
 The server also opens the file `assistant.json` of each installed package `pyrmath<name>`. It reads the file to
 find, describe and call the functions of that library. It sends nothing anywhere. The privacy text above stays true.
+
+## Hosted mode
+
+`python -m ricemath_core.apify_standby` is the hosted mode, for a platform such as Apify Standby. It is the one
+exception that listens on all addresses (0.0.0.0, the port in `ACTOR_WEB_SERVER_PORT`, else 8080). It has no database
+tool and ignores `RICEMATH_SQLITE` and `RICEMATH_MONGODB_*`: it opens no file and no database that somebody names.
+Your numbers go to the server that runs this service. It stores none of them, and it writes no request body and no
+argument to a log. It refuses the functions in `withdrawn.json`, which the libraries withdrew.
