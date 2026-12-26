@@ -59,7 +59,7 @@ Delete the `ricemath` entry from `claude_desktop_config.json`. Quit the app and 
 
 ## What the server does
 
-The server runs on your machine. It reads no file by itself and sends no data anywhere.
+The server runs on your machine. With the normal start, the server reads no file of yours and opens no network connection. The options --sqlite, --mongodb and --http change this: see [data-sources.md](../data-sources.md) and [ai-assistants.md](../ai-assistants.md). Your assistant sees each question and answer; its maker has its own privacy rules.
 
 ## Keep it small
 
