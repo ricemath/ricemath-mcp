@@ -149,9 +149,12 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
     outcome: dict[str, Any] = {"value": value, "unit": None}
     if note:
         outcome["note"] = note
-    return {
+    answer: dict[str, Any] = {
         "outputs": {"result": outcome},
         "library": library,
         "function": function,
         "variant": variant,
     }
+    if row["entry"].get("notice"):
+        answer["notice"] = row["entry"]["notice"]
+    return answer

@@ -31,3 +31,12 @@ The code is 1 when one library failed. The other libraries still run.
 1. The package name rule is `pyrmath<name>`.
 2. Add a table to `tools/libraries.toml` with `package`, `version` and `title`.
 3. Run the tool with `--only <library>`, then commit the new files.
+
+## Files that the installed packages carry
+
+A package `pyrmath<name>` can hold a file `assistant.json` beside its `__init__.py`. At the first search the
+server lists the installed distributions with a name that starts with `pyrmath` (`importlib.metadata`). It does
+not import them. It reads each file (at most 4 MB). A library that is also in the committed catalog uses the
+file of the installed package, because that file has the installed version. A file that is damaged, too large or
+of another form is left out, and one line on stderr names the package. The server never runs text of the file as
+code. It calls only names that the package exports.

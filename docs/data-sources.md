@@ -106,3 +106,8 @@ The variable is `RICEMATH_MONGODB_` and the NAME in capitals (`-` becomes `_`). 
 - These words are refused at each depth, before any call: `$where $function $accumulator $expr $out $merge $lookup $unionWith $graphLookup`.
 
 Each call has a time limit of 5000 ms, a limit of 1 to 1000 documents, and no disk use. An ObjectId, a date and a Decimal128 are shown as text.
+
+## Library files of installed packages
+
+The server also opens the file `assistant.json` of each installed package `pyrmath<name>`. It reads the file to
+find, describe and call the functions of that library. It sends nothing anywhere. The privacy text above stays true.

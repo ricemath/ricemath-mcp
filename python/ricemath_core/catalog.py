@@ -6,9 +6,11 @@ import json
 import math
 import re
 from functools import cache, lru_cache
+from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
+from . import assistant_data
 from .errors import ToolError
 from .install import load_library
 from .typeform import analyse, user_name
@@ -46,7 +48,23 @@ def index() -> tuple[dict[str, Any], ...]:
     path = library_dir() / "index.json"
     if not path.is_file():
         raise ToolError("InputError", "the catalog index is missing")
-    return tuple(json.loads(path.read_text(encoding="utf-8")))
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    found = installed_assistant()
+    rows = [r for r in rows if r["library"] not in found]  # the file of the installed package wins
+    rows += [row for row, _ in found.values()]
+    return tuple(sorted(rows, key=itemgetter("library")))
+
+
+@cache
+def installed_assistant() -> dict[str, Any]:
+    """Return {library: (index row, entries)} read from assistant.json of the installed packages."""
+    return assistant_data.read_installed()
+
+
+def clear_caches() -> None:
+    """Forget what was read, so the next question reads the installed packages again."""
+    for func in (index, installed_assistant, library_entries, _search_rows):
+        func.cache_clear()
 
 
 @cache
@@ -54,6 +72,8 @@ def library_entries(library: str) -> tuple[dict[str, Any], ...]:
     """Return the entries of one library. The file is read at the first use."""
     if library not in {row["library"] for row in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
+    if library in installed_assistant():
+        return tuple(installed_assistant()[library][1])
     return tuple(json.loads((library_dir() / f"{library}.json").read_text(encoding="utf-8")))
 
 
@@ -167,13 +187,19 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
             entry = row["entry"]
             group = entry.get("group") or entry.get("name")
             shown = {"library": library, "function": name, "summary": row["summary"], "group": group}
+            if entry.get("other_names"):
+                shown["_others"] = tuple("_".join(re.findall(r"[a-z0-9]+", o.lower())) for o in entry["other_names"])
             fields: dict[str, Any] = {
                 "name": _words(name),
                 "summary": _words(row["summary"]),
                 "group": _words(group),
                 "title": _words(titles[library]),
             }
-            fields["phrase"] = " ".join(re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']}".lower()))
+            others = " ".join(entry.get("other_names", []))
+            fields["name"] = fields["name"] | _words(others)
+            fields["phrase"] = " ".join(
+                re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower())
+            )
             out.append((shown, fields))
     return tuple(out)
 
@@ -230,11 +256,18 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     }
     scored = []
     for shown, fields in rows:
-        score = 1e6 if shown["function"].lower() == full else _row_score(words, fields, doc_freq, len(rows))
+        score = (
+            1e6
+            if shown["function"].lower() == full or full in shown.get("_others", ())
+            else _row_score(words, fields, doc_freq, len(rows))
+        )
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
-    return [_with_install(shown, npm_first) for _, shown in scored[: min(limit, RESULT_MAX)]]
+    return [
+        _with_install({k: v for k, v in shown.items() if k != "_others"}, npm_first)
+        for _, shown in scored[: min(limit, RESULT_MAX)]
+    ]
 
 
 def install_fields(library: str, npm_first: bool = False) -> dict[str, Any]:
@@ -295,7 +328,12 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
             inputs.append(
                 {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
             )
-    entry = {k: v for k, v in row["entry"].items() if k != "python"}
+    entry = {k: v for k, v in row["entry"].items() if k not in ("python", "assistant_inputs")}
+    if row["entry"].get("kind") == "assistant":
+        units = {user_name(i["name"]): i for i in row["entry"]["assistant_inputs"]}
+        for item in inputs:
+            item["unit"] = units[item["name"]].get("unit")
+            item["meaning"] = units[item["name"]].get("meaning")
     return entry | {
         "function": function,
         "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,

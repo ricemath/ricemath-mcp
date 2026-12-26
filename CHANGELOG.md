@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- The server reads `assistant.json` of each installed package `pyrmath<name>`. A new library is found, described and called with no change here. See `docs/catalog-sources.md`.
 - `ricemath search` and the tool `search_functions` give for each result the Python package, the install line, the npm package, the page and `released`. A plain question finds the same functions as its key words. New folder `python-name/` builds the package `ricemath`; see `docs/release-name.md`.
 
 - Privacy: no telemetry. With the normal start the server opens no network connection and reads no file outside the package; `tests/test_privacy.py` proves it, and the pages say what the options `--sqlite`, `--mongodb` and `--http` change.
