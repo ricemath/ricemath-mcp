@@ -32,7 +32,9 @@ def call_seconds() -> int:
 def limit_error(field: str, maximum: int, got: int, message: str) -> dict[str, Any]:
     """Return a structured answer that names the broken limit."""
     return ToolError(
-        "LimitError", message, field=field,
+        "LimitError",
+        message,
+        field=field,
         limit={"name": "numbers" if field == "arguments" else field, "max": maximum, "got": got},
     ).to_dict()
 
@@ -57,7 +59,9 @@ def answer_bytes(result: Any) -> bytes:
         data.extend(chunk.encode("utf-8"))
         if len(data) > MAX_ANSWER:
             raise ToolError(
-                "LimitError", f"answer exceeds {MAX_ANSWER} bytes (1 MiB)", field="answer",
+                "LimitError",
+                f"answer exceeds {MAX_ANSWER} bytes (1 MiB)",
+                field="answer",
                 limit={"name": "answer", "max": MAX_ANSWER, "got": len(data)},
             )
     return bytes(data)
@@ -83,7 +87,9 @@ def _worker(connection: Connection, test_hook: TestHook | None) -> None:
                     tool = server.mcp._tool_manager.get_tool(name)
                     result = tool.fn(**arguments)
                     result = tool.fn_metadata.convert_result(result).model_dump(
-                        mode="json", by_alias=True, exclude_none=True,
+                        mode="json",
+                        by_alias=True,
+                        exclude_none=True,
                     )
                 data = answer_bytes(result)
             except ToolError as exc:
@@ -181,7 +187,9 @@ class WorkerPool:
             except TimeoutError:
                 replace = True
                 return limit_error(
-                    "call", self.seconds, self.seconds,
+                    "call",
+                    self.seconds,
+                    self.seconds,
                     f"the calculation took more than {self.seconds} seconds; ask for less",
                 )
             except (EOFError, OSError, ValueError):

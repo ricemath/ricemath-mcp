@@ -80,3 +80,29 @@ def test_seconds_setting(monkeypatch: pytest.MonkeyPatch, value: str | None, exp
     if value is not None:
         monkeypatch.setenv("RICEMATH_CALL_SECONDS", value)
     assert call_seconds() == expected
+
+
+def test_answer_byte_boundary() -> None:
+    """Given a JSON answer, when it reaches one MiB, then only the next UTF-8 byte is refused."""
+    from ricemath_core.errors import ToolError
+    from ricemath_core.hosted_workers import MAX_ANSWER, answer_bytes
+
+    assert len(answer_bytes("a" * (MAX_ANSWER - 2))) == MAX_ANSWER
+    with pytest.raises(ToolError) as error:
+        answer_bytes("a" * (MAX_ANSWER - 1))
+    assert error.value.field == "answer"
+    assert len(answer_bytes("é" * ((MAX_ANSWER - 2) // 2)))) == MAX_ANSWER
+
+
+def test_cancelled_call_replaces_worker() -> None:
+    """Given an active calculation, when its caller cancels, then the worker is replaced and capacity recovers."""
+    async def exercise() -> None:
+        async with WorkerPool(seconds=2, test_hook=worker_hook) as pool:
+            task = asyncio.create_task(pool.call("sleep", {}))
+            await asyncio.sleep(0.05)
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+            assert pool.pending == 0
+            assert await pool.call("echo", {"ok": True}) == {"ok": True}
+    asyncio.run(exercise())

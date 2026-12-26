@@ -81,6 +81,7 @@ def wrap(inner: Any) -> Any:
 
 def _worker_tool(pool: WorkerPool, name: str) -> Any:
     """Route one hosted calculation to the bounded workers."""
+
     async def run(**arguments: Any) -> Any:
         """Wait without holding the server event loop."""
         return await pool.call(name, arguments)
@@ -103,6 +104,7 @@ def build_app() -> Any:
         max_request_body_size=MAX_BODY,
         host=HOST,
     )
+
     async def managed(scope: dict[str, Any], receive: Any, send: Any) -> None:
         """Keep workers inside the HTTP server lifespan."""
         if scope["type"] == "lifespan":
