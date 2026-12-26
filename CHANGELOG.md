@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0
+
+- First version for the package registry. The changes are listed under Unreleased.
+
 ## Unreleased
 
 - `tools/fetch_sources.py` also reads a wheel that has `py.typed` and no `.pyi` file: it writes stubs from the typed source with `ast`, and INDEX.json says `"stub_source": "source"`. Seven more libraries are in `tools/libraries.toml`.
