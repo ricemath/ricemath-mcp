@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-import check_name_package
-from ricemath_core import catalog, cli
+import check_name_package  # pyright: ignore[reportMissingImports]
+from ricemath_core import catalog, cli  # pyright: ignore[reportMissingImports]
 
 FIELDS = {"python_package", "install", "npm_package", "page", "released"}
 
@@ -53,7 +53,7 @@ def test_unreleased_library_has_no_install_line(monkeypatch, capsys):
     rows = tuple({**r, "package": ""} if r["library"] == "psychro" else r for r in catalog.index())
     monkeypatch.setattr(catalog, "index", lambda: rows)
     fields = catalog.install_fields("psychro")
-    assert fields["released"] is False and fields["install"] is None and fields["npm_package"] is None
+    assert fields["released"] is False and fields["install"] is fields["npm_package"] is None
     out = run(capsys, "search", "dew point")[1]
     assert "not released yet" in out and "pip install pyrmathpsychro" not in out
 

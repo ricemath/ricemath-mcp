@@ -167,7 +167,7 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
             entry = row["entry"]
             group = entry.get("group") or entry.get("name")
             shown = {"library": library, "function": name, "summary": row["summary"], "group": group}
-            fields = {
+            fields: dict[str, Any] = {
                 "name": _words(name),
                 "summary": _words(row["summary"]),
                 "group": _words(group),
@@ -183,8 +183,8 @@ def _matches(word: str, words: set[str]) -> bool:
     return word in words or (len(word) >= 4 and any(w.startswith(word) for w in words))
 
 
-def search_functions(query: str, limit: int = 10, library: str | None = None) -> list[dict[str, Any]]:
-    """Return at most 20 rows {library, function, summary, group, python_package, install, npm_package, page, released}: a full name match first, then the best word score."""
+def _check_search_args(query: str, limit: int, library: str | None) -> None:
+    """Raise a ToolError when the query, the limit or the library is not valid."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
         raise ToolError(
             "LimitError",
@@ -201,29 +201,36 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
         )
     if library is not None and library not in {item["library"] for item in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
+
+
+def _row_score(words: list[str], fields: dict[str, Any], doc_freq: dict[str, int], total: int) -> float:
+    """Return the word score of one function."""
+    score = 0.0
+    for word in words:
+        hits = [weight for field, weight in FIELD_WEIGHTS if _matches(word, fields[field])]
+        if hits:
+            score += max(hits) * (1 + math.log(1 + total / (1 + doc_freq[word])))
+    if score and len(words) > 1 and f" {' '.join(words)} " in f" {fields['phrase']} ":
+        score += PHRASE_BONUS
+    return score
+
+
+def search_functions(query: str, limit: int = 10, library: str | None = None) -> list[dict[str, Any]]:
+    """Return at most 20 rows {library, function, summary, group, python_package, install, npm_package, page, released}: a full name match first, then the best word score."""
+    _check_search_args(query, limit, library)
     full = "_".join(re.findall(r"[a-z0-9]+", query.lower()))
     all_words = re.findall(r"[a-z0-9]+", query.lower())
     skip = STOP_WORDS | LANGUAGE_WORDS
     words = [w for w in all_words if w not in skip] or [w for w in all_words if w not in LANGUAGE_WORDS]
     npm_first = any(w in NPM_WORDS for w in all_words) and not any(w in PYTHON_WORDS for w in all_words)
     rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
-    total = len(rows)
+    doc_freq = {
+        word: sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
+        for word in set(words)
+    }
     scored = []
-    doc_freq: dict[str, int] = {}
-    for word in set(words):
-        doc_freq[word] = sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
     for shown, fields in rows:
-        if shown["function"].lower() == full:
-            scored.append((1e6, shown))
-            continue
-        score = 0.0
-        for word in words:
-            hits = [weight for field, weight in FIELD_WEIGHTS if _matches(word, fields[field])]
-            if hits:
-                df = doc_freq[word]
-                score += max(hits) * (1 + math.log(1 + total / (1 + df)))
-        if score and len(words) > 1 and f" {' '.join(words)} " in f" {fields['phrase']} ":
-            score += PHRASE_BONUS
+        score = 1e6 if shown["function"].lower() == full else _row_score(words, fields, doc_freq, len(rows))
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
@@ -249,7 +256,7 @@ def install_fields(library: str, npm_first: bool = False) -> dict[str, Any]:
 
 def _with_install(shown: dict[str, Any], npm_first: bool) -> dict[str, Any]:
     """Return a search row with the five install fields added."""
-    return {**shown, **install_fields(shown["library"], npm_first)}
+    return shown | install_fields(shown["library"], npm_first)
 
 
 def find_function(library: str, function: str) -> dict[str, Any]:
