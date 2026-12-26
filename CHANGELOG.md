@@ -37,3 +37,8 @@
 ## Search with groups
 - search_functions reads other names, takes `library` and `group`, gives at most 8 results with inputs, and puts whole tasks first.
 - New tool list_groups. New file tests/search_questions.tsv with 64 questions.
+
+## Whole-task tools
+- New list `python/ricemath_core/named_tools.toml`. Each row is a tool of its own when its function is in the catalog.
+- New option `--tools all|named|general`. The default keeps the general tools and adds the whole-task tools whose package is installed.
+- The server has at most 30 tools.
