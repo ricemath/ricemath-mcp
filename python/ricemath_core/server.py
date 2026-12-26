@@ -10,7 +10,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from . import __version__, batch, calls, catalog, measure, sqlite_source, table_compute
+from . import __version__, batch, calls, catalog, measure, mongo_source, sqlite_source, table_compute
 from .errors import ToolError
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -318,19 +318,92 @@ def register_sqlite(app: MCPServer, sources: dict[str, str]) -> None:
         return _wrap(table_compute.convert_table_column, source, table, column, from_unit, to_unit, where, limit)
 
 
+MongoSource = Annotated[str, Field(description="Name of a data source, as set at start. Never a connection text.")]
+MongoCollection = Annotated[str, Field(description="Name of a collection, as list_collections gives it.")]
+MongoFilter = Annotated[
+    dict[str, Any] | None,
+    Field(
+        description="A filter object. Only these operators: $eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not."
+    ),
+]
+
+
+def register_mongodb(app: MCPServer, names: list[str]) -> None:
+    """Turn on the read-only MongoDB tools for the named sources. The connection text is in the environment."""
+    mongo_source.configure(names)
+
+    @app.tool(title="List collections", annotations=READ_ONLY)
+    def list_collections(source: MongoSource) -> Any:
+        """List the collections of a MongoDB data source."""
+        return _wrap(mongo_source.list_collections, source)
+
+    @app.tool(title="Describe collection", annotations=READ_ONLY)
+    def describe_collection(source: MongoSource, collection: MongoCollection) -> Any:
+        """Give field names, types and counts from at most 100 documents."""
+        return _wrap(mongo_source.describe_collection, source, collection)
+
+    @app.tool(title="Find documents", annotations=READ_ONLY)
+    def find_documents(
+        source: MongoSource,
+        collection: MongoCollection,
+        filter: MongoFilter = None,
+        fields: Annotated[list[str] | None, Field(description="Field names to keep, or null for all.")] = None,
+        sort: Annotated[
+            list[dict[str, Any]] | None, Field(description="Each item is {field, direction}; direction asc or desc.")
+        ] = None,
+        limit: Annotated[int, Field(description="Most documents to return, from 1 to 1000. Default 100.")] = 100,
+    ) -> Any:
+        """Read documents. No code is run on the server. Answer has documents and truncated."""
+        return _wrap(mongo_source.find_documents, source, collection, filter, fields, sort, limit)
+
+    @app.tool(title="Aggregate documents", annotations=READ_ONLY)
+    def aggregate_documents(
+        source: MongoSource,
+        collection: MongoCollection,
+        pipeline: Annotated[
+            list[dict[str, Any]],
+            Field(description="Stages: $match $project $group $sort $limit $skip $unwind $count. No write stage."),
+        ],
+        limit: Annotated[int, Field(description="Most documents to return, from 1 to 1000. Default 100.")] = 100,
+    ) -> Any:
+        """Run a read-only pipeline. Answer has documents and truncated."""
+        return _wrap(mongo_source.aggregate_documents, source, collection, pipeline, limit)
+
+    @app.tool(title="Uncertainty of a collection field", annotations=READ_ONLY)
+    def collection_uncertainty(
+        source: MongoSource,
+        collection: MongoCollection,
+        field: Annotated[str, Field(description="Field of repeated readings. A dotted path is allowed.")],
+        filter: MongoFilter = None,
+        unit: Annotated[str | None, Field(description="Unit of the field, only named in the answer, or null.")] = None,
+    ) -> Any:
+        """Give the mean, the standard uncertainty of the mean and the 95 % expanded uncertainty of a field."""
+        return _wrap(mongo_source.collection_uncertainty, source, collection, field, filter, unit)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Run the server on stdio, or over HTTP when --http is given. SQLite tools are on only when a source is named."""
     import sys
 
     parser = argparse.ArgumentParser(prog="ricemath-mcp", add_help=False)
     parser.add_argument("--sqlite", action="append", default=[], metavar="NAME=PATH", help="a SQLite file to read")
+    parser.add_argument(
+        "--mongodb",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="a MongoDB source; text in RICEMATH_MONGODB_<NAME>",
+    )
     args, rest = parser.parse_known_args(sys.argv[1:] if argv is None else argv)
     try:
         sources = sqlite_source.parse_specs(args.sqlite, os.environ.get("RICEMATH_SQLITE"))
+        mongo_names = mongo_source.parse_specs(args.mongodb)
     except ValueError as exc:
         parser.error(str(exc))
     if sources:
         register_sqlite(mcp, sources)
+    if mongo_names:
+        register_mongodb(mcp, mongo_names)
     catalog.index()  # the start reads the index only; a library file is read at its first use
     if rest:
         from . import http

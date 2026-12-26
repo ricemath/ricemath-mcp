@@ -68,3 +68,41 @@ A test runs both calls and compares the answers with these blocks.
 ## Cloud assistants
 
 A cloud assistant cannot see a file on your computer. The server runs on your computer, so it can read the file. The rows it returns go to the assistant, like any other tool answer.
+
+## MongoDB
+
+The server can also read a MongoDB database. This part is off by default and needs the driver:
+
+    pip install "ricemath-mcp[mongodb]"
+
+Without the driver the server still starts. A MongoDB tool then answers `NotInstalledError` with the install line.
+
+### Make a read-only user first
+
+Make a database user with the role `read` on this one database. This is the first guard. The check in this tool is a second guard, not the first. Do not give the user a write role.
+
+### Turn it on
+
+Name the source at start. Put the connection text in an environment variable, never in an option, because it can hold a password:
+
+    export RICEMATH_MONGODB_LAB="mongodb://reader:SECRET@host:27017/lab"
+    ricemath-mcp --mongodb lab
+
+The variable is `RICEMATH_MONGODB_` and the NAME in capitals (`-` becomes `_`). The text must name the database. An error answer never shows the connection text.
+
+### Tools
+
+- `list_collections(source)` lists the collections.
+- `describe_collection(source, collection)` gives field names, types and counts from at most 100 documents.
+- `find_documents(source, collection, filter, fields, sort, limit)` gives documents. `limit` is from 1 to 1000. The default is 100.
+- `aggregate_documents(source, collection, pipeline, limit)` runs a pipeline.
+- `collection_uncertainty(source, collection, field, filter, unit)` works like `table_uncertainty`. It reads at most 1000 documents. With more it gives a `LimitError`.
+
+### What is allowed
+
+- A filter has only these operators: `$eq $ne $gt $gte $lt $lte $in $nin $exists $and $or $not`.
+- A pipeline has only these stages: `$match $project $group $sort $limit $skip $unwind $count`.
+- In `$project` and `$group` you can use `$avg $sum $min $max $stdDevSamp $first $last $push` and field paths.
+- These words are refused at each depth, before any call: `$where $function $accumulator $expr $out $merge $lookup $unionWith $graphLookup`.
+
+Each call has a time limit of 5000 ms, a limit of 1 to 1000 documents, and no disk use. An ObjectId, a date and a Decimal128 are shown as text.
