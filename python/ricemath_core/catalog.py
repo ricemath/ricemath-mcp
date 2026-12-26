@@ -18,8 +18,10 @@ from .typeform import analyse, user_name
 QUERY_MAX = 200
 NAME_MAX = 100
 LIMIT_MIN, LIMIT_MAX = 1, 50
-RESULT_MAX = 20
-VARIANT_ENDINGS = ("_f32", "_u", "_propagate")
+RESULT_MAX = 8
+OTHER_NAME_SCORE = 1e5
+WHOLE_TASK_FACTOR = 1.25
+VARIANT_ENDINGS = ("_f32", "_u", "_propagate", "_batch", "_with")
 
 
 def catalog_path() -> Path:
@@ -29,6 +31,13 @@ def catalog_path() -> Path:
         if path.is_file():
             return path
     raise ToolError("InputError", "the catalog file is missing")
+
+
+@lru_cache(maxsize=1)
+def extra_other_names() -> dict[str, list[str]]:
+    """Return {"library/function": [other names]} from the small data file of this package."""
+    path = Path(__file__).resolve().parent / "other_names.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
 @lru_cache(maxsize=1)
@@ -163,7 +172,19 @@ OTHER_LANGUAGE_WORDS = frozenset(["rust", "cargo", "java", "go", "golang", "ruby
 LANGUAGE_WORDS = PYTHON_WORDS | NPM_WORDS | OTHER_LANGUAGE_WORDS
 SITE = "https://ricemath.com"
 PHRASE_BONUS = 20.0
-FIELD_WEIGHTS = (("name", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
+FIELD_WEIGHTS = (("name", 3.0), ("others", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
+
+
+def _inputs(row: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return the inputs of a function as {name, type, unit}; the unit is None when the catalog has none."""
+    python = row.get("python")
+    entry = row["entry"]
+    units = {user_name(i["name"]): i.get("unit") for i in entry.get("assistant_inputs", [])}
+    out = []
+    for param in python["params"] if python else []:
+        name = user_name(param["name"])
+        out.append({"name": name, "type": param["type"], "unit": units.get(name)})
+    return out
 
 
 def _words(text: str | None) -> set[str]:
@@ -186,17 +207,21 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
                 continue
             entry = row["entry"]
             group = entry.get("group") or entry.get("name")
+            others_list = list(entry.get("other_names", [])) + extra_other_names().get(f"{library}/{name}", [])
             shown = {"library": library, "function": name, "summary": row["summary"], "group": group}
-            if entry.get("other_names"):
-                shown["_others"] = tuple("_".join(re.findall(r"[a-z0-9]+", o.lower())) for o in entry["other_names"])
+            shown["inputs"] = _inputs(row)
+            if others_list:
+                shown["_others"] = tuple("_".join(re.findall(r"[a-z0-9]+", o.lower())) for o in others_list)
+            if entry.get("whole_task"):
+                shown["_whole"] = True
             fields: dict[str, Any] = {
                 "name": _words(name),
                 "summary": _words(row["summary"]),
                 "group": _words(group),
                 "title": _words(titles[library]),
             }
-            others = " ".join(entry.get("other_names", []))
-            fields["name"] = fields["name"] | _words(others)
+            others = " ".join(others_list)
+            fields["others"] = _words(others)
             fields["phrase"] = " ".join(
                 re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower())
             )
@@ -209,7 +234,7 @@ def _matches(word: str, words: set[str]) -> bool:
     return word in words or (len(word) >= 4 and any(w.startswith(word) for w in words))
 
 
-def _check_search_args(query: str, limit: int, library: str | None) -> None:
+def _check_search_args(query: str, limit: int, library: str | None, group: str | None = None) -> None:
     """Raise a ToolError when the query, the limit or the library is not valid."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
         raise ToolError(
@@ -227,6 +252,8 @@ def _check_search_args(query: str, limit: int, library: str | None) -> None:
         )
     if library is not None and library not in {item["library"] for item in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
+    if group is not None and (not isinstance(group, str) or not 1 <= len(group) <= NAME_MAX):
+        raise ToolError("InputError", "group must be a text of 1 to 100 characters", field="group")
 
 
 def _row_score(words: list[str], fields: dict[str, Any], doc_freq: dict[str, int], total: int) -> float:
@@ -241,15 +268,24 @@ def _row_score(words: list[str], fields: dict[str, Any], doc_freq: dict[str, int
     return score
 
 
-def search_functions(query: str, limit: int = 10, library: str | None = None) -> list[dict[str, Any]]:
-    """Return at most 20 rows {library, function, summary, group, python_package, install, npm_package, page, released}: a full name match first, then the best word score."""
-    _check_search_args(query, limit, library)
+def search_functions(
+    query: str, limit: int = 10, library: str | None = None, group: str | None = None
+) -> list[dict[str, Any]]:
+    """Return at most 8 rows {library, function, summary, group, inputs, python_package, install, ...}.
+
+    An exact function name or other name comes first, then the word score. A whole task wins when scores are near.
+    """
+    _check_search_args(query, limit, library, group)
     full = "_".join(re.findall(r"[a-z0-9]+", query.lower()))
     all_words = re.findall(r"[a-z0-9]+", query.lower())
     skip = STOP_WORDS | LANGUAGE_WORDS
     words = [w for w in all_words if w not in skip] or [w for w in all_words if w not in LANGUAGE_WORDS]
     npm_first = any(w in NPM_WORDS for w in all_words) and not any(w in PYTHON_WORDS for w in all_words)
-    rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
+    rows = [
+        (s, f)
+        for s, f in _search_rows()
+        if (library is None or s["library"] == library) and (group is None or s["group"] == group)
+    ]
     doc_freq = {
         word: sum(1 for _, f in rows if _matches(word, f["name"]) or _matches(word, f["summary"]))
         for word in set(words)
@@ -258,16 +294,38 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     for shown, fields in rows:
         score = (
             1e6
-            if shown["function"].lower() == full or full in shown.get("_others", ())
+            if shown["function"].lower() == full
+            else OTHER_NAME_SCORE
+            if full in shown.get("_others", ())
             else _row_score(words, fields, doc_freq, len(rows))
         )
+        if shown.get("_whole") and score < 1e6:
+            score *= WHOLE_TASK_FACTOR
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
     return [
-        _with_install({k: v for k, v in shown.items() if k != "_others"}, npm_first)
+        _with_install({k: v for k, v in shown.items() if not k.startswith("_")}, npm_first)
         for _, shown in scored[: min(limit, RESULT_MAX)]
     ]
+
+
+def list_groups(library: str | None = None) -> dict[str, Any]:
+    """Return the groups of a library with title and count; with no library, the libraries with a line and a count."""
+    if library is None:
+        return {
+            "libraries": [{"library": i["library"], "title": i["title"], "functions": i["functions"]} for i in index()]
+        }
+    if not isinstance(library, str) or library not in {i["library"] for i in index()}:
+        raise ToolError("InputError", f"unknown library: {library}", field="library")
+    counts: dict[str, int] = {}
+    for shown, _ in _search_rows():
+        if shown["library"] == library:
+            counts[shown["group"]] = counts.get(shown["group"], 0) + 1
+    return {
+        "library": library,
+        "groups": [{"group": g, "title": g, "count": c} for g, c in sorted(counts.items())],
+    }
 
 
 def install_fields(library: str, npm_first: bool = False) -> dict[str, Any]:

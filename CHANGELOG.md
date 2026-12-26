@@ -33,3 +33,7 @@
 - The catalog has the Python signature of each function (catalog version 2). `describe_function` lists the inputs with
   their types and keeps the Rust signature as `rust_signature`. `call_function` takes lists, texts and booleans, and
   gives only JSON.
+
+## Search with groups
+- search_functions reads other names, takes `library` and `group`, gives at most 8 results with inputs, and puts whole tasks first.
+- New tool list_groups. New file tests/search_questions.tsv with 64 questions.

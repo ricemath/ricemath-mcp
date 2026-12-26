@@ -49,9 +49,20 @@ def search_functions(
         int, Field(description="Most rows to return, an integer from 1 to 50. At most 20 come back.")
     ] = 10,
     library: Annotated[str | None, Field(description="Only search this library. Default: all libraries.")] = None,
+    group: Annotated[str | None, Field(description="Only this group of functions, as list_groups gives it.")] = None,
 ) -> Any:
-    """Search all libraries by words. Returns at most 20 rows with library, function, summary and group."""
-    return _wrap(catalog.search_functions, query, limit, library)
+    """Search all libraries by words. Returns at most 8 rows with library, function, summary, inputs and install line."""
+    return _wrap(catalog.search_functions, query, limit, library, group)
+
+
+@mcp.tool(title="List groups", annotations=READ_ONLY)
+def list_groups(
+    library: Annotated[
+        str | None, Field(description="A library name. Default: list the libraries with a count each.")
+    ] = None,
+) -> Any:
+    """List the groups of a library with title and count, or the libraries with one line each."""
+    return _wrap(catalog.list_groups, library)
 
 
 @mcp.tool(title="Describe function", annotations=READ_ONLY)

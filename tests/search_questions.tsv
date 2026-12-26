@@ -1,0 +1,65 @@
+question	library	function
+estimates the vapor share and the contents	cubic-eos	wilson_flash
+adds up the shortest distances of all	graph-invariants	wiener_index
+torsion constant of a solid rectangle by	sections	torsion_rectangle
+gives the tangent of a number and	algebras	dual_tan
+fourth order gradient and scalar derivative by richardson	optim-small	gradient_richardson
+algorithm 748 of alefeld potra and shi	roots	toms748
+gives the volume of water in a	fluid-network	curve_tank_volume
+tells you the angle sun moon earth seen from	sky	phase_angle
+tells you what temperature a water parcel	teos10	pt0_from_t
+tells you how big the cross section	fluid-channel	flow_area
+moves the system so that its balance	nbody	to_center_of_mass_frame
+tells you if two pauli strings can	pauli	commutes
+splits a polynomial whose factors all have	finite-fields-codes	equal_degree_factorization
+finds the n th root of a number	padic	principal_root
+estimates how a porous ground surface responds	outdoor-sound	delany_bazley_impedance
+gives the choi matrix of a weyl	diamond	weyl_channel_choi
+filters each row or column of a	conv	convolve_axis
+multinomial counts into a caller slice by	sampling	multinomial
+the probability of collision by the chan	conjunction	pc_chan
+sphere at the origin to a rectangle	viewfactor	sphere_to_parallel_rectangle_offset
+rocket performance with frozen composition and variable	combustion	rocket_frozen
+calculates darcy friction factor using the method	fluid-friction	brkic_2011_1
+the largest ulp distance and its first	verify	max_ulp_distance
+ramberg osgood tangent modulus and inelastic column buckling	stability	tangent_modulus
+tells you the n th lucas number	sequences	lucas
+gives you the kraus operators of a	qinfo	qubit_channel_kraus
+the stated units of the arguments of	units-glue	arguments
+tells you how many times the two phase	fluid-twophase	gronnerud_multiplier
+the bending of a long thin cylinder	plates-shells	cylinder_edge
+recovers an oval path description from its	orbit	delaunay_to_classical
+tells you how much of the light	thinfilm	stack_reflectance
+a continuous beam of n spans on	beams	continuous_span_ends
+global adaptive integration over a finite interval	quad	qags
+tells you the level of a sound	acoustics	db_difference
+tells you the value of the theta	elliptic-modular	theta2
+forward difference jacobian df dy row major n n and	ode	fd_jacobian
+the viscosity of water and steam pa	steam	viscosity
+returns tension positive bar forces ea elongation	frame	bar_forces_imposed
+evaluate a pi group and preserve it	dimensional	pi_value
+tells you how well heat crosses a	ht-conv	globe_dropkin_horizontal_enclosure_nusselt
+looks for a simple rule that ties	expmath	identify_linear
+the pchip slopes a monotone c1 piecewise	interp	pchip_slopes
+simple compound and continuous interest effective and	finite-math	simple_interest
+fills a list with the values of	orthopoly	chebyshev_t_all
+tells you how a free qubit decays	lindblad	qubit_relaxation
+tells you how many times two loops	knots	linking_number
+prandtl lifting line theory of a tapered twisted	aero-basic	lifting_line
+tells you on which day a surreal	cgt	birthday
+estimates how much air sunlight passes through	solar	relative_air_mass
+tells you the extra phase of the	paraxial	gouy_phase_one_pass
+gives the average score of a real	unitary	average_gate_fidelity
+the newmark beta method average and linear acceleration	dynamics	newmark
+tells you how far each liquid in	activity	unifac_ln_gamma
+estimates the critical temperature of a chemical	chem-props	joback_tc
+tells you how the stagnation pressure compares	fluid-compressible	rayleigh_total_pressure_ratio
+earthwork volume of a height grid by	arch-geom	grid_volume
+turns a test statistic q into a	phys-stats	p_value_from_q
+gives a range of shapes that fit	extreme	gpd_shape_profile_interval
+tells you how much the air lifts	astro-obs	refraction_from_apparent
+gives the chance that a gamma distributed random	special	gamma_q
+kramers kronig real permittivity from piecewise linear loss	materials-optical	kk_eps1
+nested uniform scrambling of a 64 bit fixed point	qmc	owen_scramble_u64
+tells you at which flow the bed	fluid-particles	chitester_minimum_fluidization_reynolds
+turns n readings of a function into	cheb	values_to_coeffs
