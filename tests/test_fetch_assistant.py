@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from test_fetch_sources import STUB, add_package, run_tool, serve  # noqa: E402
+from test_fetch_sources import STUB, add_package, run_tool, serve
 
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 spec = importlib.util.spec_from_file_location("gen_catalog_tool", TOOLS / "gen_catalog.py")

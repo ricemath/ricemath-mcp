@@ -12,6 +12,13 @@ It needs the network. The gate never runs it. A person runs it and commits the r
   The index is a JSON list. Each entry has five texts: library, function, summary, group, page.
   A library with no entry is listed at the end.
 
+- `python tools/fetch_sources.py --only gum` also copies `assistant.json` from the wheel to
+  `catalog/sources/gum/assistant.json` when the wheel has it, after a check of its form.
+- `python tools/fetch_sources.py --folder NAME=PATH` (can be repeated) takes the stubs and `assistant.json`
+  from `PATH/python/` of a checkout, not from PyPI. INDEX.json then has `"released": false` and no version,
+  wheel or hash. No path is written to a file. A library from a wheel has `"released": true`.
+  A library that is not released says "not released yet" in search and describe and has no install line.
+
 The result is in `catalog/sources/<library>/stubs/`, `catalog/sources/<library>/summaries.json`
 and `catalog/sources/INDEX.json`. A second run with the same versions gives the same bytes.
 The code is 1 when one library failed. The other libraries still run.
