@@ -128,12 +128,14 @@ async def charge(event: str, rpc_id: Any) -> None:
         from apify import Actor
 
         outcome = await Actor.charge(event, count=1, idempotency_key=f"{ident}:{rpc_id}", request_id=ident)
-        flag = outcome.get("event_charge_limit_reached") if isinstance(outcome, dict) else getattr(
-            outcome, "event_charge_limit_reached", False
+        flag = (
+            outcome.get("event_charge_limit_reached")
+            if isinstance(outcome, dict)
+            else getattr(outcome, "event_charge_limit_reached", False)
         )
         if flag is True:
             limit_reached = True
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - any fault of the charge call must not hide the result
         LOG.warning("the charge call failed: %s", type(exc).__name__)
 
 

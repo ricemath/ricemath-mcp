@@ -8,6 +8,7 @@ import subprocess
 import sys
 import types
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
@@ -20,7 +21,7 @@ server = importlib.import_module("ricemath_core.server")
 class FakeActor:
     """A false Actor that records each charge."""
 
-    calls: list = []
+    calls: ClassVar[list] = []
     fail: Exception | None = None
     reached = False
 
@@ -51,7 +52,9 @@ def make_app(result_for):
         msg = json.loads((await receive()).get("body", b"{}"))
         name = msg.get("params", {}).get("name")
         answer = result_for(name)
-        body = answer if isinstance(answer, bytes) else json.dumps({"jsonrpc": "2.0", "id": msg["id"], **answer}).encode()
+        body = (
+            answer if isinstance(answer, bytes) else json.dumps({"jsonrpc": "2.0", "id": msg["id"], **answer}).encode()
+        )
         await send({"type": "http.response.start", "status": 200, "headers": []})
         await send({"type": "http.response.body", "body": body})
 
@@ -191,7 +194,8 @@ def test_charge_off_by_default(monkeypatch):
 def test_local_modes_never_import_apify():
     """Given the local modules, then importing them does not import apify."""
     code = (
-        "import sys; sys.path.insert(0, %r); import ricemath_core.server, ricemath_core.apify_standby as s; "
-        "s.wrap(None); assert 'apify' not in sys.modules" % str(ROOT / "python")
+        f"import sys; sys.path.insert(0, {str(ROOT / 'python')!r}); "
+        "import ricemath_core.server, ricemath_core.apify_standby as s; "
+        "s.wrap(None); assert 'apify' not in sys.modules"
     )
     subprocess.run([sys.executable, "-c", code], check=True, timeout=60)
