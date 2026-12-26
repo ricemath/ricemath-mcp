@@ -387,11 +387,11 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
                 {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
             )
     entry = {k: v for k, v in row["entry"].items() if k not in ("python", "assistant_inputs")}
-    if row["entry"].get("kind") == "assistant":
+    if row["entry"].get("assistant_inputs"):
         units = {user_name(i["name"]): i for i in row["entry"]["assistant_inputs"]}
         for item in inputs:
-            item["unit"] = units[item["name"]].get("unit")
-            item["meaning"] = units[item["name"]].get("meaning")
+            item["unit"] = units.get(item["name"], {}).get("unit")
+            item["meaning"] = units.get(item["name"], {}).get("meaning")
     return entry | {
         "function": function,
         "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,

@@ -1,7 +1,10 @@
 """Collect the stubs and summaries of the ricemath libraries into catalog/sources/.
 
 Usage: fetch_sources.py [--config FILE] [--out DIR] [--index FILE_OR_URL] [--only NAME] [--list]
-        [--base-url URL]
+        [--base-url URL] [--folder NAME=PATH]
+A wheel that holds assistant.json gives it to catalog/sources/<name>/assistant.json after a check of its form.
+--folder NAME=PATH (can be repeated) takes the stubs and assistant.json from PATH/python/ of a checkout, not from
+PyPI. The record in INDEX.json then has released false and no version, wheel or hash. No path is written to a file.
 This tool needs the network. The gate never runs it. A person runs it and commits the result.
 Standard library only. Exit code 1 when one library failed.
 """
@@ -9,6 +12,7 @@ Standard library only. Exit code 1 when one library failed.
 import argparse
 import ast
 import hashlib
+import importlib.util
 import io
 import json
 import operator
@@ -24,6 +28,84 @@ MAX_FILE = 2 * 1024 * 1024
 MAX_WHEEL = 100 * 1024 * 1024
 BASE_URL = "https://pypi.org"
 FIELDS = ("library", "function", "summary", "group", "page")
+
+
+ASSISTANT = "assistant.json"
+
+
+def check_assistant(data: bytes, where: str) -> bytes:
+    """Return the bytes of an assistant.json when its form is right, or raise FetchError.
+
+    The check is the one that the server uses (python/ricemath_core/assistant_data.py).
+    """
+    path = ROOT / "python" / "ricemath_core" / "assistant_data.py"
+    spec = importlib.util.spec_from_file_location("_assistant_check", path)
+    if spec is None or spec.loader is None:
+        raise FetchError("the form check is missing")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        module.parse(json.loads(data.decode("utf-8")))
+    except (ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise FetchError(f"{ASSISTANT} of {where} has a wrong form: {exc}") from exc
+    return data
+
+
+def wheel_assistant(wheel: bytes) -> bytes | None:
+    """Return the assistant.json of the wheel (a file in a top folder), or None."""
+    with zipfile.ZipFile(io.BytesIO(wheel)) as zf:
+        for info in sorted(zf.infolist(), key=lambda i: i.filename):
+            parts = info.filename.split("/")
+            if len(parts) == 2 and parts[1] == ASSISTANT and safe_name(info.filename) and not info.is_dir():
+                return check_assistant(read_member(zf, info), "the wheel")
+    return None
+
+
+def store_assistant(out: Path, name: str, data: bytes | None) -> None:
+    """Write catalog/sources/<name>/assistant.json, or remove an old one when there is none."""
+    path = out / name / ASSISTANT
+    if data is None:
+        path.unlink(missing_ok=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def fetch_folder(name: str, folder: Path, out: Path, spec: dict) -> dict:
+    """Take the stubs and assistant.json of a checkout (folder/python/). Return the INDEX.json record."""
+    base = folder / "python"
+    if not base.is_dir():
+        raise FetchError(f"no python/ folder in the folder of {name}")
+    files: dict[str, bytes] = {}
+    assistant: bytes | None = None
+    for path in sorted(base.rglob("*")):
+        rel = path.relative_to(base).as_posix()
+        if not path.is_file() or not safe_name(rel):
+            continue
+        if path.name.endswith(".pyi") or path.name == "py.typed":
+            if path.stat().st_size > MAX_FILE:
+                raise FetchError(f"file above 2 MB: {rel}")
+            files[rel] = path.read_bytes()
+        elif path.name == ASSISTANT and rel.count("/") == 1:
+            assistant = check_assistant(path.read_bytes(), name)
+    if not any(n.endswith(".pyi") for n in files):
+        raise FetchError("no .pyi file in the folder")
+    target = out / name / "stubs"
+    if target.exists():
+        shutil.rmtree(target)
+    for rel, data in files.items():
+        dest = target / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    store_assistant(out, name, assistant)
+    return {
+        "package": spec.get("package", f"pyrmath{name.replace('-', '')}"),
+        "released": False,
+        "functions": count_functions(files),
+        "stub_source": "pyi",
+        "summaries": 0,
+        "title": spec.get("title", ""),
+    }
 
 
 class FetchError(Exception):
@@ -266,6 +348,7 @@ def fetch_library(name: str, spec: dict, out: Path, base: str) -> dict:
     if digest != wheel_info.get("digests", {}).get("sha256"):
         raise FetchError("sha256 of the wheel does not match")
     files, stub_source = extract_stubs(wheel)
+    assistant = wheel_assistant(wheel)
     count = count_functions(files)
     target = out / name / "stubs"
     if target.exists():
@@ -274,8 +357,10 @@ def fetch_library(name: str, spec: dict, out: Path, base: str) -> dict:
         dest = target / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
+    store_assistant(out, name, assistant)
     return {
         "package": package,
+        "released": True,
         "version": version,
         "wheel": wheel_info["filename"],
         "sha256": digest,
@@ -293,15 +378,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=str(ROOT / "catalog" / "sources"))
     ap.add_argument("--index")
     ap.add_argument("--only")
+    ap.add_argument("--folder", action="append", default=[], metavar="NAME=PATH")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--base-url", default=BASE_URL)
     args = ap.parse_args(argv)
     libs = tomllib.loads(Path(args.config).read_text(encoding="utf-8"))
+    folders: dict[str, str] = {}
+    for item in args.folder:
+        key, sep, path = item.partition("=")
+        if not sep or not key or not path:
+            print(f"--folder needs NAME=PATH: {item}", file=sys.stderr)
+            return 1
+        folders[key] = path
+    args.folders = folders
     if args.only:
-        if args.only not in libs:
+        if args.only not in libs and args.only not in folders:
             print(f"unknown library: {args.only}", file=sys.stderr)
             return 1
-        libs = {args.only: libs[args.only]}
+        libs = {args.only: libs[args.only]} if args.only in libs else {}
+        args.folders = {k: v for k, v in folders.items() if k == args.only}
     if args.list:
         for name, spec in sorted(libs.items()):
             print(f"{name}\t{spec['package']}\t{spec['version']}\t{spec.get('title', '')}")
@@ -326,9 +421,15 @@ def run(libs: dict, out: Path, args: argparse.Namespace) -> int:
     except (FetchError, OSError, ValueError) as exc:
         print(f"FAILED index: {exc}", file=sys.stderr)
         failed.append("index")
-    for name, spec in sorted(libs.items()):
+    jobs = {n: (s, None) for n, s in libs.items() if n not in args.folders}
+    for name, path in args.folders.items():
+        jobs[name] = (libs.get(name, {}), Path(path))
+    for name, (spec, folder) in sorted(jobs.items()):
         try:
-            record = fetch_library(name, spec, out, args.base_url)
+            if folder is not None:
+                record = fetch_folder(name, folder, out, spec)
+            else:
+                record = fetch_library(name, spec, out, args.base_url)
             if entries is not None:
                 found = summaries_for(entries, name)
                 write_json(out / name / "summaries.json", found)
