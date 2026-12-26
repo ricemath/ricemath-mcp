@@ -153,6 +153,9 @@ def run_session(tmp_path: Path) -> list[str]:
 
 def allowed_file(path: str) -> bool:
     """Return True when a file lies under the package or the Python installation."""
+    if path == os.devnull:
+        # The mcp stdio code opens the null device to park stdin. It is a device, not a file of the user.
+        return True
     target = Path(path).resolve()
     names = [ROOT / "python", sys.prefix, sys.base_prefix, sys.exec_prefix]
     roots = [Path(name).resolve() for name in names]
