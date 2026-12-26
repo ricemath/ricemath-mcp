@@ -1,5 +1,6 @@
 """The client pages in docs/clients/ have every part, and their config blocks start the server."""
 
+import asyncio
 import json
 import os
 import re
@@ -18,7 +19,18 @@ from test_mcp_stdio import PROTOCOL, TIMEOUT, Client, skip_without_wheels
 
 CLIENTS = Path(ROOT, "docs", "clients")
 INDEX = ROOT / "docs" / "ai-assistants.md"
-PAGES = ["claude-code", "claude-desktop", "openai-codex", "vs-code", "gemini-cli", "lm-studio", "cursor"]
+PAGES = [
+    "claude-code",
+    "claude-desktop",
+    "openai-codex",
+    "vs-code",
+    "gemini-cli",
+    "lm-studio",
+    "cursor",
+    "grok-bot",
+    "hermes",
+    "openclaw",
+]
 PARTS = [
     "## What you need",
     "## The config",
@@ -27,9 +39,15 @@ PARTS = [
     "## Remove it",
     "## What goes wrong often",
     "## What the server does",
+    "## Keep it small",
+    "## Safety",
 ]
 FORM = ["--from", "ricemath-mcp", "ricemath-mcp"]
+FIVE = ["convert_units", "parse_unit", "check_dimensions", "pi_groups", "uncertainty_budget"]
+CONFIG_INFO = ("json", "toml", "yaml", "connector")
 BLOCK = re.compile(r"```([^\n]*)\n(.*?)\n```", re.DOTALL)
+LOCAL_SENTENCE = "runs on your machine. It reads no file by itself"
+CLOUD_SENTENCE = "runs on the cloud computer of the bot and not on your machine"
 
 
 def read(page: str) -> str:
@@ -37,16 +55,50 @@ def read(page: str) -> str:
     return (CLIENTS / f"{page}.md").read_text(encoding="utf-8")
 
 
+def parse_value(value: str) -> object:
+    """Return the value of a `key: value` line: a list in brackets, or one string without quotes."""
+    if value.startswith("["):
+        return [item.strip().strip('"') for item in value[1:-1].split(",") if item.strip()]
+    return value.strip('"')
+
+
+def parse_yaml(body: str) -> dict:
+    """Read the small YAML of the pages: `key: value` lines, lists in brackets and nesting by indent."""
+    root: dict = {}
+    stack: list[tuple[int, dict]] = [(-1, root)]
+    for raw in body.splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip())
+        key, _, value = raw.strip().partition(":")
+        while stack[-1][0] >= indent:
+            stack.pop()
+        parent = stack[-1][1]
+        if value.strip():
+            parent[key] = parse_value(value.strip())
+        else:
+            parent[key] = {}
+            stack.append((indent, parent[key]))
+    return root
+
+
 def server_entry(info: str, body: str) -> dict:
-    """Parse one json or toml config block and return the entry `ricemath`."""
+    """Parse one config block and return the entry `ricemath`. A connector block lists the fields itself."""
     if info == "json":
-        return json.loads(body)["mcpServers"]["ricemath"]
-    return tomllib.loads(body)["mcp_servers"]["ricemath"]
+        data = json.loads(body)
+        if "mcpServers" in data:
+            return data["mcpServers"]["ricemath"]
+        return data["mcp"]["servers"]["ricemath"]
+    if info == "toml":
+        return tomllib.loads(body)["mcp_servers"]["ricemath"]
+    if info == "yaml":
+        return parse_yaml(body)["mcp_servers"]["ricemath"]
+    return parse_yaml(body)
 
 
 def config_entries(page: str) -> list[dict]:
-    """Return the `ricemath` entry of each config block (json or toml, not an answer) of a page."""
-    return [server_entry(i.strip(), b) for i, b in BLOCK.findall(read(page)) if i.strip() in ("json", "toml")]
+    """Return the `ricemath` entry of each config block of a page (not the answer block)."""
+    return [server_entry(i.strip(), b) for i, b in BLOCK.findall(read(page)) if i.strip() in CONFIG_INFO]
 
 
 def page_answer(page: str) -> dict:
@@ -54,6 +106,21 @@ def page_answer(page: str) -> dict:
     found = [json.loads(b) for i, b in BLOCK.findall(read(page)) if i.strip() == "json answer"]
     assert len(found) == 1, page
     return found[0]
+
+
+def page_section(page: str, heading: str) -> str:
+    """Return the text of one part of a page, up to the next part."""
+    text = read(page)
+    rest = text[text.index(heading) + len(heading) :]
+    end = rest.find("\n## ")
+    return rest if end < 0 else rest[:end]
+
+
+def server_tool_names() -> set[str]:
+    """Return the names of the tools that the server offers by default."""
+    from ricemath_core import server
+
+    return {tool.name for tool in asyncio.run(server.mcp.list_tools())}
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -64,9 +131,12 @@ def test_each_page_has_every_part(page):
         assert part in text, f"{page}: {part}"
     assert "2026-12-25" in text
     assert "Tried in the client: no. No person did it yet." in text
-    assert "runs on your machine. It reads no file by itself" in text
-    assert "uvx --from <folder>/python ricemath-mcp" in text
-    assert "full path of `uvx`" in text and "not restarted" in text
+    if page == "grok-bot":
+        assert CLOUD_SENTENCE in text
+    else:
+        assert LOCAL_SENTENCE in text
+        assert "uvx --from <folder>/python ricemath-mcp" in text
+        assert "full path of `uvx`" in text and "not restarted" in text
 
 
 def test_cursor_page_says_it_was_not_checked():
@@ -100,6 +170,32 @@ def test_vs_code_entry_has_type_and_tools():
     """Given the VS Code page, the entry has type stdio and all tools."""
     (entry,) = config_entries("vs-code")
     assert entry["type"] == "stdio" and entry["tools"] == ["*"]
+
+
+def test_hermes_config_has_the_five_tools_and_the_reload():
+    """Given the Hermes page, the config names the five tools, and the page says to reload with /reload mcp."""
+    (entry,) = config_entries("hermes")
+    assert entry["tools"]["include"] == FIVE
+    assert "/reload mcp" in read("hermes")
+    assert "mcp__ricemath__convert_units" in read("hermes")
+
+
+def test_openclaw_command_and_stored_form_match():
+    """Given the OpenClaw page, the add command has the same form as the stored entry."""
+    assert "openclaw mcp add ricemath --command uvx --arg --from --arg ricemath-mcp --arg ricemath-mcp" in read(
+        "openclaw"
+    )
+    assert "openclaw mcp doctor ricemath --probe" in read("openclaw")
+    (entry,) = config_entries("openclaw")
+    assert entry["command"] == "uvx" and entry["args"] == FORM
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_tool_names_on_the_page_exist_on_the_server(page):
+    """Given the Keep it small part, when its tool names are compared with the server, then each name exists."""
+    names = re.findall(r"`(?:mcp__ricemath__)?([a-z]+_[a-z_]+)`", page_section(page, "## Keep it small"))
+    assert set(FIVE) <= set(names), page
+    assert set(names) <= server_tool_names(), page
 
 
 @pytest.mark.parametrize("page", PAGES)
