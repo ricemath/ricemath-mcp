@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- `ricemath search` and the tool `search_functions` give for each result the Python package, the install line, the npm package, the page and `released`. A plain question finds the same functions as its key words. New folder `python-name/` builds the package `ricemath`; see `docs/release-name.md`.
+
 - Privacy: no telemetry. With the normal start the server opens no network connection and reads no file outside the package; `tests/test_privacy.py` proves it, and the pages say what the options `--sqlite`, `--mongodb` and `--http` change.
 - `tools/fetch_sources.py` also reads a wheel that has `py.typed` and no `.pyi` file: it writes stubs from the typed source with `ast`, and INDEX.json says `"stub_source": "source"`. Seven more libraries are in `tools/libraries.toml`.
 - New skill folder `skills/ricemath/` for assistants with a shell, and `tools/gen_skill.py`. See `docs/skill.md`.

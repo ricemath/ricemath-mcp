@@ -115,11 +115,26 @@ def _batch(args: argparse.Namespace) -> int:
     return EXIT_LIBRARY if batch.has_error(answer) else EXIT_OK
 
 
+def _search_text(row: dict[str, Any]) -> str:
+    """Return the lines of one search result: the function, the install line and the page."""
+    lines = [f"{row['library']}.{row['function']}: {row['summary']}"]
+    if row["released"]:
+        lines.append(f"  {row['install']}")
+        if row["npm_package"]:
+            lines.append(f"  npm install {row['npm_package']}")
+    else:
+        lines.append("  not released yet")
+    lines.append(f"  page: {row['page']}")
+    return "\n".join(lines)
+
+
 def _text(command: str, data: Any) -> str:
     """Return the plain-text form of a result."""
     if command == "convert":
         return f"{data['value']} {data['unit']}"
-    if command in ("list", "search"):
+    if command == "search":
+        return "\n".join(_search_text(r) for r in data)
+    if command == "list":
         return "\n".join(f"{r['library']}.{r['function']}: {r['summary']}" for r in data)
     if command == "describe":
         lines = [f"{data['library']}.{data['function']}: {data['summary']}"]
