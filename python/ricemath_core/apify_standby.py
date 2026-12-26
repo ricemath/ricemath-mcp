@@ -6,6 +6,7 @@ Start it with `python -m ricemath_core.apify_standby`. It does not read RICEMATH
 from __future__ import annotations
 
 import contextvars
+import importlib
 import json
 import os
 from typing import Any
@@ -34,7 +35,7 @@ def prepare() -> None:
     """Do the start steps of the hosted mode. No SQLite and no MongoDB tool is ever registered."""
     withdrawn.set_hosted(True)
     catalog.clear_caches()
-    server.mcp._lowlevel_server.instructions = hosted_instructions(server.INSTRUCTIONS)
+    setattr(server.mcp._lowlevel_server, "instructions", hosted_instructions(server.INSTRUCTIONS))
     catalog.index()
     server.choose_tools(server.mcp, "default")
 
@@ -100,8 +101,7 @@ def port() -> int:
 
 def main() -> None:
     """Run the hosted server. Nothing of a request is logged."""
-    import uvicorn
-
+    uvicorn = importlib.import_module("uvicorn")
     uvicorn.run(build_app(), host=HOST, port=port(), log_level="warning", access_log=False, lifespan="on")
 
 

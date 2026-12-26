@@ -1,6 +1,7 @@
 """Hosted mode (apify_standby): start it as a process on a loopback port and talk to it."""
 
 import http.client
+import importlib
 import json
 import os
 import signal
@@ -14,19 +15,20 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
-from ricemath_core import calls, catalog, named_tools, server
-from ricemath_core.errors import ToolError
+from test_http import free_port
+
+
+def _mod(name: str):
+    """Import a ricemath_core module by name."""
+    return importlib.import_module(f"ricemath_core.{name}")
+
+
+calls, catalog, named_tools, server, withdrawn = (_mod(n) for n in ("calls", "catalog", "named_tools", "server", "withdrawn"))
+ToolError = _mod("errors").ToolError
 
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 ENV = os.environ | {"PYTHONPATH": str(ROOT / "python"), "PYTHONDONTWRITEBYTECODE": "1"}
 FOREIGN = {"Host": "ricemath.example.apify.actor"}
-
-
-def free_port() -> int:
-    """Return a free loopback port."""
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
 
 
 def send(port: int, method: str, path: str, body: bytes | None = None, headers: dict | None = None):
@@ -107,13 +109,11 @@ def test_tools_list_foreign_host(port):
 
 def _withdrawn(row) -> bool:
     """Say whether a list row calls a function that the hosted mode refuses."""
-    return (row["library"], row["function"]) in {("acoustics", "decay_time")}
+    return (row["library"], row["function"]) == ("acoustics", "decay_time")
 
 
 def test_whole_task_tool_of_withdrawn_function_not_registered():
     """Given a list row that calls a withdrawn function, when hosted, then it is not an active whole-task tool."""
-    from ricemath_core import withdrawn
-
     row = {"name": "t", "library": "acoustics", "function": "decay_time"}
     assert named_tools.active(False, [row]) == [row]
     withdrawn.set_hosted(True)
@@ -188,8 +188,6 @@ def test_hosted_text(port):
 def test_local_mode_unchanged():
     """Given the local module, then its text and tools are the old ones and withdrawn functions work as before."""
     assert server.INSTRUCTIONS.endswith("No data leaves the machine.")
-    from ricemath_core import withdrawn
-
     assert not withdrawn.is_hosted()
     withdrawn.check("acoustics", "decay_time")
     assert catalog.find_function("acoustics", "decay_time")["function"] == "decay_time"
