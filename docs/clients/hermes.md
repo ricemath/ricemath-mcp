@@ -14,7 +14,7 @@ The commands work when the package is on PyPI. The package is not there yet. Fro
 
 ## The config
 
-Put this text in `config.yaml`. The `tools` part is optional; see `## Keep it small`.
+Put this text in `config.yaml`. The `tools` part is optional; see the part Keep it small below.
 
 ```yaml
 mcp_servers:
@@ -47,7 +47,7 @@ Delete the `ricemath` entry under `mcp_servers` in `config.yaml`. Then type `/re
 ## What goes wrong often
 
 - `command not found: uvx`. Give the full path of `uvx` (find it with `which uvx`) in `command`.
-- The file was not read again. Type `/reload mcp` after each change.
+- The client was not restarted, or the file was not read again. Type `/reload mcp` after each change.
 
 ## What the server does
 
