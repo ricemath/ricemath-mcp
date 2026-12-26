@@ -12,6 +12,7 @@ import os
 from typing import Any
 
 from . import catalog, server, withdrawn
+from .hosted_workers import WorkerPool
 
 PORT_VARIABLE = "ACTOR_WEB_SERVER_PORT"
 DEFAULT_PORT = 8080
@@ -78,9 +79,23 @@ def wrap(inner: Any) -> Any:
     return app
 
 
+def _worker_tool(pool: WorkerPool, name: str) -> Any:
+    """Route one hosted calculation to the bounded workers."""
+    async def run(**arguments: Any) -> Any:
+        """Wait without holding the server event loop."""
+        return await pool.call(name, arguments)
+
+    return run
+
+
 def build_app() -> Any:
     """Prepare the server and return the wrapped ASGI app."""
     prepare()
+    pool = WorkerPool()
+    for tool in server.mcp._tool_manager.list_tools():
+        if tool.name not in {"search_functions", "list_groups", "describe_function"}:
+            tool.fn = _worker_tool(pool, tool.name)
+            tool.is_async = True
     inner = server.mcp.streamable_http_app(
         streamable_http_path="/mcp",
         json_response=True,
@@ -88,7 +103,15 @@ def build_app() -> Any:
         max_request_body_size=MAX_BODY,
         host=HOST,
     )
-    return wrap(inner)
+    async def managed(scope: dict[str, Any], receive: Any, send: Any) -> None:
+        """Keep workers inside the HTTP server lifespan."""
+        if scope["type"] == "lifespan":
+            async with pool:
+                await inner(scope, receive, send)
+        else:
+            await inner(scope, receive, send)
+
+    return wrap(managed)
 
 
 def port() -> int:
