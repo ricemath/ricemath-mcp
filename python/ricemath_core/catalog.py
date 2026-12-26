@@ -314,9 +314,7 @@ def list_groups(library: str | None = None) -> dict[str, Any]:
     """Return the groups of a library with title and count; with no library, the libraries with a line and a count."""
     if library is None:
         return {
-            "libraries": [
-                {"library": i["library"], "title": i["title"], "functions": i["functions"]} for i in index()
-            ]
+            "libraries": [{"library": i["library"], "title": i["title"], "functions": i["functions"]} for i in index()]
         }
     if not isinstance(library, str) or library not in {i["library"] for i in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
