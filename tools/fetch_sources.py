@@ -404,6 +404,26 @@ def main(argv: list[str] | None = None) -> int:
     return run(libs, Path(args.out), args)
 
 
+def _load_entries(args: argparse.Namespace, failed: list[str]) -> list[dict] | None:
+    """Load the summaries index when asked; record a failure."""
+    try:
+        return load_index(args.index) if args.index else None
+    except (FetchError, OSError, ValueError) as exc:
+        print(f"FAILED index: {exc}", file=sys.stderr)
+        failed.append("index")
+        return None
+
+
+def _jobs(libs: dict, args: argparse.Namespace) -> dict[str, tuple[dict, Path | None]]:
+    """Map each name to its spec and its folder (None for a wheel)."""
+    jobs: dict[str, tuple[dict, Path | None]] = {
+        n: (s, None) for n, s in libs.items() if n not in args.folders
+    }
+    for name, path in args.folders.items():
+        jobs[name] = (libs.get(name, {}), Path(path))
+    return jobs
+
+
 def run(libs: dict, out: Path, args: argparse.Namespace) -> int:
     """Fetch each library. Return 1 when one failed."""
     out = Path(args.out)
@@ -412,19 +432,10 @@ def run(libs: dict, out: Path, args: argparse.Namespace) -> int:
         old = json.loads(index_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         old = {}
-    entries: list[dict] | None = None
     failed: list[str] = []
     missing: list[str] = []
-    try:
-        if args.index:
-            entries = load_index(args.index)
-    except (FetchError, OSError, ValueError) as exc:
-        print(f"FAILED index: {exc}", file=sys.stderr)
-        failed.append("index")
-    jobs = {n: (s, None) for n, s in libs.items() if n not in args.folders}
-    for name, path in args.folders.items():
-        jobs[name] = (libs.get(name, {}), Path(path))
-    for name, (spec, folder) in sorted(jobs.items()):
+    entries = _load_entries(args, failed)
+    for name, (spec, folder) in sorted(_jobs(libs, args).items()):
         try:
             if folder is not None:
                 record = fetch_folder(name, folder, out, spec)
