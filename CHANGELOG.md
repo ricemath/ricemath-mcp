@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- Privacy: no telemetry. With the normal start the server opens no network connection and reads no file outside the package; `tests/test_privacy.py` proves it, and the pages say what the options `--sqlite`, `--mongodb` and `--http` change.
 - `tools/fetch_sources.py` also reads a wheel that has `py.typed` and no `.pyi` file: it writes stubs from the typed source with `ast`, and INDEX.json says `"stub_source": "source"`. Seven more libraries are in `tools/libraries.toml`.
 - New skill folder `skills/ricemath/` for assistants with a shell, and `tools/gen_skill.py`. See `docs/skill.md`.
 - New tools `compute_from_table`, `table_uncertainty` and `convert_table_column`. The server reads the rows of a SQLite table and calls the library, so no number goes through the model. See `/data-sources.md`.
