@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tools/fetch_sources.py` also reads a wheel that has `py.typed` and no `.pyi` file: it writes stubs from the typed source with `ast`, and INDEX.json says `"stub_source": "source"`. Seven more libraries are in `tools/libraries.toml`.
 - New skill folder `skills/ricemath/` for assistants with a shell, and `tools/gen_skill.py`. See `docs/skill.md`.
 - New tools `compute_from_table`, `table_uncertainty` and `convert_table_column`. The server reads the rows of a SQLite table and calls the library, so no number goes through the model. See `/data-sources.md`.
 - New option `ricemath-mcp --http` (with `--port`, `--host`, `--token-file`). It answers over Streamable HTTP on this computer, with a bearer token, a Host and Origin check and a 1 MiB body limit. It is not a public service. No option still gives stdio.
