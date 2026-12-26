@@ -78,7 +78,7 @@ def test_missing_catalog_in_package_data_fails(tmp_path):
     root = copy_release_files(tmp_path)
     pyproject = root / "python" / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    pyproject.write_text(text.replace('["*.json", "*.toml", "py.typed"]', '["py.typed"]'), encoding="utf-8")
+    pyproject.write_text(text.replace('["*.json", "*.toml", "py.typed", "catalog/*.json"]', '["py.typed"]'), encoding="utf-8")
     problems = check.run_checks(root)
     assert any("pilot.json" in problem and "python/pyproject.toml" in problem for problem in problems)
 
