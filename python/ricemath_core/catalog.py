@@ -114,8 +114,34 @@ STOP_WORDS = frozenset(
         "at",
         "as",
         "it",
+        "can",
+        "you",
+        "we",
+        "get",
+        "give",
+        "show",
+        "find",
+        "want",
+        "need",
+        "use",
+        "using",
+        "calculate",
+        "compute",
+        "please",
+        "way",
+        "which",
+        "when",
+        "where",
+        "should",
+        "would",
     ]
 )
+# Names of languages are not search words. They choose the install line that comes first.
+PYTHON_WORDS = frozenset(["python", "python3", "py", "pip", "pypi"])
+NPM_WORDS = frozenset(["npm", "node", "nodejs", "javascript", "js", "typescript", "ts"])
+OTHER_LANGUAGE_WORDS = frozenset(["rust", "cargo", "java", "go", "golang", "ruby", "swift", "kotlin", "php", "julia"])
+LANGUAGE_WORDS = PYTHON_WORDS | NPM_WORDS | OTHER_LANGUAGE_WORDS
+SITE = "https://ricemath.com"
 FIELD_WEIGHTS = (("name", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
 
 
@@ -156,7 +182,7 @@ def _matches(word: str, words: set[str]) -> bool:
 
 
 def search_functions(query: str, limit: int = 10, library: str | None = None) -> list[dict[str, Any]]:
-    """Return at most 20 rows {library, function, summary, group}: a full name match first, then the best word score."""
+    """Return at most 20 rows {library, function, summary, group, python_package, install, npm_package, page, released}: a full name match first, then the best word score."""
     if not isinstance(query, str) or not 1 <= len(query) <= QUERY_MAX:
         raise ToolError(
             "LimitError",
@@ -174,7 +200,10 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     if library is not None and library not in {item["library"] for item in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
     full = "_".join(re.findall(r"[a-z0-9]+", query.lower()))
-    words = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in STOP_WORDS] or _words(query)
+    all_words = re.findall(r"[a-z0-9]+", query.lower())
+    skip = STOP_WORDS | LANGUAGE_WORDS
+    words = [w for w in all_words if w not in skip] or [w for w in all_words if w not in LANGUAGE_WORDS] or all_words
+    npm_first = any(w in NPM_WORDS for w in all_words) and not any(w in PYTHON_WORDS for w in all_words)
     rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
     total = len(rows)
     scored = []
@@ -194,7 +223,29 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
-    return [shown for _, shown in scored[: min(limit, RESULT_MAX)]]
+    return [_with_install(shown, npm_first) for _, shown in scored[: min(limit, RESULT_MAX)]]
+
+
+def install_fields(library: str, npm_first: bool = False) -> dict[str, Any]:
+    """Return python_package, install, npm_package, page and released of a library, from the catalog index.
+
+    A library that is not released has no install line and no package name to install.
+    """
+    row = next((r for r in index() if r["library"] == library), {})
+    package = row.get("package") or None
+    npm = row.get("npm_package") or None
+    released = bool(package) and row.get("released", True) is not False
+    page = f"{SITE}/{library}/"
+    if not released:
+        return {"python_package": package, "install": None, "npm_package": None, "page": page, "released": False}
+    pip_line = f"pip install {package}"
+    install = f"npm install {npm}" if npm_first and npm else pip_line
+    return {"python_package": package, "install": install, "npm_package": npm, "page": page, "released": True}
+
+
+def _with_install(shown: dict[str, Any], npm_first: bool) -> dict[str, Any]:
+    """Return a search row with the five install fields added."""
+    return {**shown, **install_fields(shown["library"], npm_first)}
 
 
 def find_function(library: str, function: str) -> dict[str, Any]:

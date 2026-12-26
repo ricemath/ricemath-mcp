@@ -42,7 +42,17 @@ def test_search_limit_and_limit_plus_one():
 def test_search_row_form():
     """Each row has the library, the function, the summary and the group."""
     rows = catalog.search_functions("coverage factor", 5)
-    assert rows and set(rows[0]) == {"library", "function", "summary", "group"}
+    assert rows and set(rows[0]) == {
+        "library",
+        "function",
+        "summary",
+        "group",
+        "python_package",
+        "install",
+        "npm_package",
+        "page",
+        "released",
+    }
 
 
 def test_describe_known_and_unknown():
