@@ -1,0 +1,59 @@
+"""Checks for the Apify actor files and their agreement with hosted mode."""
+
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "python"))
+
+from ricemath_core import catalog  # noqa: E402
+from ricemath_core.apify_standby import TOOL_CLASS  # noqa: E402
+
+
+def test_actor_config_matches_catalog_and_standby_files():
+    """Given the actor config, when checked, then its required values and catalog counts match."""
+    config = json.loads((ROOT / ".actor" / "actor.json").read_text(encoding="utf-8"))
+    assert config["actorSpecification"] == 1
+    assert config["name"] == "ricemath-mcp"
+    assert config["title"] == "RiceMath MCP Server"
+    assert config["version"] == "0.1"
+    assert config["usesStandbyMode"] is True
+    assert config["webServerMcpPath"] == "/mcp"
+    assert config["dockerfile"] == "./Dockerfile"
+    assert config["dockerContextDir"] == ".."
+    assert config["minMemoryMbytes"] == 512
+    assert config["maxMemoryMbytes"] == 2048
+    desc = config["description"]
+    assert str(len(catalog.index())) in desc
+    assert str(sum(row["functions"] for row in catalog.index())) in desc
+    assert "tested against published values" in desc
+    assert "verified" not in desc.lower() and "certified" not in desc.lower()
+
+
+def test_dockerfile_paths_and_catalog_package_data_exist():
+    """Given the Dockerfile, when its source paths are checked, then each exists and catalog data ships."""
+    docker = (ROOT / ".actor" / "Dockerfile").read_text(encoding="utf-8")
+    for source in re.findall(r"^COPY\s+(\S+)", docker, re.MULTILINE):
+        assert (ROOT / source).exists()
+    assert "python:3.12-slim" in docker
+    assert "--only-binary=:all:" in docker
+    assert "[all,apify]" in docker
+    assert "USER ricemath" in docker
+    assert "ricemath_core.apify_standby" in docker
+    project = tomllib.loads((ROOT / "python" / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "catalog/*.json" in project["tool"]["setuptools"]["package-data"]["ricemath_core"]
+    assert (ROOT / "python" / "ricemath_core" / "catalog" / "index.json").is_file()
+
+
+def test_apify_page_names_every_event_class_and_environment_variable():
+    """Given the Apify page, when it is checked against hosted code, then classes and variables are named."""
+    page = (ROOT / "docs" / "apify.md").read_text(encoding="utf-8")
+    for event in set(TOOL_CLASS.values()):
+        assert f"`{event}`" in page
+    source = (ROOT / "python" / "ricemath_core" / "apify_standby.py").read_text(encoding="utf-8")
+    variables = set(re.findall(r'"((?:ACTOR|APIFY|RICEMATH)_[A-Z0-9_]+)"', source))
+    for variable in variables:
+        assert variable in page
