@@ -5,6 +5,7 @@ The user must also make a database user with the role `read`. The checks here ar
 
 from __future__ import annotations
 
+import contextlib
 import datetime
 import decimal
 import math
@@ -76,7 +77,7 @@ class Driver:
     def __init__(self, uri: str) -> None:
         """Open a client. The driver connects at its first call."""
         try:
-            import pymongo
+            import pymongo  # pyright: ignore[reportMissingImports]
         except ImportError as exc:
             raise NotInstalledError("mongodb", "pymongo") from exc
         self.client: Any = pymongo.MongoClient(uri, serverSelectionTimeoutMS=MAX_TIME_MS)
@@ -166,10 +167,8 @@ class _Session:
 
     def close(self) -> None:
         """Close the driver. A failure here is not an answer."""
-        try:
+        with contextlib.suppress(Exception):
             self.drv.close()
-        except Exception:  # noqa: BLE001,S110 - nothing to tell the user
-            pass
 
 
 def _check_limit(limit: Any, field: str = "limit") -> int:
@@ -249,6 +248,15 @@ def check_filter(flt: Any, field: str = "filter") -> dict[str, Any]:
     return flt
 
 
+def _check_expr_key(key: str, field: str) -> None:
+    """Check one key of an expression object."""
+    if key.startswith("$"):
+        if key not in EXPR_OPS:
+            raise _bad(f"{key} is not allowed; use one of: {' '.join(sorted(EXPR_OPS))}", field)
+    elif not key or "." in key:
+        raise _bad("a field name of an expression is not empty and has no dot", field)
+
+
 def _check_expr(expr: Any, field: str, depth: int = 0) -> None:
     """Check an expression of $project or $group: numbers, field paths and the short list of operators."""
     if depth > MAX_DEPTH:
@@ -258,11 +266,7 @@ def _check_expr(expr: Any, field: str, depth: int = 0) -> None:
             raise _bad("a variable is not allowed", field)
     elif isinstance(expr, dict):
         for key, inner in expr.items():
-            if key.startswith("$"):
-                if key not in EXPR_OPS:
-                    raise _bad(f"{key} is not allowed; use one of: {' '.join(sorted(EXPR_OPS))}", field)
-            elif not key or "." in key:
-                raise _bad("a field name of an expression is not empty and has no dot", field)
+            _check_expr_key(key, field)
             _check_expr(inner, field, depth + 1)
     elif isinstance(expr, list):
         for inner in expr:
@@ -271,7 +275,69 @@ def _check_expr(expr: Any, field: str, depth: int = 0) -> None:
         raise _bad("an expression is a field path, a number, a flag, null or an operator object", field)
 
 
-def _check_stage(stage: Any, limit_cap: int) -> None:
+def _stage_match(body: Any) -> None:
+    check_filter(body, "pipeline")
+
+
+def _stage_exprs(body: Any, need_id: bool) -> None:
+    """Check the body of $project or $group."""
+    if not isinstance(body, dict) or not body or (need_id and "_id" not in body):
+        raise _bad("$group is an object with _id" if need_id else "$project is a non-empty object", "pipeline")
+    for key, value in body.items():
+        if key.startswith("$"):
+            raise _bad(f"{key} is not allowed here", "pipeline")
+        _check_expr(value, "pipeline")
+
+
+def _stage_project(body: Any) -> None:
+    _stage_exprs(body, False)
+
+
+def _stage_group(body: Any) -> None:
+    _stage_exprs(body, True)
+
+
+def _stage_sort(body: Any) -> None:
+    ok = isinstance(body, dict) and body and all(v in (1, -1) and not isinstance(v, bool) for v in body.values())
+    if not ok:
+        raise _bad("$sort is an object of field: 1 or -1", "pipeline")
+
+
+def _stage_limit(body: Any) -> None:
+    _check_limit(body, "pipeline")
+
+
+def _stage_skip(body: Any) -> None:
+    if isinstance(body, bool) or not isinstance(body, int) or body < 0:
+        raise _bad("$skip is an integer of 0 or more", "pipeline")
+
+
+def _stage_unwind(body: Any) -> None:
+    path = body.get("path") if isinstance(body, dict) else body
+    if isinstance(body, dict) and set(body) - {"path", "preserveNullAndEmptyArrays"}:
+        raise _bad("$unwind has path and preserveNullAndEmptyArrays only", "pipeline")
+    if not isinstance(path, str) or not path.startswith("$") or path.startswith("$$"):
+        raise _bad("$unwind needs a field path such as $items", "pipeline")
+
+
+def _stage_count(body: Any) -> None:
+    if not isinstance(body, str) or not body or body.startswith("$") or "." in body:
+        raise _bad("$count is a field name", "pipeline")
+
+
+STAGE_CHECKS: dict[str, Callable[[Any], None]] = {
+    "$match": _stage_match,
+    "$project": _stage_project,
+    "$group": _stage_group,
+    "$sort": _stage_sort,
+    "$limit": _stage_limit,
+    "$skip": _stage_skip,
+    "$unwind": _stage_unwind,
+    "$count": _stage_count,
+}
+
+
+def _check_stage(stage: Any) -> None:
     """Check one stage of a pipeline."""
     if not isinstance(stage, dict) or len(stage) != 1:
         raise _bad("a stage is an object with one key", "pipeline")
@@ -280,39 +346,7 @@ def _check_stage(stage: Any, limit_cap: int) -> None:
         raise _bad(f"{name} is not allowed", "pipeline")
     if name not in STAGES:
         raise _bad(f"stage {name} is not allowed; use one of: {' '.join(sorted(STAGES))}", "pipeline")
-    if name == "$match":
-        check_filter(body, "pipeline")
-    elif name == "$project":
-        if not isinstance(body, dict) or not body:
-            raise _bad("$project is a non-empty object", "pipeline")
-        for key, value in body.items():
-            if key.startswith("$"):
-                raise _bad(f"{key} is not allowed here", "pipeline")
-            _check_expr(value, "pipeline")
-    elif name == "$group":
-        if not isinstance(body, dict) or "_id" not in body:
-            raise _bad("$group is an object with _id", "pipeline")
-        for key, value in body.items():
-            if key.startswith("$"):
-                raise _bad(f"{key} is not allowed here", "pipeline")
-            _check_expr(value, "pipeline")
-    elif name == "$sort":
-        ok = isinstance(body, dict) and body and all(v in (1, -1) and not isinstance(v, bool) for v in body.values())
-        if not ok:
-            raise _bad("$sort is an object of field: 1 or -1", "pipeline")
-    elif name == "$limit":
-        _check_limit(body, "pipeline")
-    elif name == "$skip":
-        if isinstance(body, bool) or not isinstance(body, int) or body < 0:
-            raise _bad("$skip is an integer of 0 or more", "pipeline")
-    elif name == "$unwind":
-        path = body.get("path") if isinstance(body, dict) else body
-        if isinstance(body, dict) and set(body) - {"path", "preserveNullAndEmptyArrays"}:
-            raise _bad("$unwind has path and preserveNullAndEmptyArrays only", "pipeline")
-        if not isinstance(path, str) or not path.startswith("$") or path.startswith("$$"):
-            raise _bad("$unwind needs a field path such as $items", "pipeline")
-    elif name == "$count" and (not isinstance(body, str) or not body or body.startswith("$") or "." in body):
-        raise _bad("$count is a field name", "pipeline")
+    STAGE_CHECKS[name](body)
 
 
 def check_pipeline(pipeline: Any) -> list[dict[str, Any]]:
@@ -321,7 +355,7 @@ def check_pipeline(pipeline: Any) -> list[dict[str, Any]]:
     if not isinstance(pipeline, list) or not 1 <= len(pipeline) <= MAX_STAGES:
         raise _bad(f"pipeline is a list of 1 to {MAX_STAGES} stages", "pipeline")
     for stage in pipeline:
-        _check_stage(stage, MAX_LIMIT)
+        _check_stage(stage)
     return pipeline
 
 
