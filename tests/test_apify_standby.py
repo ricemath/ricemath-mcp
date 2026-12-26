@@ -200,7 +200,7 @@ def test_local_mode_unchanged():
         withdrawn.set_hosted(False)
 
 
-def test_hosted_number_limit_and_smaller_tool_limit(port):
+def test_hosted_number_limit_and_smaller_tool_limit(port: int) -> None:
     """Given hosted calls, when a request or tool limit is exceeded, then its named error is returned."""
     answer = call(
         port,
