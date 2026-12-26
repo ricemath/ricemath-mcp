@@ -142,6 +142,7 @@ NPM_WORDS = frozenset(["npm", "node", "nodejs", "javascript", "js", "typescript"
 OTHER_LANGUAGE_WORDS = frozenset(["rust", "cargo", "java", "go", "golang", "ruby", "swift", "kotlin", "php", "julia"])
 LANGUAGE_WORDS = PYTHON_WORDS | NPM_WORDS | OTHER_LANGUAGE_WORDS
 SITE = "https://ricemath.com"
+PHRASE_BONUS = 20.0
 FIELD_WEIGHTS = (("name", 3.0), ("summary", 1.0), ("group", 1.0), ("title", 0.5))
 
 
@@ -151,7 +152,7 @@ def _words(text: str | None) -> set[str]:
 
 
 @lru_cache(maxsize=1)
-def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, set[str]]], ...]:
+def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
     """Return (row, words by field) for each main function; `_f32`, `_u` and `_propagate` forms are under it."""
     titles = {item["library"]: item["title"] for item in index()}
     out = []
@@ -172,6 +173,7 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, set[str]]], ...]:
                 "group": _words(group),
                 "title": _words(titles[library]),
             }
+            fields["phrase"] = " ".join(re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']}".lower()))
             out.append((shown, fields))
     return tuple(out)
 
@@ -202,7 +204,7 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     full = "_".join(re.findall(r"[a-z0-9]+", query.lower()))
     all_words = re.findall(r"[a-z0-9]+", query.lower())
     skip = STOP_WORDS | LANGUAGE_WORDS
-    words = [w for w in all_words if w not in skip] or [w for w in all_words if w not in LANGUAGE_WORDS] or all_words
+    words = [w for w in all_words if w not in skip] or [w for w in all_words if w not in LANGUAGE_WORDS]
     npm_first = any(w in NPM_WORDS for w in all_words) and not any(w in PYTHON_WORDS for w in all_words)
     rows = [(s, f) for s, f in _search_rows() if library is None or s["library"] == library]
     total = len(rows)
@@ -220,6 +222,8 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
             if hits:
                 df = doc_freq[word]
                 score += max(hits) * (1 + math.log(1 + total / (1 + df)))
+        if score and len(words) > 1 and f" {' '.join(words)} " in f" {fields['phrase']} ":
+            score += PHRASE_BONUS
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
