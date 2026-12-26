@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- The hosted mode can charge for a good call, one time, on the Apify platform. It is off unless `RICEMATH_CHARGE=on` and `APIFY_IS_AT_HOME=1`. New extra `apify`. The local modes do not change and never import `apify`. See `docs/data-sources.md`.
+
 - New hosted mode `python -m ricemath_core.apify_standby` for the Apify Standby platform: it listens on all addresses, answers the platform probe at `/`, serves `/mcp`, has no database tool and refuses the functions in `withdrawn.json`. The local start does not change. See `docs/data-sources.md`.
 - `tools/fetch_sources.py` keeps `assistant.json` of a wheel, and has the option `--folder NAME=PATH` for a library that is not released. `tools/gen_catalog.py` uses the file. See `docs/catalog-sources.md`.
 - The server reads `assistant.json` of each installed package `pyrmath<name>`. A new library is found, described and called with no change here. See `docs/catalog-sources.md`.

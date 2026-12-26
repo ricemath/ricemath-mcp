@@ -119,3 +119,13 @@ exception that listens on all addresses (0.0.0.0, the port in `ACTOR_WEB_SERVER_
 tool and ignores `RICEMATH_SQLITE` and `RICEMATH_MONGODB_*`: it opens no file and no database that somebody names.
 Your numbers go to the server that runs this service. It stores none of them, and it writes no request body and no
 argument to a log. It refuses the functions in `withdrawn.json`, which the libraries withdrew.
+
+### Charging in the hosted mode
+
+Charging is off. It needs `RICEMATH_CHARGE=on` and `APIFY_IS_AT_HOME=1`, and the extra `apify` (Python 3.11 or newer).
+Each tool has one class: `math-search` (`search_functions`, `list_groups`, `describe_function`; never charged),
+`math-heavy` (`batch_call` and each tool that takes a table) and `math-call` (each other tool). A good paid call is
+charged one time with the event of its class, the key `<X-Actor-Request-ID>:<JSON-RPC id>` and the request ID. An answer
+with the key `error`, `isError` or a JSON-RPC error is not charged. When the platform says the spending limit is reached,
+the next paid calls get the error "the spending limit of this run is reached"; search still works. A fault of the charge
+call gives one warning with no value, and you still get the result. The local modes never import `apify`.
