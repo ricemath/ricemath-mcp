@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import Field
+from pydantic import Field  # pyright: ignore[reportMissingImports]
 
 from . import calls, catalog
 from .errors import ToolError
@@ -90,11 +90,15 @@ def make_tool(row: dict[str, Any], crow: dict[str, Any]) -> Any:
         except ToolError as exc:
             return exc.to_dict()
 
-    tool.__name__ = row["name"]
-    tool.__signature__ = inspect.Signature(params)  # type: ignore[attr-defined]
-    tool.__annotations__ = {q.name: q.annotation for q in params}
     example = row.get("example")
-    tool.__doc__ = row["text"] + (f" Example inputs: {example}." if example else "")
+    meta = {
+        "__name__": row["name"],
+        "__signature__": inspect.Signature(params),
+        "__annotations__": {q.name: q.annotation for q in params},
+        "__doc__": row["text"] + (f" Example inputs: {example}." if example else ""),
+    }
+    for key, value in meta.items():
+        setattr(tool, key, value)
     return tool
 
 

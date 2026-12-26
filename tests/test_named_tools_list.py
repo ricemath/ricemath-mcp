@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from mcp.server.mcpserver import MCPServer
-from ricemath_core import named_tools, server
-from ricemath_core.errors import ToolError
+from mcp.server.mcpserver import MCPServer  # pyright: ignore[reportMissingImports]
+from ricemath_core import named_tools, server  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 ROW = {
     "name": "loan_summary",
@@ -56,7 +56,7 @@ def test_tool_has_units_limits_and_read_only_mark(monkeypatch):
 
 def test_unknown_name_gives_no_tool_and_no_error(monkeypatch):
     """A name that no library has gives no tool."""
-    fake(monkeypatch, [{**ROW, "name": "nothing", "function": "nothing"}])
+    fake(monkeypatch, [ROW | {"name": "nothing"} | {"function": "nothing"}])
     app = MCPServer("t")
     assert named_tools.register(app, server.READ_ONLY, "all", 0) == []
     assert listing(app) == {}
