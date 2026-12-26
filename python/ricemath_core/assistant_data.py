@@ -30,7 +30,7 @@ def _text(value: Any, name: str, optional: bool = False) -> str | None:
 def _entry(library: str, groups: dict[str, str], item: Any) -> dict[str, Any]:
     """Return the catalog entry of one function of the file, or raise ValueError."""
     if not isinstance(item, dict):
-        raise ValueError("a function is not an object")
+        raise ValueError("a function is not an object")  # noqa: TRY004
     function = _text(item.get("function"), "function")
     assert function is not None
     if not function.isidentifier() or function.startswith("_"):
@@ -43,7 +43,7 @@ def _entry(library: str, groups: dict[str, str], item: Any) -> dict[str, Any]:
         raise ValueError(f"other_names of {function} have the wrong form")
     for key in ("outputs", "forms"):
         if not isinstance(item.get(key, []), list):
-            raise ValueError(f"{key} of {function} has the wrong form")
+            raise ValueError(f"{key} of {function} has the wrong form")  # noqa: TRY004
     group = item.get("group")
     params = [{"name": i["name"], "type": str(i.get("type") or "float"), "default": i.get("default")} for i in inputs]
     return {
@@ -57,9 +57,7 @@ def _entry(library: str, groups: dict[str, str], item: Any) -> dict[str, Any]:
         "group": groups.get(group, group) if isinstance(group, str) else None,
         "other_names": others,
         "whole_task": bool(item.get("whole_task", False)),
-        "assistant_inputs": [
-            {"name": i["name"], "unit": i.get("unit"), "meaning": i.get("meaning")} for i in inputs
-        ],
+        "assistant_inputs": [{"name": i["name"], "unit": i.get("unit"), "meaning": i.get("meaning")} for i in inputs],
         "outputs": item.get("outputs", []),
         "forms": item.get("forms", []),
         "example": item.get("example"),
@@ -71,14 +69,16 @@ def _entry(library: str, groups: dict[str, str], item: Any) -> dict[str, Any]:
 def parse(data: Any) -> tuple[str, list[dict[str, Any]]]:
     """Return (library, entries) of a decoded file, or raise ValueError."""
     if not isinstance(data, dict):
-        raise ValueError("the file is not an object")
+        raise ValueError("the file is not an object")  # noqa: TRY004
     library = _text(data.get("library"), "library")
     assert library is not None
     groups_raw = data.get("groups", [])
     functions = data.get("functions")
     if not isinstance(groups_raw, list) or not isinstance(functions, list):
-        raise ValueError("groups and functions must be lists")
-    groups = {g["id"]: g.get("title", g["id"]) for g in groups_raw if isinstance(g, dict) and isinstance(g.get("id"), str)}
+        raise ValueError("groups and functions must be lists")  # noqa: TRY004
+    groups = {
+        g["id"]: g.get("title", g["id"]) for g in groups_raw if isinstance(g, dict) and isinstance(g.get("id"), str)
+    }
     entries = [_entry(library, groups, item) for item in functions]
     if len({e["name"] for e in entries}) != len(entries):
         raise ValueError("a function name is used twice")
@@ -111,7 +111,7 @@ def read_installed() -> dict[str, tuple[dict[str, Any], list[dict[str, Any]]]]:
     for dist in metadata.distributions():
         try:
             item = _load(dist)
-        except Exception as exc:  # a broken distribution never stops the server
+        except Exception as exc:  # noqa: BLE001 - a broken distribution never stops the server
             _log(str(getattr(dist, "_path", "?")), type(exc).__name__)
             continue
         if item is not None and item[0]["library"] not in found:

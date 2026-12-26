@@ -196,7 +196,9 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
             }
             others = " ".join(entry.get("other_names", []))
             fields["name"] = fields["name"] | _words(others)
-            fields["phrase"] = " ".join(re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower()))
+            fields["phrase"] = " ".join(
+                re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower())
+            )
             out.append((shown, fields))
     return tuple(out)
 
@@ -253,11 +255,18 @@ def search_functions(query: str, limit: int = 10, library: str | None = None) ->
     }
     scored = []
     for shown, fields in rows:
-        score = 1e6 if shown["function"].lower() == full or full in shown.get("_others", ()) else _row_score(words, fields, doc_freq, len(rows))
+        score = (
+            1e6
+            if shown["function"].lower() == full or full in shown.get("_others", ())
+            else _row_score(words, fields, doc_freq, len(rows))
+        )
         if score:
             scored.append((score, shown))
     scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
-    return [_with_install({k: v for k, v in shown.items() if k != "_others"}, npm_first) for _, shown in scored[: min(limit, RESULT_MAX)]]
+    return [
+        _with_install({k: v for k, v in shown.items() if k != "_others"}, npm_first)
+        for _, shown in scored[: min(limit, RESULT_MAX)]
+    ]
 
 
 def install_fields(library: str, npm_first: bool = False) -> dict[str, Any]:
@@ -320,7 +329,7 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
             )
     entry = {k: v for k, v in row["entry"].items() if k not in ("python", "assistant_inputs")}
     if row["entry"].get("kind") == "assistant":
-        units = {i["name"]: i for i in row["entry"]["assistant_inputs"]}
+        units = {user_name(i["name"]): i for i in row["entry"]["assistant_inputs"]}
         for item in inputs:
             item["unit"] = units[item["name"]].get("unit")
             item["meaning"] = units[item["name"]].get("meaning")
