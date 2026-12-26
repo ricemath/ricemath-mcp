@@ -22,7 +22,9 @@ def _mod(name: str):
     return importlib.import_module(f"ricemath_core.{name}")
 
 
-calls, catalog, named_tools, server, withdrawn = (_mod(n) for n in ("calls", "catalog", "named_tools", "server", "withdrawn"))
+calls, catalog, named_tools, server, withdrawn = (
+    _mod(n) for n in ("calls", "catalog", "named_tools", "server", "withdrawn")
+)
 ToolError = _mod("errors").ToolError
 
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
