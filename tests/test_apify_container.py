@@ -53,7 +53,10 @@ def test_apify_page_names_every_event_class_and_environment_variable():
     page = (ROOT / "docs" / "apify.md").read_text(encoding="utf-8")
     for event in set(TOOL_CLASS.values()):
         assert f"`{event}`" in page
-    source = (ROOT / "python" / "ricemath_core" / "apify_standby.py").read_text(encoding="utf-8")
-    variables = set(re.findall(r'"((?:ACTOR|APIFY|RICEMATH)_[A-Z0-9_]+)"', source))
+    sources = ("apify_standby.py", "hosted_workers.py")
+    code = "\n".join(
+        (ROOT / "python" / "ricemath_core" / name).read_text(encoding="utf-8") for name in sources
+    )
+    variables = set(re.findall(r'"((?:ACTOR|APIFY|RICEMATH)_[A-Z0-9_]+)"', code))
     for variable in variables:
         assert variable in page
