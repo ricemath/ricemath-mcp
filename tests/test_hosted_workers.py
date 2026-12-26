@@ -1,12 +1,15 @@
 """Given hosted workers, exercise limits and recovery through a private test hook."""
 
 import asyncio
+import importlib
 import os
 import time
 from typing import Any
 
 import pytest
-from ricemath_core.hosted_workers import WorkerPool, call_seconds
+
+hosted_workers = importlib.import_module("ricemath_core.hosted_workers")
+WorkerPool, call_seconds = hosted_workers.WorkerPool, hosted_workers.call_seconds
 
 
 def worker_hook(name: str, arguments: dict[str, Any]) -> Any:
@@ -89,8 +92,8 @@ def test_seconds_setting(monkeypatch: pytest.MonkeyPatch, value: str | None, exp
 
 def test_answer_byte_boundary() -> None:
     """Given a JSON answer, when it reaches one MiB, then only the next UTF-8 byte is refused."""
-    from ricemath_core.errors import ToolError
-    from ricemath_core.hosted_workers import MAX_ANSWER, answer_bytes
+    ToolError = importlib.import_module("ricemath_core.errors").ToolError
+    MAX_ANSWER, answer_bytes = hosted_workers.MAX_ANSWER, hosted_workers.answer_bytes
 
     assert len(answer_bytes("a" * (MAX_ANSWER - 2))) == MAX_ANSWER
     with pytest.raises(ToolError) as error:

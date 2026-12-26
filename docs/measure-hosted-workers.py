@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import importlib.util
 import json
 import os
 import platform
@@ -11,8 +12,10 @@ import statistics
 import subprocess
 import time
 
-from ricemath_core import apify_standby, catalog, server
-from ricemath_core.hosted_workers import WorkerPool
+apify_standby, catalog, server = (
+    importlib.import_module(f"ricemath_core.{name}") for name in ("apify_standby", "catalog", "server")
+)
+WorkerPool = importlib.import_module("ricemath_core.hosted_workers").WorkerPool
 
 
 def rss(pid: int) -> int:

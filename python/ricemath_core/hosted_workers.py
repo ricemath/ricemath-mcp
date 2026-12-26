@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import importlib
+import importlib.util
 import json
 import multiprocessing
 import os
@@ -71,7 +72,7 @@ def _worker(connection: Connection, test_hook: TestHook | None) -> None:
     """Load the hosted tools once and serve calls until the parent closes the pipe."""
     try:
         if test_hook is None:
-            from . import apify_standby, catalog, server
+            from . import apify_standby, catalog
 
             apify_standby.prepare()
             for row in catalog.index():
@@ -84,6 +85,8 @@ def _worker(connection: Connection, test_hook: TestHook | None) -> None:
                 if test_hook is not None:
                     result = test_hook(name, arguments)
                 else:
+                    from . import server
+
                     tool = server.mcp._tool_manager.get_tool(name)
                     result = tool.fn(**arguments)
                     result = tool.fn_metadata.convert_result(result).model_dump(
@@ -156,7 +159,7 @@ class WorkerPool:
     async def __aexit__(self, *args: object) -> None:
         """Stop all workers when the hosted server shuts down."""
         self.closed = True
-        for slot in list(self.workers):
+        for slot in self.workers.copy():
             await self._stop(slot)
 
     async def call(self, name: str, arguments: dict[str, Any]) -> Any:
@@ -178,12 +181,7 @@ class WorkerPool:
                 async with asyncio.timeout(self.seconds):
                     await asyncio.to_thread(connection.send, (name, arguments))
                     data = await asyncio.to_thread(connection.recv_bytes, MAX_ANSWER)
-                result = json.loads(data)
-                if self.test_hook is None and "content" in result:
-                    from mcp.types import CallToolResult
-
-                    return CallToolResult.model_validate(result)
-                return result
+                return self._decode(data)
             except TimeoutError:
                 replace = True
                 return limit_error(
@@ -199,11 +197,25 @@ class WorkerPool:
                 replace = True
                 raise
         finally:
-            if slot is not None:
-                if replace:
-                    await self._stop(slot)
-                    if not self.closed:
-                        slot = await self._start()
-                if not self.closed:
-                    self.available.put_nowait(slot)
-            self.pending -= 1
+            try:
+                if slot is not None:
+                    await self._release(slot, replace)
+            finally:
+                self.pending -= 1
+
+    def _decode(self, data: bytes) -> Any:
+        """Restore an MCP result or return the private test hook's answer."""
+        result = json.loads(data)
+        if self.test_hook is None and "content" in result:
+            types = importlib.import_module("mcp.types")
+            return types.CallToolResult.model_validate(result)
+        return result
+
+    async def _release(self, slot: Any, replace: bool) -> None:
+        """Replace a failed worker and return available capacity while the pool is open."""
+        if replace:
+            await self._stop(slot)
+            if not self.closed:
+                slot = await self._start()
+        if not self.closed:
+            self.available.put_nowait(slot)

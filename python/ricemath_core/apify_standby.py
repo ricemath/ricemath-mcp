@@ -96,7 +96,8 @@ def build_app() -> Any:
     for tool in server.mcp._tool_manager.list_tools():
         if tool.name not in {"search_functions", "list_groups", "describe_function"}:
             tool.fn = _worker_tool(pool, tool.name)
-            tool.is_async = True
+            if not tool.is_async:
+                tool.is_async = True
     inner = server.mcp.streamable_http_app(
         streamable_http_path="/mcp",
         json_response=True,
