@@ -1,0 +1,28 @@
+{
+  "acoustics": ["decay_time"],
+  "fluid-fittings": [
+    "isa_1932_nozzle_coefficient", "isa_1932_nozzle_coefficient_propagate", "isa_1932_nozzle_coefficient_u",
+    "long_radius_nozzle_coefficient", "long_radius_nozzle_coefficient_propagate", "long_radius_nozzle_coefficient_u",
+    "venturi_nozzle_coefficient", "venturi_nozzle_coefficient_propagate", "venturi_nozzle_coefficient_u",
+    "orifice_quarter_circle_coefficient", "orifice_quarter_circle_coefficient_propagate",
+    "orifice_quarter_circle_coefficient_u",
+    "cv_to_kv", "cv_to_kv_propagate", "cv_to_kv_u",
+    "kv_to_cv", "kv_to_cv_propagate", "kv_to_cv_u",
+    "k_to_kv", "k_to_kv_propagate", "k_to_kv_u",
+    "kv_to_k", "kv_to_k_propagate", "kv_to_k_u",
+    "mass_flow[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]",
+    "mass_flow_propagate[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]",
+    "mass_flow_u[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]",
+    "differential_pressure[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]",
+    "differential_pressure_propagate[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]",
+    "differential_pressure_u[Isa1932Nozzle,LongRadiusNozzle,VenturiNozzle]"
+  ],
+  "gum": ["score_class"],
+  "outdoor-sound": [
+    "attenuation_coefficient", "attenuation_coefficient_propagate", "attenuation_coefficient_u",
+    "meteorological_correction", "meteorological_correction_propagate", "meteorological_correction_u",
+    "relaxation_frequency_nitrogen", "relaxation_frequency_nitrogen_propagate", "relaxation_frequency_nitrogen_u",
+    "relaxation_frequency_oxygen", "relaxation_frequency_oxygen_propagate", "relaxation_frequency_oxygen_u",
+    "saturation_pressure_ratio", "saturation_pressure_ratio_propagate", "saturation_pressure_ratio_u"
+  ]
+}

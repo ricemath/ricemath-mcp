@@ -203,6 +203,8 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
         names = {r["function"] for r in rows}
         for row in rows:
             name = row["function"]
+            if withdrawn.hidden(library, name):
+                continue
             if any(name.endswith(e) and name[: -len(e)] in names for e in VARIANT_ENDINGS):
                 continue
             entry = row["entry"]
@@ -361,6 +363,7 @@ def find_function(library: str, function: str) -> dict[str, Any]:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
     for row in rows:
         if row["function"] == function:
+            withdrawn.check(library, function)
             return row
     raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
 
