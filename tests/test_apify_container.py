@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from ricemath_core import catalog
-from ricemath_core.apify_standby import TOOL_CLASS
+from ricemath_core import catalog  # pyright: ignore[reportMissingImports]
+from ricemath_core.apify_standby import TOOL_CLASS  # pyright: ignore[reportMissingImports]
 
 
 def test_actor_config_matches_catalog_and_standby_files():
