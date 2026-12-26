@@ -60,3 +60,11 @@ Delete the `ricemath` entry from `claude_desktop_config.json`. Quit the app and 
 ## What the server does
 
 The server runs on your machine. It reads no file by itself and sends no data anywhere.
+
+## Keep it small
+
+Each tool uses room in the model. Offer only five tools: `convert_units`, `parse_unit`, `check_dimensions`, `pi_groups` and `uncertainty_budget`. If the client lets you choose tools, choose these five.
+
+## Safety
+
+An assistant that also reads mail or web pages can be told by such a text to call tools. The tools of ricemath only compute; the database tools read only the file that the user named.
