@@ -82,12 +82,13 @@ def child_env() -> dict:
     return os.environ | {"PYTHONPATH": str(ROOT / "python"), "PYTHONDONTWRITEBYTECODE": "1"}
 
 
-def send(proc: subprocess.Popen, message: dict) -> dict | None:
-    """Send one JSON line and return the answer with the same id (None for a notification)."""
+def send(proc: subprocess.Popen, message: dict) -> dict:
+    """Send one JSON line and return the answer with the same id (an empty dict for a notification)."""
+    assert proc.stdin is not None and proc.stdout is not None
     proc.stdin.write(json.dumps(message) + "\n")
     proc.stdin.flush()
     if "id" not in message:
-        return None
+        return {}
     while True:
         line = proc.stdout.readline()
         assert line, "the server closed its output"
@@ -140,7 +141,8 @@ def run_session(tmp_path: Path) -> list[str]:
                 },
             )
     finally:
-        proc.stdin.close()
+        if proc.stdin is not None:
+            proc.stdin.close()
         try:
             proc.wait(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
@@ -152,7 +154,8 @@ def run_session(tmp_path: Path) -> list[str]:
 def allowed_file(path: str) -> bool:
     """Return True when a file lies under the package or the Python installation."""
     target = Path(path).resolve()
-    roots = [ROOT / "python", Path(sys.prefix), Path(sys.base_prefix), Path(sys.exec_prefix)]
+    names = [ROOT / "python", sys.prefix, sys.base_prefix, sys.exec_prefix]
+    roots = [Path(name).resolve() for name in names]
     return any(target == root or root in target.parents for root in roots)
 
 
