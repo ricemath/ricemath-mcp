@@ -19,7 +19,7 @@ def _path(ctx, path):
     ctx["path"] = path
 
 
-@when("allowed_file checks the path")  # noqa: RUF100  # vulture: decorator-registered step
+@when("allowed_file checks the path")  # noqa: RUF100, V103
 def _check(ctx):
     """Step: call allowed_file(); new because the privacy check has no BDD step yet."""
     ctx["allowed"] = test_privacy.allowed_file(ctx["path"])
