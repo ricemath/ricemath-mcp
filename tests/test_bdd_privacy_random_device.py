@@ -1,9 +1,8 @@
 """Steps of tests/features/privacy_random_device.feature."""
 
 import pytest
-from pytest_bdd import given, parsers, scenarios, then, when  # pyright: ignore[reportMissingImports]
-
 import test_privacy  # reuses allowed_file() of tests/test_privacy.py; new step only drives it
+from pytest_bdd import given, parsers, scenarios, then, when  # pyright: ignore[reportMissingImports]
 
 scenarios("features/privacy_random_device.feature")
 
@@ -20,7 +19,7 @@ def _path(ctx, path):
     ctx["path"] = path
 
 
-@when("allowed_file checks the path")
+@when("allowed_file checks the path")  # noqa: RUF100  # vulture: decorator-registered step
 def _check(ctx):
     """Step: call allowed_file(); new because the privacy check has no BDD step yet."""
     ctx["allowed"] = test_privacy.allowed_file(ctx["path"])
