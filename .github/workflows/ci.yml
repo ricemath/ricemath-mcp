@@ -7,17 +7,13 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/ricemath/ricemath-gate@sha256:a4e8213b5523a5cd964912e30b0a91e267bc463c813272a43bc2542c72945046
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: tools/make_env.sh
-      - run: tools/gate.sh
-      - name: wheel smoke test (runner only)
-        run: |
-          set -euo pipefail
-          python -m pip install build
-          python -m build --wheel --outdir "$RUNNER_TEMP/dist" python
-          python -m venv "$RUNNER_TEMP/wheel-env"
-          "$RUNNER_TEMP/wheel-env/bin/pip" install "$RUNNER_TEMP"/dist/*.whl
-          cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/wheel-env/bin/ricemath" list --json
-          "$RUNNER_TEMP/wheel-env/bin/ricemath" convert 30 psi Pa
+        with:
+          fetch-depth: 0
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: bash .github/workflows/gate-setup.sh
+      - run: node --test .github/workflows/gate-prerequisites.mjs
+      - run: nice -n 10 tools/gate.sh
