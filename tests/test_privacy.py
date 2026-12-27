@@ -153,8 +153,9 @@ def run_session(tmp_path: Path) -> list[str]:
 
 def allowed_file(path: str) -> bool:
     """Return True when a file lies under the package or the Python installation."""
-    if path == os.devnull:
-        # The mcp stdio code opens the null device to park stdin. It is a device, not a file of the user.
+    if path in (os.devnull, "/dev/urandom"):
+        # The mcp stdio code opens the null device to park stdin. The Python interpreter opens /dev/urandom
+        # at startup. Both are devices: /dev/urandom gives random bytes and holds no data of the user.
         return True
     target = Path(path).resolve()
     names = [ROOT / "python", sys.prefix, sys.base_prefix, sys.exec_prefix]
