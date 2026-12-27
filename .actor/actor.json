@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "ricemath-mcp",
+  "title": "RiceMath MCP Server",
+  "version": "0.1",
+  "description": "MCP server for 73 libraries and 2678 mathematical functions. Each function is tested against published values.",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "./Dockerfile",
+  "dockerContextDir": "..",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 2048
+}
