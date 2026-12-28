@@ -305,16 +305,15 @@ def main() -> None:
     if os.environ.get("APIFY_IS_AT_HOME") != "1":
         uvicorn.run(build_app(), host=HOST, port=port(), log_level="warning", access_log=False, lifespan="on")
         return
-    asyncio.run(_serve_at_home(uvicorn))
+    # Build before the event loop starts: the tool registration uses asyncio.run, which a running loop refuses.
+    asyncio.run(_serve_at_home(uvicorn, build_app()))
 
 
-async def _serve_at_home(uvicorn: Any) -> None:
+async def _serve_at_home(uvicorn: Any, app: Any) -> None:
     """Run the server inside `async with Actor:` of the package apify (imported only on the platform)."""
     actor = importlib.import_module("apify").Actor
     async with actor:
-        config = uvicorn.Config(
-            build_app(), host=HOST, port=port(), log_level="warning", access_log=False, lifespan="on"
-        )
+        config = uvicorn.Config(app, host=HOST, port=port(), log_level="warning", access_log=False, lifespan="on")
         await uvicorn.Server(config).serve()
 
 
