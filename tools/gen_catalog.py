@@ -141,11 +141,17 @@ def _field(name: str, annotation: ast.expr | None, default: ast.expr | None, ali
     }
 
 
+def _is_doc(item: ast.stmt) -> bool:
+    """Tell whether a statement is a text or `...` (a body with no member)."""
+    return isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant)
+
+
 def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]:
     """Return the classes of a stub that a JSON object can make.
 
     An enum gives {kind: enum, members}. A dataclass or NamedTuple gives {kind: record, fields}; a plain
-    class with an `__init__` gives its constructor arguments as fields. Other classes are left out.
+    class whose body is only an `__init__` gives its constructor arguments as fields. A class with other
+    members (a handle with properties or methods) and a class with no constructor are left out.
     """
     out: dict[str, dict] = {}
     for node in tree.body:
@@ -170,7 +176,7 @@ def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]
                 and isinstance(i.target, ast.Name)
                 and "ClassVar" not in ast.unparse(i.annotation)
             ]
-        elif init is not None:
+        elif init is not None and all(i is init or _is_doc(i) for i in node.body):
             pairs = python_function(init, aliases)["params"][1:]
             fields = pairs
         else:
