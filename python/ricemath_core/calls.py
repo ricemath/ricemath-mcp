@@ -122,7 +122,7 @@ def _check_constructor(
     offered = {c["name"]: c for c in offered_constructors(classes[cls], classes)}
     if not isinstance(value, dict) or len(value) != 1:
         raise _type_error(name, f"an object with one key, the constructor of {cls}: {', '.join(offered)}")
-    (ctor_name, args), = value.items()
+    ((ctor_name, args),) = value.items()
     path = f"{name}.{ctor_name}"[:100]
     if ctor_name not in offered:
         raise ToolError("InputError", f"unknown constructor {ctor_name} of {cls}: use {', '.join(offered)}", field=path)
