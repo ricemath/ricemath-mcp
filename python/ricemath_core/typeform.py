@@ -96,3 +96,40 @@ def analyse(python: dict[str, Any] | None) -> tuple[bool, str | None]:
         if input_kind(param["type"], python.get("classes")) is None:
             return False, f"the input {user_name(param['name'])} has the type {param['type']}, which has no JSON form"
     return True, None
+
+
+def example_json(kind: str, classes: dict[str, Any] | None = None, depth: int = 0) -> Any:
+    """Return one example of the JSON form of an input kind."""
+    classes = classes or {}
+    if kind == "complex":
+        return {"re": 1.0, "im": 2.0}
+    if kind.startswith("enum:"):
+        return classes[kind[5:]]["members"][0]
+    if kind.startswith("record:") and depth < DEPTH_MAX:
+        out = {}
+        for field in classes[kind[7:]]["fields"]:
+            sub = input_kind(field["type"], classes) or "float"
+            out[field["name"]] = example_json(sub, classes, depth + 1)
+        return out
+    if kind.startswith("list2:"):
+        return [[example_json(kind[6:], classes, depth + 1)]]
+    if kind.startswith("list:"):
+        return [example_json(kind[5:], classes, depth + 1)]
+    return {"float": 1.0, "int": 1, "str": "text", "bool": True}.get(kind)
+
+
+def class_fields(kind: str, classes: dict[str, Any] | None = None) -> list[dict[str, Any]] | list[str] | None:
+    """Return the fields of a record kind (name, type, required), the members of an enum kind, else None.
+
+    A list kind gives the answer of its item kind."""
+    classes = classes or {}
+    while kind.startswith("list"):
+        kind = kind.split(":", 1)[1]
+    if kind.startswith("enum:"):
+        return list(classes[kind[5:]]["members"])
+    if kind.startswith("record:"):
+        return [
+            {"name": f["name"], "type": f["type"], "required": f["default"] is None}
+            for f in classes[kind[7:]]["fields"]
+        ]
+    return None
