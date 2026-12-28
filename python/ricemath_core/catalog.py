@@ -51,9 +51,23 @@ def library_dir() -> Path:
     return Path(__file__).resolve().parent / "catalog"
 
 
+def count_callable(entries: list[dict[str, Any]] | tuple[dict[str, Any], ...]) -> tuple[int, int]:
+    """Return (functions, callable functions) of the entries of one library. A callable function has a JSON input."""
+    total = callable_total = 0
+    for entry in entries:
+        python = entry.get("python", {})
+        for name in entry["functions"]:
+            total += 1
+            callable_total += analyse(python.get(name))[0]
+    return total, callable_total
+
+
 @lru_cache(maxsize=1)
 def index() -> tuple[dict[str, Any], ...]:
-    """Return the index rows {library, title, package, version, functions}. Only this file is read at the start."""
+    """Return the index rows {library, title, package, version, functions, callable}.
+
+    `functions` counts every function of the library. `callable` counts the functions that `call_function` accepts.
+    """
     path = library_dir() / "index.json"
     if not path.is_file():
         raise ToolError("InputError", "the catalog index is missing")
@@ -61,7 +75,18 @@ def index() -> tuple[dict[str, Any], ...]:
     found = installed_assistant()
     rows = [r for r in rows if r["library"] not in found]  # the file of the installed package wins
     rows += [row for row, _ in found.values()]
-    return tuple(sorted(rows, key=itemgetter("library")))
+    out = []
+    for row in rows:
+        entries = _raw_entries(row["library"])
+        out.append(row | {"callable": count_callable(entries)[1]})
+    return tuple(sorted(out, key=itemgetter("library")))
+
+
+def _raw_entries(library: str) -> tuple[dict[str, Any], ...]:
+    """Return the entries of a library from the installed package or the library file, without the index check."""
+    if library in installed_assistant():
+        return tuple(installed_assistant()[library][1])
+    return tuple(json.loads((library_dir() / f"{library}.json").read_text(encoding="utf-8")))
 
 
 @cache
@@ -81,9 +106,7 @@ def library_entries(library: str) -> tuple[dict[str, Any], ...]:
     """Return the entries of one library. The file is read at the first use."""
     if library not in {row["library"] for row in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
-    if library in installed_assistant():
-        return tuple(installed_assistant()[library][1])
-    return tuple(json.loads((library_dir() / f"{library}.json").read_text(encoding="utf-8")))
+    return _raw_entries(library)
 
 
 def _rows(library: str) -> list[dict[str, Any]]:
@@ -227,6 +250,7 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
             fields["phrase"] = " ".join(
                 re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower())
             )
+            shown["callable"] = analyse(row["python"])[0]
             out.append((shown, fields))
     return tuple(out)
 
@@ -305,7 +329,7 @@ def search_functions(
             score *= WHOLE_TASK_FACTOR
         if score:
             scored.append((score, shown))
-    scored.sort(key=lambda item: (-item[0], item[1]["library"], item[1]["function"]))
+    scored.sort(key=lambda item: (-item[0], not item[1]["callable"], item[1]["library"], item[1]["function"]))
     return [
         _with_install({k: v for k, v in shown.items() if not k.startswith("_")}, npm_first)
         for _, shown in scored[: min(limit, RESULT_MAX)]
@@ -316,7 +340,10 @@ def list_groups(library: str | None = None) -> dict[str, Any]:
     """Return the groups of a library with title and count; with no library, the libraries with a line and a count."""
     if library is None:
         return {
-            "libraries": [{"library": i["library"], "title": i["title"], "functions": i["functions"]} for i in index()]
+            "libraries": [
+                {"library": i["library"], "title": i["title"], "functions": i["functions"], "callable": i["callable"]}
+                for i in index()
+            ]
         }
     if not isinstance(library, str) or library not in {i["library"] for i in index()}:
         raise ToolError("InputError", f"unknown library: {library}", field="library")
