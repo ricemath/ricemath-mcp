@@ -15,5 +15,6 @@ jobs:
           fetch-depth: 0
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: bash .github/workflows/gate-setup.sh
+      - run: bash tools/make_env.sh
       - run: node --test .github/workflows/gate-prerequisites.mjs
       - run: nice -n 10 tools/gate.sh

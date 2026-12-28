@@ -35,9 +35,16 @@ test('gate-setup.sh installs no tool or language', () => {
   }
 });
 
-test('gate job runs tools/gate.sh with no install step', () => {
-  assert.ok(ci.includes('run: nice -n 10 tools/gate.sh'));
-  assert.doesNotMatch(ci, /make_env|pip install|apt-get|setup-python|setup-node/);
+test('gate job makes the Python environment with tools/make_env.sh before the gate', () => {
+  const steps = [...ci.matchAll(/^      - run: (.*)$/gm)].map((m) => m[1]);
+  const env = steps.indexOf('bash tools/make_env.sh');
+  const gate = steps.indexOf('nice -n 10 tools/gate.sh');
+  assert.ok(env >= 0, 'no step runs tools/make_env.sh');
+  assert.ok(gate > env, 'the gate must run after tools/make_env.sh');
+});
+
+test('gate job has no other install step', () => {
+  assert.doesNotMatch(ci, /pip install|apt-get|setup-python|setup-node/);
 });
 
 test('gate fails when the Python environment (a tool) is missing', () => {
