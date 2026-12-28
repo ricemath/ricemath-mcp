@@ -123,8 +123,81 @@ def resolve(node: ast.expr, aliases: dict[str, ast.expr], depth: int = 0) -> str
     return ast.unparse(Replace().visit(ast.parse(ast.unparse(node), mode="eval").body))
 
 
-def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr]) -> dict:
-    """Return {params: [{name, type, default}], returns} of one stub function."""
+def _base_names(node: ast.ClassDef) -> set[str]:
+    """Return the names of the base classes and decorators of a class."""
+    names = set()
+    for item in [*node.bases, *node.decorator_list]:
+        target = item.func if isinstance(item, ast.Call) else item
+        names.add(ast.unparse(target).split(".")[-1])
+    return names
+
+
+def _field(name: str, annotation: ast.expr | None, default: ast.expr | None, aliases: dict[str, ast.expr]) -> dict:
+    """Return {name, type, default} of one field or constructor argument."""
+    return {
+        "name": name,
+        "type": resolve(annotation, aliases) if annotation is not None else None,
+        "default": ast.unparse(default) if default is not None else None,
+    }
+
+
+def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]:
+    """Return the classes of a stub that a JSON object can make.
+
+    An enum gives {kind: enum, members}. A dataclass or NamedTuple gives {kind: record, fields}; a plain
+    class with an `__init__` gives its constructor arguments as fields. Other classes are left out.
+    """
+    out: dict[str, dict] = {}
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef) or node.name.startswith("_"):
+            continue
+        bases = _base_names(node)
+        if any(b.endswith(("Enum", "Flag")) for b in bases):
+            members = []
+            for item in node.body:
+                if isinstance(item, ast.Assign):
+                    members += [t.id for t in item.targets if isinstance(t, ast.Name) and not t.id.startswith("_")]
+                elif isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name):
+                    members.append(item.target.id)
+            out[node.name] = {"kind": "enum", "members": members}
+            continue
+        init = next((i for i in node.body if isinstance(i, ast.FunctionDef) and i.name == "__init__"), None)
+        if bases & {"dataclass", "NamedTuple"}:
+            fields = [
+                _field(i.target.id, i.annotation, i.value, aliases)
+                for i in node.body
+                if isinstance(i, ast.AnnAssign) and isinstance(i.target, ast.Name) and "ClassVar" not in ast.unparse(i.annotation)
+            ]
+        elif init is not None:
+            pairs = python_function(init, aliases)["params"][1:]
+            fields = pairs
+        else:
+            continue
+        if fields:
+            out[node.name] = {"kind": "record", "fields": fields}
+    return out
+
+
+def used_classes(texts: list[str | None], classes: dict[str, dict]) -> dict[str, dict]:
+    """Return the classes that the type texts name, and the classes of their fields, in name order."""
+    found: dict[str, dict] = {}
+    todo = [t for t in texts if t]
+    while todo:
+        try:
+            tree = ast.parse(todo.pop(), mode="eval")
+        except SyntaxError:
+            continue
+        for item in ast.walk(tree):
+            if isinstance(item, ast.Name) and item.id in classes and item.id not in found:
+                found[item.id] = classes[item.id]
+                todo += [f["type"] for f in classes[item.id].get("fields", [])]
+    return {k: found[k] for k in sorted(found)}
+
+
+def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr], classes: dict[str, dict] | None = None) -> dict:
+    """Return {params: [{name, type, default}], returns, classes?} of one stub function.
+
+    `classes` (from class_map) adds the classes that the input types name."""
     args = node.args
     plain = [*args.posonlyargs, *args.args]
     defaults: list[ast.expr | None] = [None] * (len(plain) - len(args.defaults)) + args.defaults.copy()
@@ -137,7 +210,11 @@ def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr]) -> dict
         }
         for arg, default in pairs
     ]
-    return {"params": params, "returns": resolve(node.returns, aliases) if node.returns else None}
+    result = {"params": params, "returns": resolve(node.returns, aliases) if node.returns else None}
+    used = used_classes([p["type"] for p in params], classes or {})
+    if used:
+        result["classes"] = used
+    return result
 
 
 def stub_functions(library: str, pilot: Path = PILOT) -> dict[str, dict]:

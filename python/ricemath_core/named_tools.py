@@ -49,9 +49,9 @@ def active(only_installed: bool, names: list[dict[str, Any]] | None = None) -> l
     return [r for r in (rows() if names is None else names) if in_catalog(r) and (installed(r) or not only_installed)]
 
 
-def _annotation(param: dict[str, Any], meaning: dict[str, Any]) -> Any:
+def _annotation(param: dict[str, Any], meaning: dict[str, Any], classes: dict[str, Any] | None = None) -> Any:
     """Return the annotated type of one argument, with unit, type and limit in its description."""
-    kind = input_kind(param["type"]) or "float"
+    kind = input_kind(param["type"], classes) or "float"
     base = kind.split(":", 1)[-1]
     typ: Any = _TYPES.get(base, Any)
     if kind.startswith("list"):
@@ -78,7 +78,7 @@ def make_tool(row: dict[str, Any], crow: dict[str, Any]) -> Any:
                 name,
                 inspect.Parameter.KEYWORD_ONLY,
                 default=default,
-                annotation=_annotation(p, units.get(name, {})),
+                annotation=_annotation(p, units.get(name, {}), crow["python"].get("classes")),
             )
         )
     params.sort(key=lambda q: q.default is not inspect.Parameter.empty)
