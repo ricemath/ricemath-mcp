@@ -86,9 +86,14 @@ def stub_file(library: str, pilot: Path = PILOT) -> Path:
     return folder / "__init__.pyi" if (folder / "__init__.pyi").is_file() else folder / "_native_pyo3.pyi"
 
 
+IMPORT_ALIAS_MODULES = ("builtins", "collections.abc", "typing")
+
+
 def alias_map(tree: ast.Module) -> dict[str, ast.expr]:
-    """Return the type aliases of a stub: `V = Sequence[float]` and `V: TypeAlias = ...`."""
+    """Return the type aliases of a stub: `V = Sequence[float]`, `V: TypeAlias = ...` and
+    `from builtins import float as f` (f is an alias of float). A class of the same name wins."""
     aliases: dict[str, ast.expr] = {}
+    classes = {node.name for node in tree.body if isinstance(node, ast.ClassDef)}
     for node in tree.body:
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
             ann = ast.unparse(node.annotation)
@@ -96,6 +101,10 @@ def alias_map(tree: ast.Module) -> dict[str, ast.expr]:
                 aliases[node.target.id] = node.value
         elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
             aliases[node.targets[0].id] = node.value
+        elif isinstance(node, ast.ImportFrom) and node.module in IMPORT_ALIAS_MODULES:
+            for item in node.names:
+                if item.asname and item.asname not in classes:
+                    aliases[item.asname] = ast.Name(id=item.name, ctx=ast.Load())
     return aliases
 
 
