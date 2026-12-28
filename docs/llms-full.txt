@@ -139,7 +139,6 @@
 - dual_sqrt: Gives the square root of a number and its slope.
 - dual_tan: Gives the tangent of a number and its slope.
 - dual_tanh: Gives the hyperbolic tangent of a number and its slope.
-- error_class: error class
 - exp: Gives e raised to an element.
 - from_null_basis: Turns the two light-like parts back into the usual two parts.
 - inverse: Tells you the element that undoes a, the same as 1 divided by a.
@@ -157,8 +156,6 @@
 - mul: Multiplies two elements of the same algebra.
 - norm: Tells you the squared size of an element.
 - powf: Raises an element to a real power, such as 0.5 for a square root.
-- raise_core_error: raise core error
-- raise_status: raise status
 - right_mul_matrix: Gives the matrix that multiplies by a on the right.
 - sin: Computes element sin using the quadratic relation and scaled norm.
 - sinh: Computes element sinh using the quadratic relation and scaled norm.
@@ -176,7 +173,6 @@
 - arc_from_chord_rise: arc from chord rise
 - arc_from_radius_angle: arc from radius angle
 - average_end_area_volume: average end area volume
-- check_status: check status
 - cone_frustum_volume: cone frustum volume
 - curved_ramp_slopes: curved ramp slopes
 - fin_shade: fin shade
@@ -195,7 +191,6 @@
 - polygon_with_holes_props: polygon with holes props
 - prismoidal_volume: prismoidal volume
 - rafter_length: rafter length
-- raise_core_error: raise core error
 - ramp_check: ramp check
 - ramp_layout: ramp layout
 - resultant_slope: resultant slope
@@ -262,7 +257,6 @@
 - zenith_distance: Tells you how far an object is from straight overhead.
 - zenith_distance_rate: Tells you how fast the angle from straight overhead changes as the sky turns, for an object at a given place.
 ## beams (pyrmathbeams 0.1.2)
-- check: check
 - continuous_at: A continuous beam of N spans on simple supports by the three-moment equation, with a uniform load and one point force in each span.
 - continuous_span_ends: A continuous beam of N spans on simple supports by the three-moment equation, with a uniform load and one point force in each span.
 - influence_moment: Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force.
@@ -271,7 +265,6 @@
 - influence_shear: Influence lines of a simply supported span: the two reactions, the shear at a section and the moment at a section, as functions of the position of a unit force.
 - moving_max_moment: Moving loads on a simply supported span: the largest moment at a given section and the absolute largest moment of the span, for a train of axle loads.
 - moving_max_moment_at: Moving loads on a simply supported span: the largest moment at a given section and the absolute largest moment of the span, for a train of axle loads.
-- raise_core_error: raise core error
 - search_extremes: The bounded search for the largest moment and the largest deflection of any beam type.
 ## cgt (pyrmathcgt 0.1.2)
 - birthday: Tells you on which day a surreal number is made.
@@ -361,7 +354,6 @@
 - dippr_105: Works out the density of a liquid at a given temperature.
 - dippr_106: Works out a property that falls to zero at the critical temperature, such as the enthalpy of vaporization or the surface tension.
 - dippr_107: Works out the heat capacity of an ideal gas at a given temperature.
-- error_class: error class
 - eucken_conductivity: Estimates how well a dilute gas carries heat.
 - eucken_modified_conductivity: Estimates how well a dilute gas carries heat.
 - group_sum: the sum of group contributions sumk nk vk in index order
@@ -393,8 +385,6 @@
 - pitzer_enthalpy: Tells you the heat that turns one mole of liquid into gas at a given temperature.
 - rackett_volume: Tells you the volume of one mole of a liquid at a given temperature.
 - rackett_volume_ref: Tells you the volume of one mole of a liquid at a new temperature.
-- raise_core_error: raise core error
-- raise_status: raise status
 - record_eval: Works out the property of a record at a temperature.
 - riedel_enthalpy: Tells you the heat that turns one mole of liquid into gas at the normal boiling point.
 - sato_riedel_conductivity: Estimates how well a liquid carries heat.
@@ -409,7 +399,6 @@
 - arrhenius_rate: arrhenius rate
 - characteristic_velocity: characteristic velocity
 - cj_detonation: cj detonation
-- class_name: class name
 - element_totals: element totals
 - equilibrium_hp: equilibrium hp
 - equilibrium_sp: equilibrium sp
@@ -475,8 +464,6 @@
 - pc_small_radius: Gives a fast estimate of the chance of a hit when the hard body is small, compared to the uncertainty.
 - pc_small_radius_scaled: Gives the small-radius chance of a hit when the uncertainty is the stated one times k squared.
 - principal_2d: Finds the longest and the shortest direction of an uncertainty in a plane, and how large the uncertainty is in each.
-- raise_core_example: raise core example
-- raise_status: raise status
 - relative_state_rtn: Gives the position and the velocity of object 2 relative to object 1, written on the radial, transverse and normal axes of object 1.
 - rtn_frame: Gives the radial, transverse and normal axes of one object: away from the centre, along the motion and across the orbit plane.
 ## conv (pyrmathconv 0.1.2)
@@ -505,8 +492,6 @@
 - oacorrelate: Searches a long record for a short pattern in smaller pieces.
 - output_len: Tells you how much output space your chosen part of the result needs.
 - overlap_save: a streaming overlap-save object over caller buffers (blocks of at most block samples, FFT length N = next power of two >= block + nk - 1) and its one-shot fo...
-- raise_core_error: raise core error
-- raise_status: raise status
 - richardson_lucy: Richardson-Lucy deconvolution of a circular model by direct sums, real samples
 - stream_scratch_len: Tells you how much work space a stream filter needs.
 - tikhonov_gcv: Scores a smoothing setting for a blurred record.
@@ -517,7 +502,6 @@
 - age: the age of the universe at z, in Gyr
 - angular_diameter_distance: Tells you the distance that links the size of an object to the angle it covers in the sky.
 - angular_diameter_distance_between: Tells you the distance that links size and angle for an object at z2 seen from an observer at z1.
-- batch_kernel: batch kernel
 - comoving_distance: the comoving distance on the line of sight DC(z), in Mpc
 - comoving_distance_between: Tells you how far apart two objects are along the line of sight, when you know both redshifts.
 - comoving_kpc_per_arcmin: Tells you how many kiloparsecs one arcminute covers in the sky at a redshift, measured as today.
@@ -624,7 +608,6 @@
 - winsorized_mean: Find an average after limiting the effect of the smallest and largest observations.
 ## diamond (pyrmathdiamond 0.1.2)
 - average_gate_fidelity: Tells you how close a channel is to doing nothing, on average over all input states.
-- check: check
 - choi_from_kraus: Turns a channel, given as a list of small matrices (Kraus operators), into its Choi matrix.
 - choi_of_unitary: Gives the Choi matrix of one perfect gate.
 - choi_output_trace: Sums out the output part of a Choi matrix.
@@ -772,7 +755,6 @@
 - ellipk: the complete elliptic integral of the first kind K(m), parameter m = k^2
 - ellippi: Gives the third-kind elliptic integral over a complete quarter period.
 - ellippi_incomplete: Gives the third-kind elliptic integral up to the angle phi.
-- error_kind_name: error kind name
 - jacobi_am: the Jacobi amplitude am(u | m), continuous in u (am(u + 2K) = am(u) + pi)
 - jacobi_arccn: Finds the real argument whose Jacobi cn value is x.
 - jacobi_arcdn: Finds the real argument whose Jacobi dn value is x.
@@ -795,8 +777,6 @@
 - modular_discriminant: Tells you the modular discriminant at tau.
 - nome: the nome q(m) = exp(-pi K(1 - m) / K(m)) of the parameter m
 - parameter_from_nome: the parameter m of the nome q (the inverse of nome)
-- raise_rust_error: raise rust error
-- raise_status: raise status
 - reduce_tau: the reduction of tau (Im tau > 0) to the fundamental domain of SL(2, Z), with the matrix and the eta root
 - theta1: Tells you the value of the theta function number 1 at the point z.
 - theta1_prime: Gives the rate of change of theta 1 with z.
@@ -838,8 +818,6 @@
 - leakage_area: Tells you the size of one hole that leaks as much air as all the gaps of a building, when you know the coefficient and exponent of the building.
 - power_law_fit: the fit of the power law q = c dp^n to the points of a blower-door test by least squares in the logarithms
 - power_law_flow: Tells you how much air flows through the leaks of a building at a given pressure difference.
-- raise_core_error: raise core error
-- raise_for_status: raise for status
 - rc1_heat_for_setpoint: Tells you how much heat you must add during one step to bring a room to a wanted temperature at the end of the step.
 - rc1_steady: Tells you the temperature that a room reaches in the end, when the outside temperature and the heat input stay the same.
 - rc1_step: Tells you the temperature of a room after some time, when the outside temperature and the heat input stay the same.
@@ -929,8 +907,6 @@
 - moment_estimator: Estimates the tail shape, of any sign, from the k largest values of sorted positive data.
 - pickands_estimator: Estimates the tail shape, of any sign, from three ranks of sorted data.
 - point_process_log_likelihood: Scores how well a GEV curve fits all values above a threshold, with their number and their size.
-- raise_core: raise core
-- raise_status: raise status
 - runs_cluster_count: Counts the groups (clusters) of values above a threshold in time-ordered data.
 - runs_extremal_index: Estimates the extremal index with the runs method.
 - sample_l_moments: the sample L-moments l1, l2, l3 and the L-skewness t3 of sorted data
@@ -1155,14 +1131,11 @@
 - orifice_pressure_loss: Tells you how much pressure the orifice plate takes from the flow for good.
 - orifice_quarter_circle_coefficient: Tells you the discharge coefficient of a quarter-circle orifice, a plate with a rounded hole edge.
 - pressure_drop: Tells you how much pressure a fitting takes from the flow.
-- raise_rust_error: raise rust error
-- raise_status: raise status
 - venturi_nozzle_coefficient: Tells you the discharge coefficient of a venturi nozzle.
 ## fluid-friction (pyrmathfluidfriction 0.1.2)
 - alshul_1952: Calculates Darcy friction factor using the method in Alshul (1952) as shown in [1].
 - avci_karagoz_2009: Calculates Darcy friction factor using the method in Avci and Karagoz (2009) [2] as shown in [1].
 - barr_1981: Calculates Darcy friction factor using the method in Barr (1981) [2] as shown in [1].
-- batch_kernel: batch kernel
 - blasius: Calculates Darcy friction factor according to the Blasius formulation, originally presented in [1] and described more recently in [2].
 - brkic_2011_1: Calculates Darcy friction factor using the method in Brkic (2011) [2] as shown in [1].
 - brkic_2011_2: Calculates Darcy friction factor using the method in Brkic (2011) [2] as shown in [1].
@@ -1224,7 +1197,6 @@
 - pump_curve_three_points: Builds a pump curve from three measured points.
 - pump_flow_at_head: inverse of the power-law pump curve at a head gain, with its derivative
 - pump_gain: Tells you how much head a pump adds at a given flow and speed.
-- raise_status: raise status
 - reynolds: Tells you if the flow in a full pipe is smooth or turbulent.
 - tank_area: Tells you the floor area of a round tank.
 - tank_fill_time: Gives the time that a round tank needs to get full, or to get empty, at a constant inflow.
@@ -1273,7 +1245,6 @@
 - acceleration_pressure_change: Tells you the pressure change that comes from the flow speeding up, for example when liquid boils along the pipe.
 - armand_void_fraction: Tells you the void fraction as a fixed share of the well mixed value.
 - baroczy_void_fraction: Tells you the void fraction from the quality, the densities and the viscosities.
-- check_phases: check phases
 - chisholm_b_coefficient: Tells you the B coefficient that the Chisholm B method needs.
 - chisholm_b_gradient: Tells you the pressure loss for each metre of pipe for the gas-liquid flow, with the Chisholm B method.
 - chisholm_b_multiplier: Tells you how many times the two-phase pressure loss is bigger than the loss of the liquid alone, with the Chisholm B method.
@@ -1305,7 +1276,6 @@
 - momentum_density: Tells you the density that gives the right momentum (the push) of the flow.
 - muller_steinhagen_heck_gradient: Tells you the pressure loss for each metre of pipe for the gas-liquid flow, from the loss of each phase alone and the quality.
 - nicklin_wilkes_davidson_void_fraction: Tells you the void fraction for a pipe in which the gas moves as big bubbles.
-- raise_for_status: raise for status
 - rouhani_axelsson_2_void_fraction: Tells you the void fraction with a second form of the Rouhani-Axelsson estimate.
 - rouhani_axelsson_void_fraction: Tells you the void fraction with a drift-flux estimate that needs no fitted constant from you.
 - slip_quality: Tells you the quality from the void fraction and the slip ratio.
@@ -1670,8 +1640,6 @@
 - q_ext: Tells you how much light the particle removes from the original beam.
 - q_pr: Tells you how strongly light pushes the particle along the incoming beam.
 - q_sca: Tells you how much light the particle sends into other directions.
-- raise_core_error: raise core error
-- raise_for_code: raise for code
 - rayleigh_q_abs: Estimates how much light energy a very small sphere takes in.
 - rayleigh_q_ext: Estimates how much light a very small sphere removes from a beam.
 - rayleigh_q_sca: Estimates how much light a very small sphere redirects.
@@ -1712,9 +1680,7 @@
 - norm: norm
 - pair_eccentricity: Tells you how stretched the orbit of two bodies is.
 - pair_semi_major_axis: Tells you the size of the orbit of two bodies.
-- raise_rust_error: raise rust error
 - scale: scale
-- status_class: status class
 - sub: sub
 - suzuki4: Moves the bodies forward with a fourth-order method of another family.
 - suzuki6: Moves the bodies forward with a sixth-order method of the Suzuki family.
@@ -1790,7 +1756,6 @@
 - eccentric_longitude_from_mean: Finds the helper-circle longitude from a mean longitude.
 - equinoctial_to_classical: Changes modified equinoctial coordinates into familiar size, shape, and orientation angles.
 - equinoctial_to_state: Gives position and velocity from path coordinates that also work for circular or untilted orbits.
-- error_class: error class
 - flight_path_angle: Tells you how steeply a body moves toward or away from the central body.
 - hohmann: Tells you the two velocity changes and travel time between circular paths in the same plane.
 - hyperbolic_from_mean: Finds the helper coordinate after a known amount of progress along an open escape path.
@@ -1811,7 +1776,6 @@
 - propagate: Tells you where a body will be and how fast it will move after a time step.
 - propagate_j2_secular: Elliptic mean-element propagation with first-order J2 secular rates
 - radius_at_true: Tells you the distance from the central body at a chosen direction on a path.
-- raise_rust_error: raise rust error
 - rendezvous_phase_angle: Tells you how far ahead a target must be when a direct two-burn transfer starts.
 - scale: scale
 - speed_at_true: Tells you how fast a body moves at a chosen direction on a path.
@@ -1832,7 +1796,6 @@
 - true_longitude_from_mean: Finds the current path direction from a mean longitude.
 - universal_anomaly: Finds the shared helper coordinate for travel during a time step.
 ## orthopoly (pyrmathorthopoly 0.1.2)
-- batch_kernel: batch kernel
 - chebyshev_series: sum{k < N} ck Tk(x), N = coeffs.len()
 - chebyshev_series_batch: chebyshev series batch
 - chebyshev_t: Tells you the value of the Chebyshev polynomial of the first kind of order n at the point x.
@@ -1915,7 +1878,6 @@
 - add: Adds two p-adic numbers.
 - binomial_padic: Gives "n choose k" as a p-adic number.
 - binomial_valuation: Tells you how many times your prime divides "n choose k", the number of ways to pick k items from n.
-- class_for_status: class for status
 - digits: Writes the digits of a p-adic number into your list, lowest digit first.
 - div: Divides one p-adic number by another.
 - exp: Gives the p-adic exponential of a number that is small enough to converge.
@@ -1946,8 +1908,6 @@
 - padic_abs: Tells you how "big" a fraction is when you look at it through your prime.
 - principal_root: Finds the n-th root of a number that is close to 1.
 - principal_unit: Strips the power of p and the root-of-1 factor from a number, and leaves the part that is close to 1.
-- raise_rust_error: raise rust error
-- raise_status: raise status
 - rational_valuation: Tells you how many times your prime divides a fraction.
 - root_valuations: Tells you the sizes of the roots of a polynomial without finding them.
 - roots_in_zp: Every integral polynomial root, isolated by residue refinement
@@ -2077,8 +2037,6 @@
 - poisson_cdf: Tells you how likely it is to count n events or fewer when you expect mu.
 - poisson_pmf: Tells you how likely it is to count exactly n events when you expect mu.
 - poisson_sf: Tells you how likely it is to count n events or more when you expect mu.
-- raise_core_error: raise core error
-- raise_status: raise status
 - sidak_p_global: Tells you the chance that at least one of several independent trials gives a p-value this small.
 - trials_factor: Tells you how many times larger the global p-value is than the local one.
 - upper_limit: Tells you the largest average that still fits a count of n events at your confidence level.
@@ -2099,14 +2057,11 @@
 - navier_patch: navier patch
 - navier_point: navier point
 - navier_uniform: navier uniform
-- raise_invalid_input: raise invalid input
-- raise_status: raise status
 - sphere_pressure: sphere pressure
 - spherical_dome_snow: spherical dome snow
 - spherical_dome_weight: spherical dome weight
 - torus_pressure: torus pressure
 ## psychro (pyrmathpsychro 0.1.2)
-- batch_kernel: batch kernel
 - call: call
 - call32: call32
 - call32_batch: call32 batch
@@ -2193,7 +2148,6 @@
 - wrap_around_discrepancy_squared: the square of the wrap-around L2 discrepancy
 ## quad (pyrmathquad 0.1.2)
 - adaptive_simpson: Adaptive Simpson integration with a fixed stack of at most 50 levels.
-- batch_kernel: batch kernel
 - default_options: default options
 - epsilon_limit: epsilon limit
 - exp_sinh: Exp-sinh (double exponential) integration over a half-infinite range.
@@ -2214,7 +2168,6 @@
 - trapezoid_batch: trapezoid batch
 - trapezoid_x: The trapezoid rule for samples at the points x (uneven spacing).
 ## roots (pyrmathroots 0.1.2)
-- batch_kernel: batch kernel
 - bisect: Halve a bracket with a sign change until it meets the tolerance rule of Options.
 - bisect_batch: bisect batch
 - brent: Brent's method (the form of scipy brentq): inverse quadratic interpolation, secant and bisection steps.
@@ -2276,7 +2229,6 @@
 ## sections (pyrmathsections 0.1.2)
 - angle: angle
 - angle_equal: angle equal
-- batch_kernel: batch kernel
 - channel: channel
 - circle: circle
 - circular_sector: circular sector
@@ -2550,7 +2502,6 @@
 - pt0_from_t: Tells you what temperature a water parcel would have at the sea surface.
 - pt_from_ct: Changes Conservative Temperature into potential temperature.
 - pt_from_t: Tells you what temperature a water parcel would have if you moved it, without heat exchange, to another pressure.
-- raise_for_status: raise for status
 - rho: Tells you the density of seawater: how many kilograms one cubic metre weighs.
 - rho_ice: Tells you the density of ice.
 - rho_t: Tells you the density of seawater: how many kilograms one cubic metre weighs.
@@ -2571,7 +2522,6 @@
 - brewster_angle: Tells you at which angle the light of one polarization (P) does not reflect at all from a boundary.
 - cascade_reflectance: Tells you the total reflection of a thick layer when you know the values of its two surfaces.
 - cascade_transmittance: Tells you the total light that goes through a thick layer when you know the values of its two surfaces.
-- check: check
 - chromaticity: Tells you the colour of a light apart from its brightness.
 - cielab: Tells you a colour in the CIELAB system, where the distance between two colours is close to what the eye sees.
 - cielch: CIE LCh coordinates [L, C, h] of the CIELAB coordinates lab.
@@ -2601,7 +2551,6 @@
 - pseudo_dielectric_from_angles: Two-phase pseudo dielectric function from measured angles.
 - quarter_wave_ar_reflectance: The reflectance of a quarter-wave film on a substrate at normal incidence, at the design wavelength.
 - quarter_wave_thickness: Tells you how thick a layer must be for a quarter-wave coating at your wavelength.
-- raise_core_error: raise core error
 - refraction_angle: Tells you in which direction the light goes after it crosses a boundary.
 - rho_from_angles: Reflection ratio rho = tan(psi) exp(i delta).
 - rough_interface_reflectance: Rough-interface power: |roughreflection|^2.
@@ -2672,7 +2621,6 @@
 - find_prefix: the unit of one symbol: an exact symbol of the unit table, or an SI prefix and a symbol that takes a prefix; the prefix of a symbol
 - parse_unit: the unit of a unit text (kg*m/s^2, W/(m^2*K), lbf/in^2, BTU_IT/(h*ft^2*delta_degF)) with typed errors at byte positions, and the conversion of a value between two unit texts
 - convert_text: the unit of a unit text (kg*m/s^2, W/(m^2*K), lbf/in^2, BTU_IT/(h*ft^2*delta_degF)) with typed errors at byte positions, and the conversion of a value between two unit texts
-- raise_sample: None
 - arguments: the stated units of the arguments of the functions of other ricemath crates (generated from their spec files), and the exact map from a caller unit to a stated unit
 - find_argument: the stated units of the arguments of the functions of other ricemath crates (generated from their spec files), and the exact map from a caller unit to a stated unit
 - check_argument: the stated units of the arguments of the functions of other ricemath crates (generated from their spec files), and the exact map from a caller unit to a stated unit

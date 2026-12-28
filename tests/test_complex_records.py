@@ -10,7 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 
-from ricemath_core import calls, catalog, jsonform  # pyright: ignore[reportMissingImports]
+from ricemath_core import calls, catalog, jsonform, withdrawn  # pyright: ignore[reportMissingImports]
 from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 from ricemath_core.typeform import analyse, input_kind  # pyright: ignore[reportMissingImports]
 
@@ -175,5 +175,13 @@ def test_describe_shows_fields_and_an_example():
 def test_public_text_gives_the_callable_number():
     total = sum(row["callable"] for row in catalog.index())
     root = Path(__file__).resolve().parent.parent
-    for name in ("README.md", "python/README.md", ".actor/actor.json"):
+    for name in ("README.md", "python/README.md"):
         assert f"call {total} of" in (root / name).read_text(encoding="utf-8")
+    withdrawn.set_hosted(True)
+    catalog.clear_caches()
+    try:
+        hosted = sum(row["callable"] for row in catalog.index())
+    finally:
+        withdrawn.set_hosted(False)
+        catalog.clear_caches()
+    assert f"call {hosted} of" in (root / ".actor/actor.json").read_text(encoding="utf-8")

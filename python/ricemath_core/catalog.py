@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import math
 import re
@@ -51,14 +52,31 @@ def library_dir() -> Path:
     return Path(__file__).resolve().parent / "catalog"
 
 
-def count_callable(entries: list[dict[str, Any]] | tuple[dict[str, Any], ...]) -> tuple[int, int]:
-    """Return (functions, callable functions) of the entries of one library. A callable function has a JSON input."""
+def callable_state(
+    library: str, function: str, python: dict[str, Any] | None, package: str | None = None
+) -> tuple[bool, str | None]:
+    """Return (callable, reason) of one function. The one rule of index, list_groups, search and describe_function.
+
+    A function is callable when each input has a JSON form, the installed package has the function,
+    and the hosted mode has not withdrawn it."""
+    can_call, reason = analyse(python)
+    if can_call and withdrawn.hidden(library, function):
+        return False, "the function is withdrawn in the hosted mode"
+    if can_call and not _installed_has(library, function, package):
+        return False, "the function is not in the installed Python package"
+    return can_call, reason
+
+
+def count_callable(
+    entries: list[dict[str, Any]] | tuple[dict[str, Any], ...], library: str | None = None, package: str | None = None
+) -> tuple[int, int]:
+    """Return (functions, callable functions) of the entries of one library."""
     total = callable_total = 0
     for entry in entries:
         python = entry.get("python", {})
         for name in entry["functions"]:
             total += 1
-            callable_total += analyse(python.get(name))[0]
+            callable_total += callable_state(library or entry["library"], name, python.get(name), package)[0]
     return total, callable_total
 
 
@@ -78,7 +96,7 @@ def index() -> tuple[dict[str, Any], ...]:
     out = []
     for row in rows:
         entries = _raw_entries(row["library"])
-        out.append(row | {"callable": count_callable(entries)[1]})
+        out.append(row | {"callable": count_callable(entries, row["library"], row["package"])[1]})
     return tuple(sorted(out, key=itemgetter("library")))
 
 
@@ -250,7 +268,7 @@ def _search_rows() -> tuple[tuple[dict[str, Any], dict[str, Any]], ...]:
             fields["phrase"] = " ".join(
                 re.findall(r"[a-z0-9]+", f"{titles[library]} {row['summary']} {others}".lower())
             )
-            shown["callable"] = analyse(row["python"])[0]
+            shown["callable"] = callable_state(library, name, row["python"])[0]
             out.append((shown, fields))
     return tuple(out)
 
@@ -395,11 +413,15 @@ def find_function(library: str, function: str) -> dict[str, Any]:
     raise ToolError("InputError", f"unknown function {function} in library {library}", field="function")
 
 
-def _installed_has(library: str, function: str) -> bool:
-    """Return False only when the package is installed and has no such function."""
+def _installed_has(library: str, function: str, package: str | None = None) -> bool:
+    """Return False only when the package is installed and has no such function.
+
+    With `package` the module is imported by that name and the catalog index is not read."""
     try:
+        if package is not None:
+            return hasattr(importlib.import_module(package), function)
         return hasattr(load_library(library), function)
-    except ToolError:
+    except (ToolError, ImportError):
         return True
 
 
@@ -407,9 +429,7 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
     """Return the entry of a function: the Python inputs, the Rust signature, and whether it can be called."""
     row = find_function(library, function)
     python = row["python"]
-    can_call, reason = analyse(python)
-    if can_call and not _installed_has(library, function):
-        can_call, reason = False, "the function is not in the installed Python package"
+    can_call, reason = callable_state(library, function, python)
     inputs = []
     if python:
         for param in python["params"]:

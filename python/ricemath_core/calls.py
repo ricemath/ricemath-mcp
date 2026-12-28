@@ -10,7 +10,7 @@ from . import catalog, withdrawn
 from .errors import ToolError
 from .install import load_library
 from .jsonform import with_note
-from .typeform import analyse, input_kind, user_name
+from .typeform import analyse, input_kind, offered_constructors, user_name
 
 STRING_MAX = 200
 NUMBER_MAX = 1e300
@@ -91,6 +91,8 @@ def _check_record(
     """Check a record input: an object with the fields of the class."""
     if not isinstance(value, dict):
         raise _type_error(name, f"an object of the type {cls}")
+    if classes[cls].get("constructors"):
+        return _check_constructor(name, value, cls, classes, counter, resolve)
     fields = classes[cls]["fields"]
     known = {f["name"] for f in fields}
     for key in value:
@@ -109,6 +111,53 @@ def _check_record(
         return kwargs
     try:
         return resolve(cls)(**kwargs)
+    except Exception as exc:  # the class refuses the values
+        raise ToolError("InputError", f"{name} is not a valid {cls}: {str(exc)[:150]}", field=name) from exc
+
+
+def _check_arguments(
+    path: str,
+    args: dict[str, Any],
+    params: list[dict],
+    label: str,
+    counter: list[int],
+    classes: dict[str, Any],
+    resolve: Resolver | None,
+) -> dict[str, Any]:
+    """Check the arguments of a named constructor against its parameters."""
+    for key in args:
+        if key not in {p["name"] for p in params}:
+            raise ToolError("InputError", f"unknown argument {key} of {label}", field=f"{path}.{key}"[:100])
+    kwargs: dict[str, Any] = {}
+    for param in params:
+        arg_path = f"{path}.{param['name']}"
+        if param["name"] not in args:
+            if param["default"] is None:
+                raise ToolError("InputError", f"missing argument {param['name']} of {label}", field=arg_path)
+            continue
+        kind = input_kind(param["type"], classes) or "float"
+        kwargs[param["name"]] = check_typed(arg_path, args[param["name"]], kind, counter, classes, resolve)
+    return kwargs
+
+
+def _check_constructor(
+    name: str, value: Any, cls: str, classes: dict[str, Any], counter: list[int], resolve: Resolver | None
+) -> Any:
+    """Check a record that has named constructors: an object with one key, the constructor, and its arguments."""
+    offered = {c["name"]: c for c in offered_constructors(classes[cls], classes)}
+    if not isinstance(value, dict) or len(value) != 1:
+        raise _type_error(name, f"an object with one key, the constructor of {cls}: {', '.join(offered)}")
+    ((ctor_name, args),) = value.items()
+    path = f"{name}.{ctor_name}"[:100]
+    if ctor_name not in offered:
+        raise ToolError("InputError", f"unknown constructor {ctor_name} of {cls}: use {', '.join(offered)}", field=path)
+    if not isinstance(args, dict):
+        raise _type_error(path, "an object of the arguments")
+    kwargs = _check_arguments(path, args, offered[ctor_name]["params"], f"{cls}.{ctor_name}", counter, classes, resolve)
+    if resolve is None:
+        return {ctor_name: kwargs}
+    try:
+        return getattr(resolve(cls), ctor_name)(**kwargs)
     except Exception as exc:  # the class refuses the values
         raise ToolError("InputError", f"{name} is not a valid {cls}: {str(exc)[:150]}", field=name) from exc
 
