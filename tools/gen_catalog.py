@@ -166,7 +166,9 @@ def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]
             fields = [
                 _field(i.target.id, i.annotation, i.value, aliases)
                 for i in node.body
-                if isinstance(i, ast.AnnAssign) and isinstance(i.target, ast.Name) and "ClassVar" not in ast.unparse(i.annotation)
+                if isinstance(i, ast.AnnAssign)
+                and isinstance(i.target, ast.Name)
+                and "ClassVar" not in ast.unparse(i.annotation)
             ]
         elif init is not None:
             pairs = python_function(init, aliases)["params"][1:]
@@ -194,7 +196,9 @@ def used_classes(texts: list[str | None], classes: dict[str, dict]) -> dict[str,
     return {k: found[k] for k in sorted(found)}
 
 
-def python_function(node: ast.FunctionDef, aliases: dict[str, ast.expr], classes: dict[str, dict] | None = None) -> dict:
+def python_function(
+    node: ast.FunctionDef, aliases: dict[str, ast.expr], classes: dict[str, dict] | None = None
+) -> dict:
     """Return {params: [{name, type, default}], returns, classes?} of one stub function.
 
     `classes` (from class_map) adds the classes that the input types name."""
@@ -221,10 +225,11 @@ def stub_functions(library: str, pilot: Path = PILOT) -> dict[str, dict]:
     """Return the public module-level functions of the stub of a library; `_f32` forms are left out."""
     tree = ast.parse(stub_file(library, pilot).read_text(encoding="utf-8"))
     aliases = alias_map(tree)
+    classes = class_map(tree, aliases)
     out: dict[str, dict] = {}
     for node in tree.body:
         if isinstance(node, ast.FunctionDef) and not node.name.startswith("_") and not node.name.endswith("_f32"):
-            out.setdefault(node.name, python_function(node, aliases))
+            out.setdefault(node.name, python_function(node, aliases, classes))
     return out
 
 
@@ -232,6 +237,7 @@ def stub_entries(library: str, stub: Path, only: set[str] | None = None) -> list
     """Build one entry for each public module-level function of a `.pyi` file (not `_f32`)."""
     tree = ast.parse(stub.read_text(encoding="utf-8"))
     aliases = alias_map(tree)
+    classes = class_map(tree, aliases)
     errors = sorted(node.name for node in tree.body if isinstance(node, ast.ClassDef) and node.name.endswith("Error"))
     entries = []
     seen: set[str] = set()
@@ -256,7 +262,7 @@ def stub_entries(library: str, stub: Path, only: set[str] | None = None) -> list
                 "types": [],
                 "unit": None,
                 "errors": errors,
-                "python": {node.name: python_function(node, aliases)},
+                "python": {node.name: python_function(node, aliases, classes)},
                 "spec_path": None,
             }
         )
@@ -368,9 +374,11 @@ def source_entries(library: str, folder: Path) -> list[dict]:
     """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
     functions: dict[str, ast.FunctionDef] = {}
     aliases: dict[str, ast.expr] = {}
+    classes: dict[str, dict] = {}
     for stub in source_stubs(folder):
         tree = ast.parse(stub.read_text(encoding="utf-8"))
         aliases = alias_map(tree) | aliases
+        classes = class_map(tree, alias_map(tree)) | classes
         for node in tree.body:
             if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
                 functions.setdefault(node.name, node)
@@ -408,7 +416,7 @@ def source_entries(library: str, folder: Path) -> list[dict]:
             "types": [],
             "unit": None,
             "errors": [],
-            "python": {name: python_function(node, aliases)},
+            "python": {name: python_function(node, aliases, classes)},
             "spec_path": None,
             "variants": variants.get(name, []),
         }

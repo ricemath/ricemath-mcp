@@ -816,8 +816,8 @@
     "unit": null,
     "errors": [],
     "python": {
-      "monte_carlo_fixed": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"},
-      "monte_carlo_adaptive": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"}
+      "monte_carlo_fixed": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}},
+      "monte_carlo_adaptive": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}}
     },
     "spec_path": "spec/gum/monte_carlo.yaml"
   },
@@ -901,7 +901,7 @@
     "errors": [],
     "python": {
       "uniform_open": {"params": [{"name": "bits", "type": "int", "default": null}], "returns": "float"},
-      "sample": {"params": [{"name": "distribution", "type": "Distribution", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}], "returns": "float"}
+      "sample": {"params": [{"name": "distribution", "type": "Distribution", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}], "returns": "float", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}}
     },
     "spec_path": "spec/gum/sampling.yaml"
   },
@@ -1139,7 +1139,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "correlation": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float"}
+      "correlation": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1171,7 +1171,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "covariance": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float"}
+      "covariance": {"params": [{"name": "a", "type": "Uncertain", "default": null}, {"name": "b", "type": "Uncertain", "default": null}], "returns": "float", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1203,7 +1203,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "covariance_matrix": {"params": [{"name": "values", "type": "Sequence[Uncertain]", "default": null}], "returns": "list[list[float]]"}
+      "covariance_matrix": {"params": [{"name": "values", "type": "Sequence[Uncertain]", "default": null}], "returns": "list[list[float]]", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1235,7 +1235,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "erf": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+      "erf": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1267,7 +1267,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "erfc": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+      "erfc": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1299,7 +1299,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "gamma": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain"}
+      "gamma": {"params": [{"name": "x", "type": "Uncertain", "default": null}], "returns": "Uncertain", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1331,7 +1331,7 @@
       "VarIdExhaustedError"
     ],
     "python": {
-      "monte_carlo": {"params": [{"name": "inputs", "type": "Sequence[Uncertain]", "default": null}, {"name": "f", "type": "Callable[[tuple[float, ...]], float]", "default": null}, {"name": "samples", "type": "int", "default": null}, {"name": "seed", "type": "int", "default": null}], "returns": "McResult"}
+      "monte_carlo": {"params": [{"name": "inputs", "type": "Sequence[Uncertain]", "default": null}, {"name": "f", "type": "Callable[[tuple[float, ...]], float]", "default": null}, {"name": "samples", "type": "int", "default": null}, {"name": "seed", "type": "int", "default": null}], "returns": "McResult", "classes": {"Uncertain": {"kind": "record", "fields": [{"name": "nominal", "type": "float", "default": null}, {"name": "std_dev", "type": "float", "default": null}]}}}
     },
     "spec_path": null
   },
@@ -1367,12 +1367,12 @@
     "unit": null,
     "errors": [],
     "python": {
-      "product": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit"},
-      "quotient": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit"},
-      "power": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "k", "type": "int", "default": null}], "returns": "Unit"},
-      "root": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "n", "type": "int", "default": null}], "returns": "Unit"},
-      "factor_value": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "float"},
-      "conversion": {"params": [{"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Conversion"}
+      "product": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "quotient": {"params": [{"name": "a", "type": "Unit", "default": null}, {"name": "b", "type": "Unit", "default": null}], "returns": "Unit", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "power": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "k", "type": "int", "default": null}], "returns": "Unit", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "root": {"params": [{"name": "u", "type": "Unit", "default": null}, {"name": "n", "type": "int", "default": null}], "returns": "Unit", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "factor_value": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "float", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "conversion": {"params": [{"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Conversion", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}}
     },
     "spec_path": "spec/units-glue/algebra.yaml"
   },
@@ -1428,8 +1428,8 @@
     "unit": null,
     "errors": [],
     "python": {
-      "convert": {"params": [{"name": "value", "type": "float", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "float"},
-      "convert_exact": {"params": [{"name": "value", "type": "Rational", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Rational"}
+      "convert": {"params": [{"name": "value", "type": "float", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "float", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}},
+      "convert_exact": {"params": [{"name": "value", "type": "Rational", "default": null}, {"name": "from_", "type": "Unit", "default": null}, {"name": "to", "type": "Unit", "default": null}], "returns": "Rational", "classes": {"Rational": {"kind": "record", "fields": [{"name": "num", "type": "int", "default": null}, {"name": "den", "type": "int", "default": null}]}, "Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}}
     },
     "spec_path": "spec/units-glue/convert.yaml"
   },
@@ -1456,7 +1456,7 @@
     "errors": [],
     "python": {
       "format_base": {"params": [{"name": "d", "type": "Sequence[int] | Buffer", "default": null}, {"name": "buf", "type": "Buffer", "default": null}], "returns": "str"},
-      "symbol_of": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "str"}
+      "symbol_of": {"params": [{"name": "u", "type": "Unit", "default": null}], "returns": "str", "classes": {"Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}}
     },
     "spec_path": "spec/units-glue/format.yaml"
   },
@@ -1577,7 +1577,7 @@
     "python": {
       "arguments": {"params": [{"name": "krate", "type": "str", "default": null}, {"name": "function", "type": "str", "default": null}, {"name": "variant", "type": "str", "default": null}], "returns": "tuple[Argument, ...]"},
       "find_argument": {"params": [{"name": "krate", "type": "str", "default": null}, {"name": "function", "type": "str", "default": null}, {"name": "variant", "type": "str", "default": null}, {"name": "name", "type": "str", "default": null}], "returns": "Argument"},
-      "check_argument": {"params": [{"name": "argument", "type": "Argument", "default": null}, {"name": "unit", "type": "Unit", "default": null}], "returns": "Conversion"}
+      "check_argument": {"params": [{"name": "argument", "type": "Argument", "default": null}, {"name": "unit", "type": "Unit", "default": null}], "returns": "Conversion", "classes": {"Argument": {"kind": "record", "fields": [{"name": "krate", "type": "str", "default": null}, {"name": "function", "type": "str", "default": null}, {"name": "variant", "type": "str", "default": null}, {"name": "name", "type": "str", "default": null}, {"name": "stated", "type": "str", "default": null}, {"name": "expression", "type": "str", "default": null}, {"name": "role", "type": "int", "default": null}, {"name": "unit", "type": "Unit", "default": null}]}, "Unit": {"kind": "record", "fields": [{"name": "exponents", "type": "tuple[int, ...]", "default": null}, {"name": "pi", "type": "int", "default": null}, {"name": "factor_num", "type": "int", "default": null}, {"name": "factor_den", "type": "int", "default": null}, {"name": "offset_num", "type": "int", "default": null}, {"name": "offset_den", "type": "int", "default": null}, {"name": "value", "type": "float", "default": null}]}}}
     },
     "spec_path": "spec/units-glue/signature.yaml"
   }

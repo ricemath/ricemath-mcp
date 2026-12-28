@@ -66,7 +66,9 @@ def _check_complex(name: str, value: Any, counter: list[int]) -> complex:
     if isinstance(value, dict):
         for key in value:
             if key not in ("re", "im"):
-                raise ToolError("InputError", f"unknown part {key} of {name}: use re and im", field=f"{name}.{key}"[:100])
+                raise ToolError(
+                    "InputError", f"unknown part {key} of {name}: use re and im", field=f"{name}.{key}"[:100]
+                )
         if "re" not in value:
             raise ToolError("InputError", f"missing part re of {name}", field=f"{name}.re")
         re = _check_number(f"{name}.re", value["re"], "float", counter)
