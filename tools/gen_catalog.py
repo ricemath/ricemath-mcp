@@ -168,6 +168,10 @@ def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]
             out[node.name] = {"kind": "enum", "members": members}
             continue
         init = next((i for i in node.body if isinstance(i, ast.FunctionDef) and i.name == "__init__"), None)
+        named = constructors(node, aliases) if init is None else []
+        if named:
+            out[node.name] = {"kind": "record", "fields": [], "constructors": named}
+            continue
         if bases & {"dataclass", "NamedTuple"}:
             fields = [
                 _field(i.target.id, i.annotation, i.value, aliases)
@@ -186,6 +190,24 @@ def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]
     return out
 
 
+def constructors(node: ast.ClassDef, aliases: dict[str, ast.expr]) -> list[dict]:
+    """Return the named constructors of a class: class methods and static methods that return the class."""
+    out = []
+    for item in node.body:
+        if not isinstance(item, ast.FunctionDef) or item.name.startswith("_"):
+            continue
+        marks = {ast.unparse(d).split(".")[-1] for d in item.decorator_list}
+        if not marks & {"classmethod", "staticmethod"}:
+            continue
+        if item.returns is None or ast.unparse(item.returns).strip("\"'") != node.name:
+            continue
+        params = python_function(item, aliases)["params"]
+        if "classmethod" in marks:
+            params = params[1:]  # drop cls
+        out.append({"name": item.name, "params": params})
+    return out
+
+
 def used_classes(texts: list[str | None], classes: dict[str, dict]) -> dict[str, dict]:
     """Return the classes that the type texts name, and the classes of their fields, in name order."""
     found: dict[str, dict] = {}
@@ -199,6 +221,8 @@ def used_classes(texts: list[str | None], classes: dict[str, dict]) -> dict[str,
             if isinstance(item, ast.Name) and item.id in classes and item.id not in found:
                 found[item.id] = classes[item.id]
                 todo += [f["type"] for f in classes[item.id].get("fields", [])]
+                for ctor in classes[item.id].get("constructors", []):
+                    todo += [f["type"] for f in ctor["params"]]
     return {k: found[k] for k in sorted(found)}
 
 
@@ -376,6 +400,29 @@ def add_assistant(entry: dict, row: dict | None) -> None:
     entry.pop("summary_from_name", None)
 
 
+LEFT_OUT: list[str] = []
+HELPER_NAMES = frozenset(
+    {
+        "check",
+        "check_status",
+        "check_phases",
+        "batch_kernel",
+        "raise_sample",
+        "raise_core_example",
+        "status_class",
+        "class_name",
+        "error_class",
+        "class_for_status",
+        "error_kind_name",
+    }
+)
+
+
+def is_binding_helper(name: str, summaries: dict[str, dict]) -> bool:
+    """Tell whether a stub function is a helper of the binding: a helper name that the summaries do not list."""
+    return (name in HELPER_NAMES or name.startswith("raise_")) and name not in summaries
+
+
 def source_entries(library: str, folder: Path) -> list[dict]:
     """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
     functions: dict[str, ast.FunctionDef] = {}
@@ -392,6 +439,9 @@ def source_entries(library: str, folder: Path) -> list[dict]:
     path = folder / "summaries.json"
     if path.is_file():
         summaries = {row["function"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+    for name in [n for n in functions if is_binding_helper(n, summaries)]:
+        del functions[name]
+        LEFT_OUT.append(f"{library}/{name}")
     assistant = assistant_rows(folder)
     names = set(functions)
     variants: dict[str, list[str]] = {}
@@ -482,12 +532,14 @@ def main(argv: list[str]) -> int:
             return 1
         return 0
     text = render()
+    LEFT_OUT.clear()
     for path in (CATALOG, PACKAGE_CATALOG):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     LIBRARY_DIR.mkdir(parents=True, exist_ok=True)
     for name, body in library_outputs().items():
         (LIBRARY_DIR / name).write_text(body, encoding="utf-8")
+    print(f"left out {len(LEFT_OUT)} helper functions of the bindings")
     return 0
 
 
