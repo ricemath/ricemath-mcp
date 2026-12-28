@@ -1,23 +1,13 @@
 """A stub's `from builtins/typing import NAME as OTHER` gives OTHER the real type in the catalog."""
 
 import ast
-import importlib.util
 import json
 from pathlib import Path
 
+from test_gen_catalog import load_tool
+
 ROOT = Path(__file__).parent.parent
 BAD_NAMES = {"f", "_f", "Seq", "_Sequence", "M"}
-
-
-def load_tool(name: str):
-    """Load a script of tools/ as a module."""
-    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / f"{name}.py")
-    assert spec is not None
-    assert spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
 
 gen = load_tool("gen_catalog")
 
