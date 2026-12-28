@@ -74,7 +74,7 @@ The result is approximately 99800.
 - A calculation stops after 20 seconds.
 - A request can contain a maximum of 100,000 numbers.
 - An answer can have a maximum size of 1 MiB.
-- The server knows SI units, their prefixes and common US units, for example kPa, mi/h, psi and degF. An unknown unit, such as yd or acre, gives a clear error. Then use a different unit, such as ft or m^2.
+- The server knows SI units, their prefixes and many everyday units, for example kPa, mph, yd, oz, acre, kcal and °F. The answer has a note when a unit has more than one meaning. A unit such as `ton` or `year` gives an error that says what to write instead.
 - Make sure that the inputs use the units that the function expects. Examine important results before you use them.
 
 ## Your data
