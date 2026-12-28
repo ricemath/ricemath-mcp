@@ -19,6 +19,5 @@ Made by tools/gen_skill.py. Do not edit.
 - `units-glue.power`: products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension. Inputs: u, k.
 - `units-glue.product`: products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension. Inputs: a, b.
 - `units-glue.quotient`: products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension. Inputs: a, b.
-- `units-glue.raise_sample`: no summary in the catalog. Inputs: kind, position, index.
 - `units-glue.root`: products, quotients, integer powers and exact roots of units; the factor of a unit as f32 or f64; the exact map between two units of one dimension. Inputs: u, n.
 - `units-glue.symbol_of`: the SI base form of a dimension (kg*m^-1*s^-2) into a caller buffer, and the symbol of the first table row equal to a unit. Inputs: u.

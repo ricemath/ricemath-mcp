@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
 from ricemath_core import calls, catalog  # pyright: ignore[reportMissingImports]
-from ricemath_core.typeform import example_json  # pyright: ignore[reportMissingImports]
 from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
+from ricemath_core.typeform import example_json  # pyright: ignore[reportMissingImports]
 
 HELPERS = {
     "algebras": ["error_class", "raise_core_error", "raise_status"],
@@ -154,7 +154,7 @@ def test_each_offered_record_class_is_made_from_its_example():
                     if installed:
                         module = importlib.import_module(package)
                         made = calls.check_typed(
-                            "x", example, kind, [0], python["classes"], lambda c: getattr(module, c)
+                            "x", example, kind, [0], python["classes"], lambda c, m=module: getattr(m, c)
                         )
                         assert type(made).__name__ == cls
     assert ("cosmo", "Cosmology") in seen
