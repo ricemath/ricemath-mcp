@@ -40,7 +40,8 @@ def _fidelity(d: int, j: list[complex]) -> float:
     return sum(abs(z) for z in j) / d
 
 
-def _shade(overhang: FiniteOverhang, width: float, height: float, _vertical_angle: float, _horizontal_angle: float):
+def _shade(overhang: FiniteOverhang, width: float, height: float, vertical_angle: float, horizontal_angle: float):
+    assert vertical_angle >= 0 <= horizontal_angle
     return overhang.projection * width + overhang.gap + overhang.left - overhang.right + height
 
 
