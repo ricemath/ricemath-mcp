@@ -29,6 +29,8 @@ def test_actor_config_matches_catalog_and_standby_files():
     desc = config["description"]
     assert str(len(catalog.index())) in desc
     assert str(sum(row["functions"] for row in catalog.index())) in desc
+    assert str(sum(row["callable"] for row in catalog.index())) in desc
+    assert "can only be searched and described" in desc
     assert "tested against published values" in desc
     assert "verified" not in desc.lower() and "certified" not in desc.lower()
 
