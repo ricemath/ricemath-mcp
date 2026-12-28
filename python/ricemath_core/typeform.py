@@ -38,6 +38,24 @@ def _kind(node: ast.expr, classes: dict[str, Any], depth: int) -> str | None:
     return None
 
 
+def offered_constructors(info: dict[str, Any], classes: dict[str, Any], depth: int = 0) -> list[dict[str, Any]]:
+    """Return the named constructors of a class that a JSON object can use.
+
+    Each item is {name, params}. `params` keeps the arguments that have a JSON form. An argument with no JSON form
+    is left out when it has a default; a constructor with such an argument and no default is not offered."""
+    out = []
+    for ctor in info.get("constructors", []):
+        params = []
+        for param in ctor["params"]:
+            if input_kind(param["type"], classes, depth + 1) is not None:
+                params.append(param)
+            elif param["default"] is None:
+                break
+        else:
+            out.append({"name": ctor["name"], "params": params})
+    return out
+
+
 def class_kind(name: str, classes: dict[str, Any], depth: int) -> str | None:
     """Return record:Name or enum:Name when the class is known and every field has a kind, else None."""
     info = classes.get(name)
@@ -45,6 +63,8 @@ def class_kind(name: str, classes: dict[str, Any], depth: int) -> str | None:
         return None
     if info["kind"] == "enum":
         return f"enum:{name}" if info["members"] else None
+    if info.get("constructors"):
+        return f"record:{name}" if offered_constructors(info, classes, depth) else None
     for field in info["fields"]:
         if input_kind(field["type"], classes, depth + 1) is None:
             return None
@@ -98,6 +118,9 @@ def analyse(python: dict[str, Any] | None) -> tuple[bool, str | None]:
     return True, None
 
 
+EXAMPLE_VALUES = {"h0": 70.0, "om0": 0.3}
+
+
 def example_json(kind: str, classes: dict[str, Any] | None = None, depth: int = 0) -> Any:
     """Return one example of the JSON form of an input kind."""
     classes = classes or {}
@@ -105,6 +128,14 @@ def example_json(kind: str, classes: dict[str, Any] | None = None, depth: int = 
         return {"re": 1.0, "im": 2.0}
     if kind.startswith("enum:"):
         return classes[kind[5:]]["members"][0]
+    if kind.startswith("record:") and depth < DEPTH_MAX and classes[kind[7:]].get("constructors"):
+        ctor = offered_constructors(classes[kind[7:]], classes)[0]
+        args = {}
+        for param in ctor["params"]:
+            if param["default"] is None:
+                sub = input_kind(param["type"], classes) or "float"
+                args[param["name"]] = EXAMPLE_VALUES.get(param["name"]) or example_json(sub, classes, depth + 1)
+        return {ctor["name"]: args}
     if kind.startswith("record:") and depth < DEPTH_MAX:
         out = {}
         for field in classes[kind[7:]]["fields"]:
@@ -127,6 +158,16 @@ def class_fields(kind: str, classes: dict[str, Any] | None = None) -> list[dict[
         kind = kind.split(":", 1)[1]
     if kind.startswith("enum:"):
         return list(classes[kind[5:]]["members"])
+    if kind.startswith("record:") and classes[kind[7:]].get("constructors"):
+        return [
+            {
+                "constructor": c["name"],
+                "arguments": [
+                    {"name": p["name"], "type": p["type"], "required": p["default"] is None} for p in c["params"]
+                ],
+            }
+            for c in offered_constructors(classes[kind[7:]], classes)
+        ]
     if kind.startswith("record:"):
         return [
             {"name": f["name"], "type": f["type"], "required": f["default"] is None}
