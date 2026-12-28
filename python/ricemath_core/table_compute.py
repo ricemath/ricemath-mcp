@@ -43,11 +43,14 @@ def _convert(number: float, spec: dict[str, Any], field: str) -> float:
         raise ToolError(exc.error, exc.message, field=field, limit=exc.limit, unit=exc.unit) from None
 
 
-def _check_unit_specs(inputs: dict[str, Any]) -> None:
-    """Check the units of all specs once, so that an unknown unit is one error and not one per row."""
+def _check_unit_specs(inputs: dict[str, Any]) -> list[str]:
+    """Check the units of all specs once, so that an unknown unit is one error and not one per row. Return the notes."""
+    notes = []
     for name, spec in inputs.items():
         if "column" in spec and (spec.get("unit") is not None or spec.get("to_unit") is not None):
             _convert(1.0, spec, name)
+            notes.append(measure.convert_units(1.0, spec["unit"], spec["to_unit"]).get("note"))
+    return list(dict.fromkeys(note for note in notes if note))
 
 
 def _check_inputs(inputs: Any) -> dict[str, dict[str, Any]]:
@@ -83,7 +86,7 @@ def compute_from_table(
 ) -> dict[str, Any]:
     """Call a library function for each row. A bad row has an error and the other rows still have results."""
     specs = _check_inputs(inputs)
-    _check_unit_specs(specs)
+    notes = _check_unit_specs(specs)
     needed = sorted({s["column"] for s in specs.values() if "column" in s})
     if not needed:
         raise _bad("at least one input must come from a column", "inputs")
@@ -122,6 +125,7 @@ def compute_from_table(
         "library": library,
         "function": function,
         "results": results,
+        **({"note": " ".join(notes)} if notes else {}),
     }
 
 
@@ -176,7 +180,7 @@ def convert_table_column(
     limit: int = sqlite_source.DEFAULT_LIMIT,
 ) -> dict[str, Any]:
     """Convert a column from one unit to another with units-glue. A bad cell has an error for its row only."""
-    measure.convert_units(1.0, from_unit, to_unit)  # an unknown unit or a dimension mismatch is one error
+    trial = measure.convert_units(1.0, from_unit, to_unit)  # an unknown unit or a dimension mismatch is one error
     read = sqlite_source.read_rows(source, table, [column], where, None, limit)
     spec = {"unit": from_unit, "to_unit": to_unit}
     values: list[dict[str, Any]] = []
@@ -191,4 +195,5 @@ def convert_table_column(
         "from_unit": from_unit,
         "to_unit": to_unit,
         "results": values,
+        **({"note": trial["note"]} if "note" in trial else {}),
     }

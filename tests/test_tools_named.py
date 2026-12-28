@@ -30,6 +30,94 @@ def test_convert_dimension_mismatch_names_to_unit():
     assert set(err) == {"error", "message", "limit", "field", "unit"}
 
 
+# (value, from, to, expected). Each expected value comes from the exact definition of the units:
+# in = 0.0254 m, mi = 1609.344 m, lb = 0.45359237 kg, g = 9.80665 m/s^2, BTU_IT = 1055.05585262 J.
+CONVERSIONS = [
+    (1, "in", "cm", 2.54),
+    (1, "mi", "km", 1.609344),
+    (1, "psi", "kPa", 6.894757293168361),
+    (1, "bar", "kPa", 100.0),
+    (60, "mi/h", "m/s", 26.8224),
+    (60, "mi/h", "km/h", 96.56064),
+    (90, "km/h", "m/s", 25.0),
+    (25, "m/s", "km/h", 90.0),
+    (60, "L/min", "m^3/s", 0.001),
+    (1, "kWh", "MJ", 3.6),
+    (1, "Btu", "kJ", 1.05505585262),
+    (1, "g/cm^3", "kg/m^3", 1000.0),
+    (10000, "W/m^2", "W/cm^2", 1.0),
+    (5, "N*m", "J", 5.0),
+    (212, "degF", "degC", 100.0),
+    (32, "degF", "K", 273.15),
+    (-40, "degC", "degF", -40.0),
+    (25, "degC", "K", 298.15),
+    (0, "K", "degC", -273.15),
+    (300, "K", "degF", 80.33),
+]
+
+
+@pytest.mark.parametrize(("value", "src", "dst", "expected"), CONVERSIONS)
+def test_convert_to_a_unit_that_has_no_symbol_of_its_own(value, src, dst, expected):
+    """Prefixed, compound and temperature units convert, and the answer names the unit that was asked for."""
+    out = measure.convert_units(value, src, dst)
+    assert out["value"] == pytest.approx(expected, rel=1e-12)
+    assert out["unit"] == dst
+    assert out["text"].endswith(f" {dst}")
+
+
+def test_convert_each_pair_of_known_units():
+    """Each two known units with one dimension convert, and the way back gives the number again."""
+    texts = {t for row in CONVERSIONS for t in row[1:3]}
+    texts |= {
+        "m",
+        "ft",
+        "um",
+        "s",
+        "min",
+        "h",
+        "d",
+        "kg",
+        "lb",
+        "mg",
+        "Pa",
+        "MPa",
+        "atm",
+        "mmHg",
+        "hp",
+        "kW",
+        "mL",
+        "gal",
+    }
+    dims = {t: measure.parse_unit(t)["dimension"] for t in texts}
+    for a in texts:
+        for b in texts:
+            if dims[a] == dims[b]:
+                there = measure.convert_units(7.5, a, b)["value"]
+                assert measure.convert_units(there, b, a)["value"] == pytest.approx(7.5, rel=1e-9), (a, b)
+            else:
+                assert error_of(measure.convert_units, 7.5, a, b)["error"] == "DimensionMismatchError"
+
+
+def test_parse_unit_without_a_symbol_and_with_an_offset():
+    """A compound unit keeps its text; degC and degF give the factor and the offset to kelvin."""
+    out = measure.parse_unit("kPa")
+    assert out == {"unit": "kPa", "dimension": "M L^-1 T^-2", "factor_to_si": 1000.0}
+    assert measure.parse_unit("mi/h")["factor_to_si"] == pytest.approx(0.44704, rel=1e-15)
+    out = measure.parse_unit("degC")
+    assert out["unit"] == "degC" and out["factor_to_si"] == 1.0 and out["offset_to_si"] == 273.15
+    out = measure.parse_unit("degF")
+    assert out["factor_to_si"] == pytest.approx(5 / 9) and out["offset_to_si"] == pytest.approx(255.3722222222222)
+
+
+def test_budget_takes_units_without_a_symbol_and_uses_a_temperature_as_a_difference():
+    """A budget in kPa works, and a standard uncertainty in degF is scaled with no offset."""
+    out = measure.uncertainty_budget([{"name": "gauge", "std_dev": 1, "unit": "psi"}], unit="kPa")
+    assert out["unit"] == "kPa"
+    assert out["combined_standard_uncertainty"] == pytest.approx(6.894757293168361, rel=1e-12)
+    out = measure.uncertainty_budget([{"name": "sensor", "std_dev": 1.8, "unit": "degF"}], unit="degC")
+    assert out["combined_standard_uncertainty"] == pytest.approx(1.0, rel=1e-12)
+
+
 def test_convert_input_limits():
     """Unit texts of 64 characters pass the length check; 65 is a LimitError; an unknown unit names its field."""
     assert error_of(measure.convert_units, 1, "x" * 65, "Pa")["limit"] == {

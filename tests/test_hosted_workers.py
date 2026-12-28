@@ -2,6 +2,7 @@
 
 import asyncio
 import importlib
+import json
 import os
 import time
 from typing import Any
@@ -114,5 +115,23 @@ def test_cancelled_call_replaces_worker() -> None:
                 await task
             assert pool.pending == 0
             assert await pool.call("echo", {"ok": True}) == {"ok": True}
+
+    asyncio.run(exercise())
+
+
+def test_real_worker_converts_compound_and_temperature_units() -> None:
+    """Given a real hosted worker, when compound and temperature units convert, then no call fails."""
+
+    async def exercise() -> None:
+        async with WorkerPool() as pool:
+            for value, src, dst, expected in (
+                (60, "mi/h", "m/s", 26.8224),
+                (1, "psi", "kPa", 6.894757293168361),
+                (212, "degF", "degC", 100.0),
+            ):
+                result = await pool.call("convert_units", {"value": value, "from_unit": src, "to_unit": dst})
+                answer = json.loads(result.content[0].text)
+                assert answer["value"] == pytest.approx(expected, rel=1e-12)
+                assert answer["unit"] == dst
 
     asyncio.run(exercise())

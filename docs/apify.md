@@ -10,6 +10,8 @@ The hosted server exposes the same functions as the free local package. The loca
 4. In the Apify Console, test the probe at `/` and call `tools/list` at `/mcp` with an Apify token. The server checks the token before the request reaches it.
 5. Keep the first deployment private and leave charging off.
 
+The page of the Actor is `.actor/README.md`. For a Console field that takes 2000 characters, paste `docs/apify-readme-short.md`.
+
 ## Optional event prices
 
 In the Console under **Publishing, Monetization**, add these events:

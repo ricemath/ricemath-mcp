@@ -6,6 +6,7 @@ import math
 from fractions import Fraction
 from typing import Any
 
+from . import units
 from .calls import check_value
 from .errors import ToolError
 from .install import load_library
@@ -40,13 +41,14 @@ def _bad_number(name: str) -> float:
     raise ToolError("InputError", f"{name} must be a number", field=name)
 
 
-def _parse(text: str, field: str) -> Any:
-    """Parse a unit text with units-glue; a library error names the field."""
-    glue = load_library("units-glue")
-    try:
-        return glue.parse_unit(text)
-    except Exception as exc:
-        raise ToolError(type(exc).__name__, f"{field} is not a known unit: {text}", field=field) from exc
+def _parse(text: str, field: str) -> units.Parsed:
+    """Parse a unit text; an error names the field."""
+    return units.parse(text, field)
+
+
+def _with_note(answer: dict[str, Any], notes: list[str]) -> dict[str, Any]:
+    """Add the key note when a unit has a meaning that a reader must know."""
+    return answer | {"note": " ".join(notes)} if notes else answer
 
 
 def _dimension_text(exponents: Any) -> str:
@@ -58,10 +60,11 @@ def convert_units(value: float, from_unit: str, to_unit: str) -> dict[str, Any]:
     """Convert a number between two units: {value, unit, text}."""
     number = _number("value", value)
     src, dst = _text("from_unit", from_unit), _text("to_unit", to_unit)
-    glue = load_library("units-glue")
     a, b = _parse(src, "from_unit"), _parse(dst, "to_unit")
     try:
-        out = glue.convert(number, a, b)
+        out, notes = units.convert(number, a, b, "to_unit")
+    except ToolError:
+        raise
     except Exception as exc:
         name = type(exc).__name__
         message = (
@@ -70,19 +73,32 @@ def convert_units(value: float, from_unit: str, to_unit: str) -> dict[str, Any]:
             else f"conversion failed: {name}"
         )
         raise ToolError(name, message, field="to_unit", unit=dst) from exc
-    unit = glue.symbol_of(b)
-    return {"value": out, "unit": unit, "text": f"{number} {src} = {out} {unit}"}
+    return _with_note({"value": out, "unit": dst, "text": f"{number} {src} = {out} {dst}"}, notes)
+
+
+def _unit_name(unit: units.Parsed, text: str) -> str:
+    """Return the symbol of a unit. A unit with no symbol of its own, such as kPa or mi/h, keeps the given text."""
+    glue = load_library("units-glue")
+    try:
+        return glue.symbol_of(unit.unit)
+    except glue.InvalidInputError:
+        return text
 
 
 def parse_unit(text: str) -> dict[str, Any]:
-    """Parse a unit text: {unit, dimension, factor_to_si}."""
-    glue = load_library("units-glue")
+    """Parse a unit text: {unit, dimension, factor_to_si}; degC and degF also have offset_to_si.
+
+    SI value = value * factor_to_si + offset_to_si.
+    """
     unit = _parse(_text("text", text), "text")
-    return {
-        "unit": glue.symbol_of(unit),
+    out = {
+        "unit": _unit_name(unit, text),
         "dimension": _dimension_text(unit.exponents),
-        "factor_to_si": glue.factor_value(unit),
+        "factor_to_si": _factor(unit),
     }
+    if unit.affine:
+        out["offset_to_si"] = load_library("units-glue").convert_text(0.0, unit.text, "K")
+    return _with_note(out, unit.notes + ([units.RPM_ANGLE_NOTE] if unit.rpm else []))
 
 
 def check_dimensions(expression_a: str, expression_b: str) -> dict[str, Any]:
@@ -194,30 +210,31 @@ def uncertainty_budget(components: list[dict[str, Any]], unit: str | None = None
         }
         for row, share in zip(rows, shares, strict=True)
     ]
-    return {
+    answer = {
         "combined_standard_uncertainty": combined,
         "coverage_factor": factor,
         "expanded_uncertainty": expanded,
         "unit": result_text,
         "components": out_rows,
     }
+    return _with_note(answer, list(dict.fromkeys(note for row in rows for note in row["notes"])))
 
 
 _COMPONENT_KEYS = ("name", "std_dev", "sensitivity", "unit", "sensitivity_unit")
 
 
-def _exponents(parsed: Any) -> tuple[int, ...]:
+def _exponents(parsed: units.Parsed | None) -> tuple[int, ...]:
     """Return the exponents of a parsed unit; no unit is dimensionless."""
     return (0,) * 7 if parsed is None else tuple(parsed.exponents)
 
 
-def _factor(parsed: Any) -> float:
+def _factor(parsed: units.Parsed | None) -> float:
     """Return the factor of a unit to SI; an affine unit uses its scale only, never its offset."""
     if parsed is None:
         return 1.0
-    if parsed.offset_num != 0:
-        return float(Fraction(parsed.factor_num, parsed.factor_den))
-    return float(load_library("units-glue").factor_value(parsed))
+    if parsed.affine:
+        return float(Fraction(parsed.unit.factor_num, parsed.unit.factor_den))
+    return float(load_library("units-glue").factor_value(parsed.unit))
 
 
 def _budget_row(index: int, item: Any, result: Any, result_text: str | None) -> dict[str, Any]:
@@ -248,21 +265,40 @@ def _budget_row(index: int, item: Any, result: Any, result_text: str | None) -> 
     if sens_unit is None:
         if unit is not None and _exponents(unit) != dim_result:
             raise _dimension_error(name, item["unit"], result_text, _exponents(unit))
-        ratio = _ratio(unit, result)
-        return {"name": name, "unit": unit, "c": sens, "u": std * ratio}
+        ratio, notes = _ratio(unit, result)
+        return {"name": name, "unit": unit, "c": sens, "u": std * ratio, "notes": notes}
     product = tuple(a + b for a, b in zip(_exponents(unit), _exponents(sens_unit), strict=True))
     if product != dim_result:
         raise _dimension_error(name, item["unit"], result_text, product, item["sensitivity_unit"])
+    notes = _product_notes(unit, sens_unit, result)
     c = sens * _factor(sens_unit)
     u = std * _factor(unit) / _factor(result)
-    return {"name": name, "unit": unit, "c": c, "u": u}
+    return {"name": name, "unit": unit, "c": c, "u": u, "notes": notes}
 
 
-def _ratio(unit: Any, result: Any) -> float:
-    """Return the factor from unit to result; with no unit the value is already in the result unit."""
-    if unit is None:
-        return 1.0
-    return _factor(unit) / _factor(result)
+def _ratio(unit: units.Parsed | None, result: units.Parsed | None) -> tuple[float, list[str]]:
+    """Return the factor from unit to result, and notes; with no unit the value is already in the result unit."""
+    if unit is None or result is None:
+        return 1.0, []
+    if unit.affine or result.affine:
+        return _factor(unit) / _factor(result), unit.notes + result.notes
+    first, second, notes = units.relate(unit, result, "components")
+    factor = load_library("units-glue").factor_value
+    return float(factor(first)) / float(factor(second)), notes
+
+
+def _product_notes(unit: Any, sens_unit: units.Parsed, result: units.Parsed | None) -> list[str]:
+    """Check the rpm of unit times sensitivity unit against the result, and return the notes."""
+    parts = [part for part in (unit, sens_unit) if part is not None]
+    left = units.Parsed(
+        text="",
+        unit=(result or sens_unit).unit,  # the caller has compared the dimensions
+        symbols=tuple(s for part in parts for s in part.symbols) + ("*",),
+        rpm=sum(part.rpm for part in parts),
+        notes=[note for part in parts for note in part.notes],
+    )
+    right = result if result is not None else units.parse("1", "unit")
+    return units.relate(left, right, "components")[2]
 
 
 def _dimension_error(
@@ -491,6 +527,12 @@ def _si_value(factor: Any, given: Any) -> float:
         raise ToolError("InputError", f"{factor.name} needs exactly value and unit", field=field)
     number = _number(field, given["value"])
     parsed = _parse(_text(field, given["unit"]), field)
+    if parsed.rpm:
+        raise ToolError(
+            "AmbiguousUnitError",
+            f"{factor.name} in rpm can mean turns or radians: give it in Hz or in rad/s, as the number needs",
+            field=field,
+        )
     if tuple(parsed.exponents) != tuple(factor.dimension):
         raise ToolError(
             "DimensionMismatchError",

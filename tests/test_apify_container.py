@@ -67,3 +67,26 @@ def test_apify_page_names_every_event_class_and_environment_variable():
     variables = set(re.findall(r'"((?:ACTOR|APIFY|RICEMATH)_[A-Z0-9_]+)"', code))
     for variable in variables:
         assert variable in page
+
+
+def test_actor_readme_matches_hosted_mode():
+    """Given the page of the Actor, when read, then its counts, its tools and its state are those of the hosted mode."""
+    text = (ROOT / ".actor" / "README.md").read_text(encoding="utf-8")
+    config = json.loads((ROOT / ".actor" / "actor.json").read_text(encoding="utf-8"))
+    libraries, hosted_callable, functions, others = re.findall(r"\d+", config["description"])
+    assert f"{libraries} libraries with {functions} functions" in text
+    assert f"call {hosted_callable} of them" in text and f"other {others}" in text
+    for name in re.findall(r"^\| `(\w+)` \|", text, re.MULTILINE):
+        assert name in TOOL_CLASS
+    assert "YOUR-USERNAME--ricemath-mcp.apify.actor/mcp" in text
+    assert "under construction" not in text.lower()
+
+
+def test_short_page_fits_the_console_field_and_has_the_hosted_counts():
+    """Given the short page, when measured with CRLF line ends, then it fits 2000 characters and its counts are right."""
+    text = (ROOT / "docs" / "apify-readme-short.md").read_text(encoding="utf-8")
+    assert len(text.replace("\n", "\r\n")) <= 2000
+    config = json.loads((ROOT / ".actor" / "actor.json").read_text(encoding="utf-8"))
+    libraries, hosted_callable, functions, others = re.findall(r"\d+", config["description"])
+    assert f"{libraries} libraries with {functions} functions" in text
+    assert f"call {hosted_callable} of them" in text and f"other {others}" in text
