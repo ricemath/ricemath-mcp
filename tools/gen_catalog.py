@@ -126,7 +126,7 @@ def resolve(node: ast.expr, aliases: dict[str, ast.expr], depth: int = 0) -> str
 def _base_names(node: ast.ClassDef) -> set[str]:
     """Return the names of the base classes and decorators of a class."""
     names = set()
-    for item in [*node.bases, *node.decorator_list]:
+    for item in (*node.bases, *node.decorator_list):
         target = item.func if isinstance(item, ast.Call) else item
         names.add(ast.unparse(target).split(".")[-1])
     return names

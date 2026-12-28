@@ -40,7 +40,7 @@ def _fidelity(d: int, j: list[complex]) -> float:
     return sum(abs(z) for z in j) / d
 
 
-def _shade(overhang: FiniteOverhang, width: float, height: float, vertical_angle: float, horizontal_angle: float):
+def _shade(overhang: FiniteOverhang, width: float, height: float, _vertical_angle: float, _horizontal_angle: float):
     return overhang.projection * width + overhang.gap + overhang.left - overhang.right + height
 
 
@@ -73,63 +73,74 @@ def error_of(*args):
     return info.value.to_dict()
 
 
-def test_complex_input_and_complex_answer_equal_the_direct_call(fake):
+@pytest.mark.usefixtures("fake")
+def test_complex_input_and_complex_answer_equal_the_direct_call():
     got = value_of(calls.call_function("elliptic-modular", "dedekind_eta", {"tau": {"re": 1.0, "im": 2.0}}))
     want = _eta(complex(1.0, 2.0))
     assert got == {"re": want.real, "im": want.imag}
 
 
-def test_plain_number_is_the_real_part(fake):
+@pytest.mark.usefixtures("fake")
+def test_plain_number_is_the_real_part():
     got = value_of(calls.call_function("elliptic-modular", "dedekind_eta", {"tau": 3}))
     assert got == {"re": 10.0, "im": 0.0}
 
 
-def test_list_of_complex_equals_the_direct_call(fake):
+@pytest.mark.usefixtures("fake")
+def test_list_of_complex_equals_the_direct_call():
     j = [{"re": 3.0, "im": 4.0}, 1.0]
     got = value_of(calls.call_function("diamond", "average_gate_fidelity", {"d": 2, "j": j}))
     assert got == _fidelity(2, [3 + 4j, 1 + 0j])
 
 
-def test_record_equals_the_direct_call(fake):
+@pytest.mark.usefixtures("fake")
+def test_record_equals_the_direct_call():
     record = {"projection": 1.5, "gap": 0.5, "left": 2.0, "right": 1.0}
     inputs = {"overhang": record, "width": 2, "height": 3, "vertical_angle": 0.1, "horizontal_angle": 0.2}
     got = value_of(calls.call_function("arch-geom", "finite_overhang_shade", inputs))
     assert got == _shade(FiniteOverhang(1.5, 0.5, 2.0, 1.0), 2, 3, 0.1, 0.2)
 
 
-def test_enum_by_member_name_equals_the_direct_call(fake):
+@pytest.mark.usefixtures("fake")
+def test_enum_by_member_name_equals_the_direct_call():
     inputs = {"rate": 0.5, "nper": 4, "payment": 1, "when": "BEGIN"}
     assert value_of(calls.call_function("finite-math", "annuity_fv", inputs)) == _fv(0.5, 4, 1, When.BEGIN)
+    assert When.BEGIN > When.END
 
 
-def test_wrong_field_name_names_the_field(fake):
+@pytest.mark.usefixtures("fake")
+def test_wrong_field_name_names_the_field():
     record = {"projection": 1, "gap": 0, "left": 0, "right": 0, "depth": 3}
     inputs = {"overhang": record, "width": 2, "height": 3, "vertical_angle": 0.1, "horizontal_angle": 0.2}
     err = error_of("arch-geom", "finite_overhang_shade", inputs)
     assert err["error"] == "InputError" and err["field"] == "overhang.depth"
 
 
-def test_missing_field_names_the_field(fake):
+@pytest.mark.usefixtures("fake")
+def test_missing_field_names_the_field():
     inputs = {"overhang": {"projection": 1}, "width": 2, "height": 3, "vertical_angle": 0.1, "horizontal_angle": 0.2}
     err = error_of("arch-geom", "finite_overhang_shade", inputs)
     assert err["error"] == "InputError" and err["field"] == "overhang.gap"
 
 
-def test_wrong_field_type_names_the_field(fake):
+@pytest.mark.usefixtures("fake")
+def test_wrong_field_type_names_the_field():
     record = {"projection": "long", "gap": 0, "left": 0, "right": 0}
     inputs = {"overhang": record, "width": 2, "height": 3, "vertical_angle": 0.1, "horizontal_angle": 0.2}
     err = error_of("arch-geom", "finite_overhang_shade", inputs)
     assert err["error"] == "InputError" and err["field"] == "overhang.projection"
 
 
-def test_wrong_enum_member_and_complex_part_name_the_field(fake):
+@pytest.mark.usefixtures("fake")
+def test_wrong_enum_member_and_complex_part_name_the_field():
     err = error_of("finite-math", "annuity_fv", {"rate": 1, "nper": 1, "payment": 1, "when": "LATER"})
     assert err["field"] == "when" and "END" in err["message"]
     err = error_of("elliptic-modular", "dedekind_eta", {"tau": {"re": 1, "imag": 2}})
     assert err["field"] == "tau.imag"
 
 
-def test_numbers_inside_records_count_for_the_size_limit(fake, monkeypatch):
+@pytest.mark.usefixtures("fake")
+def test_numbers_inside_records_count_for_the_size_limit(monkeypatch):
     monkeypatch.setattr(calls, "LIST_MAX", 5)
     record = {"projection": 1, "gap": 0, "left": 0, "right": 0}
     inputs = {"overhang": record, "width": 2, "height": 3, "vertical_angle": 0.1, "horizontal_angle": 0.2}
