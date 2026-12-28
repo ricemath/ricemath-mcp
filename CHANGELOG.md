@@ -6,7 +6,8 @@
 
 ## Unreleased
 
-- The public text gives the number of functions that an assistant can call (1766 of 2678). `search_functions` gives `callable` for each hit, and `list_groups` gives the callable number of each library.
+- A call can pass a complex number (`{"re": 1.0, "im": 2.0}`, a plain number is the real part), a list of them, a record of a class of the library (an object with its fields) and an enum (the name of its member). The catalog stores the fields of each class. A wrong or missing field gives an `InputError` that names the field. `describe_function` shows the fields and one example. The callable number is now 2138 of 2678.
+- The public text gives the number of functions that an assistant can call (2138 of 2678). `search_functions` gives `callable` for each hit, and `list_groups` gives the callable number of each library.
 - Hosted calculations use two spawned workers, a 20-second call limit (configurable from 1 to 120 seconds), at most eight waiting calls, 100000 request numbers and 1 MiB answers. Timed-out or failed workers are replaced. See `docs/hosted-limits.md`.
 - The hosted mode can charge for a good call, one time, on the Apify platform. It is off unless `RICEMATH_CHARGE=on` and `APIFY_IS_AT_HOME=1`. New extra `apify`. The local modes do not change and never import `apify`. See `docs/data-sources.md`.
 
