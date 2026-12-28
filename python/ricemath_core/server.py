@@ -52,7 +52,11 @@ def search_functions(
     library: Annotated[str | None, Field(description="Only search this library. Default: all libraries.")] = None,
     group: Annotated[str | None, Field(description="Only this group of functions, as list_groups gives it.")] = None,
 ) -> Any:
-    """Search all libraries by words. Returns at most 8 rows with library, function, summary, inputs and install line."""
+    """Search all libraries by words. Returns at most 8 rows with library, function, summary, inputs and install line.
+
+    Each row has callable. A row with callable false cannot be called here: use that function in the Python package
+    itself, with the install line of the row. A callable row comes first when the scores are the same.
+    """
     return _wrap(catalog.search_functions, query, limit, library, group)
 
 
@@ -62,7 +66,7 @@ def list_groups(
         str | None, Field(description="A library name. Default: list the libraries with a count each.")
     ] = None,
 ) -> Any:
-    """List the groups of a library with title and count, or the libraries with one line each."""
+    """List the groups of a library with title and count, or the libraries with functions and callable counts."""
     return _wrap(catalog.list_groups, library)
 
 

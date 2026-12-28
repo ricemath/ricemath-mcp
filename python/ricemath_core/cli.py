@@ -87,7 +87,7 @@ def _run(args: argparse.Namespace) -> Any:
     if args.command == "list":
         rows = [
             {"library": r["library"], "function": r["function"], "summary": r["summary"]}
-            for r in catalog._flat()
+            for r in catalog.all_rows()
             if not args.library or r["library"] == args.library
         ]
         if args.library and not rows:

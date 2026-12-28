@@ -73,7 +73,7 @@ def test_index_has_all_libraries_and_files_exist():
     rows = catalog.index()
     assert len(rows) >= 40
     for row in rows:
-        assert set(row) == {"library", "title", "package", "version", "functions"}
+        assert set(row) == {"library", "title", "package", "version", "functions", "callable"}
         assert (LIBRARY_DIR / f"{row['library']}.json").is_file()
         assert row["functions"] == sum(len(e["functions"]) for e in catalog.library_entries(row["library"]))
 

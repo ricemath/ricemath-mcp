@@ -53,6 +53,7 @@ def test_search_row_form():
         "npm_package",
         "page",
         "released",
+        "callable",
     }
 
 
