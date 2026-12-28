@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from typing import Any
 
 from . import catalog, withdrawn
@@ -14,6 +15,7 @@ from .typeform import analyse, input_kind, user_name
 STRING_MAX = 200
 NUMBER_MAX = 1e300
 LIST_MAX = 10000
+Resolver = Callable[[str], Any]
 
 
 def check_value(name: str, value: Any) -> Any:
@@ -59,10 +61,76 @@ def _check_number(name: str, value: Any, kind: str, counter: list[int]) -> Any:
     return value
 
 
-def check_typed(name: str, value: Any, kind: str, counter: list[int]) -> Any:
-    """Check one input against its kind. Numbers in lists are counted in `counter`."""
+def _check_complex(name: str, value: Any, counter: list[int]) -> complex:
+    """Check a complex input: a number (the real part) or an object {re, im}."""
+    if isinstance(value, dict):
+        for key in value:
+            if key not in ("re", "im"):
+                raise ToolError(
+                    "InputError", f"unknown part {key} of {name}: use re and im", field=f"{name}.{key}"[:100]
+                )
+        if "re" not in value:
+            raise ToolError("InputError", f"missing part re of {name}", field=f"{name}.re")
+        re = _check_number(f"{name}.re", value["re"], "float", counter)
+        im = _check_number(f"{name}.im", value.get("im", 0.0), "float", counter)
+        return complex(re, im)
+    return complex(_check_number(name, value, "float", counter), 0.0)
+
+
+def _check_enum(name: str, value: Any, cls: str, classes: dict[str, Any], resolve: Resolver | None) -> Any:
+    """Check an enum input: the name of one member."""
+    members = classes[cls]["members"]
+    if not isinstance(value, str) or value not in members:
+        raise _type_error(name, f"one of the member names of {cls}: {', '.join(members)}")
+    return getattr(resolve(cls), value) if resolve else value
+
+
+def _check_record(
+    name: str, value: Any, cls: str, classes: dict[str, Any], counter: list[int], resolve: Resolver | None
+) -> Any:
+    """Check a record input: an object with the fields of the class."""
+    if not isinstance(value, dict):
+        raise _type_error(name, f"an object of the type {cls}")
+    fields = classes[cls]["fields"]
+    known = {f["name"] for f in fields}
+    for key in value:
+        if key not in known:
+            raise ToolError("InputError", f"unknown field {key} of {cls}", field=f"{name}.{key}"[:100])
+    kwargs: dict[str, Any] = {}
+    for field in fields:
+        path = f"{name}.{field['name']}"
+        if field["name"] not in value:
+            if field["default"] is None:
+                raise ToolError("InputError", f"missing field {field['name']} of {cls}", field=path)
+            continue
+        kind = input_kind(field["type"], classes) or "float"
+        kwargs[field["name"]] = check_typed(path, value[field["name"]], kind, counter, classes, resolve)
+    if resolve is None:
+        return kwargs
+    try:
+        return resolve(cls)(**kwargs)
+    except Exception as exc:  # the class refuses the values
+        raise ToolError("InputError", f"{name} is not a valid {cls}: {str(exc)[:150]}", field=name) from exc
+
+
+def check_typed(
+    name: str,
+    value: Any,
+    kind: str,
+    counter: list[int],
+    classes: dict[str, Any] | None = None,
+    resolve: Resolver | None = None,
+) -> Any:
+    """Check one input against its kind. Numbers in lists and records are counted in `counter`.
+
+    `classes` is the class table of the function; `resolve` gives the Python class of a name
+    (with none, a record is returned as a dict and an enum as its member name).
+    """
+    classes = classes or {}
     if kind in ("float", "int"):
         return _check_number(name, value, kind, counter)
+    if kind == "complex":
+        return _check_complex(name, value, counter)
     if kind == "str":
         if not isinstance(value, str):
             raise _type_error(name, "a text")
@@ -71,16 +139,22 @@ def check_typed(name: str, value: Any, kind: str, counter: list[int]) -> Any:
         if not isinstance(value, bool):
             raise _type_error(name, "true or false")
         return value
+    if kind.startswith("record:"):
+        return _check_record(name, value, kind[7:], classes, counter, resolve)
+    if kind.startswith("enum:"):
+        return _check_enum(name, value, kind[5:], classes, resolve)
     if not isinstance(value, list):
         raise _type_error(name, "a list" if kind.startswith("list:") else "a list of lists")
     inner = "list:" + kind[6:] if kind.startswith("list2:") else kind[5:]
-    return [check_typed(name, item, inner, counter) for item in value]
+    return [check_typed(name, item, inner, counter, classes, resolve) for item in value]
 
 
 def count_numbers(value: Any) -> int:
-    """Count the numbers in a value that may be nested lists."""
+    """Count the numbers in a value that may be nested lists and records."""
     if isinstance(value, list):
         return sum(count_numbers(item) for item in value)
+    if isinstance(value, dict):
+        return sum(count_numbers(item) for item in value.values())
     return 1 if isinstance(value, (int, float)) and not isinstance(value, bool) else 0
 
 
@@ -112,8 +186,27 @@ def _find_target(library: str, function: str, variant: str) -> Any:
     return func
 
 
-def _bind(params: list[dict[str, Any]], inputs: dict[str, Any]) -> dict[str, Any]:
+def _resolver(library: str) -> Resolver:
+    """Return a function that gives a class of the library package by its name."""
+
+    def resolve(cls: str) -> Any:
+        """Find the class in the package, or in its native module."""
+        module = load_library(library)
+        found = getattr(module, cls, None)
+        if found is None:
+            found = getattr(getattr(module, "_native_pyo3", None), cls, None)
+        if found is None:
+            raise ToolError("InputError", f"the class {cls} is not in the installed package", field="function")
+        return found
+
+    return resolve
+
+
+def _bind(
+    params: list[dict[str, Any]], inputs: dict[str, Any], classes: dict[str, Any] | None = None, library: str = ""
+) -> dict[str, Any]:
     """Check each input and return the keyword arguments."""
+    resolve = _resolver(library) if library else None
     args: dict[str, Any] = {}
     counter = [0]
     for param in params:
@@ -123,7 +216,8 @@ def _bind(params: list[dict[str, Any]], inputs: dict[str, Any]) -> dict[str, Any
             if param["default"] is None:
                 raise ToolError("InputError", f"missing input {name}", field=name)
             continue
-        args[param["name"]] = check_typed(name, inputs[key], input_kind(param["type"]) or "float", counter)
+        kind = input_kind(param["type"], classes) or "float"
+        args[param["name"]] = check_typed(name, inputs[key], kind, counter, classes, resolve)
     return args
 
 
@@ -141,7 +235,7 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
     params = params_all["params"]
     _check_names(inputs, params)
     func = _find_target(library, function, variant)
-    args = _bind(params, inputs)
+    args = _bind(params, inputs, params_all.get("classes"), library)
     try:
         result = func(**args)
     except Exception as exc:  # the library error becomes a structured answer

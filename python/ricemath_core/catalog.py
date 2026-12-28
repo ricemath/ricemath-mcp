@@ -13,7 +13,7 @@ from typing import Any
 from . import assistant_data, withdrawn
 from .errors import ToolError
 from .install import load_library
-from .typeform import analyse, user_name
+from .typeform import analyse, class_fields, example_json, input_kind, user_name
 
 QUERY_MAX = 200
 NAME_MAX = 100
@@ -413,9 +413,13 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
     inputs = []
     if python:
         for param in python["params"]:
-            inputs.append(
-                {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
-            )
+            item = {"name": user_name(param["name"]), "type": param["type"], "required": param["default"] is None}
+            kind = input_kind(param["type"], python.get("classes"))
+            if kind and any(word in kind for word in ("complex", "record:", "enum:")):
+                item["json_form"] = kind
+                item["fields"] = class_fields(kind, python.get("classes"))
+                item["example"] = example_json(kind, python.get("classes"))
+            inputs.append(item)
     entry = {k: v for k, v in row["entry"].items() if k not in ("python", "assistant_inputs")}
     if row["entry"].get("assistant_inputs"):
         units = {user_name(i["name"]): i for i in row["entry"]["assistant_inputs"]}

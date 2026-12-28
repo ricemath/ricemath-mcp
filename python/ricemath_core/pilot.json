@@ -816,8 +816,8 @@
     "unit": null,
     "errors": [],
     "python": {
-      "monte_carlo_fixed": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"},
-      "monte_carlo_adaptive": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]"}
+      "monte_carlo_fixed": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}},
+      "monte_carlo_adaptive": {"params": [{"name": "model", "type": "Callable[[list[float]], float]", "default": null}, {"name": "inputs", "type": "Sequence[Distribution]", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}, {"name": "p", "type": "float", "default": null}, {"name": "significant_digits", "type": "int", "default": null}, {"name": "x", "type": "MutableSequence[float]", "default": null}, {"name": "values", "type": "MutableSequence[float]", "default": null}], "returns": "tuple[float, ...]", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}}
     },
     "spec_path": "spec/gum/monte_carlo.yaml"
   },
@@ -901,7 +901,7 @@
     "errors": [],
     "python": {
       "uniform_open": {"params": [{"name": "bits", "type": "int", "default": null}], "returns": "float"},
-      "sample": {"params": [{"name": "distribution", "type": "Distribution", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}], "returns": "float"}
+      "sample": {"params": [{"name": "distribution", "type": "Distribution", "default": null}, {"name": "rng", "type": "Callable[[], int]", "default": null}], "returns": "float", "classes": {"Distribution": {"kind": "record", "fields": [{"name": "kind", "type": "DistributionKind", "default": null}, {"name": "a", "type": "float", "default": "0.0"}, {"name": "b", "type": "float", "default": "0.0"}, {"name": "c", "type": "float", "default": "0.0"}]}, "DistributionKind": {"kind": "enum", "members": ["NORMAL", "RECTANGULAR", "TRIANGULAR", "ARCSINE", "STUDENT_T"]}}}
     },
     "spec_path": "spec/gum/sampling.yaml"
   },

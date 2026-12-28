@@ -92,6 +92,8 @@ def _convert(value: Any, depth: int, notes: list[str]) -> Any:
         return value
     if isinstance(value, enum.Enum):
         return value.name
+    if isinstance(value, complex):
+        return {"re": _number(value.real, notes), "im": _number(value.imag, notes)}
     if _is_number(value):
         return _number(value, notes)
     if depth >= DEPTH_MAX:
