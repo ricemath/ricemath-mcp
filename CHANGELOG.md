@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- `convert_units` converts to each known unit. Before, a result unit with no symbol of its own (`kPa`, `cm`, `km`, `m/s`, `km/h` and others) and the temperatures `degC` and `degF` gave an error. The answer names the unit that was asked for. `parse_unit` has the same repair and gives `offset_to_si` for `degC` and `degF`.
+- The hosted Actor has its own page, `.actor/README.md`.
 - The catalog leaves out the helpers of the bindings (`raise_status`, `check_status`, `batch_kernel` and the others; 52 names). The generator prints how many it left out.
 - A class that has class methods or static methods that return the class, and no `__init__`, is a record with named constructors. The JSON form has one key, the constructor, and its arguments: `{"flat": {"h0": 70.0, "om0": 0.3}}`. `describe_function` shows each constructor and one example. The 32 functions of cosmo that take a `Cosmology` can now be called.
 - `index()`, `list_groups`, `search_functions`, `describe_function` and the public text use one rule for the callable number: 2033 of 2626 (2020 in the hosted mode, which hides the withdrawn functions).

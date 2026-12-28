@@ -61,7 +61,8 @@ def convert_units(value: float, from_unit: str, to_unit: str) -> dict[str, Any]:
     glue = load_library("units-glue")
     a, b = _parse(src, "from_unit"), _parse(dst, "to_unit")
     try:
-        out = glue.convert(number, a, b)
+        # convert_text applies the offset of degC and degF; convert refuses these two units.
+        out = glue.convert_text(number, src, dst)
     except Exception as exc:
         name = type(exc).__name__
         message = (
@@ -70,19 +71,32 @@ def convert_units(value: float, from_unit: str, to_unit: str) -> dict[str, Any]:
             else f"conversion failed: {name}"
         )
         raise ToolError(name, message, field="to_unit", unit=dst) from exc
-    unit = glue.symbol_of(b)
-    return {"value": out, "unit": unit, "text": f"{number} {src} = {out} {unit}"}
+    return {"value": out, "unit": dst, "text": f"{number} {src} = {out} {dst}"}
+
+
+def _unit_name(unit: Any, text: str) -> str:
+    """Return the symbol of a unit. A unit with no symbol of its own, such as kPa or mi/h, keeps the given text."""
+    glue = load_library("units-glue")
+    try:
+        return glue.symbol_of(unit)
+    except glue.InvalidInputError:
+        return text
 
 
 def parse_unit(text: str) -> dict[str, Any]:
-    """Parse a unit text: {unit, dimension, factor_to_si}."""
-    glue = load_library("units-glue")
+    """Parse a unit text: {unit, dimension, factor_to_si}; degC and degF also have offset_to_si.
+
+    SI value = value * factor_to_si + offset_to_si.
+    """
     unit = _parse(_text("text", text), "text")
-    return {
-        "unit": glue.symbol_of(unit),
+    out = {
+        "unit": _unit_name(unit, text),
         "dimension": _dimension_text(unit.exponents),
-        "factor_to_si": glue.factor_value(unit),
+        "factor_to_si": _factor(unit),
     }
+    if unit.offset_num != 0:
+        out["offset_to_si"] = load_library("units-glue").convert_text(0.0, text, "K")
+    return out
 
 
 def check_dimensions(expression_a: str, expression_b: str) -> dict[str, Any]:

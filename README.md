@@ -3,9 +3,9 @@
 Lets an AI assistant use the [ricemath](https://ricemath.com) libraries to calculate, so that it does not guess numbers.
 It has two parts: a server for the Model Context Protocol (MCP), and the command `ricemath`.
 
-**State: under construction. Nothing is released yet.**
+The normal start runs on your own computer and sends nothing to us. A hosted mode for a server is in `docs/apify.md`; there, your numbers go to that server.
 
-The first version covers units, dimensions and measurement uncertainty. It runs on your own computer and sends nothing to us.
+The package `ricemath-mcp` is not on PyPI yet. The math libraries that it calls are on PyPI.
 
 The server covers 73 libraries with 2626 mathematical functions. An assistant can call 2033 of them. The other 593 can only be searched and described: a function that the search marks `callable: false` is used in the Python package itself (`pip install <package>`, the line the answer gives).
 
