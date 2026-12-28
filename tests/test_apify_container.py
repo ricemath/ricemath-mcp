@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
-from ricemath_core import catalog  # pyright: ignore[reportMissingImports]
+from ricemath_core import catalog, withdrawn  # pyright: ignore[reportMissingImports]
 from ricemath_core.apify_standby import TOOL_CLASS  # pyright: ignore[reportMissingImports]
 
 
@@ -29,7 +29,14 @@ def test_actor_config_matches_catalog_and_standby_files():
     desc = config["description"]
     assert str(len(catalog.index())) in desc
     assert str(sum(row["functions"] for row in catalog.index())) in desc
-    assert str(sum(row["callable"] for row in catalog.index())) in desc
+    withdrawn.set_hosted(True)  # the actor runs in the hosted mode, which hides the withdrawn functions
+    catalog.clear_caches()
+    try:
+        hosted_callable = sum(row["callable"] for row in catalog.index())
+    finally:
+        withdrawn.set_hosted(False)
+        catalog.clear_caches()
+    assert f"call {hosted_callable} of" in desc
     assert "can only be searched and described" in desc
     assert "tested against published values" in desc
     assert "verified" not in desc.lower() and "certified" not in desc.lower()
