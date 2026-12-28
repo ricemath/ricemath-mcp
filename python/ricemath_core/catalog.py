@@ -128,7 +128,7 @@ def _rows(library: str) -> list[dict[str, Any]]:
     return rows
 
 
-def _flat() -> list[dict[str, Any]]:
+def all_rows() -> list[dict[str, Any]]:
     """Return one row for each function name of every library."""
     return [row for item in index() for row in _rows(item["library"])]
 
