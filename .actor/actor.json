@@ -3,7 +3,7 @@
   "name": "ricemath-mcp",
   "title": "RiceMath MCP Server",
   "version": "0.1",
-  "description": "MCP server for 73 libraries. An assistant can call 2081 of the 2678 mathematical functions. The other 597 can only be searched and described. Each function is tested against published values.",
+  "description": "MCP server for 73 libraries. An assistant can call 2020 of the 2626 mathematical functions. The other 606 can only be searched and described. Each function is tested against published values.",
   "usesStandbyMode": true,
   "webServerMcpPath": "/mcp",
   "dockerfile": "./Dockerfile",

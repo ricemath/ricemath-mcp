@@ -6,6 +6,9 @@
 
 ## Unreleased
 
+- The catalog leaves out the helpers of the bindings (`raise_status`, `check_status`, `batch_kernel` and the others; 52 names). The generator prints how many it left out.
+- A class that has class methods or static methods that return the class, and no `__init__`, is a record with named constructors. The JSON form has one key, the constructor, and its arguments: `{"flat": {"h0": 70.0, "om0": 0.3}}`. `describe_function` shows each constructor and one example. The 32 functions of cosmo that take a `Cosmology` can now be called.
+- `index()`, `list_groups`, `search_functions`, `describe_function` and the public text use one rule for the callable number: 2033 of 2626 (2020 in the hosted mode, which hides the withdrawn functions).
 - A call can pass a complex number (`{"re": 1.0, "im": 2.0}`, a plain number is the real part), a list of them, a record of a class of the library (an object with its fields) and an enum (the name of its member). The catalog stores the fields of each class. A wrong or missing field gives an `InputError` that names the field. `describe_function` shows the fields and one example. The callable number is now 2081 of 2678.
 - The public text gives the number of functions that an assistant can call (2081 of 2678). `search_functions` gives `callable` for each hit, and `list_groups` gives the callable number of each library.
 - Hosted calculations use two spawned workers, a 20-second call limit (configurable from 1 to 120 seconds), at most eight waiting calls, 100000 request numbers and 1 MiB answers. Timed-out or failed workers are replaced. See `docs/hosted-limits.md`.

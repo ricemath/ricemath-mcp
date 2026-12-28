@@ -7,7 +7,7 @@ It has two parts: a server for the Model Context Protocol (MCP), and the command
 
 The first version covers units, dimensions and measurement uncertainty. It runs on your own computer and sends nothing to us.
 
-The server covers 73 libraries with 2678 mathematical functions. An assistant can call 2081 of them. The other 597 can only be searched and described: a function that the search marks `callable: false` is used in the Python package itself (`pip install <package>`, the line the answer gives).
+The server covers 73 libraries with 2626 mathematical functions. An assistant can call 2033 of them. The other 593 can only be searched and described: a function that the search marks `callable: false` is used in the Python package itself (`pip install <package>`, the line the answer gives).
 
 Licence: MIT OR Apache-2.0, at your choice.
 
