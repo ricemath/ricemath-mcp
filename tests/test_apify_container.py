@@ -80,3 +80,13 @@ def test_actor_readme_matches_hosted_mode():
         assert name in TOOL_CLASS
     assert "YOUR-USERNAME--ricemath-mcp.apify.actor/mcp" in text
     assert "under construction" not in text.lower()
+
+
+def test_short_page_fits_the_console_field_and_has_the_hosted_counts():
+    """Given the short page, when measured with CRLF line ends, then it fits 2000 characters and its counts are right."""
+    text = (ROOT / "docs" / "apify-readme-short.md").read_text(encoding="utf-8")
+    assert len(text.replace("\n", "\r\n")) <= 2000
+    config = json.loads((ROOT / ".actor" / "actor.json").read_text(encoding="utf-8"))
+    libraries, hosted_callable, functions, others = re.findall(r"\d+", config["description"])
+    assert f"{libraries} libraries with {functions} functions" in text
+    assert f"call {hosted_callable} of them" in text and f"other {others}" in text
