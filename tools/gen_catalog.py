@@ -168,6 +168,17 @@ def _is_doc(item: ast.stmt) -> bool:
     return isinstance(item, ast.Expr) and isinstance(item.value, ast.Constant)
 
 
+def _enum_members(node: ast.ClassDef) -> list[str]:
+    """Return the member names of an enum class."""
+    members: list[str] = []
+    for item in node.body:
+        if isinstance(item, ast.Assign):
+            members += [t.id for t in item.targets if isinstance(t, ast.Name) and not t.id.startswith("_")]
+        elif isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name):
+            members.append(item.target.id)
+    return members
+
+
 def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]:
     """Return the classes of a stub that a JSON object can make.
 
@@ -181,13 +192,7 @@ def class_map(tree: ast.Module, aliases: dict[str, ast.expr]) -> dict[str, dict]
             continue
         bases = _base_names(node)
         if any(b.endswith(("Enum", "Flag")) for b in bases):
-            members = []
-            for item in node.body:
-                if isinstance(item, ast.Assign):
-                    members += [t.id for t in item.targets if isinstance(t, ast.Name) and not t.id.startswith("_")]
-                elif isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name):
-                    members.append(item.target.id)
-            out[node.name] = {"kind": "enum", "members": members}
+            out[node.name] = {"kind": "enum", "members": _enum_members(node)}
             continue
         init = next((i for i in node.body if isinstance(i, ast.FunctionDef) and i.name == "__init__"), None)
         named = constructors(node, aliases) if init is None else []
@@ -425,6 +430,14 @@ def add_assistant(entry: dict, row: dict | None) -> None:
     entry.pop("summary_from_name", None)
 
 
+def _summaries(folder: Path) -> dict[str, dict]:
+    """Return the summary rows of a library by function name."""
+    path = folder / "summaries.json"
+    if not path.is_file():
+        return {}
+    return {row["function"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+
+
 def source_entries(library: str, folder: Path) -> list[dict]:
     """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
     functions: dict[str, ast.FunctionDef] = {}
@@ -437,10 +450,7 @@ def source_entries(library: str, folder: Path) -> list[dict]:
         for node in tree.body:
             if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
                 functions.setdefault(node.name, node)
-    summaries: dict[str, dict] = {}
-    path = folder / "summaries.json"
-    if path.is_file():
-        summaries = {row["function"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+    summaries = _summaries(folder)
     for name in [n for n in functions if is_binding_helper(n, summaries)]:
         del functions[name]
         LEFT_OUT.append(f"{library}/{name}")

@@ -53,10 +53,12 @@ class Cosmology:
 
     @staticmethod
     def flat(h0: float, om0: float, t_cmb0: float = 0.0, n_eff: float = 0.0) -> "Cosmology":
+        del t_cmb0, n_eff
         return Cosmology(_TOKEN, h0, om0, 1.0 - om0)
 
     @staticmethod
     def curved(h0: float, om0: float, ode0: float, t_cmb0: float = 0.0, n_eff: float = 0.0) -> "Cosmology":
+        del t_cmb0, n_eff
         return Cosmology(_TOKEN, h0, om0, ode0)
 
 
@@ -175,9 +177,12 @@ def test_index_and_describe_function_agree_for_each_function():
     assert all(groups[r["library"]]["callable"] == r["callable"] for r in catalog.index())
 
 
-def test_generator_prints_the_number_it_left_out(capsys, tmp_path):
-    sys.path.insert(0, str(ROOT / "tools"))
-    import gen_catalog
+def test_generator_prints_the_number_it_left_out():
+    spec = importlib.util.spec_from_file_location("gen_catalog", ROOT / "tools" / "gen_catalog.py")
+    assert spec is not None
+    assert spec.loader is not None
+    gen_catalog = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen_catalog)
 
     assert gen_catalog.is_binding_helper("raise_status", {})
     assert not gen_catalog.is_binding_helper("raise_status", {"raise_status": {}})
