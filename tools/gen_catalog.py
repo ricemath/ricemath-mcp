@@ -24,6 +24,28 @@ VARIANT_ENDINGS = ("_f32", "_u", "_propagate")
 LIBRARIES = ["dimensional", "gum", "uncertain", "units-glue"]
 CATALOG_VERSION = 2
 DRIFT_MESSAGE = "regenerate catalog"
+KEEP_ALL_HELPERS = ("uncertain",)  # the test library keeps each public function
+LEFT_OUT: list[str] = []
+HELPER_NAMES = frozenset(
+    {
+        "check",
+        "check_status",
+        "check_phases",
+        "batch_kernel",
+        "raise_sample",
+        "raise_core_example",
+        "status_class",
+        "class_name",
+        "error_class",
+        "class_for_status",
+        "error_kind_name",
+    }
+)
+
+
+def is_binding_helper(name: str, summaries: dict[str, dict]) -> bool:
+    """Tell whether a stub function is a helper of the binding: a helper name that the summaries do not list."""
+    return (name in HELPER_NAMES or name.startswith("raise_")) and name not in summaries
 
 
 def parse_flow_list(text: str) -> list[str]:
@@ -276,6 +298,9 @@ def stub_entries(library: str, stub: Path, only: set[str] | None = None) -> list
             continue
         if node.name in seen or (only is not None and node.name not in only):
             continue
+        if library not in KEEP_ALL_HELPERS and is_binding_helper(node.name, {}):
+            LEFT_OUT.append(f"{library}/{node.name}")
+            continue
         seen.add(node.name)
         args = ast.unparse(node.args)
         entries.append(
@@ -400,29 +425,6 @@ def add_assistant(entry: dict, row: dict | None) -> None:
     entry.pop("summary_from_name", None)
 
 
-LEFT_OUT: list[str] = []
-HELPER_NAMES = frozenset(
-    {
-        "check",
-        "check_status",
-        "check_phases",
-        "batch_kernel",
-        "raise_sample",
-        "raise_core_example",
-        "status_class",
-        "class_name",
-        "error_class",
-        "class_for_status",
-        "error_kind_name",
-    }
-)
-
-
-def is_binding_helper(name: str, summaries: dict[str, dict]) -> bool:
-    """Tell whether a stub function is a helper of the binding: a helper name that the summaries do not list."""
-    return (name in HELPER_NAMES or name.startswith("raise_")) and name not in summaries
-
-
 def source_entries(library: str, folder: Path) -> list[dict]:
     """Build the entries of a library that is not a pilot library, from its stubs and summaries."""
     functions: dict[str, ast.FunctionDef] = {}
@@ -531,8 +533,8 @@ def main(argv: list[str]) -> int:
             print(message)
             return 1
         return 0
-    text = render()
     LEFT_OUT.clear()
+    text = render()
     for path in (CATALOG, PACKAGE_CATALOG):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")

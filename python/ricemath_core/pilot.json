@@ -1519,41 +1519,6 @@
   {
     "catalog_version": 2,
     "library": "units-glue",
-    "kind": "stub",
-    "name": "raise_sample",
-    "module": null,
-    "status": null,
-    "functions": [
-      "raise_sample"
-    ],
-    "summary": null,
-    "signatures": [
-      "def raise_sample(kind: int, position: int | None=None, index: int=0) -> None"
-    ],
-    "types": [],
-    "unit": null,
-    "errors": [
-      "AffineInCompoundError",
-      "DimensionMismatchError",
-      "InvalidInputError",
-      "LibraryNotFoundError",
-      "NoValueError",
-      "NullPointerError",
-      "PanicError",
-      "PrefixNotAllowedError",
-      "UnitSyntaxError",
-      "UnitsGlueError",
-      "UnknownErrorError",
-      "UnknownUnitError"
-    ],
-    "python": {
-      "raise_sample": {"params": [{"name": "kind", "type": "int", "default": null}, {"name": "position", "type": "int | None", "default": "None"}, {"name": "index", "type": "int", "default": "0"}], "returns": "None"}
-    },
-    "spec_path": null
-  },
-  {
-    "catalog_version": 2,
-    "library": "units-glue",
     "kind": "spec",
     "name": "signature",
     "module": "signature",

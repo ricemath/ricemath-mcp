@@ -69,7 +69,7 @@
 {"library": "thinfilm", "title": "Thin-film optics for Python: Fresnel, multilayer, ellipsometry and CIELAB calculations", "package": "pyrmaththinfilm", "version": "0.1.2", "functions": 51},
 {"library": "uncertain", "title": "Calculate how measurement errors affect the results of your formulas", "package": "pyrmathuncertain", "version": "0.1.2", "functions": 8},
 {"library": "unitary", "title": "Build, compare and take apart one-qubit and two-qubit quantum gates in Python, with a fast Rust core", "package": "pyrmathunitary", "version": "0.1.2", "functions": 26},
-{"library": "units-glue", "title": "Convert values between SI and US customary units, read unit text and catch unit mistakes", "package": "pyrmathunitsglue", "version": "0.1.2", "functions": 20},
+{"library": "units-glue", "title": "Convert values between SI and US customary units, read unit text and catch unit mistakes", "package": "pyrmathunitsglue", "version": "0.1.2", "functions": 19},
 {"library": "verify", "title": "Check how close a computed number is to the right answer, with the error in plain Python", "package": "pyrmathverify", "version": "0.1.2", "functions": 28},
 {"library": "viewfactor", "title": "Find how much heat radiation travels between plates, pipes, balls and other shapes", "package": "pyrmathviewfactor", "version": "0.1.2", "functions": 45}
 ]
