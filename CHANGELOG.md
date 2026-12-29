@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- New tool `tools/new_libraries.py` and workflow `propose-libraries.yml`: each day a pull request proposes new or newer `pyrmath...` libraries from PyPI (only repositories under `github.com/ricemath`). A person merges it and builds the hosted server again.
 - Typed source stubs follow private relative imports for up to three steps, including aliases.
 - Calls accept bounded `Mapping[str, object]` and `Sequence[Mapping[str, object]]` inputs. Object results show supported values and library record fields; unsupported values give a safe error. Descriptions show source examples or a link for the key names. Catalog counts, search and calls use one callable rule. The owner will fetch nufft and helmholtz later; neither is added to the library list here.
 
