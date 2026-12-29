@@ -1,0 +1,6 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ricemath MCP Server",
+  "description": "Each answer comes back in the response to the call. A run writes no output.",
+  "properties": {}
+}

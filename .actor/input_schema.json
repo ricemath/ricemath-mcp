@@ -1,0 +1,7 @@
+{
+  "title": "ricemath MCP Server",
+  "description": "The server takes no run input. Send your calls to its /mcp address.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {}
+}
