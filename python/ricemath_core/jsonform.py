@@ -112,7 +112,9 @@ def object_with_note(value: Any, package: str) -> tuple[Any, str | None]:
 
         def refuse() -> ToolError:
             """Return a fixed error with no Python representation text."""
-            return ToolError("ResultError", "result has an unsupported form or exceeds the result limits", field="result")
+            return ToolError(
+                "ResultError", "result has an unsupported form or exceeds the result limits", field="result"
+            )
 
         count[0] += 1
         if count[0] > 10000 or depth > DEPTH_MAX:
@@ -133,7 +135,7 @@ def object_with_note(value: Any, package: str) -> tuple[Any, str | None]:
                 attrs = _public_attributes(item)
                 if isinstance(item, tuple) and getattr(item, "_fields", None):
                     attrs = {name: getattr(item, name) for name in item._fields}
-            except Exception:
+            except Exception:  # noqa: BLE001 - library properties may fail; never expose their text
                 raise refuse() from None
             if attrs:
                 return {k: convert(v, depth + 1) for k, v in attrs.items()}

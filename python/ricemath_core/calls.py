@@ -164,17 +164,27 @@ def _check_constructor(
         raise ToolError("InputError", f"{name} is not a valid {cls}: {str(exc)[:150]}", field=name) from exc
 
 
-def _check_mapping_json(name: str, value: Any, counter: list[int], depth: int = 0, entries: list[int] | None = None) -> Any:
+def _check_mapping_json(
+    name: str, value: Any, counter: list[int], depth: int = 0, entries: list[int] | None = None
+) -> Any:
     """Check JSON values with four container levels and at most 1000 entries in total."""
     entries = entries if entries is not None else [0]
     if isinstance(value, (dict, list)):
         if depth >= MAPPING_DEPTH_MAX:
-            raise ToolError("LimitError", "mapping nesting exceeds four levels", field=name,
-                            limit={"name": "depth", "max": MAPPING_DEPTH_MAX, "got": depth + 1})
+            raise ToolError(
+                "LimitError",
+                "mapping nesting exceeds four levels",
+                field=name,
+                limit={"name": "depth", "max": MAPPING_DEPTH_MAX, "got": depth + 1},
+            )
         entries[0] += len(value)
         if entries[0] > MAPPING_ENTRIES_MAX:
-            raise ToolError("LimitError", "mapping has more than 1000 entries", field=name,
-                            limit={"name": "entries", "max": MAPPING_ENTRIES_MAX, "got": entries[0]})
+            raise ToolError(
+                "LimitError",
+                "mapping has more than 1000 entries",
+                field=name,
+                limit={"name": "entries", "max": MAPPING_ENTRIES_MAX, "got": entries[0]},
+            )
         if isinstance(value, dict):
             out = {}
             for key, item in value.items():
@@ -183,8 +193,9 @@ def _check_mapping_json(name: str, value: Any, counter: list[int], depth: int = 
                 check_value(name, key)
                 out[key] = _check_mapping_json(f"{name}.{key}"[:100], item, counter, depth + 1, entries)
             return out
-        return [_check_mapping_json(f"{name}[{i}]"[:100], item, counter, depth + 1, entries)
-                for i, item in enumerate(value)]
+        return [
+            _check_mapping_json(f"{name}[{i}]"[:100], item, counter, depth + 1, entries) for i, item in enumerate(value)
+        ]
     if isinstance(value, bool):
         return value
     if isinstance(value, str):

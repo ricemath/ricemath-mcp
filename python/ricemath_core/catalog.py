@@ -443,8 +443,8 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
                 item["json_form"] = kind
                 item["limits"] = {"depth": 4, "entries": 1000, "text_length": 200}
                 example = row["entry"].get("example")
-                source_inputs = example.get("inputs", {}) if isinstance(example, dict) else {}
-                given = source_inputs.get(item["name"])
+                source_inputs = example.get("arguments", example.get("inputs", {})) if isinstance(example, dict) else {}
+                given = source_inputs.get(item["name"]) if isinstance(source_inputs, dict) else None
                 if isinstance(given, dict if kind == "mapping" else list):
                     item["example"] = given
                 else:
