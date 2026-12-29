@@ -9,12 +9,14 @@ from typing import Any
 from . import catalog, withdrawn
 from .errors import ToolError
 from .install import load_library
-from .jsonform import with_note
-from .typeform import analyse, input_kind, offered_constructors, user_name
+from .jsonform import object_with_note, with_note
+from .typeform import input_kind, offered_constructors, user_name
 
 STRING_MAX = 200
 NUMBER_MAX = 1e300
 LIST_MAX = 10000
+MAPPING_DEPTH_MAX = 4
+MAPPING_ENTRIES_MAX = 1000
 Resolver = Callable[[str], Any]
 
 
@@ -162,6 +164,34 @@ def _check_constructor(
         raise ToolError("InputError", f"{name} is not a valid {cls}: {str(exc)[:150]}", field=name) from exc
 
 
+def _check_mapping_json(name: str, value: Any, counter: list[int], depth: int = 0, entries: list[int] | None = None) -> Any:
+    """Check JSON values with four container levels and at most 1000 entries in total."""
+    entries = entries if entries is not None else [0]
+    if isinstance(value, (dict, list)):
+        if depth >= MAPPING_DEPTH_MAX:
+            raise ToolError("LimitError", "mapping nesting exceeds four levels", field=name,
+                            limit={"name": "depth", "max": MAPPING_DEPTH_MAX, "got": depth + 1})
+        entries[0] += len(value)
+        if entries[0] > MAPPING_ENTRIES_MAX:
+            raise ToolError("LimitError", "mapping has more than 1000 entries", field=name,
+                            limit={"name": "entries", "max": MAPPING_ENTRIES_MAX, "got": entries[0]})
+        if isinstance(value, dict):
+            out = {}
+            for key, item in value.items():
+                if not isinstance(key, str):
+                    raise _type_error(name, "an object with text keys")
+                check_value(name, key)
+                out[key] = _check_mapping_json(f"{name}.{key}"[:100], item, counter, depth + 1, entries)
+            return out
+        return [_check_mapping_json(f"{name}[{i}]"[:100], item, counter, depth + 1, entries)
+                for i, item in enumerate(value)]
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return check_value(name, value)
+    return _check_number(name, value, "float", counter)
+
+
 def check_typed(
     name: str,
     value: Any,
@@ -176,6 +206,16 @@ def check_typed(
     (with none, a record is returned as a dict and an enum as its member name).
     """
     classes = classes or {}
+    if kind in ("mapping", "list:mapping"):
+        if kind == "mapping" and not isinstance(value, dict):
+            raise _type_error(name, "an object with text keys")
+        if kind == "list:mapping":
+            if not isinstance(value, list):
+                raise _type_error(name, "a list of objects with text keys")
+            for i, item in enumerate(value):
+                if not isinstance(item, dict):
+                    raise _type_error(f"{name}[{i}]", "an object with text keys")
+        return _check_mapping_json(name, value, counter)
     if kind in ("float", "int"):
         return _check_number(name, value, kind, counter)
     if kind == "complex":
@@ -215,6 +255,11 @@ def _check_names(inputs: Any, params: list[dict[str, Any]]) -> None:
     for key in inputs:
         if key not in known:
             raise ToolError("InputError", f"unknown input {key}", field=str(key)[:100])
+    for param in params:
+        kind = input_kind(param["type"])
+        key = user_name(param["name"]) if user_name(param["name"]) in inputs else param["name"]
+        if kind in ("mapping", "list:mapping") and key in inputs:
+            check_typed(key, inputs[key], kind, [0])
     total = sum(count_numbers(v) for v in inputs.values())
     if total > LIST_MAX:
         raise ToolError(
@@ -278,7 +323,7 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
     if variant not in ("f64", "f32"):
         raise ToolError("InputError", f"unknown variant {variant}", field="variant")
     params_all = row["python"]
-    can_call, reason = analyse(params_all)
+    can_call, reason = catalog.callable_state(library, function, params_all)
     if not can_call:
         raise ToolError("InputError", f"{function} cannot be called: {reason}", field="function")
     params = params_all["params"]
@@ -289,7 +334,10 @@ def call_function(library: str, function: str, inputs: dict[str, Any], variant: 
         result = func(**args)
     except Exception as exc:  # the library error becomes a structured answer
         raise ToolError(type(exc).__name__, str(exc).splitlines()[0][:200] if str(exc) else type(exc).__name__) from exc
-    value, note = with_note(result)
+    if params_all.get("returns") == "object":
+        value, note = object_with_note(result, getattr(load_library(library), "__name__", ""))
+    else:
+        value, note = with_note(result)
     outcome: dict[str, Any] = {"value": value, "unit": None}
     if note:
         outcome["note"] = note

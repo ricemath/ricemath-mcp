@@ -99,3 +99,45 @@ def _convert(value: Any, depth: int, notes: list[str]) -> Any:
     if depth >= DEPTH_MAX:
         return "depth limit"
     return _container(value, depth, notes)
+
+
+def object_with_note(value: Any, package: str) -> tuple[Any, str | None]:
+    """Show an object result only when it consists of JSON values or records of this package."""
+    notes: list[str] = []
+    count = [0]
+
+    def convert(item: Any, depth: int) -> Any:
+        """Check one result value without using its representation in an error."""
+        from .errors import ToolError
+
+        def refuse() -> ToolError:
+            """Return a fixed error with no Python representation text."""
+            return ToolError("ResultError", "result has an unsupported form or exceeds the result limits", field="result")
+
+        count[0] += 1
+        if count[0] > 10000 or depth > DEPTH_MAX:
+            raise refuse()
+        if isinstance(item, (bool, str)):
+            return item
+        if isinstance(item, (int, float)):
+            return _number(item, notes)
+        if isinstance(item, (list, tuple)) and not getattr(item, "_fields", None):
+            return [convert(v, depth + 1) for v in item]
+        if isinstance(item, dict):
+            if not all(isinstance(k, str) for k in item):
+                raise refuse()
+            return {k: convert(v, depth + 1) for k, v in item.items()}
+        module = type(item).__module__
+        if not isinstance(item, type) and package and (module == package or module.startswith(package + ".")):
+            try:
+                attrs = _public_attributes(item)
+                if isinstance(item, tuple) and getattr(item, "_fields", None):
+                    attrs = {name: getattr(item, name) for name in item._fields}
+            except Exception:
+                raise refuse() from None
+            if attrs:
+                return {k: convert(v, depth + 1) for k, v in attrs.items()}
+        raise refuse()
+
+    out = convert(value, 0)
+    return out, (NOTE if notes else None)
