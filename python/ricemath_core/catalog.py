@@ -439,13 +439,24 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
                 item["json_form"] = kind
                 item["fields"] = class_fields(kind, python.get("classes"))
                 item["example"] = example_json(kind, python.get("classes"))
+            if kind in ("mapping", "list:mapping"):
+                item["json_form"] = kind
+                item["limits"] = {"depth": 4, "entries": 1000, "text_length": 200}
+                example = row["entry"].get("example")
+                source_inputs = example.get("arguments", example.get("inputs", {})) if isinstance(example, dict) else {}
+                given = source_inputs.get(item["name"]) if isinstance(source_inputs, dict) else None
+                if isinstance(given, dict if kind == "mapping" else list):
+                    item["example"] = given
+                else:
+                    item["meaning"] = "The names of the keys are on the page of the library."
+                    item["page"] = f"{SITE}/{library}/"
             inputs.append(item)
     entry = {k: v for k, v in row["entry"].items() if k not in ("python", "assistant_inputs")}
     if row["entry"].get("assistant_inputs"):
         units = {user_name(i["name"]): i for i in row["entry"]["assistant_inputs"]}
         for item in inputs:
             item["unit"] = units.get(item["name"], {}).get("unit")
-            item["meaning"] = units.get(item["name"], {}).get("meaning")
+            item["meaning"] = units.get(item["name"], {}).get("meaning") or item.get("meaning")
     return entry | {
         "function": function,
         "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
