@@ -36,32 +36,42 @@ NUMBER_PLACES = (
     (
         "README.md",
         r"covers \d+ libraries with \d+ mathematical functions\. An assistant can call \d+ of them\. The other \d+ can",
-        "covers {libs} libraries with {funcs} mathematical functions. An assistant can call {local} of them. "
-        "The other {other_local} can",
+        (
+            "covers {libs} libraries with {funcs} mathematical functions. An assistant can call {local} of them. "
+            "The other {other_local} can"
+        ),
     ),
     (
         "python/README.md",
         r"covers \d+ libraries with \d+ mathematical functions\. An assistant can call \d+ of them\. The other \d+ can",
-        "covers {libs} libraries with {funcs} mathematical functions. An assistant can call {local} of them. "
-        "The other {other_local} can",
+        (
+            "covers {libs} libraries with {funcs} mathematical functions. An assistant can call {local} of them. "
+            "The other {other_local} can"
+        ),
     ),
     (
         ".actor/actor.json",
         r"MCP server for \d+ libraries\. An assistant can call \d+ of the \d+ mathematical functions\. The other \d+ can",
-        "MCP server for {libs} libraries. An assistant can call {hosted} of the {funcs} mathematical functions. "
-        "The other {other_hosted} can",
+        (
+            "MCP server for {libs} libraries. An assistant can call {hosted} of the {funcs} mathematical functions. "
+            "The other {other_hosted} can"
+        ),
     ),
     (
         ".actor/README.md",
         r"has \d+ libraries with \d+ functions\. An assistant can call \d+ of them\. It can search and describe the other \d+,",
-        "has {libs} libraries with {funcs} functions. An assistant can call {hosted} of them. "
-        "It can search and describe the other {other_hosted},",
+        (
+            "has {libs} libraries with {funcs} functions. An assistant can call {hosted} of them. "
+            "It can search and describe the other {other_hosted},"
+        ),
     ),
     (
         "docs/apify-readme-short.md",
         r"has \d+ libraries with \d+ functions\. An assistant can call \d+ of them\. It can search and describe the other \d+,",
-        "has {libs} libraries with {funcs} functions. An assistant can call {hosted} of them. "
-        "It can search and describe the other {other_hosted},",
+        (
+            "has {libs} libraries with {funcs} functions. An assistant can call {hosted} of them. "
+            "It can search and describe the other {other_hosted},"
+        ),
     ),
     ("tests/test_callable_counts.py", r"assert total == \d+", "assert total == {funcs}"),
 )
@@ -76,7 +86,7 @@ def fetch_bytes(url: str, accept: str | None = None) -> bytes:
     if not url.startswith("https://") and not url.startswith("http://127.0.0.1"):
         raise OSError(f"refused address: {url}")
     request = urllib.request.Request(url, headers={"Accept": accept} if accept else {})
-    with urllib.request.urlopen(request, timeout=30) as answer:  # noqa: S310 (address checked above)
+    with urllib.request.urlopen(request, timeout=30) as answer:
         data = answer.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise OSError("answer too large")
@@ -164,7 +174,7 @@ def apply_config(path: Path, rows: list[dict]) -> None:
     for row in sorted(rows, key=lambda r: r["package"]):
         key = row["key"]
         if key in existing:
-            pattern = re.compile(rf'(^\[{re.escape(key)}\]\n(?:[^\[\n].*\n)*?version = ")[^"]*(")', re.M)
+            pattern = re.compile(rf'(^\[{re.escape(key)}\]\n(?:[^\[\n].*\n)*?version = ")[^"]*(")', re.MULTILINE)
             text, count = pattern.subn(lambda m, v=row["version"]: m.group(1) + v + m.group(2), text, count=1)
             if count != 1:
                 raise ToolError(f"cannot set the version of {key}")
@@ -176,7 +186,7 @@ def apply_config(path: Path, rows: list[dict]) -> None:
 def apply_pins(path: Path, rows: list[dict]) -> None:
     """Set the pins of the extra `all` in pyproject.toml, sorted by package name."""
     text = path.read_text(encoding="utf-8")
-    match = re.search(r"^all = \[(.*)\]$", text, re.M)
+    match = re.search(r"^all = \[(.*)\]$", text, re.MULTILINE)
     if match is None:
         raise ToolError("the extra `all` is missing in pyproject.toml")
     pins = dict(re.findall(r'"(pyrmath[a-z0-9]+)==([^"]+)"', match.group(1)))
@@ -188,7 +198,7 @@ def apply_pins(path: Path, rows: list[dict]) -> None:
 
 def run_tool(root: Path, *args: str) -> None:
     """Run a tool of the repository with the current Python. Raise ToolError when it fails."""
-    done = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True, check=False)  # noqa: S603
+    done = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True, check=False)
     if done.returncode != 0:
         raise ToolError(f"{' '.join(args)} failed: {done.stderr.strip()[-300:]}")
 
@@ -217,9 +227,7 @@ COUNT_CODE = (
 
 def count_numbers(root: Path) -> dict:
     """Return the numbers of libraries, functions and callable functions (local and hosted) of the catalog."""
-    done = subprocess.run(  # noqa: S603
-        [sys.executable, "-c", COUNT_CODE], cwd=root, capture_output=True, text=True, check=False
-    )
+    done = subprocess.run([sys.executable, "-c", COUNT_CODE], cwd=root, capture_output=True, text=True, check=False)
     if done.returncode != 0:
         raise ToolError(f"count failed: {done.stderr.strip()[-300:]}")
     return json.loads(done.stdout)

@@ -38,9 +38,19 @@ The code is 1 when one library failed. The other libraries still run.
 
 ## Add a library
 
-1. The package name rule is `pyrmath<name>`.
-2. Add a table to `tools/libraries.toml` with `package`, `version` and `title`.
-3. Run the tool with `--only <library>`, then commit the new files.
+1. The normal way: the workflow `.github/workflows/propose-libraries.yml` runs `tools/new_libraries.py --write` once a day
+   and by hand. The tool reads the `pyrmath...` names from the PyPI index and asks PyPI for each package. It lists
+   new packages and newer versions. It leaves out a yanked release and each package whose repository is not under
+   `https://github.com/ricemath/`. It does not add a library with 0 callable functions; the report names it.
+   With `--write` it changes `tools/libraries.toml` and the pins of the extra `all` in `python/pyproject.toml`,
+   fetches the sources, runs the generators and sets the numbers in the pages and in `tests/test_callable_counts.py`.
+   When files changed, the workflow runs `tools/gate.sh` and opens or updates one pull request from the branch
+   `propose-libraries`. It never merges, publishes or deploys.
+   A person merges the pull request and then builds the hosted server again.
+2. By hand: the package name rule is `pyrmath<name>`. Add a table to `tools/libraries.toml` with `package`,
+   `version` and `title`, run the tool with `--only <library>`, then commit the new files.
+3. To look without a change, run `python tools/new_libraries.py` (it needs the network), or give a list of names
+   with `--names FILE`.
 
 ## Files that the installed packages carry
 

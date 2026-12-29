@@ -23,7 +23,7 @@ jobs:
       - run: bash .github/workflows/gate-setup.sh
       - run: bash tools/make_env.sh
       - name: Look for new libraries
-        run: python3 tools/new_libraries.py --write --report "$RUNNER_TEMP/report.md"
+        run: "$HOME/.local/share/ricemath-mcp-env/bin/python" tools/new_libraries.py --write --report "$RUNNER_TEMP/report.md"
       - name: Check the change
         run: |
           if [ -n "$(git status --porcelain)" ]; then
