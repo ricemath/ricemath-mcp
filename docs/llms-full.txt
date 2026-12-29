@@ -394,6 +394,36 @@
 - wagner36_pressure: Tells you the vapor pressure from the critical point and four Wagner numbers of the second form.
 - wagner_pressure: Tells you the vapor pressure of a liquid from its critical point and four Wagner numbers.
 - watson_enthalpy: Tells you the heat that turns one mole of liquid into gas at a new temperature.
+## combinatorics (pyrmathcombinatorics 0.1.0)
+- bracelet_count: bracelet count
+- combination_rank: combination rank
+- combination_unrank: combination unrank
+- combinations: combinations
+- compose: compose
+- cycle_type: cycle type
+- gray_decode: gray decode
+- gray_encode: gray encode
+- integer_partitions: integer partitions
+- inverse: inverse
+- inversions: inversions
+- is_even: is even
+- least_rotation: least rotation
+- necklace_count: necklace count
+- necklaces: necklaces
+- next_combination: next combination
+- next_integer_partition: next integer partition
+- next_necklace: next necklace
+- next_permutation: next permutation
+- next_set_partition: next set partition
+- order: order
+- permutations: permutations
+- prufer_decode: prufer decode
+- prufer_encode: prufer encode
+- rank: rank
+- set_partition_rank: set partition rank
+- set_partition_unrank: set partition unrank
+- set_partitions: set partitions
+- unrank: unrank
 ## combustion (pyrmathcombustion 0.1.2)
 - area_ratio_from_mach: area ratio from mach
 - arrhenius_rate: arrhenius rate
@@ -569,6 +599,18 @@
 - wilson_vapor_fraction: Estimates the vapor share from temperature, pressure and substance data.
 - z_phase: Finds the volume state for liquid, vapor or the lowest-energy root.
 - z_roots: Finds the possible volume states in the chosen model.
+## czt (pyrmathczt 0.1.0)
+- amplitude_phase_u: amplitude phase u
+- band_frequencies: band frequencies
+- czt: czt
+- czt_batch: czt batch
+- czt_direct: czt direct
+- czt_scratch_len: czt scratch len
+- czt_spiral: czt spiral
+- dtft_band: dtft band
+- frft: frft
+- frft_inverse: frft inverse
+- zoom_fft: zoom fft
 ## descriptive-stats (pyrmathstats 0.1.2)
 - fisher_conditional_odds_ratio: Estimate how much the odds differ between two groups while keeping the table totals fixed.
 - fisher_exact: Fisher's exact test of a 2x2 table: the sample odds ratio and the one- or two-sided p-value of the hypergeometric distribution
@@ -910,6 +952,30 @@
 - runs_cluster_count: Counts the groups (clusters) of values above a threshold in time-ordered data.
 - runs_extremal_index: Estimates the extremal index with the runs method.
 - sample_l_moments: the sample L-moments l1, l2, l3 and the L-skewness t3 of sorted data
+## fftlog (pyrmathfftlog 0.1.0)
+- amplitude_phase_std: amplitude phase std
+- atan2: atan2
+- coefficients: coefficients
+- fht: fht
+- fht_scratch_len: fht scratch len
+- fht_u_scratch_len: fht u scratch len
+- from_f64: from f64
+- hankel_ogata: hankel ogata
+- hypot: hypot
+- ifht: ifht
+- inverse_mellin: inverse mellin
+- is_finite: is finite
+- ispherical_bessel: ispherical bessel
+- ln: ln
+- ln_gamma: ln gamma
+- log_grid: log grid
+- low_ringing_offset: low ringing offset
+- mellin: mellin
+- mellin_scratch_len: mellin scratch len
+- new: new
+- reciprocal_center: reciprocal center
+- spherical_bessel: spherical bessel
+- to_f64: to f64
 ## finite-fields-codes (pyrmathfinitefieldscodes 0.1.2)
 - bch_decode: the bounded-distance decoder of the binary BCH codes: Berlekamp-Massey over GF(2^m) and Chien search
 - bch_dimension: Tells you how many message bits one word of a BCH code holds.
@@ -1414,6 +1480,26 @@
 - type_b_curvilinear_trapezoidal: Type B standard uncertainties from symmetric bounds with half-width a
 - effective_degrees_of_freedom: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation
 - type_b_degrees_of_freedom: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation
+## hepspectral (pyrmathhepspectral 0.1.0)
+- apply_filter: apply filter
+- beam_tune: beam tune
+- compound_poisson: compound poisson
+- compound_poisson_panjer: compound poisson panjer
+- compound_poisson_scratch_len: compound poisson scratch len
+- density_at: density at
+- distribution_at: distribution at
+- fox_wolfram: fox wolfram
+- jet_image_filter: jet image filter
+- langaus_cdf: langaus cdf
+- langaus_mode: langaus mode
+- langaus_pdf: langaus pdf
+- optimal_filter: optimal filter
+- smear: smear
+- smear_kernel: smear kernel
+- smear_kernel_scratch_len: smear kernel scratch len
+- smear_scratch_len: smear scratch len
+- transverse_momentum: transverse momentum
+- wiener_deconvolve: wiener deconvolve
 ## ht-conv (pyrmathhtconv 0.1.2)
 - catton_vertical_enclosure_nusselt: Tells you how well heat crosses a fluid layer between two upright plates, when the layer is not very tall.
 - churchill_bernstein_cylinder_nusselt: Tells you how well heat moves between a round rod and a fluid that flows across it.
@@ -1534,6 +1620,13 @@
 - seifert_circle_count: Tells you how many circles you get when you smooth every crossing along the direction of the string.
 - sigma_compare: Tells you which of two braids is smaller in the Dehornoy order.
 - writhe: Tells you the sum of the signs of all crossings.
+## linalg-small (pyrmathlinalgsmall 0.1.0)
+- adjugate: adjugate
+- characteristic_polynomial: characteristic polynomial
+- determinant: determinant
+- rank: rank
+- rref: rref
+- solve: solve
 ## lindblad (pyrmathlindblad 0.1.2)
 - apply_jump: Gives the state right after one loss channel fired.
 - bloch_state: Turns three ball coordinates into a qubit state.
@@ -1691,6 +1784,19 @@
 - virial_ratio: Tells you whether a system is in balance.
 - wisdom_holman: wisdom holman
 - yoshida4: Moves the bodies forward with a more exact method.
+## numconv (pyrmathnumconv 0.1.0)
+- parse_balanced_ternary: parse balanced ternary
+- parse_cardinal: parse cardinal
+- parse_negative_radix: parse negative radix
+- parse_radix: parse radix
+- parse_roman: parse roman
+- write_balanced_ternary: write balanced ternary
+- write_cardinal: write cardinal
+- write_negative_radix: write negative radix
+- write_ordinal: write ordinal
+- write_ordinal_number: write ordinal number
+- write_radix: write radix
+- write_roman: write roman
 ## ode (pyrmathode 0.1.2)
 - band_len: band len
 - band_lu_det: band lu det
@@ -2180,6 +2286,13 @@
 - newton: Newton's method with a bracket safeguard (refused steps become bisection steps).
 - ridders: Ridders' method: the midpoint and an exponential correction.
 - toms748: Algorithm 748 of Alefeld, Potra and Shi: inverse cubic interpolation and double-length secant steps.
+## rounding (pyrmathrounding 0.1.0)
+- divide_rounded: divide rounded
+- round_decimals: round decimals
+- round_significant: round significant
+- round_to_multiple: round to multiple
+- write_fixed: write fixed
+- write_scientific: write scientific
 ## sampling (pyrmathsampling 0.1.2)
 - alias_build: Prepares a table so that you can pick items with unequal chances very fast.
 - alias_build_float: Converts float weights and builds their alias table in caller-provided slices.
@@ -2405,6 +2518,57 @@
 - ln_gamma: Gives the natural logarithm of the absolute value of gamma.
 - pochhammer: Gives the rising product x times (x + 1) times (x + 2) and so on, for n factors.
 - trigamma: Gives the rate of change of digamma at a point.
+## spectral-core (pyrmathspectralcore 0.1.0)
+- dft_direct: dft direct
+- fft: fft
+- fft_batch: fft batch
+- fftfreq: fftfreq
+- fftn: fftn
+- fftshift: fftshift
+- hartley: hartley
+- ifftshift: ifftshift
+- imdct: imdct
+- inverse_hartley: inverse hartley
+- inverse_real_transform: inverse real transform
+- inverse_walsh_hadamard: inverse walsh hadamard
+- irfft: irfft
+- irfftn: irfftn
+- iter_fast_len: iter fast len
+- mdct: mdct
+- next_fast_len: next fast len
+- polar: polar
+- real_transform: real transform
+- rfft: rfft
+- rfftfreq: rfftfreq
+- rfftn: rfftn
+- transform_axes: transform axes
+- walsh_hadamard: walsh hadamard
+## spectral-est (pyrmathspectralest 0.1.0)
+- analytic_signal: analytic signal
+- coherence: coherence
+- coherent_gain: coherent gain
+- cosine_window: cosine window
+- cross_spectrum: cross spectrum
+- cross_spectrum_scratch_len: cross spectrum scratch len
+- dpss: dpss
+- false_alarm_probability: false alarm probability
+- fast_scratch_len: fast scratch len
+- istft: istft
+- kaiser: kaiser
+- lomb_scargle: lomb scargle
+- lomb_scargle_fast: lomb scargle fast
+- multitaper: multitaper
+- multitaper_adaptive: multitaper adaptive
+- multitaper_f_test: multitaper f test
+- naff: naff
+- noise_bandwidth: noise bandwidth
+- periodogram: periodogram
+- polar: polar
+- stft: stft
+- tone_frequency: tone frequency
+- transfer_h1: transfer h1
+- transfer_h2: transfer h2
+- welch: welch
 ## stability (pyrmathstability 0.1.2)
 - amplification_end_moments: amplification end moments
 - amplification_fixed_point_load: amplification fixed point load
@@ -2699,3 +2863,27 @@
 - strips_common_edge: How much of the radiation that leaves one long strip lands on a second long strip that shares one edge with it and meets it at an angle?
 - summation_remainder: You know the view factors from one surface to some other surfaces of a closed space, and you need the last one.
 - two_surface_exchange: Gray diffuse two-surface enclosure exchange factor, normalized to area a1.
+## xprec-fft (pyrmathxprecfft 0.1.0)
+- add: add
+- amplitude_phase_uncertainty: amplitude phase uncertainty
+- convolve: convolve
+- convolve_scratch_len: convolve scratch len
+- czt: czt
+- czt_scratch_len: czt scratch len
+- deconvolve: deconvolve
+- deconvolve_scratch_len: deconvolve scratch len
+- div: div
+- fft: fft
+- fft_scratch_len: fft scratch len
+- from_float: from float
+- hi: hi
+- irfft: irfft
+- is_finite: is finite
+- lo: lo
+- mul: mul
+- neg: neg
+- new: new
+- rfft: rfft
+- sqrt: sqrt
+- sub: sub
+- unit: unit

@@ -6,6 +6,7 @@
 
 ## Unreleased
 
+- Ten more libraries: `combinatorics`, `czt`, `fftlog`, `hepspectral`, `linalg-small`, `numconv`, `rounding`, `spectral-core`, `spectral-est` and `xprec-fft`. The server now has 83 libraries with 2804 functions; an assistant can call 2135 of them (2122 in the hosted mode).
 - `convert_units` converts to each known unit. Before, a result unit with no symbol of its own (`kPa`, `cm`, `km`, `m/s`, `km/h` and others) and the temperatures `degC` and `degF` gave an error. The answer names the unit that was asked for. `parse_unit` has the same repair and gives `offset_to_si` for `degC` and `degF`.
 - More units, alone and in compound units: `yd`, `nmi`, `au`, `ly`, `pc`, `acre`, `ha`, `oz`, `t`, `short_ton`, `long_ton`, `qt`, `pt`, `fl_oz`, `day`, `week`, `julian_year`, `mph`, `kph`, `kn`, `rpm`, `arcmin`, `arcsec`, `kgf`, `ozf`, `kip`, `ksi`, `psf`, `inHg`, `BTU`, `cal`, `eV`, `Wh`, `Ah`, `gpm`, `cfm`, and the signs `°C`, `°F`, `Ω`, `·`, `²`, `³`. The answer has the key `note` when a unit has more than one meaning. `ton`, `year`, `cup`, `Cal`, `kt` and `inH2O` give `AmbiguousUnitError` with the unit to write. `rpm` never loses a factor of 2 pi in silence. No unit that worked before changes its value. See `docs/units.md`.
 - The hosted Actor has its own page, `.actor/README.md`.

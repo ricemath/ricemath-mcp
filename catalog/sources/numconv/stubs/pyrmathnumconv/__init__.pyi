@@ -1,0 +1,43 @@
+class NumconvError(ValueError):
+    'A conversion error with its kind, argument name and reason.'
+    def __init__(self, kind: str, name: str, reason: str) -> None:
+        'Set the error fields and readable message.'
+        ...
+class NumconvOverflowError(NumconvError, OverflowError):
+    'A conversion value or result does not fit its Rust integer type.'
+def parse_balanced_ternary(text: str) -> int:
+    'Read balanced ternary digits -, 0 and + as a dimensionless integer.'
+    ...
+def parse_cardinal(text: str) -> int:
+    'Read an exact English cardinal name as a dimensionless signed 128-bit integer.'
+    ...
+def parse_negative_radix(text: str, base: int) -> int:
+    'Read digits in base -base, of size 2 to 36, as a dimensionless integer.'
+    ...
+def parse_radix(text: str, base: int) -> int:
+    'Read base 2 to 36 digits (no units) as a signed 128-bit integer.'
+    ...
+def parse_roman(text: str) -> int:
+    'Read a strict Roman numeral as a dimensionless integer.'
+    ...
+def write_balanced_ternary(value: int) -> str:
+    'Write a dimensionless signed 128-bit integer with the digits -, 0 and +.'
+    ...
+def write_cardinal(value: int) -> str:
+    'Write the English cardinal name of a dimensionless signed 128-bit integer.'
+    ...
+def write_negative_radix(value: int, base: int) -> str:
+    'Write a dimensionless signed 128-bit integer in base -base, of size 2 to 36.'
+    ...
+def write_ordinal(value: int) -> str:
+    'Write the English ordinal name of a dimensionless unsigned 128-bit integer.'
+    ...
+def write_ordinal_number(value: int) -> str:
+    'Write ordinal digits of a dimensionless unsigned 128-bit integer.'
+    ...
+def write_radix(value: int, base: int) -> str:
+    'Write a dimensionless signed 128-bit integer in base 2 to 36 (no units).'
+    ...
+def write_roman(value: int) -> str:
+    'Write the Roman numeral of a dimensionless integer from 1 to 3999.'
+    ...

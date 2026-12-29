@@ -401,3 +401,18 @@ title = "Core spectral functions in Python: windows, periodograms and spectral e
 package = "pyrmathxprecfft"
 version = "0.1.0"
 title = "Extended precision fast Fourier transform in Python"
+
+[hepspectral]
+package = "pyrmathhepspectral"
+version = "0.1.0"
+title = "Typed spectral recipes for particle physics"
+
+[linalg-small]
+package = "pyrmathlinalgsmall"
+version = "0.1.0"
+title = "Exact small integer linear algebra through the C library"
+
+[spectral-est]
+package = "pyrmathspectralest"
+version = "0.1.0"
+title = "Spectrum estimation for Python: windows, Welch, short-time Fourier transform, multitaper, Lomb-Scargle and tone frequency, each with uncertainties"

@@ -89,6 +89,17 @@
     "version": "0.1.2",
     "wheel": "pyrmathchemprops-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
   },
+  "combinatorics": {
+    "functions": 30,
+    "package": "pyrmathcombinatorics",
+    "released": true,
+    "sha256": "82d1b4730d192bb9afd902666f747cd7619cdcd03dfc0907d991132981dcc7de",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Count and list combinations, permutations and partitions in Python",
+    "version": "0.1.0",
+    "wheel": "pyrmathcombinatorics-0.1.0-py3-none-macosx_10_13_x86_64.whl"
+  },
   "combustion": {
     "functions": 100,
     "package": "pyrmathcombustion",
@@ -133,6 +144,17 @@
     "title": "Calculate the pressure, volume and liquid-vapor split of gases and liquids with cubic equations of state",
     "version": "0.1.2",
     "wheel": "pyrmathcubiceos-0.1.2-py3-none-macosx_10_13_x86_64.whl"
+  },
+  "czt": {
+    "functions": 16,
+    "package": "pyrmathczt",
+    "released": true,
+    "sha256": "26aea90e8462fd352cec9149a2ee8e2ca028b4b507ab94b9d9c46c621518ed38",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Chirp z-transform in Python: evaluate a z-transform on a spiral of points",
+    "version": "0.1.0",
+    "wheel": "pyrmathczt-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   },
   "descriptive-stats": {
     "functions": 72,
@@ -205,6 +227,17 @@
     "title": "Estimate rare events, such as a 100-year flood, from your data. Fits GEV and GPD curves",
     "version": "0.1.2",
     "wheel": "pyrmathextreme-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "fftlog": {
+    "functions": 23,
+    "package": "pyrmathfftlog",
+    "released": true,
+    "sha256": "bf7ade1e6d6c6a0dcf6470e605b4fa6be19acc1773cf93daa0f781c775aa28e2",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Hankel and Fourier transforms of log-spaced data in Python with FFTLog",
+    "version": "0.1.0",
+    "wheel": "pyrmathfftlog-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   },
   "finite-fields-codes": {
     "functions": 57,
@@ -314,6 +347,17 @@
     "version": "0.1.2",
     "wheel": "pyrmathgum-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
   },
+  "hepspectral": {
+    "functions": 29,
+    "package": "pyrmathhepspectral",
+    "released": true,
+    "sha256": "fe52797ee7f473fc8d77758ebc27c4253cb4a54999f819a98560860f3fc7a20a",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Typed spectral recipes for particle physics",
+    "version": "0.1.0",
+    "wheel": "pyrmathhepspectral-0.1.0-py3-none-macosx_10_13_x86_64.whl"
+  },
   "ht-conv": {
     "functions": 62,
     "package": "pyrmathhtconv",
@@ -350,6 +394,17 @@
     "version": "0.1.2",
     "wheel": "pyrmathknots-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
   },
+  "linalg-small": {
+    "functions": 6,
+    "package": "pyrmathlinalgsmall",
+    "released": true,
+    "sha256": "02dedb7fa8d189abcfaadf7823d8913c47e17ebd2557dbb5f1e5eb1677dee5e7",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Exact small integer linear algebra through the C library",
+    "version": "0.1.0",
+    "wheel": "pyrmathlinalgsmall-0.1.0-py3-none-macosx_10_13_x86_64.whl"
+  },
   "lindblad": {
     "functions": 82,
     "package": "pyrmathlindblad",
@@ -385,6 +440,17 @@
     "title": "Work out how bodies move under gravity: forces, energy and orbit steps for planets and stars",
     "version": "0.1.2",
     "wheel": "pyrmathnbody-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "numconv": {
+    "functions": 13,
+    "package": "pyrmathnumconv",
+    "released": true,
+    "sha256": "396cd5f8c676e1bd1be8b32e5ca8213a47bc8e5608c8f1dcc1cf0fde33db8d97",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Convert numbers between bases, formats and precisions in Python",
+    "version": "0.1.0",
+    "wheel": "pyrmathnumconv-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   },
   "ode": {
     "functions": 16,
@@ -521,6 +587,17 @@
     "version": "0.1.2",
     "wheel": "pyrmathroots-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
   },
+  "rounding": {
+    "functions": 11,
+    "package": "pyrmathrounding",
+    "released": true,
+    "sha256": "6f0dd1feb429ec915907e44a0c7c9bbb3040e0132714abc05c77ba9f46ddb14f",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Round numbers in Python with the rules of significant figures and decimal places",
+    "version": "0.1.0",
+    "wheel": "pyrmathrounding-0.1.0-py3-none-macosx_10_13_x86_64.whl"
+  },
   "sampling": {
     "functions": 110,
     "package": "pyrmathsampling",
@@ -574,6 +651,28 @@
     "title": "Special math functions for Python: gamma, beta and error functions, with f64 and f32 forms",
     "version": "0.1.2",
     "wheel": "pyrmathspecial-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "spectral-core": {
+    "functions": 24,
+    "package": "pyrmathspectralcore",
+    "released": true,
+    "sha256": "7901abb9f5a0ee8ff6a560b0ecbca8adb80fa916d1958f60311214484f072bc8",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Core spectral functions in Python: windows, periodograms and spectral estimates",
+    "version": "0.1.0",
+    "wheel": "pyrmathspectralcore-0.1.0-py3-none-macosx_10_13_x86_64.whl"
+  },
+  "spectral-est": {
+    "functions": 28,
+    "package": "pyrmathspectralest",
+    "released": true,
+    "sha256": "3d90b08330402616102874eb218d93e84e55c6fb793a9f1f8b72819402c24429",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Spectrum estimation for Python: windows, Welch, short-time Fourier transform, multitaper, Lomb-Scargle and tone frequency, each with uncertainties",
+    "version": "0.1.0",
+    "wheel": "pyrmathspectralest-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   },
   "stability": {
     "functions": 81,
@@ -655,5 +754,16 @@
     "title": "Find how much heat radiation travels between plates, pipes, balls and other shapes",
     "version": "0.1.2",
     "wheel": "pyrmathviewfactor-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
+  "xprec-fft": {
+    "functions": 24,
+    "package": "pyrmathxprecfft",
+    "released": true,
+    "sha256": "5bac83e287ea89893d02ead2d6cd866bf403a6119eb012c740901b5e7ba67702",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Extended precision fast Fourier transform in Python",
+    "version": "0.1.0",
+    "wheel": "pyrmathxprecfft-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   }
 }

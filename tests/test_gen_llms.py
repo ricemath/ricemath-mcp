@@ -17,7 +17,7 @@ def test_one_line_per_library():
     libraries = {e["library"] for e in json.loads((ROOT / "catalog" / "pilot.json").read_text(encoding="utf-8"))}
     assert libraries == {"dimensional", "gum", "uncertain", "units-glue"}
     libraries = {row["library"] for row in core.index()}
-    assert len(libraries) == 73
+    assert len(libraries) == 83
     lines = [line for line in text.splitlines() if line.startswith("- [")]
     assert len(lines) == len(libraries)
     for library in libraries:
