@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from ricemath_core import calls, catalog
-from ricemath_core.errors import ToolError
+from ricemath_core import calls, catalog  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 
 @pytest.fixture
@@ -107,20 +107,20 @@ def test_mapping_boundaries(library: types.ModuleType) -> None:
 @pytest.mark.parametrize("value", [2, 2.5, "text", [1, "a"], (1, 2), {"x": [1]}])
 def test_allowed_object_results(library: types.ModuleType, value: Any) -> None:
     """Given an allowed result form, when returned as object, then it is shown."""
-    library.alpha0 = lambda **kwargs: value
+    setattr(library, "alpha0", lambda **kwargs: value)
     assert call({})["outputs"]["result"]["value"] == (list(value) if isinstance(value, tuple) else value)
 
 
 def test_library_record_result(library: types.ModuleType) -> None:
     """Given a record of the library, when returned, then its fields are shown."""
-    library.alpha0 = lambda **kwargs: library.Record()
+    setattr(library, "alpha0", lambda **kwargs: getattr(library, "Record")())
     assert call({})["outputs"]["result"]["value"] == {"value": 2.0}
 
 
 @pytest.mark.parametrize("value", [object(), {1, 2}, b"abc", {object(): 1}, types.SimpleNamespace(x=1)])
 def test_unsupported_object_has_no_repr(library: types.ModuleType, value: Any) -> None:
     """Given an unsupported result, when returned, then the error contains no representation."""
-    library.alpha0 = lambda **kwargs: value
+    setattr(library, "alpha0", lambda **kwargs: value)
     with pytest.raises(ToolError) as caught:
         call({})
     answer = caught.value.to_dict()
@@ -178,7 +178,7 @@ def test_recursive_result_and_failing_property_are_safe(library: types.ModuleTyp
     """Given an unreadable record or cyclic result, when returned, then a safe error is shown."""
     value = []
     value.append(value)
-    library.alpha0 = lambda **kwargs: value
+    setattr(library, "alpha0", lambda **kwargs: value)
     with pytest.raises(ToolError) as caught:
         call({})
     assert caught.value.error == "ResultError"
@@ -187,8 +187,8 @@ def test_recursive_result_and_failing_property_are_safe(library: types.ModuleTyp
         """Raise text that must not reach the client."""
         raise RuntimeError("private representation 0x1234")
 
-    library.Record.broken = property(unreadable)
-    library.alpha0 = lambda **kwargs: library.Record()
+    setattr(getattr(library, "Record"), "broken", property(unreadable))
+    setattr(library, "alpha0", lambda **kwargs: getattr(library, "Record")())
     with pytest.raises(ToolError) as caught:
         call({})
     assert caught.value.error == "ResultError" and "0x1234" not in caught.value.message
@@ -196,7 +196,7 @@ def test_recursive_result_and_failing_property_are_safe(library: types.ModuleTyp
 
 def test_missing_function_uses_the_shared_callable_rule(library: types.ModuleType) -> None:
     """Given a missing export, when listed, searched or called, then every path refuses it."""
-    del library.alpha0
+    delattr(library, "alpha0")
     assert next(row for row in catalog.index() if row["library"] == "helmholtz")["callable"] == 1
     assert not catalog.describe_function("helmholtz", "alpha0")["callable"]
     assert not catalog.search_functions("alpha0", library="helmholtz")[0]["callable"]

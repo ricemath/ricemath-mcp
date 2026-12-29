@@ -7,6 +7,8 @@ import enum
 import math
 from typing import Any
 
+from .errors import ToolError
+
 DEPTH_MAX = 6
 NOTE = "a number that is not finite is given as the text nan, inf or -inf"
 
@@ -101,45 +103,45 @@ def _convert(value: Any, depth: int, notes: list[str]) -> Any:
     return _container(value, depth, notes)
 
 
+def _object_error() -> ToolError:
+    """Return a fixed result error with no Python representation text."""
+    return ToolError("ResultError", "result has an unsupported form or exceeds the result limits", field="result")
+
+
+def _object_fields(value: Any, package: str) -> dict[str, Any]:
+    """Read fields only from records belonging to the called library."""
+    module = type(value).__module__
+    if isinstance(value, type) or not package or not (module == package or module.startswith(package + ".")):
+        raise _object_error()
+    try:
+        fields = getattr(value, "_fields", None) if isinstance(value, tuple) else None
+        attrs = {name: getattr(value, name) for name in fields} if fields else _public_attributes(value)
+    except Exception:  # noqa: BLE001 - library properties may fail; never expose their text
+        raise _object_error() from None
+    if not attrs:
+        raise _object_error()
+    return attrs
+
+
+def _object_convert(item: Any, package: str, depth: int, count: list[int], notes: list[str]) -> Any:
+    """Convert one bounded result value, refusing unsupported forms without representation text."""
+    count[0] += 1
+    if count[0] > 10000 or depth > DEPTH_MAX:
+        raise _object_error()
+    if isinstance(item, (bool, str)):
+        return item
+    if isinstance(item, (int, float)):
+        return _number(item, notes)
+    if isinstance(item, (list, tuple)) and not getattr(item, "_fields", None):
+        return [_object_convert(v, package, depth + 1, count, notes) for v in item]
+    attrs = item if isinstance(item, dict) else _object_fields(item, package)
+    if not all(isinstance(k, str) for k in attrs):
+        raise _object_error()
+    return {k: _object_convert(v, package, depth + 1, count, notes) for k, v in attrs.items()}
+
+
 def object_with_note(value: Any, package: str) -> tuple[Any, str | None]:
     """Show an object result only when it consists of JSON values or records of this package."""
     notes: list[str] = []
-    count = [0]
-
-    def convert(item: Any, depth: int) -> Any:
-        """Check one result value without using its representation in an error."""
-        from .errors import ToolError
-
-        def refuse() -> ToolError:
-            """Return a fixed error with no Python representation text."""
-            return ToolError(
-                "ResultError", "result has an unsupported form or exceeds the result limits", field="result"
-            )
-
-        count[0] += 1
-        if count[0] > 10000 or depth > DEPTH_MAX:
-            raise refuse()
-        if isinstance(item, (bool, str)):
-            return item
-        if isinstance(item, (int, float)):
-            return _number(item, notes)
-        if isinstance(item, (list, tuple)) and not getattr(item, "_fields", None):
-            return [convert(v, depth + 1) for v in item]
-        if isinstance(item, dict):
-            if not all(isinstance(k, str) for k in item):
-                raise refuse()
-            return {k: convert(v, depth + 1) for k, v in item.items()}
-        module = type(item).__module__
-        if not isinstance(item, type) and package and (module == package or module.startswith(package + ".")):
-            try:
-                attrs = _public_attributes(item)
-                if isinstance(item, tuple) and getattr(item, "_fields", None):
-                    attrs = {name: getattr(item, name) for name in item._fields}
-            except Exception:  # noqa: BLE001 - library properties may fail; never expose their text
-                raise refuse() from None
-            if attrs:
-                return {k: convert(v, depth + 1) for k, v in attrs.items()}
-        raise refuse()
-
-    out = convert(value, 0)
+    out = _object_convert(value, package, 0, [0], notes)
     return out, (NOTE if notes else None)

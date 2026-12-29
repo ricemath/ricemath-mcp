@@ -200,6 +200,30 @@ def _name_lines(name: str, defs: dict, assigns: dict[str, ast.stmt]) -> list[str
     return [f"# {name}: not defined in this module"]
 
 
+def _private_imports(tree: ast.Module, path: str, public: str) -> list[tuple[str, str]]:
+    """List matching private relative imports that stay in the same package."""
+    folder = PurePosixPath(path).parent
+    root = PurePosixPath(path).parts[0]
+    imports: list[tuple[str, str]] = []
+    for node in tree.body:
+        if not isinstance(node, ast.ImportFrom) or not node.level or not node.module:
+            continue
+        if not node.module.split(".")[0].startswith("_"):
+            continue
+        parent = folder
+        for _ in range(node.level - 1):
+            parent = parent.parent
+        target = parent.joinpath(*node.module.split("."))
+        if not target.parts or target.parts[0] != root:
+            continue
+        for item in node.names:
+            if (item.asname or item.name) == public:
+                imports.extend(
+                    (candidate, item.name) for candidate in (str(target) + ".py", str(target / "__init__.py"))
+                )
+    return imports
+
+
 def _imported_definition(
     sources: dict[str, bytes], path: str, public: str, steps: int = 0
 ) -> ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef | None:
@@ -213,27 +237,11 @@ def _imported_definition(
         return copy.deepcopy(defs[public])
     if steps >= 3:
         return None
-    folder = PurePosixPath(path).parent
-    root = PurePosixPath(path).parts[0]
-    for node in tree.body:
-        if not isinstance(node, ast.ImportFrom) or not node.level or not node.module:
-            continue
-        if not node.module.split(".")[0].startswith("_"):
-            continue
-        parent = folder
-        for _ in range(node.level - 1):
-            parent = parent.parent
-        target = parent.joinpath(*node.module.split("."))
-        if not target.parts or target.parts[0] != root:
-            continue
-        for item in node.names:
-            if (item.asname or item.name) != public:
-                continue
-            for candidate in (str(target) + ".py", str(target / "__init__.py")):
-                found = _imported_definition(sources, candidate, item.name, steps + 1)
-                if found is not None:
-                    found.name = public
-                    return found
+    for candidate, imported in _private_imports(tree, path, public):
+        found = _imported_definition(sources, candidate, imported, steps + 1)
+        if found is not None:
+            found.name = public
+            return found
     return None
 
 

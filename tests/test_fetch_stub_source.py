@@ -169,7 +169,7 @@ def test_private_export_is_catalogued_and_called(tmp_path: Path, monkeypatch: py
     """Given a nufft shaped wheel, when catalogued, then its typed export can be called."""
     import types
 
-    from ricemath_core import calls, catalog
+    from ricemath_core import calls, catalog  # pyright: ignore[reportMissingImports]
 
     spec = importlib.util.spec_from_file_location("nufft_gen", Path("tools/gen_catalog.py"))
     assert spec and spec.loader
