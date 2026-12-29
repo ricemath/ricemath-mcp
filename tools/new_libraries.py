@@ -14,6 +14,7 @@ A second run with the same input gives the same bytes. Standard library only.
 
 import argparse
 import json
+import operator
 import re
 import subprocess
 import sys
@@ -83,7 +84,7 @@ class ToolError(Exception):
 
 def fetch_bytes(url: str, accept: str | None = None) -> bytes:
     """Return the body of a URL (at most MAX_BYTES). Raise OSError when it fails."""
-    if not url.startswith("https://") and not url.startswith("http://127.0.0.1"):
+    if not url.startswith(("https://", "http://127.0.0.1")):
         raise OSError(f"refused address: {url}")
     request = urllib.request.Request(url, headers={"Accept": accept} if accept else {})
     with urllib.request.urlopen(request, timeout=30) as answer:
@@ -171,7 +172,7 @@ def apply_config(path: Path, rows: list[dict]) -> None:
     """Add new tables and set the version of existing ones in libraries.toml."""
     text = path.read_text(encoding="utf-8")
     existing = tomllib.loads(text)
-    for row in sorted(rows, key=lambda r: r["package"]):
+    for row in sorted(rows, key=operator.itemgetter("package")):
         key = row["key"]
         if key in existing:
             pattern = re.compile(rf'(^\[{re.escape(key)}\]\n(?:[^\[\n].*\n)*?version = ")[^"]*(")', re.MULTILINE)
@@ -235,7 +236,7 @@ def count_numbers(root: Path) -> dict:
 
 def write_numbers(root: Path, numbers: dict) -> None:
     """Set the numbers in each place of NUMBER_PLACES."""
-    values = dict(numbers)
+    values = numbers.copy()
     values["other_local"] = numbers["funcs"] - numbers["local"]
     values["other_hosted"] = numbers["funcs"] - numbers["hosted"]
     for name, pattern, template in NUMBER_PLACES:

@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("new_libraries", ROOT / "tools" / "new_libraries.py")
+assert _spec is not None and _spec.loader is not None
 nl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(nl)
 
@@ -202,7 +203,7 @@ def test_number_places_match_the_real_pages():
 def test_workflow_permissions_pins_and_no_merge_publish_deploy():
     """Given the workflow, when read, then it has two write permissions, pinned actions and no merge or deploy."""
     text = (ROOT / ".github/workflows/propose-libraries.yml").read_text(encoding="utf-8")
-    assert text.count("contents: write") == 1 and text.count("pull-requests: write") == 1
+    assert text.count("contents: write") == text.count("pull-requests: write") == 1
     top, job = text.split("jobs:", 1)
     assert "write" not in top and "    permissions:\n      contents: write\n      pull-requests: write\n" in job
     uses = re.findall(r"uses:\s*(\S+)", text)
