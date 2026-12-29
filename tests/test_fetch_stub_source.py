@@ -163,3 +163,44 @@ def test_private_import_signatures_and_aliases_are_read_without_execution() -> N
     assert "'Transform values.'" in text
     for name in ("missing", "deep", "cycle"):
         assert f"# {name}: not defined in this module" in text
+
+
+def test_private_export_is_catalogued_and_called(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Given a nufft shaped wheel, when catalogued, then its typed export can be called."""
+    import types
+
+    from ricemath_core import calls, catalog
+
+    spec = importlib.util.spec_from_file_location("nufft_gen", Path("tools/gen_catalog.py"))
+    assert spec and spec.loader
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    wheel = make_wheel(
+        {
+            "pyrmathnufft/py.typed": b"",
+            "pyrmathnufft/__init__.py": b'from ._api import transform as nufft1\n__all__ = ["nufft1"]\n',
+            "pyrmathnufft/_api.py": (
+                b"def transform(values: Sequence[complex], scale: int = 2) -> list[complex]:\n"
+                b'    """Transform values."""\n    raise RuntimeError("never execute source")\n'
+            ),
+        }
+    )
+    files, _ = fetch.extract_stubs(wheel)
+    stub = tmp_path / "__init__.pyi"
+    stub.write_bytes(files["pyrmathnufft/__init__.pyi"])
+    entry = gen.stub_entries("nufft", stub)[0]
+    python = entry["python"]["nufft1"]
+    assert python["params"] == [
+        {"name": "values", "type": "Sequence[complex]", "default": None},
+        {"name": "scale", "type": "int", "default": "2"},
+    ]
+
+    def nufft1(values: list[complex], scale: int = 2) -> list[complex]:
+        """Stand in for the installed library without reconstructing its mathematics."""
+        return values * scale
+
+    monkeypatch.setattr(calls, "load_library", lambda name: types.SimpleNamespace(nufft1=nufft1))
+    monkeypatch.setattr(catalog, "_installed_has", lambda *args: True)
+    monkeypatch.setattr(catalog, "find_function", lambda *args: {"entry": entry, "python": python})
+    answer = calls.call_function("nufft", "nufft1", {"values": [{"re": 1, "im": 2}]})
+    assert answer["outputs"]["result"]["value"] == [{"re": z.real, "im": z.imag} for z in nufft1([1 + 2j])]

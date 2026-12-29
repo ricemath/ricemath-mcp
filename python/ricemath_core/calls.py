@@ -223,6 +223,8 @@ def check_typed(
         if kind == "list:mapping":
             if not isinstance(value, list):
                 raise _type_error(name, "a list of objects with text keys")
+            if len(value) > MAPPING_ENTRIES_MAX:
+                return _check_mapping_json(name, value, counter)
             for i, item in enumerate(value):
                 if not isinstance(item, dict):
                     raise _type_error(f"{name}[{i}]", "an object with text keys")
