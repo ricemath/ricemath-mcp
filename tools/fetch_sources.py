@@ -11,6 +11,7 @@ Standard library only. Exit code 1 when one library failed.
 
 import argparse
 import ast
+import copy
 import hashlib
 import importlib.util
 import io
@@ -179,6 +180,8 @@ def _collect_module(tree: ast.Module) -> tuple[dict, dict, list[str], list[str] 
                 if isinstance(target, ast.Name) and target.id != "__all__":
                     assigns[target.id] = node
                     order.append(target.id)
+        elif isinstance(node, ast.ImportFrom):
+            order.extend(item.asname or item.name for item in node.names if item.name != "*")
     return defs, assigns, order, exported
 
 
@@ -197,7 +200,44 @@ def _name_lines(name: str, defs: dict, assigns: dict[str, ast.stmt]) -> list[str
     return [f"# {name}: not defined in this module"]
 
 
-def stub_text(source: bytes, name: str) -> str:
+def _imported_definition(
+    sources: dict[str, bytes], path: str, public: str, steps: int = 0
+) -> ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef | None:
+    """Find a definition through at most three private relative imports, without running code."""
+    try:
+        tree = ast.parse(sources[path].decode("utf-8"), filename=path)
+    except (KeyError, SyntaxError, UnicodeDecodeError):
+        return None
+    defs, _, _, _ = _collect_module(tree)
+    if public in defs:
+        return copy.deepcopy(defs[public])
+    if steps >= 3:
+        return None
+    folder = PurePosixPath(path).parent
+    root = PurePosixPath(path).parts[0]
+    for node in tree.body:
+        if not isinstance(node, ast.ImportFrom) or not node.level or not node.module:
+            continue
+        if not node.module.split(".")[0].startswith("_"):
+            continue
+        parent = folder
+        for _ in range(node.level - 1):
+            parent = parent.parent
+        target = parent.joinpath(*node.module.split("."))
+        if not target.parts or target.parts[0] != root:
+            continue
+        for item in node.names:
+            if (item.asname or item.name) != public:
+                continue
+            for candidate in (str(target) + ".py", str(target / "__init__.py")):
+                found = _imported_definition(sources, candidate, item.name, steps + 1)
+                if found is not None:
+                    found.name = public
+                    return found
+    return None
+
+
+def stub_text(source: bytes, name: str, sources: dict[str, bytes] | None = None) -> str:
     """Write a stub for one .py module with ast only. The code is never run or imported.
 
     Each public name gets its signature with defaults, the first docstring line and `...`.
@@ -214,6 +254,10 @@ def stub_text(source: bytes, name: str) -> str:
         names = [n for n in dict.fromkeys(order) if not n.startswith("_")]
     lines: list[str] = []
     for public in names:
+        if public not in defs and sources is not None:
+            found = _imported_definition(sources, name, public)
+            if found is not None:
+                defs[public] = found
         lines += _name_lines(public, defs, assigns)
     return "\n".join(lines) + "\n"
 
@@ -265,7 +309,7 @@ def _scan_wheel(wheel: bytes) -> tuple[dict[str, bytes], dict[str, bytes], list[
                 typed_dirs.append(name[: -len(base)])
             if name.endswith(".pyi") or base == "py.typed":
                 found[name] = read_member(zf, info)
-            elif name.endswith(".py") and (base == "__init__.py" or not base.startswith("_")):
+            elif name.endswith(".py"):
                 sources[name] = read_member(zf, info)
     return found, sources, typed_dirs
 
@@ -283,8 +327,9 @@ def extract_stubs(wheel: bytes) -> tuple[dict[str, bytes], str]:
         raise FetchError("no .pyi file in the wheel")
     stubs: dict[str, bytes] = {}
     for name, data in sorted(sources.items()):
-        if any(name.startswith(d) for d in typed_dirs):
-            stubs[name[:-3] + ".pyi"] = stub_text(data, name).encode("utf-8")
+        base = PurePosixPath(name).name
+        if (base == "__init__.py" or not base.startswith("_")) and any(name.startswith(d) for d in typed_dirs):
+            stubs[name[:-3] + ".pyi"] = stub_text(data, name, sources).encode("utf-8")
     if not stubs:
         raise FetchError("no typed .py module in the wheel")
     return stubs, "source"

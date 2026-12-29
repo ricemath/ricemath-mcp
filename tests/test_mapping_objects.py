@@ -5,6 +5,7 @@ import sys
 import types
 from pathlib import Path
 from typing import Any
+from collections.abc import Iterator
 
 import pytest
 
@@ -13,7 +14,7 @@ from ricemath_core.errors import ToolError
 
 
 @pytest.fixture
-def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> types.ModuleType:
+def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[types.ModuleType]:
     """Build a helmholtz shaped catalog from a typed stub and a local module."""
     spec = importlib.util.spec_from_file_location("mapping_gen", Path("tools/gen_catalog.py"))
     assert spec and spec.loader
@@ -39,7 +40,6 @@ def library(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> types.ModuleType
         "helmholtz": ({"library": "helmholtz", "title": "Helmholtz", "package": module.__name__,
                        "functions": 2, "callable": 0}, entries)
     })
-    catalog.clear_caches = catalog.clear_caches  # keep the shared cache method visible
     catalog.index.cache_clear()
     catalog.library_entries.cache_clear()
     catalog._search_rows.cache_clear()

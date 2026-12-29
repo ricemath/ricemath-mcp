@@ -75,6 +75,9 @@ def _single(node: ast.expr, classes: dict[str, Any], depth: int) -> str | None:
     """Return the kind of a type that has no `|`."""
     if isinstance(node, ast.Name):
         return SCALARS.get(node.id) or class_kind(node.id, classes, depth)
+    if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == "Mapping":
+        if ast.unparse(node.slice) == "(str, object)":
+            return "mapping"
     if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id in SEQUENCES:
         inner = node.slice
         if isinstance(inner, ast.Tuple):
@@ -83,6 +86,8 @@ def _single(node: ast.expr, classes: dict[str, Any], depth: int) -> str | None:
             else:
                 return None
         sub = _kind(inner, classes, depth)
+        if sub == "mapping":
+            return "list:mapping"
         if sub in NUMBER_KINDS:
             return f"list:{sub}"
         if sub in ("list:float", "list:int", "list:complex"):
