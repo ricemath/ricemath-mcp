@@ -134,3 +134,35 @@ def test_unusable_wheel_fails_and_is_not_run(files, message):
     """Given a wheel with no usable stub source, the tool fails with a clear message and runs nothing."""
     with pytest.raises(fetch.FetchError, match=message):
         fetch.extract_stubs(make_wheel(files))
+
+
+def test_private_import_signatures_and_aliases_are_read_without_execution() -> None:
+    """Given private imports, when a wheel is read, then signatures survive three hops."""
+    wheel = make_wheel(
+        {
+            "pkg/py.typed": b"",
+            "pkg/__init__.py": (
+                b'from ._api import transform as nufft1, missing, deep, cycle\n'
+                b'__all__ = ["nufft1", "missing", "deep", "cycle"]\n'
+            ),
+            "pkg/_api.py": (
+                b'raise RuntimeError("must not run")\n'
+                b'from ._two import transform, deep, cycle\n'
+            ),
+            "pkg/_two.py": b'from ._three import transform, deep\nfrom ._api import cycle\n',
+            "pkg/_three.py": (
+                b'from ._four import deep\n'
+                b'def transform(x: Sequence[complex], n: int = 4, *, eps: float = 1e-6) -> list[complex]:\n'
+                b'    """Transform values.\n\n    More details.\n    """\n'
+                b'    raise RuntimeError("must not run")\n'
+            ),
+            "pkg/_four.py": b'def deep() -> int: return 1\n',
+        }
+    )
+    files, source = fetch.extract_stubs(wheel)
+    assert source == "source" and list(files) == ["pkg/__init__.pyi"]
+    text = files["pkg/__init__.pyi"].decode()
+    assert 'def nufft1(x: Sequence[complex], n: int=4, *, eps: float=1e-06) -> list[complex]:' in text
+    assert "'Transform values.'" in text
+    for name in ("missing", "deep", "cycle"):
+        assert f"# {name}: not defined in this module" in text
