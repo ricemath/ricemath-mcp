@@ -218,6 +218,17 @@ def _check_mapping(name: str, value: Any, kind: str, counter: list[int]) -> Any:
     return _check_mapping_json(name, value, counter)
 
 
+def _check_scalar(name: str, value: Any, kind: str) -> Any:
+    """Check a text or boolean input without accepting numbers as booleans."""
+    if kind == "str":
+        if not isinstance(value, str):
+            raise _type_error(name, "a text")
+        return check_value(name, value)
+    if not isinstance(value, bool):
+        raise _type_error(name, "true or false")
+    return value
+
+
 def check_typed(
     name: str,
     value: Any,
@@ -238,14 +249,8 @@ def check_typed(
         return _check_number(name, value, kind, counter)
     if kind == "complex":
         return _check_complex(name, value, counter)
-    if kind == "str":
-        if not isinstance(value, str):
-            raise _type_error(name, "a text")
-        return check_value(name, value)
-    if kind == "bool":
-        if not isinstance(value, bool):
-            raise _type_error(name, "true or false")
-        return value
+    if kind in ("str", "bool"):
+        return _check_scalar(name, value, kind)
     if kind.startswith("record:"):
         return _check_record(name, value, kind[7:], classes, counter, resolve)
     if kind.startswith("enum:"):
