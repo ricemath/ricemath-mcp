@@ -30,6 +30,9 @@ The code is 1 when one library failed. The other libraries still run.
   with the standard library `ast` module. It never imports or runs the code. It writes one stub per
   module as `stubs/<package>/<module>.pyi`. Each public name (from `__all__`, or names without a
   leading underscore) keeps its arguments, types and defaults, and its first docstring line.
+  A name imported from a private module of the same package keeps that definition, including an
+  `as` name. The tool follows at most three relative imports. Missing names, cycles and deeper imports
+  stay comments. Private modules are read for these names but get no stub of their own.
   A function with no return annotation gets no return type. INDEX.json has `"stub_source": "source"`.
 - A wheel with neither form fails with `no .pyi file in the wheel`.
 
@@ -47,3 +50,24 @@ not import them. It reads each file (at most 4 MB). A library that is also in th
 file of the installed package, because that file has the installed version. A file that is damaged, too large or
 of another form is left out, and one line on stderr names the package. The server never runs text of the file as
 code. It calls only names that the package exports.
+
+## Mapping arguments and object results
+
+`Mapping[str, object]` takes a JSON object with text keys. Its values may be finite numbers,
+text, booleans, lists or more objects. `Sequence[Mapping[str, object]]` takes a list of these objects.
+Null, tuples and other Python values are refused as inputs.
+
+Each such argument has at most four container levels and 1000 entries in total. The outer object
+or list is level one. Every object member and list item counts as one entry. Keys and text values
+have at most 200 characters. Numbers use the usual call limits. A structured error names the field
+or list item that failed. `describe_function` shows these limits. It shows a source example when
+one is given; otherwise it links to the library page for the key names.
+
+A return type of `object` accepts a number, text, list, tuple, dictionary with text keys, or record
+of a class from the called package. Records show their public fields. Nested values use the same
+result forms. Non-finite numbers use the existing text form and note. Result conversion has at most
+six levels and 10000 values. Unsupported results give `ResultError` for `result`; no Python
+representation is shown. The catalog, search, description and calls use the same callable rule.
+
+The source reader and call support are ready for nufft and helmholtz. Their entries are not added to
+`tools/libraries.toml` by this change. The owner fetches their released source files in a later step.
