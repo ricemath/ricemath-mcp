@@ -3,7 +3,7 @@
 import importlib.util
 import sys
 import types
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +15,6 @@ from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImpor
 class StubLibrary(types.ModuleType):
     """Declare the exports that the local library stub provides."""
 
-    alpha0: Callable[..., Any]
     Record: Any
 
 
