@@ -1,2 +1,3 @@
 - Added call_limits.py/.toml (28 careful limits from the csv; packages not installed), hosted checks in apify_standby and batch, limits in describe_function, tools/measure_calls.py, docs, tests/test_call_limits.py.
 - Focused tests pass; running gate next.
+- 2026-12-30T03:11:59Z launcher: no commit for 60 s; 181 s elapsed. Files changed so far: CHANGELOG.md, docs/apify-slow-functions.csv, docs/hosted-limits.md, docs/worker-notes/demand-fdb7202bba2d4f76ab52cd4f0aa5d156.md, python/ricemath_core/apify_standby.py, python/ricemath_core/batch.py, python/ricemath_core/call_limits.py, python/ricemath_core/call_limits.toml, python/ricemath_core/catalog.py, tests/test_call_limits.py, tools/measure_calls.py.
