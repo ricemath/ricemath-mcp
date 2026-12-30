@@ -48,10 +48,7 @@ def test_every_workflow_file_is_valid_yaml_and_each_step_has_run_or_uses() -> No
 
 
 def test_old_unquoted_run_text_fails_the_check() -> None:
-    old_yaml = (
-        "jobs:\n  propose:\n    steps:\n      - name: Look for new libraries\n"
-        f"        run: {OLD_RUN_TEXT}\n"
-    )
+    old_yaml = f"jobs:\n  propose:\n    steps:\n      - name: Look for new libraries\n        run: {OLD_RUN_TEXT}\n"
     with pytest.raises(yaml.YAMLError):
         yaml.safe_load(old_yaml)
 
@@ -111,11 +108,7 @@ def test_refused_pull_request_ends_with_success_and_summary(tmp_path: Path) -> N
 
 
 def test_other_pull_request_error_fails_the_step(tmp_path: Path) -> None:
-    gh_body = (
-        'if [ "$1" = "pr" ] && [ "$2" = "view" ]; then exit 1; fi\n'
-        'echo "HTTP 500: server error" >&2\n'
-        "exit 1\n"
-    )
+    gh_body = 'if [ "$1" = "pr" ] && [ "$2" = "view" ]; then exit 1; fi\necho "HTTP 500: server error" >&2\nexit 1\n'
     result = run_open_step(tmp_path, gh_body)
     assert result.returncode != 0
     assert not (tmp_path / "summary.md").exists()
