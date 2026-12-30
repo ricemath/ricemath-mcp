@@ -80,3 +80,22 @@ PYTHONPATH=python "$RICEMATH_MCP_ENV/bin/python" docs/measure-hosted-workers.py
 The measurement script prints to standard output and stores no request data.
 The worker fault tests use a private callable hook, never catalog entries.
 The focused worker and hosted HTTP tests ran in less than one minute together.
+
+## Size limits of slow functions
+
+The file `python/ricemath_core/call_limits.toml` lists inputs of slow functions
+with their largest permitted value. A limit is on a number, or on the length of
+a list. The hosted mode checks it before a call goes to a worker, and for each
+row of `batch_call`. A call over a limit gets a `LimitError` that names the
+input, the permitted value and the given value. It is not charged. The local
+modes do not use the file. `describe_function` shows the limits in the hosted
+mode. For packages that the test environment lacks, the value is careful and the
+reason says so.
+
+Measure again with `python tools/measure_calls.py`. It prints the functions
+with no limit entry that took more than 5 seconds. The gate does not run it.
+
+## Platform limits
+
+A hosted request must give its first answer in 5 minutes. Our limit of 20
+seconds is far below that.
