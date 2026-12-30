@@ -1,3 +1,4 @@
 - Plan: gate fails only on missing pyyaml in gate env; check yaml workflow test passes, install pyyaml into gate env if offline possible.
 - 2026-12-30T05:38:32Z launcher: no commit for 60 s; 94 s elapsed. Files changed so far: docs/worker-notes/demand-ad4394fdb6014d6ba4e2b199d0c9f3ae.md, tools/make_env.sh.
 - 2026-12-30T05:39:33Z launcher: no commit for 60 s; 155 s elapsed. Files changed so far: docs/worker-notes/demand-ad4394fdb6014d6ba4e2b199d0c9f3ae.md, tools/make_env.sh.
+- Gate green after pyyaml installed into gate env; committing.
