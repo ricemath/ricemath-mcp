@@ -23,7 +23,8 @@ jobs:
       - run: bash .github/workflows/gate-setup.sh
       - run: bash tools/make_env.sh
       - name: Look for new libraries
-        run: "$HOME/.local/share/ricemath-mcp-env/bin/python" tools/new_libraries.py --write --report "$RUNNER_TEMP/report.md"
+        run: |
+          "$HOME/.local/share/ricemath-mcp-env/bin/python" tools/new_libraries.py --write --report "$RUNNER_TEMP/report.md"
       - name: Check the change
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -42,5 +43,25 @@ jobs:
           if gh pr view propose-libraries --json number >/dev/null 2>&1; then
             gh pr edit propose-libraries --body-file "$RUNNER_TEMP/report.md"
           else
-            gh pr create --head propose-libraries --base main --title "Propose new or newer ricemath libraries" --body-file "$RUNNER_TEMP/report.md"
+            set +e
+            create_out="$(gh pr create --head propose-libraries --base main --title "Propose new or newer ricemath libraries" --body-file "$RUNNER_TEMP/report.md" 2>&1)"
+            create_status=$?
+            set -e
+            printf '%s\n' "$create_out"
+            if [ "$create_status" -eq 0 ]; then
+              :
+            elif printf '%s' "$create_out" | grep -q "not permitted to create or approve pull requests"; then
+              compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/main...propose-libraries"
+              {
+                echo "## Proposed libraries: no pull request opened"
+                echo ""
+                echo "GitHub Actions may not open pull requests in this repository."
+                echo "The branch propose-libraries is pushed. Open it here: ${compare_url}"
+                echo ""
+                cat "$RUNNER_TEMP/report.md"
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "gh pr create was refused; see the job summary for ${compare_url}"
+            else
+              exit "$create_status"
+            fi
           fi
