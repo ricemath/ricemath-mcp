@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from test_check_release import ROOT, copy_release_files, load_check
 
 
