@@ -347,6 +347,17 @@
     "version": "0.1.2",
     "wheel": "pyrmathgum-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
   },
+  "helmholtz": {
+    "functions": 115,
+    "package": "pyrmathhelmholtz",
+    "released": true,
+    "sha256": "9f40351abedab3df55d0adb8e3be9bcee7d15454b517b3d41b59f489551c41a5",
+    "stub_source": "pyi",
+    "summaries": 0,
+    "title": "Calculate pressure, energy and boiling points of a fluid from your own Helmholtz-energy model.",
+    "version": "0.1.2",
+    "wheel": "pyrmathhelmholtz-0.1.2-cp311-abi3-macosx_11_0_arm64.whl"
+  },
   "hepspectral": {
     "functions": 29,
     "package": "pyrmathhepspectral",
@@ -440,6 +451,17 @@
     "title": "Work out how bodies move under gravity: forces, energy and orbit steps for planets and stars",
     "version": "0.1.2",
     "wheel": "pyrmathnbody-0.1.2-cp311-abi3-macosx_10_12_x86_64.whl"
+  },
+  "nufft": {
+    "functions": 20,
+    "package": "pyrmathnufft",
+    "released": true,
+    "sha256": "33eb6d94f59f2c789c7815e8a981eef2417b4172bf31e8dd9205d2a07b69d2d5",
+    "stub_source": "source",
+    "summaries": 0,
+    "title": "Non-uniform fast Fourier transform with uncertainties, over the ricemath-nufft C library.",
+    "version": "0.1.0",
+    "wheel": "pyrmathnufft-0.1.0-py3-none-macosx_10_13_x86_64.whl"
   },
   "numconv": {
     "functions": 13,

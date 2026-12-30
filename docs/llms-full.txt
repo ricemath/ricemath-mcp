@@ -1480,6 +1480,48 @@
 - type_b_curvilinear_trapezoidal: Type B standard uncertainties from symmetric bounds with half-width a
 - effective_degrees_of_freedom: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation
 - type_b_degrees_of_freedom: the Welch-Satterthwaite effective degrees of freedom, and the degrees of freedom of a Type B evaluation
+## helmholtz (pyrmathhelmholtz 0.1.2)
+- alpha0: alpha0
+- alphar: alphar
+- ancillary_liquid_density: ancillary liquid density
+- ancillary_liquid_density_dt: ancillary liquid density dt
+- ancillary_pressure: ancillary pressure
+- ancillary_pressure_dt: ancillary pressure dt
+- ancillary_temperature: ancillary temperature
+- ancillary_vapor_density: ancillary vapor density
+- ancillary_vapor_density_dt: ancillary vapor density dt
+- boyle_temperature: boyle temperature
+- critical_point: critical point
+- density_pt: density pt
+- double_exp_terms: double exp terms
+- flash_ph: flash ph
+- flash_pq: flash pq
+- flash_ps: flash ps
+- flash_pt: flash pt
+- flash_tq: flash tq
+- flash_trho: flash trho
+- gauss_terms: gauss terms
+- joule_thomson_inversion_zero_density: joule thomson inversion zero density
+- joule_thomson_zero_density: joule thomson zero density
+- kind_name: kind name
+- nonanalytic_terms: nonanalytic terms
+- power_terms: power terms
+- saturation_p: saturation p
+- saturation_p_from_ancillary: saturation p from ancillary
+- saturation_slopes: saturation slopes
+- saturation_t: saturation t
+- saturation_t_from_ancillary: saturation t from ancillary
+- saturation_t_from_spinodal: saturation t from spinodal
+- sinh_cosh_terms: sinh cosh terms
+- spinodal_densities: spinodal densities
+- state: state
+- state_derived: state derived
+- surface_tension: surface tension
+- surface_tension_dt: surface tension dt
+- vaporization: vaporization
+- virial_b: virial b
+- virial_b_dt: virial b dt
+- virial_c: virial c
 ## hepspectral (pyrmathhepspectral 0.1.0)
 - apply_filter: apply filter
 - beam_tune: beam tune
@@ -1784,6 +1826,22 @@
 - virial_ratio: Tells you whether a system is in balance.
 - wisdom_holman: wisdom holman
 - yoshida4: Moves the bodies forward with a more exact method.
+## nufft (pyrmathnufft 0.1.0)
+- nudft1_direct: nudft1 direct
+- nudft2_direct: nudft2 direct
+- nufft1: nufft1
+- nufft1_2d: nufft1 2d
+- nufft1_3d: nufft1 3d
+- nufft1_batch: nufft1 batch
+- nufft2: nufft2
+- nufft2_2d: nufft2 2d
+- nufft2_3d: nufft2 3d
+- nufft2_batch: nufft2 batch
+- nufft3: nufft3
+- nufft3_scratch_len: nufft3 scratch len
+- nufft_grid_scratch_len: nufft grid scratch len
+- nufft_scratch_len: nufft scratch len
+- polar: polar
 ## numconv (pyrmathnumconv 0.1.0)
 - parse_balanced_ternary: parse balanced ternary
 - parse_cardinal: parse cardinal

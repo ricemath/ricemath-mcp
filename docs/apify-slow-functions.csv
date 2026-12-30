@@ -1,0 +1,49 @@
+library,function,result,seconds,inputs
+fftlog,coefficients,finished,1.6265,n=1e+06 list=10000
+orthopoly,chebyshev_u_all,finished,0.7431,n=1e+06 list=10000
+orthopoly,chebyshev_t_all,finished,0.9097,n=1e+06 list=10000
+orthopoly,gauss_chebyshev_u,finished,1.5942,n=1e+06 list=10000
+finite-fields-codes,griesmer_length,more than 4 s,,n=1e+09 list=10000
+finite-math,schedule,more than 4 s,,n=1e+06 list=10000
+orthopoly,gauss_jacobi,more than 4 s,,n=1e+06 list=10000
+orthopoly,gauss_gen_laguerre,more than 4 s,,n=1e+06 list=10000
+orthopoly,hermite_he_all,finished,1.1616,n=1e+06 list=10000
+orthopoly,gauss_chebyshev_t,finished,1.708,n=1e+06 list=10000
+orthopoly,legendre_p_all,finished,0.8597,n=1e+06 list=10000
+orthopoly,gauss_hermite_e,more than 4 s,,n=1e+06 list=10000
+qmc,digital_shift_sobol_point,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,interlaced_sobol_point,process died (memory over 3 GB),,n=1e+09 list=10000
+orthopoly,gauss_legendre,more than 4 s,,n=1e+06 list=10000
+orthopoly,gauss_gegenbauer,more than 4 s,,n=1e+06 list=10000
+qmc,lattice_point,process died (memory over 3 GB),,n=1e+15 list=3000
+orthopoly,hermite_h_all,finished,0.99,n=1e+06 list=10000
+orthopoly,gauss_hermite,more than 4 s,,n=1e+06 list=10000
+qmc,permuted_halton_point,process died (memory over 3 GB),,n=1e+09 list=10000
+orthopoly,gauss_radau_legendre,more than 4 s,,n=1e+06 list=10000
+orthopoly,gen_laguerre_l_all,finished,0.7887,n=1e+06 list=10000
+qmc,korobov_generator,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,lms_sobol_point,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,halton_point,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,sobol_point,process died (memory over 3 GB),,n=1e+09 list=10000
+orthopoly,gauss_laguerre,more than 4 s,,n=1e+06 list=10000
+qmc,scrambled_halton_point,process died (memory over 3 GB),,n=1e+09 list=10000
+orthopoly,gauss_lobatto_legendre,more than 4 s,,n=1e+06 list=10000
+orthopoly,gegenbauer_c_all,finished,0.7997,n=1e+06 list=10000
+qmc,star_discrepancy_2d,process died (memory over 3 GB),,n=1e+15 list=3000
+spectral-core,fftfreq,finished,1.279,n=1e+06 list=10000
+orthopoly,jacobi_p_all,finished,0.7301,n=1e+06 list=10000
+orthopoly,laguerre_l_all,finished,0.9531,n=1e+06 list=10000
+spectral-core,rfftfreq,finished,0.6358,n=1e+06 list=10000
+qmc,interlaced_sobol_point_u64,process died (memory over 3 GB),,n=1e+09 list=10000
+sequences,nth_prime,more than 4 s,,n=1e+09 list=10000
+qmc,leaped_halton_point,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,cbc_generator,process died (memory over 3 GB),,n=1e+15 list=3000
+qmc,shifted_lattice_point,process died (memory over 3 GB),,n=1e+15 list=3000
+qmc,lms_sobol_point_u64,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,owen_sobol_point,process died (memory over 3 GB),,n=1e+09 list=10000
+spectral-est,dpss,more than 4 s,,n=1000 list=1000
+qmc,sobol_point_u64,process died (memory over 3 GB),,n=1e+09 list=10000
+qmc,star_discrepancy_1d,process died (memory over 3 GB),,n=1e+15 list=3000
+sequences,primes_into,finished,3.3803,n=1e+06 list=10000
+spectral-core,inverse_hartley,finished,1.946,n=1e+06 list=10000
+spectral-est,kaiser,finished,0.9153,n=1e+06 list=10000
