@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The server has all 85 published ricemath libraries, including helmholtz 0.1.2 and nufft 0.1.0; new_libraries.py now accepts the trusted names that have no repository address.
+- The daily propose-libraries workflow is valid YAML again; when GitHub refuses to open its pull request, the job summary gives the comparison address instead of failing.
 
 ## 0.1.0
 
