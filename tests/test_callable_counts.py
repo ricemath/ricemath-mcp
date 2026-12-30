@@ -16,7 +16,7 @@ def test_index_counts_callable_functions_per_library_and_in_total():
         assert 0 <= row["callable"] <= row["functions"]
     total = sum(row["functions"] for row in rows)
     callable_total = sum(row["callable"] for row in rows)
-    assert total == 2804
+    assert total == 2860
     assert 0 < callable_total < total
 
 

@@ -416,3 +416,13 @@ title = "Exact small integer linear algebra through the C library"
 package = "pyrmathspectralest"
 version = "0.1.0"
 title = "Spectrum estimation for Python: windows, Welch, short-time Fourier transform, multitaper, Lomb-Scargle and tone frequency, each with uncertainties"
+
+[helmholtz]
+package = "pyrmathhelmholtz"
+version = "0.1.2"
+title = "Calculate pressure, energy and boiling points of a fluid from your own Helmholtz-energy model."
+
+[nufft]
+package = "pyrmathnufft"
+version = "0.1.0"
+title = "Non-uniform fast Fourier transform with uncertainties, over the ricemath-nufft C library."

@@ -2,7 +2,7 @@
 
 This server lets an AI assistant calculate with tested math libraries, so that it does not guess numbers. Ask a question in plain words. The assistant finds the correct function, runs it, and gives you the result.
 
-It has 83 libraries with 2804 functions. An assistant can call 2122 of them. It can search and describe the other 682, which you can use in Python.
+It has 85 libraries with 2860 functions. An assistant can call 2168 of them. It can search and describe the other 692, which you can use in Python.
 
 ## What you can ask
 
