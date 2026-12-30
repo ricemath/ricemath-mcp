@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from ricemath_core import apify_standby, batch, call_limits, calls, catalog, withdrawn
-from ricemath_core.errors import ToolError
+from ricemath_core import apify_standby, batch, call_limits, calls, catalog, withdrawn  # pyright: ignore[reportMissingImports]
+from ricemath_core.errors import ToolError  # pyright: ignore[reportMissingImports]
 
 
 class FakePool:
@@ -57,7 +57,7 @@ def test_list_length_limit():
 def test_batch_rows_are_checked_in_hosted_mode(monkeypatch):
     hosted(monkeypatch)
     seen = []
-    monkeypatch.setattr(calls, "call_function", lambda lib, fn, inputs, variant=None: seen.append(inputs) or {"v": 1})
+    monkeypatch.setattr(calls, "call_function", lambda *a, **_k: seen.append(a[2]) or {"v": 1})
     answer = batch.batch_call("orthopoly", "gauss_legendre", [{"n": 5}, {"n": 10**6}])
     assert seen == [{"n": 5}]
     assert answer["results"][1]["error"] == "LimitError"
@@ -66,8 +66,8 @@ def test_batch_rows_are_checked_in_hosted_mode(monkeypatch):
 
 def test_local_modes_do_not_use_the_file(monkeypatch):
     hosted(monkeypatch, False)
-    monkeypatch.setattr(call_limits, "check", lambda *a: (_ for _ in ()).throw(AssertionError("used")))
-    monkeypatch.setattr(calls, "call_function", lambda lib, fn, inputs, variant=None: {"v": 1})
+    monkeypatch.setattr(call_limits, "check", lambda *_a: (_ for _ in ()).throw(AssertionError("used")))
+    monkeypatch.setattr(calls, "call_function", lambda *_a, **_k: {"v": 1})
     answer = batch.batch_call("orthopoly", "gauss_legendre", [{"n": 10**6}])
     assert answer["good"] == 1
     assert "limits" not in catalog.describe_function("orthopoly", "gauss_legendre")
@@ -82,7 +82,7 @@ def test_describe_function_gives_limits_in_hosted_mode(monkeypatch):
 
 def test_every_limit_names_a_library_and_function_of_the_catalog():
     libraries = {i["library"] for i in catalog.index()}
-    for row in call_limits.rows():
+    for row in call_limits.limit_rows():
         assert row["library"] in libraries, f"library not in the catalog: {row['library']}"
         names = [r["function"] for r in catalog._rows(row["library"])]
         assert any(fnmatch.fnmatchcase(n, row["function"]) for n in names), (

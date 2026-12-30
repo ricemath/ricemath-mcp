@@ -16,14 +16,13 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 SIZES = (3, 1000, 10**6, 10**9, 10**15)
-LIST_LENGTHS = (3, 1000, 10000)
 
 
 def _child(library: str, function: str, inputs: dict[str, Any], memory_mb: int) -> None:
     """Call one function inside a process with a memory cap."""
     import resource
 
-    from ricemath_core import calls
+    from ricemath_core import calls  # pyright: ignore[reportMissingImports]
 
     resource.setrlimit(resource.RLIMIT_AS, (memory_mb << 20, memory_mb << 20))
     calls.call_function(library, function, inputs)
@@ -60,7 +59,7 @@ def inputs_for(params: list[dict[str, Any]], size: int, length: int) -> dict[str
 
 def main() -> int:
     """Measure and print the slow functions that have no limit entry."""
-    from ricemath_core import call_limits, catalog
+    from ricemath_core import call_limits, catalog  # pyright: ignore[reportMissingImports]
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=float, default=5.0)

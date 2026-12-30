@@ -260,7 +260,7 @@ def _worker_tool(pool: WorkerPool, name: str) -> Any:
         """Wait without holding the server event loop. A call over a size limit never reaches a worker."""
         if name == "call_function":
             try:
-                call_limits.check(arguments.get("library"), arguments.get("function"), arguments.get("inputs"))
+                call_limits.check(str(arguments.get("library")), str(arguments.get("function")), arguments.get("inputs"))
             except ToolError as exc:
                 return exc.to_dict()
         return await pool.call(name, arguments)

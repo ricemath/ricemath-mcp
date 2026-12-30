@@ -12,15 +12,15 @@ from .errors import ToolError
 
 
 @lru_cache(maxsize=1)
-def rows() -> tuple[dict[str, Any], ...]:
-    """Return the rows of call_limits.toml."""
-    path = Path(__file__).resolve().parent / "call_limits.toml"
-    return tuple(tomllib.loads(path.read_text(encoding="utf-8")).get("limit", []))
+def limit_rows() -> list[dict[str, Any]]:
+    """Return every limit row of call_limits.toml."""
+    text = (Path(__file__).resolve().parent / "call_limits.toml").read_text(encoding="utf-8")
+    return list(tomllib.loads(text).get("limit", []))
 
 
 def limits_for(library: str, function: str) -> list[dict[str, Any]]:
     """Return the limit rows that match a library and a function name."""
-    return [r for r in rows() if r["library"] == library and fnmatch.fnmatchcase(function, r["function"])]
+    return [r for r in limit_rows() if r["library"] == library and fnmatch.fnmatchcase(function, r["function"])]
 
 
 def public(row: dict[str, Any]) -> dict[str, Any]:
