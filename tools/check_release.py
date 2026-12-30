@@ -140,31 +140,50 @@ def walk_strings(value: object, path: str) -> list[tuple[str, str]]:
     return found
 
 
+REMOTE_PREFIX = "python/server.json: remotes"
+
+
+def check_remote_url(remote: dict, where: str) -> list[str]:
+    """Return the problems of the type, the url and the variable of one remote."""
+    problems = []
+    if remote.get("type") != "streamable-http":
+        problems.append(f"{where}.type is not 'streamable-http'")
+    url = str(remote.get("url", ""))
+    if not url.startswith("https://"):
+        problems.append(f"{where}.url must start with https://")
+    if "{apify_username}" not in url:
+        problems.append(f"{where}.url must use the variable {{apify_username}}")
+    elif "apify_username" not in remote.get("variables", {}):
+        problems.append(f"{where}.variables.apify_username is missing")
+    return problems
+
+
+def check_remote_headers(remote: dict, where: str) -> list[str]:
+    """Return the problems of the Authorization header of one remote."""
+    problems = []
+    for j, header in enumerate(remote.get("headers", [])):
+        if header.get("name") != "Authorization":
+            continue
+        item = f"{where}.headers[{j}]"
+        if not header.get("isRequired"):
+            problems.append(f"{item}.isRequired is not true")
+        if not header.get("isSecret"):
+            problems.append(f"{item}.isSecret is not true")
+        if header.get("value"):
+            problems.append(f"{item}.value must not hold a value")
+    return problems
+
+
 def check_remotes(data: dict) -> list[str]:
     """Return one problem for each wrong hosted remote, and for each token-like or real user-name text."""
     problems = []
-    prefix = "python/server.json: remotes"
     remotes = data.get("remotes", [])
     if not isinstance(remotes, list):
-        return [f"{prefix} must be a list"]
+        return [f"{REMOTE_PREFIX} must be a list"]
     for i, remote in enumerate(remotes):
-        if remote.get("type") != "streamable-http":
-            problems.append(f"{prefix}[{i}].type is not 'streamable-http'")
-        url = str(remote.get("url", ""))
-        if not url.startswith("https://"):
-            problems.append(f"{prefix}[{i}].url must start with https://")
-        if "{apify_username}" not in url:
-            problems.append(f"{prefix}[{i}].url must use the variable {{apify_username}}")
-        elif "apify_username" not in remote.get("variables", {}):
-            problems.append(f"{prefix}[{i}].variables.apify_username is missing")
-        for j, header in enumerate(remote.get("headers", [])):
-            if header.get("name") == "Authorization":
-                if not header.get("isRequired"):
-                    problems.append(f"{prefix}[{i}].headers[{j}].isRequired is not true")
-                if not header.get("isSecret"):
-                    problems.append(f"{prefix}[{i}].headers[{j}].isSecret is not true")
-                if header.get("value"):
-                    problems.append(f"{prefix}[{i}].headers[{j}].value must not hold a value")
+        where = f"{REMOTE_PREFIX}[{i}]"
+        problems += check_remote_url(remote, where)
+        problems += check_remote_headers(remote, where)
     for path, text in walk_strings(remotes, "remotes"):
         if TOKEN_PATTERN.search(text):
             problems.append(f"python/server.json: {path} looks like a real token")

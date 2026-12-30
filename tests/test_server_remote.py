@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from test_check_release import ROOT, copy_release_files, load_check
 
 
@@ -39,14 +41,6 @@ def test_remote_has_the_schema_fields():
     assert header["isSecret"] is True
 
 
-def test_http_remote_fails_and_names_the_url(tmp_path):
-    """Given a remote with http, when the check runs, then it fails and names the url field."""
-    problems = remote_problems(
-        tmp_path, lambda d: d["remotes"][0].update(url="http://{apify_username}--ricemath-mcp.apify.actor/mcp")
-    )
-    assert any("remotes[0].url" in p and "https" in p for p in problems)
-
-
 def test_wrong_remote_type_fails_and_names_the_type(tmp_path):
     """Given a remote with another type, when the check runs, then it names the type field."""
     problems = remote_problems(tmp_path, lambda d: d["remotes"][0].update(type="sse"))
@@ -71,12 +65,17 @@ def test_token_like_value_fails_and_names_the_field(tmp_path):
     assert not any(fake in p for p in problems)
 
 
-def test_real_user_name_in_url_fails_and_names_the_url(tmp_path):
-    """Given a url with a real user name, when the check runs, then it names the url field."""
-    problems = remote_problems(
-        tmp_path, lambda d: d["remotes"][0].update(url="https://kevinrice--ricemath-mcp.apify.actor/mcp")
-    )
-    assert any("remotes[0].url" in p and "user name" in p for p in problems)
+@pytest.mark.parametrize(
+    ("url", "words"),
+    [
+        ("http://{apify_username}--ricemath-mcp.apify.actor/mcp", "https"),
+        ("https://kevinrice--ricemath-mcp.apify.actor/mcp", "user name"),
+    ],
+)
+def test_real_user_name_in_url_fails_and_names_the_url(tmp_path, url, words):
+    """Given a url with http or a real user name, when the check runs, then it names the url field."""
+    problems = remote_problems(tmp_path, lambda d: d["remotes"][0].update(url=url))
+    assert any("remotes[0].url" in p and words in p for p in problems)
 
 
 def test_hosted_only_without_packages_passes(tmp_path):
@@ -85,7 +84,7 @@ def test_hosted_only_without_packages_passes(tmp_path):
     def drop_packages(d):
         del d["packages"]
 
-    assert remote_problems(tmp_path, drop_packages) == []
+    assert not remote_problems(tmp_path, drop_packages)
 
 
 def test_no_packages_and_no_remotes_fails(tmp_path):
