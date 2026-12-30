@@ -44,7 +44,7 @@ def test_every_workflow_file_is_valid_yaml_and_each_step_has_run_or_uses() -> No
     assert files, "no workflow files found"
     for path in files:
         steps = load_steps(path)
-        assert steps_missing_run_or_uses(steps) == [], f"step without run or uses in {path.name}"
+        assert not steps_missing_run_or_uses(steps), f"step without run or uses in {path.name}"
 
 
 def test_old_unquoted_run_text_fails_the_check() -> None:
