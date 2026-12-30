@@ -2,3 +2,4 @@
 - Review failure: docs/apify.md does not name RICEMATH_CALL_MEMORY_MB; test_apify_page_names_every_event_class_and_environment_variable fails. Fix: name it in docs/apify.md.
 - Next: run apify + hosted worker tests, ruff, then commit.
 - 2026-12-30T02:22:12Z launcher: no commit for 60 s; 163 s elapsed. Files changed so far: docs/apify.md, docs/worker-notes/demand-4f335c2ff8a44b30a4fb1a83a0ce3a86.md.
+- 2026-12-30T02:23:13Z launcher: no commit for 60 s; 225 s elapsed. Files changed so far: docs/apify.md, docs/worker-notes/demand-4f335c2ff8a44b30a4fb1a83a0ce3a86.md.
