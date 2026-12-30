@@ -34,8 +34,8 @@ class FakeActor:
         return types.SimpleNamespace(event_charge_limit_reached=cls.reached)
 
 
-@pytest.fixture(autouse=True, name="fake_apify")
-def _fake_apify(monkeypatch):  # noqa: V103
+@pytest.fixture(autouse=True)
+def fake_apify(monkeypatch):
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
     monkeypatch.setitem(sys.modules, "apify", types.SimpleNamespace(Actor=FakeActor))
@@ -88,7 +88,7 @@ def run(coro):
     return asyncio.run(coro)
 
 
-def test_good_call_charged_once_with_name_key_and_id():
+def test_good_call_charged_once_with_name_key_and_id(fake_apify):
     """Given a good math-call, when called, then one charge with event, key and request id."""
     run(post(make_app(lambda n: GOOD), "convert_units", rpc_id=7, ident="REQ"))
     assert FakeActor.calls == [("math-call", 1, "REQ:7", "REQ")]
