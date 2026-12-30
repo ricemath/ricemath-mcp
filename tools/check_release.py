@@ -101,20 +101,75 @@ def check_server_json(root: Path) -> list[str]:
     if not description or len(description) >= MAX_DESCRIPTION:
         problems.append(f"python/server.json: description must be 1 to {MAX_DESCRIPTION - 1} characters")
     packages = data.get("packages", [])
-    if len(packages) != 1:
+    remotes = data.get("remotes", [])
+    if not packages and not remotes:
+        problems.append("python/server.json: needs a packages entry or a remotes entry")
+    elif packages and len(packages) != 1:
         problems.append("python/server.json: packages must have exactly one entry")
-        return problems
-    entry = packages[0]
-    expected = {
-        "registryType": "pypi",
-        "registryBaseUrl": "https://pypi.org",
-        "identifier": name,
-        "version": data.get("version"),
-        "transport": {"type": "stdio"},
-    }
-    for key, value in expected.items():
-        if entry.get(key) != value:
-            problems.append(f"python/server.json: packages[0].{key} is not {value!r}")
+    elif packages:
+        entry = packages[0]
+        expected = {
+            "registryType": "pypi",
+            "registryBaseUrl": "https://pypi.org",
+            "identifier": name,
+            "version": data.get("version"),
+            "transport": {"type": "stdio"},
+        }
+        for key, value in expected.items():
+            if entry.get(key) != value:
+                problems.append(f"python/server.json: packages[0].{key} is not {value!r}")
+    problems += check_remotes(data)
+    return problems
+
+
+TOKEN_PATTERN = re.compile(r"apify_api_[A-Za-z0-9]{8,}|Bearer\s+[A-Za-z0-9._-]{16,}")
+REAL_USER_URL = re.compile(r"https://(?!\{)[A-Za-z0-9-]+--ricemath-mcp")
+
+
+def walk_strings(value: object, path: str) -> list[tuple[str, str]]:
+    """Return (field path, text) for each string inside a JSON value."""
+    found: list[tuple[str, str]] = []
+    if isinstance(value, str):
+        found.append((path, value))
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            found += walk_strings(item, f"{path}.{key}" if path else str(key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            found += walk_strings(item, f"{path}[{index}]")
+    return found
+
+
+def check_remotes(data: dict) -> list[str]:
+    """Return one problem for each wrong hosted remote, and for each token-like or real user-name text."""
+    problems = []
+    prefix = "python/server.json: remotes"
+    remotes = data.get("remotes", [])
+    if not isinstance(remotes, list):
+        return [f"{prefix} must be a list"]
+    for i, remote in enumerate(remotes):
+        if remote.get("type") != "streamable-http":
+            problems.append(f"{prefix}[{i}].type is not 'streamable-http'")
+        url = str(remote.get("url", ""))
+        if not url.startswith("https://"):
+            problems.append(f"{prefix}[{i}].url must start with https://")
+        if "{apify_username}" not in url:
+            problems.append(f"{prefix}[{i}].url must use the variable {{apify_username}}")
+        elif "apify_username" not in remote.get("variables", {}):
+            problems.append(f"{prefix}[{i}].variables.apify_username is missing")
+        for j, header in enumerate(remote.get("headers", [])):
+            if header.get("name") == "Authorization":
+                if not header.get("isRequired"):
+                    problems.append(f"{prefix}[{i}].headers[{j}].isRequired is not true")
+                if not header.get("isSecret"):
+                    problems.append(f"{prefix}[{i}].headers[{j}].isSecret is not true")
+                if header.get("value"):
+                    problems.append(f"{prefix}[{i}].headers[{j}].value must not hold a value")
+    for path, text in walk_strings(remotes, "remotes"):
+        if TOKEN_PATTERN.search(text):
+            problems.append(f"python/server.json: {path} looks like a real token")
+        if REAL_USER_URL.search(text):
+            problems.append(f"python/server.json: {path} holds a real user name")
     return problems
 
 
