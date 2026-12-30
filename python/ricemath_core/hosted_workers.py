@@ -69,7 +69,7 @@ def set_memory_limit(megabytes: int) -> None:
     if present is None:
         return
     limit = present + megabytes * 1024 * 1024
-    _soft, hard = resource.getrlimit(resource.RLIMIT_AS)
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
     try:
         resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
     except (ValueError, OSError):
