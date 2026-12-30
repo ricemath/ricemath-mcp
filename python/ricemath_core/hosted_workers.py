@@ -30,52 +30,6 @@ def call_seconds() -> int:
     return seconds if 1 <= seconds <= 120 else 20
 
 
-def call_memory_mb() -> int:
-    """Read the memory room per call in MB; invalid or out-of-range settings use 150."""
-    try:
-        megabytes = int(os.environ.get("RICEMATH_CALL_MEMORY_MB", "150"))
-    except ValueError:
-        return 150
-    return megabytes if 50 <= megabytes <= 4000 else 150
-
-
-def memory_limit_error(megabytes: int) -> dict[str, Any]:
-    """Return the structured memory answer for a call that needs too much memory."""
-    return ToolError(
-        "LimitError",
-        f"the calculation needs more than {megabytes} MB of memory; ask for a smaller size",
-        field="call",
-        limit={"name": "memory", "max": megabytes, "got": megabytes},
-    ).to_dict()
-
-
-def _address_space_bytes() -> int | None:
-    """Return the present virtual address space of this process, or None when unknown."""
-    try:
-        with open("/proc/self/statm", encoding="ascii") as handle:
-            pages = int(handle.read().split()[0])
-        return pages * os.sysconf("SC_PAGE_SIZE")
-    except (OSError, ValueError, IndexError, AttributeError):
-        return None
-
-
-def set_memory_limit(megabytes: int) -> None:
-    """Cap this worker's address space at its present use plus the given MB; skip without the resource module."""
-    try:
-        import resource
-    except ImportError:
-        return
-    present = _address_space_bytes()
-    if present is None:
-        return
-    limit = present + megabytes * 1024 * 1024
-    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
-    try:
-        resource.setrlimit(resource.RLIMIT_AS, (limit, hard))
-    except (ValueError, OSError):
-        return
-
-
 def limit_error(field: str, maximum: int, got: int, message: str) -> dict[str, Any]:
     """Return a structured answer that names the broken limit."""
     return ToolError(
@@ -114,17 +68,16 @@ def answer_bytes(result: Any) -> bytes:
     return bytes(data)
 
 
-def _worker(connection: Connection, test_hook: TestHook | None, memory_mb: int) -> None:
-    """Load the hosted tools once, cap memory, and serve calls until the parent closes the pipe."""
+def _worker(connection: Connection, test_hook: TestHook | None) -> None:
+    """Load the hosted tools once and serve calls until the parent closes the pipe."""
     try:
         if test_hook is None:
-            from . import apify_standby, catalog, server
+            from . import apify_standby, catalog
 
             apify_standby.prepare()
             for row in catalog.index():
                 if importlib.util.find_spec(row["package"]) is not None:
                     importlib.import_module(row["package"])
-        set_memory_limit(memory_mb)
         connection.send_bytes(b"ready")
         while True:
             name, arguments = connection.recv()
@@ -144,8 +97,6 @@ def _worker(connection: Connection, test_hook: TestHook | None, memory_mb: int) 
                 data = answer_bytes(result)
             except ToolError as exc:
                 data = answer_bytes(exc.to_dict())
-            except MemoryError:
-                data = answer_bytes(memory_limit_error(memory_mb))
             except Exception:  # noqa: BLE001 - library faults must not expose exception text.
                 data = answer_bytes(ToolError("WorkerError", "the calculation failed", field="call").to_dict())
             connection.send_bytes(data)
@@ -158,15 +109,9 @@ def _worker(connection: Connection, test_hook: TestHook | None, memory_mb: int) 
 class WorkerPool:
     """Keep two workers alive and admit at most eight waiting calculations."""
 
-    def __init__(
-        self,
-        seconds: int | None = None,
-        test_hook: TestHook | None = None,
-        memory_mb: int | None = None,
-    ) -> None:
-        """Set time and memory limits and an optional private callable used only by tests."""
+    def __init__(self, seconds: int | None = None, test_hook: TestHook | None = None) -> None:
+        """Set limits and an optional private callable used only by tests."""
         self.seconds = call_seconds() if seconds is None else seconds
-        self.memory_mb = call_memory_mb() if memory_mb is None else memory_mb
         self.test_hook = test_hook
         self.context = multiprocessing.get_context("spawn")
         self.available: asyncio.Queue[Any] = asyncio.Queue()
@@ -177,11 +122,7 @@ class WorkerPool:
     async def _start(self) -> Any:
         """Start one process and wait for its imports before admitting work."""
         parent, child = self.context.Pipe()
-        process = self.context.Process(
-            target=_worker,
-            args=(child, self.test_hook, self.memory_mb),
-            daemon=True,
-        )
+        process = self.context.Process(target=_worker, args=(child, self.test_hook), daemon=True)
         process.start()
         child.close()
         slot = (process, parent)
@@ -250,9 +191,8 @@ class WorkerPool:
                     f"the calculation took more than {self.seconds} seconds; ask for less",
                 )
             except (EOFError, OSError, ValueError):
-                # A worker that dies during a call is most often one that hit its memory cap.
                 replace = True
-                return memory_limit_error(self.memory_mb)
+                return ToolError("WorkerError", "the calculation worker stopped; try again", field="call").to_dict()
             except asyncio.CancelledError:
                 replace = True
                 raise

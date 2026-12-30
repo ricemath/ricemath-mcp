@@ -117,29 +117,3 @@ def test_cli_good_file_exit_zero(tmp_path, capsys):
     path.write_text("p\n0.95\n0.99\n", encoding="utf-8")
     assert cli.main(["batch", "gum.coverage_factor", "--csv", str(path), "nu=5"]) == 0
     assert len(capsys.readouterr().out.splitlines()) == 3
-
-
-def test_counts_in_local_mode():
-    """Given one good row of three, then good is 1, failed is 2, complete is true; results keep their form."""
-    answer = batch.batch_call("gum", "coverage_factor", [GOOD, {"p": "x"}, {}])
-    assert (answer["good"], answer["failed"], answer["complete"], answer["done"]) == (1, 2, True, 3)
-    assert "next_row" not in answer and len(answer["results"]) == 3
-
-
-def test_hosted_budget_gives_partial_answer_and_continuation(monkeypatch):
-    """Given rows that need more time than the budget, then complete is false and next_row continues them."""
-    from ricemath_core import withdrawn  # pyright: ignore[reportMissingImports]
-
-    whole = batch.batch_call("gum", "coverage_factor", [GOOD] * 6)
-    monkeypatch.setattr(withdrawn, "is_hosted", lambda: True)
-    monkeypatch.setattr(batch, "budget_seconds", lambda: -1.0)
-    first = batch.batch_call("gum", "coverage_factor", [GOOD] * 6)
-    assert first["complete"] is False and first["done"] == first["next_row"] == 1
-    results = list(first["results"])
-    rows = [GOOD] * 6
-    while True:
-        part = batch.batch_call("gum", "coverage_factor", rows[len(results) :])
-        results += part["results"]
-        if part["complete"]:
-            break
-    assert results == whole["results"]

@@ -110,7 +110,7 @@ def batch_call(
         Field(description="Inputs that are the same for all rows. A name must not also be in a row."),
     ] = None,
 ) -> Any:
-    """Call a function once for each row, at most 1000 rows. Returns one result or error per row, in order, with good and failed counts. In the hosted mode a call that runs out of time returns the finished rows with complete false and next_row: send the rest from next_row on. Put inputs that are the same for all rows into shared."""
+    """Call a function once for each row. Returns one result or one structured error per row, in order."""
     return _wrap(batch.batch_call, library, function, rows, variant, shared)
 
 

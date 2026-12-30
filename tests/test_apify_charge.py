@@ -34,7 +34,7 @@ class FakeActor:
         return types.SimpleNamespace(event_charge_limit_reached=cls.reached)
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def fake_apify(monkeypatch):
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
@@ -42,6 +42,9 @@ def fake_apify(monkeypatch):
     monkeypatch.setenv("RICEMATH_CHARGE", "on")
     monkeypatch.setenv("APIFY_IS_AT_HOME", "1")
     monkeypatch.setattr(standby, "limit_reached", False)
+
+
+pytestmark = pytest.mark.usefixtures("fake_apify")
 
 
 def make_app(result_for):
@@ -88,7 +91,7 @@ def run(coro):
     return asyncio.run(coro)
 
 
-def test_good_call_charged_once_with_name_key_and_id(fake_apify):
+def test_good_call_charged_once_with_name_key_and_id():
     """Given a good math-call, when called, then one charge with event, key and request id."""
     run(post(make_app(lambda n: GOOD), "convert_units", rpc_id=7, ident="REQ"))
     assert FakeActor.calls == [("math-call", 1, "REQ:7", "REQ")]
@@ -199,21 +202,3 @@ def test_local_modes_never_import_apify():
         "s.wrap(None); assert 'apify' not in sys.modules"
     )
     subprocess.run([sys.executable, "-c", code], check=True, timeout=60)
-
-
-def _bulk(good, failed):
-    """Return a batch_call-like answer with the given counts."""
-    data = {"results": [{}] * (good + failed), "good": good, "failed": failed}
-    return {"result": {"content": [{"type": "text", "text": "{}"}], "structuredContent": data}}
-
-
-def test_bulk_call_with_no_good_row_is_not_charged():
-    """Given a bulk call in which each row fails, then nothing is charged."""
-    run(post(make_app(lambda n: _bulk(0, 3)), "batch_call"))
-    assert not FakeActor.calls
-
-
-def test_bulk_call_with_one_good_row_is_charged_once():
-    """Given a bulk call with one good row of three, then one heavy event is charged."""
-    run(post(make_app(lambda n: _bulk(1, 2)), "batch_call"))
-    assert [c[0] for c in FakeActor.calls] == ["math-heavy"]

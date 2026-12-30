@@ -4,24 +4,14 @@ from __future__ import annotations
 
 import csv
 import io
-import time
 from typing import Any
 
-from . import call_limits, calls, catalog, withdrawn
+from . import calls, catalog
 from .errors import ToolError
-
-BUDGET_MARGIN = 3.0
 
 ROWS_MIN = 1
 ROWS_MAX = 1000
 NUMBERS_MAX = 100000
-
-
-def budget_seconds() -> float:
-    """Return the time budget of a hosted bulk call: the call limit less 3 seconds, at least 0.5."""
-    from .hosted_workers import call_seconds
-
-    return max(call_seconds() - BUDGET_MARGIN, 0.5)
 
 
 def parse_value(text: str) -> Any:
@@ -92,26 +82,14 @@ def batch_call(
     common = _check_shared(shared, rows)
     _check_numbers(rows, common)
     results: list[dict[str, Any]] = []
-    hosted = withdrawn.is_hosted()
-    deadline = time.monotonic() + budget_seconds() if hosted else None
     for row in rows:
-        if deadline is not None and results and time.monotonic() >= deadline:
-            break
         try:
             if not isinstance(row, dict):
                 raise ToolError("InputError", "each row must be an object of inputs", field="rows")
-            if hosted:
-                call_limits.check(library, function, {**common, **row})
             results.append(calls.call_function(library, function, {**common, **row}, variant))
         except ToolError as exc:
             results.append(exc.to_dict())
-    done = len(results)
-    failed = sum(1 for result in results if "error" in result)
-    answer: dict[str, Any] = {"library": library, "function": function, "variant": variant or "f64", "results": results}
-    answer.update({"good": done - failed, "failed": failed, "complete": done == len(rows), "done": done})
-    if done < len(rows):
-        answer["next_row"] = done
-    return answer
+    return {"library": library, "function": function, "variant": variant or "f64", "results": results}
 
 
 def read_csv(path: str) -> tuple[list[str], list[dict[str, Any]]]:

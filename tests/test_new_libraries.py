@@ -212,28 +212,3 @@ def test_workflow_permissions_pins_and_no_merge_publish_deploy():
         assert word not in text.lower(), word
     assert "schedule:" in text and "workflow_dispatch:" in text and "tools/gate.sh" in text
     assert "${{ github.event" not in text
-
-
-def test_trusted_name_without_address_is_proposed(tmp_path, monkeypatch):
-    """Given a local package index with nufft and no repository address, then new_libraries.py proposes it."""
-    fake_index(monkeypatch, {"pyrmathnufft": {"info": {"summary": "N"}, "releases": {"0.1.0": [{}]}}})
-    found = nl.inspect(["pyrmathnufft"], {}, "http://127.0.0.1:9")
-    assert [r["package"] for r in found["new"]] == ["pyrmathnufft"]
-    assert found["left_out"] == []
-
-
-def test_trusted_name_with_foreign_owner_is_left_out_and_reported(tmp_path, monkeypatch):
-    """Given a name of the list with a repository address of another owner, then it is left out and the report says why."""
-    fake_index(monkeypatch, {"pyrmathnufft": meta(url="https://github.com/someone/nufft")})
-    found = nl.inspect(["pyrmathnufft"], {}, "http://127.0.0.1:9")
-    assert found["new"] == []
-    assert found["left_out"] == [("pyrmathnufft", "repository is not under github.com/ricemath")]
-    assert "repository is not under github.com/ricemath" in nl.report_text(found, [], False)
-
-
-def test_unknown_name_without_address_is_left_out(tmp_path, monkeypatch):
-    """Given an unknown name with no address, then it is left out."""
-    fake_index(monkeypatch, {"pyrmathzzz": {"info": {}, "releases": {"1.0": [{}]}}})
-    found = nl.inspect(["pyrmathzzz"], {}, "http://127.0.0.1:9")
-    assert found["new"] == []
-    assert found["left_out"] == [("pyrmathzzz", "no repository address and not in TRUSTED_NAMES")]

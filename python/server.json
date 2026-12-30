@@ -13,25 +13,5 @@
         "type": "stdio"
       }
     }
-  ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://{apify_username}--ricemath-mcp.apify.actor/mcp",
-      "variables": {
-        "apify_username": {
-          "description": "The user name of your own Apify account.",
-          "isRequired": true
-        }
-      },
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer and the Apify API token: write Bearer, a space, then your own Apify API token.",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
-    }
   ]
 }
