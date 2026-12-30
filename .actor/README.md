@@ -2,7 +2,7 @@
 
 This server lets an AI assistant calculate with tested math libraries, so that it does not guess numbers. Ask a question in plain words. The assistant finds the correct function, runs it, and gives you the result.
 
-The server has 83 libraries with 2804 functions. An assistant can call 2122 of them. It can search and describe the other 682, which you can use in Python.
+The server has 85 libraries with 2860 functions. An assistant can call 2168 of them. It can search and describe the other 692, which you can use in Python.
 
 ## What you can ask
 
@@ -72,7 +72,6 @@ The result is approximately 99800.
 ## Limits
 
 - A calculation stops after 20 seconds.
-- A calculation can use about 150 MB of memory above the server's own use. If it needs more, the answer is a `LimitError` with the limit name `memory` and asks for a smaller size. The server keeps running.
 - A request can contain a maximum of 100,000 numbers.
 - An answer can have a maximum size of 1 MiB.
 - The server knows SI units, their prefixes and many everyday units, for example kPa, mph, yd, oz, acre, kcal and °F. The answer has a note when a unit has more than one meaning. A unit such as `ton` or `year` gives an error that says what to write instead.

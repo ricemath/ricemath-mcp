@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The server has all 85 published ricemath libraries, including helmholtz 0.1.2 and nufft 0.1.0; new_libraries.py now accepts the trusted names that have no repository address.
+
 ## 0.1.0
 
 - First version for the package registry. The changes are listed under Unreleased.

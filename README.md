@@ -7,7 +7,7 @@ The normal start runs on your own computer and sends nothing to us. A hosted mod
 
 The package `ricemath-mcp` is not on PyPI yet. The math libraries that it calls are on PyPI.
 
-The server covers 83 libraries with 2804 mathematical functions. An assistant can call 2135 of them. The other 669 can only be searched and described: a function that the search marks `callable: false` is used in the Python package itself (`pip install <package>`, the line the answer gives).
+The server covers 85 libraries with 2860 mathematical functions. An assistant can call 2181 of them. The other 679 can only be searched and described: a function that the search marks `callable: false` is used in the Python package itself (`pip install <package>`, the line the answer gives).
 
 Licence: MIT OR Apache-2.0, at your choice.
 

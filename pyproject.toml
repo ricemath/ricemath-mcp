@@ -5,4 +5,8 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["tests/fixtures"]
+extend-exclude = ["tests/fixtures", "catalog/sources"]
+force-exclude = true
+
+[tool.pyright]
+ignore = ["catalog/sources"]

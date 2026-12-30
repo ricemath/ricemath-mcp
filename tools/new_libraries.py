@@ -30,6 +30,22 @@ SIMPLE_ACCEPT = "application/vnd.pypi.simple.v1+json"
 MAX_BYTES = 64 * 1024 * 1024
 VERSION = re.compile(r"^\d+(\.\d+)*$")
 NAME = re.compile(r"^pyrmath[a-z0-9]+$")
+# Ricemath packages whose PyPI page has no repository address. Only these, and only with no address at all, are accepted.
+TRUSTED_NAMES = frozenset(
+    {
+        "combinatorics",
+        "czt",
+        "fftlog",
+        "hepspectral",
+        "linalgsmall",
+        "nufft",
+        "numconv",
+        "rounding",
+        "spectralcore",
+        "spectralest",
+        "xprecfft",
+    }
+)
 
 # One place for the numbers: (file, pattern, template). Group names: libs, funcs, local, hosted, other.
 # The tool writes these places; the tests read the same pages.
@@ -122,11 +138,22 @@ def newest_release(meta: dict) -> str | None:
     return best
 
 
-def from_ricemath(meta: dict) -> bool:
-    """Return true when a repository link of the package is under https://github.com/ricemath/."""
+def address_reason(name: str, meta: dict) -> str | None:
+    """Return None when the package may be added, or the reason it is left out.
+
+    A repository link under https://github.com/ricemath/ is accepted. A link to any other owner is always
+    refused. A package with no repository link at all is accepted only when its short name is in TRUSTED_NAMES.
+    """
     info = meta.get("info") or {}
     links = [info.get("home_page"), *(info.get("project_urls") or {}).values()]
-    return any(isinstance(u, str) and u.lower().startswith(OWNER_URL) for u in links)
+    links = [u.strip() for u in links if isinstance(u, str) and u.strip()]
+    if any(u.lower().startswith(OWNER_URL) for u in links):
+        return None
+    if links:
+        return "repository is not under github.com/ricemath"
+    if name[len(PREFIX) :] in TRUSTED_NAMES:
+        return None
+    return "no repository address and not in TRUSTED_NAMES"
 
 
 def load_config(path: Path) -> dict[str, dict]:
@@ -147,8 +174,9 @@ def inspect(names: list[str], config: dict[str, dict], base: str) -> dict:
         except (OSError, ValueError) as exc:
             found["no_answer"].append((name, type(exc).__name__))
             continue
-        if not from_ricemath(meta):
-            found["left_out"].append((name, "repository is not under github.com/ricemath"))
+        reason = address_reason(name, meta)
+        if reason is not None:
+            found["left_out"].append((name, reason))
             continue
         version = newest_release(meta)
         if version is None:
