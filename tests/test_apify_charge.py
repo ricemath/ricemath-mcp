@@ -202,3 +202,21 @@ def test_local_modes_never_import_apify():
         "s.wrap(None); assert 'apify' not in sys.modules"
     )
     subprocess.run([sys.executable, "-c", code], check=True, timeout=60)
+
+
+def _bulk(good, failed):
+    """Return a batch_call-like answer with the given counts."""
+    data = {"results": [{}] * (good + failed), "good": good, "failed": failed}
+    return {"result": {"content": [{"type": "text", "text": "{}"}], "structuredContent": data}}
+
+
+def test_bulk_call_with_no_good_row_is_not_charged():
+    """Given a bulk call in which each row fails, then nothing is charged."""
+    run(post(make_app(lambda n: _bulk(0, 3)), "batch_call"))
+    assert FakeActor.calls == []
+
+
+def test_bulk_call_with_one_good_row_is_charged_once():
+    """Given a bulk call with one good row of three, then one heavy event is charged."""
+    run(post(make_app(lambda n: _bulk(1, 2)), "batch_call"))
+    assert [c[0] for c in FakeActor.calls] == ["math-heavy"]
