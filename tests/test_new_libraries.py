@@ -212,3 +212,27 @@ def test_workflow_permissions_pins_and_no_merge_publish_deploy():
         assert word not in text.lower(), word
     assert "schedule:" in text and "workflow_dispatch:" in text and "tools/gate.sh" in text
     assert "${{ github.event" not in text
+
+
+def test_trusted_name_with_no_address_is_proposed():
+    """Given a local index with nufft and no repository address, then the tool proposes it."""
+    assert nl.address_reason("pyrmathnufft", {"info": {}}) is None
+    assert nl.address_reason("pyrmathnufft", {"info": {"project_urls": {}, "home_page": ""}}) is None
+
+
+def test_trusted_name_with_foreign_address_is_left_out():
+    """Given a trusted name with a repository address of another owner, then it is left out and the reason is given."""
+    reason = nl.address_reason("pyrmathnufft", {"info": {"project_urls": {"Source": "https://github.com/other/x"}}})
+    assert reason == "repository is not under github.com/ricemath"
+
+
+def test_unknown_name_with_no_address_is_left_out():
+    """Given an unknown name with no address, then it is left out."""
+    reason = nl.address_reason("pyrmathunknownlib", {"info": {}})
+    assert reason == "no repository address and not in TRUSTED_NAMES"
+
+
+def test_trusted_names_are_the_eleven_packages():
+    """Given the tool, then TRUSTED_NAMES holds the eleven packages without a repository address."""
+    assert len(nl.TRUSTED_NAMES) == 11
+    assert "nufft" in nl.TRUSTED_NAMES
