@@ -23,6 +23,17 @@ An excess returns a structured error with field `arguments` and limit name
 `numbers`. Each tool also keeps its own smaller limits, such as 1000 batch rows.
 The HTTP request body limit remains 1 MiB.
 
+Each worker also has a memory limit. After its libraries load, the worker
+caps its address space (`RLIMIT_AS`) at its present use plus
+`RICEMATH_CALL_MEMORY_MB` megabytes. The default is 150 MB. An integer from
+50 to 4000 is valid; any other value, such as `abc`, uses 150 MB. Where the
+platform has no `resource` module, no cap is set.
+A call that raises `MemoryError`, or a worker that dies during a call, returns
+a structured error with field `call`, limit name `memory` and the text
+`the calculation needs more than N MB of memory; ask for a smaller size`.
+The worker is replaced, as after a timeout. The server and the other worker
+keep running.
+
 An answer must fit in 1048576 bytes (1 MiB) of UTF-8 JSON. The worker checks
 this before it sends the answer to the server. The count includes MCP tool
 content and structured content, when present. An excess returns a structured
@@ -69,3 +80,22 @@ PYTHONPATH=python "$RICEMATH_MCP_ENV/bin/python" docs/measure-hosted-workers.py
 The measurement script prints to standard output and stores no request data.
 The worker fault tests use a private callable hook, never catalog entries.
 The focused worker and hosted HTTP tests ran in less than one minute together.
+
+## Size limits of slow functions
+
+The file `python/ricemath_core/call_limits.toml` lists inputs of slow functions
+with their largest permitted value. A limit is on a number, or on the length of
+a list. The hosted mode checks it before a call goes to a worker, and for each
+row of `batch_call`. A call over a limit gets a `LimitError` that names the
+input, the permitted value and the given value. It is not charged. The local
+modes do not use the file. `describe_function` shows the limits in the hosted
+mode. For packages that the test environment lacks, the value is careful and the
+reason says so.
+
+Measure again with `python tools/measure_calls.py`. It prints the functions
+with no limit entry that took more than 5 seconds. The gate does not run it.
+
+## Platform limits
+
+A hosted request must give its first answer in 5 minutes. Our limit of 20
+seconds is far below that.
