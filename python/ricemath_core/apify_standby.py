@@ -13,7 +13,7 @@ import logging
 import os
 from typing import Any
 
-from . import catalog, named_tools, server, withdrawn
+from . import call_limits, catalog, named_tools, server, withdrawn
 from .errors import ToolError
 from .hosted_workers import WorkerPool
 
@@ -107,13 +107,13 @@ def is_good(answer: Any) -> bool:
         return False
     structured = result.get("structuredContent")
     if isinstance(structured, dict):
-        return "error" not in structured
+        return "error" not in structured and structured.get("good", 1) != 0
     for block in result.get("content") or []:
         try:
             data = json.loads(block.get("text", ""))
         except (ValueError, AttributeError, TypeError):
             continue
-        if isinstance(data, dict) and "error" in data:
+        if isinstance(data, dict) and ("error" in data or data.get("good", 1) == 0):
             return False
     return True
 
@@ -257,7 +257,14 @@ def _worker_tool(pool: WorkerPool, name: str) -> Any:
     """Route one hosted calculation to the bounded workers."""
 
     async def run(**arguments: Any) -> Any:
-        """Wait without holding the server event loop."""
+        """Wait without holding the server event loop. A call over a size limit never reaches a worker."""
+        if name == "call_function":
+            try:
+                call_limits.check(
+                    str(arguments.get("library")), str(arguments.get("function")), arguments.get("inputs")
+                )
+            except ToolError as exc:
+                return exc.to_dict()
         return await pool.call(name, arguments)
 
     return run

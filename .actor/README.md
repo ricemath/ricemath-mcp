@@ -72,6 +72,7 @@ The result is approximately 99800.
 ## Limits
 
 - A calculation stops after 20 seconds.
+- A calculation can use about 150 MB of memory above the server's own use. If it needs more, the answer is a `LimitError` with the limit name `memory` and asks for a smaller size. The server keeps running.
 - A request can contain a maximum of 100,000 numbers.
 - An answer can have a maximum size of 1 MiB.
 - The server knows SI units, their prefixes and many everyday units, for example kPa, mph, yd, oz, acre, kcal and °F. The answer has a note when a unit has more than one meaning. A unit such as `ton` or `year` gives an error that says what to write instead.

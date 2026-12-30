@@ -23,6 +23,8 @@ def worker_hook(name: str, arguments: dict[str, Any]) -> Any:
         return "é" * arguments["size"]
     if name == "pid":
         return os.getpid()
+    if name == "grow":
+        return bytearray(arguments["bytes"])
     return arguments
 
 
@@ -31,7 +33,7 @@ def test_timeout_and_crash_recover() -> None:
 
     async def exercise() -> None:
         async with WorkerPool(seconds=1, test_hook=worker_hook) as pool:
-            for name, message in (("sleep", "more than 1 seconds; ask for less"), ("crash", "worker")):
+            for name, message in (("sleep", "more than 1 seconds; ask for less"), ("crash", "smaller size")):
                 answer = await pool.call(name, {})
                 assert message in answer["message"]
                 assert answer["field"] == "call"
@@ -133,5 +135,49 @@ def test_real_worker_converts_compound_and_temperature_units() -> None:
                 answer = json.loads(result.content[0].text)
                 assert answer["value"] == pytest.approx(expected, rel=1e-12)
                 assert answer["unit"] == dst
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [(None, 150), ("abc", 150), ("49", 150), ("50", 50), ("4000", 4000), ("4001", 150)],
+)
+def test_memory_setting(monkeypatch: pytest.MonkeyPatch, value: str | None, expected: int) -> None:
+    """Given the memory setting, when read, then 50 to 4000 MB apply and anything else uses 150."""
+    monkeypatch.delenv("RICEMATH_CALL_MEMORY_MB", raising=False)
+    if value is not None:
+        monkeypatch.setenv("RICEMATH_CALL_MEMORY_MB", value)
+    assert hosted_workers.call_memory_mb() == expected
+
+
+def test_memory_call_gives_limit_and_next_call_works() -> None:
+    """Given the pool, when a call asks for 3 GB, then a memory LimitError returns and the next call works."""
+
+    async def exercise() -> None:
+        async with WorkerPool(seconds=5, test_hook=worker_hook, memory_mb=150) as pool:
+            answer = await pool.call("grow", {"bytes": 3 * 1024**3})
+            assert answer["error"] == "LimitError"
+            assert answer["field"] == "call"
+            assert answer["limit"]["name"] == "memory"
+            assert "smaller size" in answer["message"]
+            assert await pool.call("echo", {"ok": True}) == {"ok": True}
+
+    asyncio.run(exercise())
+
+
+def test_huge_request_keeps_server_and_other_worker_alive() -> None:
+    """Given a call that asks for 10**9 bytes, then both workers stay alive and 100 normal calls give results."""
+
+    async def exercise() -> None:
+        async with WorkerPool(seconds=5, test_hook=worker_hook, memory_mb=150) as pool:
+            before = {process.pid for process, _ in pool.workers}
+            answer = await pool.call("grow", {"bytes": 10**9 * 4})
+            assert answer["limit"]["name"] == "memory"
+            assert len(pool.workers) == 2
+            assert all(process.is_alive() for process, _ in pool.workers)
+            assert len(before) == 2
+            for index in range(100):
+                assert await pool.call("echo", {"index": index}) == {"index": index}
 
     asyncio.run(exercise())

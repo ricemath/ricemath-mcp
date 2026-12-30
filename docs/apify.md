@@ -20,4 +20,4 @@ In the Console under **Publishing, Monetization**, add these events:
 - `math-call`: 0.001 USD.
 - `math-heavy`: 0.005 USD.
 
-Event prices live in the Console and in no file of this repository. Apify keeps 20 percent of the price. After setting the events, enable charging by setting `RICEMATH_CHARGE=on`. The server also requires Apify's `APIFY_IS_AT_HOME=1`; charging stays off by default. `ACTOR_WEB_SERVER_PORT` selects the hosted HTTP port. `RICEMATH_CALL_SECONDS` sets the time limit for a calculation. The local package does not charge and has the same functions.
+Event prices live in the Console and in no file of this repository. Apify keeps 20 percent of the price. After setting the events, enable charging by setting `RICEMATH_CHARGE=on`. The server also requires Apify's `APIFY_IS_AT_HOME=1`; charging stays off by default. `ACTOR_WEB_SERVER_PORT` selects the hosted HTTP port. `RICEMATH_CALL_SECONDS` sets the time limit for a calculation, and `RICEMATH_CALL_MEMORY_MB` sets its memory room (default 150 MB). The local package does not charge and has the same functions.
