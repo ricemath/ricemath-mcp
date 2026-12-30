@@ -157,7 +157,7 @@ def test_memory_call_gives_limit_and_next_call_works() -> None:
     async def exercise() -> None:
         async with WorkerPool(seconds=5, test_hook=worker_hook, memory_mb=150) as pool:
             answer = await pool.call("grow", {"bytes": 3 * 1024**3})
-            assert answer["kind"] == "LimitError" or answer["error"] == "LimitError"
+            assert answer["error"] == "LimitError"
             assert answer["field"] == "call"
             assert answer["limit"]["name"] == "memory"
             assert "smaller size" in answer["message"]
@@ -176,9 +176,7 @@ def test_huge_request_keeps_server_and_other_worker_alive() -> None:
             assert answer["limit"]["name"] == "memory"
             assert len(pool.workers) == 2
             assert all(process.is_alive() for process, _ in pool.workers)
-            assert before & {process.pid for process, _ in pool.workers} == before & {
-                process.pid for process, _ in pool.workers
-            }
+            assert len(before) == 2
             for index in range(100):
                 assert await pool.call("echo", {"index": index}) == {"index": index}
 
