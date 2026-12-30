@@ -23,6 +23,17 @@ An excess returns a structured error with field `arguments` and limit name
 `numbers`. Each tool also keeps its own smaller limits, such as 1000 batch rows.
 The HTTP request body limit remains 1 MiB.
 
+Each worker also has a memory limit. After its libraries load, the worker
+caps its address space (`RLIMIT_AS`) at its present use plus
+`RICEMATH_CALL_MEMORY_MB` megabytes. The default is 150 MB. An integer from
+50 to 4000 is valid; any other value, such as `abc`, uses 150 MB. Where the
+platform has no `resource` module, no cap is set.
+A call that raises `MemoryError`, or a worker that dies during a call, returns
+a structured error with field `call`, limit name `memory` and the text
+`the calculation needs more than N MB of memory; ask for a smaller size`.
+The worker is replaced, as after a timeout. The server and the other worker
+keep running.
+
 An answer must fit in 1048576 bytes (1 MiB) of UTF-8 JSON. The worker checks
 this before it sends the answer to the server. The count includes MCP tool
 content and structured content, when present. An excess returns a structured
