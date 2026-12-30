@@ -107,13 +107,13 @@ def is_good(answer: Any) -> bool:
         return False
     structured = result.get("structuredContent")
     if isinstance(structured, dict):
-        return "error" not in structured
+        return "error" not in structured and structured.get("good", 1) != 0
     for block in result.get("content") or []:
         try:
             data = json.loads(block.get("text", ""))
         except (ValueError, AttributeError, TypeError):
             continue
-        if isinstance(data, dict) and "error" in data:
+        if isinstance(data, dict) and ("error" in data or data.get("good", 1) == 0):
             return False
     return True
 
