@@ -25,6 +25,9 @@ CALLABLE_PLACES = {
 }
 
 
+CALLABLE_NUMBERS = {"hosted": 2168, "local": 2181}
+
+
 def _pattern(name: str) -> str:
     """Return the number pattern of a page from the tool (the one place for numbers)."""
     import new_libraries  # pyright: ignore[reportMissingImports]  # tools/ is on sys.path
@@ -62,7 +65,7 @@ def _numbers():
     rows = catalog.index()
     funcs = sum(r["functions"] for r in rows)
     callable_total = sum(r["callable"] for r in rows)
-    return {"libs": len(rows), "funcs": funcs, "local": callable_total, "rows": rows}
+    return {"libs": len(rows), "funcs": funcs, "callable": callable_total, "rows": rows}
 
 
 @when("their library and function numbers are compared")
@@ -83,7 +86,9 @@ def _same(numbers):
     counts = {n: [int(x) for x in re.findall(r"\d+", text)] for n, text in numbers["pages"].items()}
     for name, nums in counts.items():
         assert numbers["libs"] in nums and numbers["funcs"] in nums, name
-        assert numbers["local"] in nums or CALLABLE_PLACES[name] == "hosted", name
+        # The published callable numbers: 2168 in the hosted mode, 2181 in the local package.
+        expected = CALLABLE_NUMBERS[CALLABLE_PLACES[name]]
+        assert expected in nums, name
     test_text = (ROOT / "tests/test_callable_counts.py").read_text(encoding="utf-8")
     assert f"assert total == {numbers['funcs']}" in test_text
 
