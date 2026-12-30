@@ -1,0 +1,226 @@
+# Size limits of slow functions. The hosted mode checks them before a call goes to a worker.
+# of = value (the number itself) or length (the length of a list). Source: docs/apify-slow-functions.csv.
+
+[[limit]]
+library = "orthopoly"
+function = "gauss_*"
+input = "n"
+max = 2000
+of = "value"
+reason = "the gauss rule needs more than 5 seconds for a large n (measured above 4 s at 1e6); the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "sequences"
+function = "nth_prime"
+input = "n"
+max = 1000000
+of = "value"
+reason = "a sieve to the n-th prime took more than 4 s at n=1e9 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "sequences"
+function = "primes_into"
+input = "out"
+max = 1000000
+of = "value"
+reason = "it took 3.4 s at 1e6 in docs/apify-slow-functions.csv; the value is careful because the package is not in the test environment"
+
+[[limit]]
+library = "spectral-est"
+function = "dpss"
+input = "length"
+max = 500
+of = "value"
+reason = "dpss took more than 4 s at length 1000 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "spectral-est"
+function = "dpss"
+input = "count"
+max = 500
+of = "value"
+reason = "dpss took more than 4 s at count 1000 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "finite-fields-codes"
+function = "griesmer_length"
+input = "q"
+max = 1000000
+of = "value"
+reason = "griesmer_length took more than 4 s at 1e9 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "finite-fields-codes"
+function = "griesmer_length"
+input = "k"
+max = 1000000
+of = "value"
+reason = "griesmer_length took more than 4 s at 1e9 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "finite-fields-codes"
+function = "griesmer_length"
+input = "d"
+max = 1000000
+of = "value"
+reason = "griesmer_length took more than 4 s at 1e9 in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "finite-math"
+function = "schedule"
+input = "nper"
+max = 100000
+of = "value"
+reason = "schedule builds one row for each period and took more than 4 s at 1e6 in docs/apify-slow-functions.csv; the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "*sobol_point*"
+input = "n"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "*halton_point"
+input = "n"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "lattice_point"
+input = "n"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "embedded_lattice_point*"
+input = "n"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "shifted_lattice_point"
+input = "n"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "*sobol_point*"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "*halton_point"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "lattice_point"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "embedded_lattice_point*"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "shifted_lattice_point"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "cbc_generator"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "korobov_generator"
+input = "out"
+max = 1000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "lattice_point"
+input = "n_points"
+max = 10000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "shifted_lattice_point"
+input = "n_points"
+max = 10000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "cbc_generator"
+input = "n_points"
+max = 100000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "korobov_generator"
+input = "n_points"
+max = 100000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "star_discrepancy_1d"
+input = "points"
+max = 3000
+of = "length"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "star_discrepancy_2d"
+input = "points"
+max = 3000
+of = "length"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"
+
+[[limit]]
+library = "qmc"
+function = "star_discrepancy_*"
+input = "work"
+max = 1000000
+of = "value"
+reason = "the point function took more than 3 GB of memory at the size in docs/apify-slow-functions.csv; the package is not in the test environment, so the value is careful"

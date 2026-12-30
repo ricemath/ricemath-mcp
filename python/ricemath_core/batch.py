@@ -7,7 +7,7 @@ import io
 import time
 from typing import Any
 
-from . import calls, catalog, withdrawn
+from . import call_limits, calls, catalog, withdrawn
 from .errors import ToolError
 
 BUDGET_MARGIN = 3.0
@@ -92,13 +92,16 @@ def batch_call(
     common = _check_shared(shared, rows)
     _check_numbers(rows, common)
     results: list[dict[str, Any]] = []
-    deadline = time.monotonic() + budget_seconds() if withdrawn.is_hosted() else None
+    hosted = withdrawn.is_hosted()
+    deadline = time.monotonic() + budget_seconds() if hosted else None
     for row in rows:
         if deadline is not None and results and time.monotonic() >= deadline:
             break
         try:
             if not isinstance(row, dict):
                 raise ToolError("InputError", "each row must be an object of inputs", field="rows")
+            if hosted:
+                call_limits.check(library, function, {**common, **row})
             results.append(calls.call_function(library, function, {**common, **row}, variant))
         except ToolError as exc:
             results.append(exc.to_dict())
