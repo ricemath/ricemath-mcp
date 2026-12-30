@@ -35,7 +35,7 @@ class FakeActor:
 
 
 @pytest.fixture(autouse=True, name="fake_apify")
-def _fake_apify(monkeypatch):
+def _fake_apify(monkeypatch):  # noqa: V103
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
     monkeypatch.setitem(sys.modules, "apify", types.SimpleNamespace(Actor=FakeActor))
