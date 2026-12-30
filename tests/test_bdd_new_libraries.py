@@ -2,9 +2,9 @@
 
 import re
 import sys
+import tomllib
 from pathlib import Path
 
-import tomllib
 from pytest_bdd import given, parsers, scenarios, then, when  # pyright: ignore[reportMissingImports]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,7 +27,7 @@ CALLABLE_PLACES = {
 
 def _pattern(name: str) -> str:
     """Return the number pattern of a page from the tool (the one place for numbers)."""
-    import new_libraries  # noqa: PLC0415  # tools/ is on sys.path; the tool is loaded only here
+    import new_libraries  # pyright: ignore[reportMissingImports]  # tools/ is on sys.path
 
     for place, pattern, _template in new_libraries.NUMBER_PLACES:
         if place == name:
