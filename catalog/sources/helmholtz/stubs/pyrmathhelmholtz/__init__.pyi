@@ -1,13 +1,13 @@
 from collections.abc import Mapping, Sequence
 from typing import TypeAlias
 
-from ._errors import HelmholtzError as HelmholtzError
-from ._errors import InvalidInputError as InvalidInputError
-from ._errors import NoConvergenceError as NoConvergenceError
-from ._errors import NoValueError as NoValueError
-from ._errors import NullPointerError as NullPointerError
-from ._errors import PanicError as PanicError
-from ._errors import UnknownError as UnknownError
+from ._native_pyo3 import HelmholtzError as HelmholtzError
+from ._native_pyo3 import InvalidInputError as InvalidInputError
+from ._native_pyo3 import NoConvergenceError as NoConvergenceError
+from ._native_pyo3 import NoValueError as NoValueError
+from ._native_pyo3 import NullPointerError as NullPointerError
+from ._native_pyo3 import PanicError as PanicError
+from ._native_pyo3 import UnknownError as UnknownError
 from ._functions import Phase as Phase
 from ._native import LibraryNotFoundError as LibraryNotFoundError
 
@@ -33,6 +33,8 @@ __all__ = [
     "ancillary_vapor_density_f32",
     "boyle_temperature",
     "boyle_temperature_f32",
+    "critical_point",
+    "critical_point_f32",
     "density_pt",
     "density_pt_f32",
     "double_exp_terms",
@@ -61,18 +63,16 @@ __all__ = [
     "power_terms_f32",
     "saturation_p",
     "saturation_p_f32",
-    "critical_point",
-    "critical_point_f32",
-    "saturation_t_from_ancillary",
-    "saturation_t_from_ancillary_f32",
-    "saturation_t_from_spinodal",
-    "saturation_t_from_spinodal_f32",
     "saturation_p_from_ancillary",
     "saturation_p_from_ancillary_f32",
     "saturation_slopes",
     "saturation_slopes_f32",
     "saturation_t",
     "saturation_t_f32",
+    "saturation_t_from_ancillary",
+    "saturation_t_from_ancillary_f32",
+    "saturation_t_from_spinodal",
+    "saturation_t_from_spinodal_f32",
     "sinh_cosh_terms",
     "sinh_cosh_terms_f32",
     "spinodal_densities",
