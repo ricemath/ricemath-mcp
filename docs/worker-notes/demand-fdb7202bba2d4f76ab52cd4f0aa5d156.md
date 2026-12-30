@@ -1,0 +1,2 @@
+- Added call_limits.py/.toml (28 careful limits from the csv; packages not installed), hosted checks in apify_standby and batch, limits in describe_function, tools/measure_calls.py, docs, tests/test_call_limits.py.
+- Focused tests pass; running gate next.

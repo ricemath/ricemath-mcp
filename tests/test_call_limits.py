@@ -6,8 +6,11 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from ricemath_core import apify_standby, batch, calls, call_limits, catalog, withdrawn  # noqa: E402
+from ricemath_core import apify_standby, batch, call_limits, calls, catalog, withdrawn
+from ricemath_core.errors import ToolError
 
 
 class FakePool:
@@ -46,12 +49,9 @@ def test_hosted_call_under_limit_reaches_worker():
 
 
 def test_list_length_limit():
-    try:
+    with pytest.raises(ToolError) as caught:
         call_limits.check("qmc", "star_discrepancy_1d", {"points": [0.5] * 3001})
-    except Exception as exc:
-        assert exc.limit == {"name": "points", "max": 3000, "got": 3001}
-    else:
-        raise AssertionError("no LimitError")
+    assert caught.value.limit == {"name": "points", "max": 3000, "got": 3001}
 
 
 def test_batch_rows_are_checked_in_hosted_mode(monkeypatch):
@@ -85,5 +85,7 @@ def test_every_limit_names_a_library_and_function_of_the_catalog():
     for row in call_limits.rows():
         assert row["library"] in libraries, f"library not in the catalog: {row['library']}"
         names = [r["function"] for r in catalog._rows(row["library"])]
-        assert any(fnmatch.fnmatchcase(n, row["function"]) for n in names), f"function not in the catalog: {row['library']} {row['function']}"
+        assert any(fnmatch.fnmatchcase(n, row["function"]) for n in names), (
+            f"function not in the catalog: {row['library']} {row['function']}"
+        )
         assert row["of"] in ("value", "length") and row["max"] > 0 and row["reason"]

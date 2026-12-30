@@ -464,11 +464,15 @@ def describe_function(library: str, function: str) -> dict[str, Any]:
         found = call_limits.limits_for(library, function)
         if found:
             extra["limits"] = [call_limits.public(row) for row in found]
-    return entry | extra | {
-        "function": function,
-        "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
-        "returns": python["returns"] if python else None,
-        "inputs": inputs,
-        "callable": can_call,
-        "reason": reason,
-    }
+    return (
+        entry
+        | extra
+        | {
+            "function": function,
+            "rust_signature": row["signature"] if row["entry"]["kind"] == "spec" else None,
+            "returns": python["returns"] if python else None,
+            "inputs": inputs,
+            "callable": can_call,
+            "reason": reason,
+        }
+    )
