@@ -41,7 +41,9 @@ def test_remote_has_the_schema_fields():
 
 def test_http_remote_fails_and_names_the_url(tmp_path):
     """Given a remote with http, when the check runs, then it fails and names the url field."""
-    problems = remote_problems(tmp_path, lambda d: d["remotes"][0].update(url="http://{apify_username}--ricemath-mcp.apify.actor/mcp"))
+    problems = remote_problems(
+        tmp_path, lambda d: d["remotes"][0].update(url="http://{apify_username}--ricemath-mcp.apify.actor/mcp")
+    )
     assert any("remotes[0].url" in p and "https" in p for p in problems)
 
 
@@ -71,7 +73,9 @@ def test_token_like_value_fails_and_names_the_field(tmp_path):
 
 def test_real_user_name_in_url_fails_and_names_the_url(tmp_path):
     """Given a url with a real user name, when the check runs, then it names the url field."""
-    problems = remote_problems(tmp_path, lambda d: d["remotes"][0].update(url="https://kevinrice--ricemath-mcp.apify.actor/mcp"))
+    problems = remote_problems(
+        tmp_path, lambda d: d["remotes"][0].update(url="https://kevinrice--ricemath-mcp.apify.actor/mcp")
+    )
     assert any("remotes[0].url" in p and "user name" in p for p in problems)
 
 
