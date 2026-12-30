@@ -1,0 +1,3 @@
+- Task RMCP-A-CALL-CANNOT-USE-UP-THE-MEMORY (review rev 2): memory cap, LimitError, and docs already exist from f938ddc.
+- Review failure: docs/apify.md does not name RICEMATH_CALL_MEMORY_MB; test_apify_page_names_every_event_class_and_environment_variable fails. Fix: name it in docs/apify.md.
+- Next: run apify + hosted worker tests, ruff, then commit.
