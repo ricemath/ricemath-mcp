@@ -34,17 +34,14 @@ class FakeActor:
         return types.SimpleNamespace(event_charge_limit_reached=cls.reached)
 
 
-@pytest.fixture
-def fake_apify(monkeypatch):
+@pytest.fixture(autouse=True)
+def _fake_apify(monkeypatch):
     """Put a false apify module in place, turn charging on and reset the state."""
     FakeActor.calls, FakeActor.fail, FakeActor.reached = [], None, False
     monkeypatch.setitem(sys.modules, "apify", types.SimpleNamespace(Actor=FakeActor))
     monkeypatch.setenv("RICEMATH_CHARGE", "on")
     monkeypatch.setenv("APIFY_IS_AT_HOME", "1")
     monkeypatch.setattr(standby, "limit_reached", False)
-
-
-pytestmark = pytest.mark.usefixtures("fake_apify")
 
 
 def make_app(result_for):
@@ -213,7 +210,7 @@ def _bulk(good, failed):
 def test_bulk_call_with_no_good_row_is_not_charged():
     """Given a bulk call in which each row fails, then nothing is charged."""
     run(post(make_app(lambda n: _bulk(0, 3)), "batch_call"))
-    assert FakeActor.calls == []
+    assert not FakeActor.calls
 
 
 def test_bulk_call_with_one_good_row_is_charged_once():

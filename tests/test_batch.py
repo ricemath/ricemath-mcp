@@ -134,7 +134,7 @@ def test_hosted_budget_gives_partial_answer_and_continuation(monkeypatch):
     monkeypatch.setattr(withdrawn, "is_hosted", lambda: True)
     monkeypatch.setattr(batch, "budget_seconds", lambda: -1.0)
     first = batch.batch_call("gum", "coverage_factor", [GOOD] * 6)
-    assert first["complete"] is False and first["done"] == 1 and first["next_row"] == 1
+    assert first["complete"] is False and first["done"] == first["next_row"] == 1
     results = list(first["results"])
     rows = [GOOD] * 6
     while True:
